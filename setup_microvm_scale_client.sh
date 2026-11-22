@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SERVER_IP="${1:-128.110.220.114}"
+SERVER_IP="${1:-130.127.133.55}"
 SERVER_PORT="${2:-8080}"
 CH_VERSION="v53.0"
 ASSETS="$ROOT/microvm-assets"
@@ -13,7 +13,7 @@ ROOTFS_IMAGE="$ASSETS/replay-rootfs.img"
 
 if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
   sed -n '2,3p' "$0"
-  echo "Default inference server: 128.110.220.114:8080"
+  echo "Default inference server: 130.127.133.55:8080"
   exit 0
 fi
 if [[ "${EUID}" -ne 0 ]]; then
@@ -112,13 +112,22 @@ fi
 HOST_MODULES="/lib/modules/$(uname -r)"
 GUEST_MODULES="$ROOTFS_TREE/lib/modules/$(uname -r)"
 if [[ -d "$HOST_MODULES" ]] && command -v depmod >/dev/null; then
-  for module in vsock.ko.zst vmw_vsock_virtio_transport_common.ko.zst vmw_vsock_virtio_transport.ko.zst; do
-    source_module="$(find "$HOST_MODULES" -type f -name "$module" -print -quit)"
+  copied_modules=0
+  for module in vsock vmw_vsock_virtio_transport_common vmw_vsock_virtio_transport; do
+    source_module="$(find "$HOST_MODULES" -type f \( \
+      -name "$module.ko" -o -name "$module.ko.zst" -o \
+      -name "$module.ko.xz" -o -name "$module.ko.gz" \
+    \) -print -quit)"
     if [[ -n "$source_module" ]]; then
-      install -D -m 0644 "$source_module" "$GUEST_MODULES/kernel/net/vmw_vsock/$module"
+      install -D -m 0644 "$source_module" "$GUEST_MODULES/kernel/net/vmw_vsock/$(basename "$source_module")"
+      copied_modules=1
     fi
   done
-  depmod -b "$ROOTFS_TREE" "$(uname -r)"
+  if (( copied_modules )); then
+    depmod -b "$ROOTFS_TREE" "$(uname -r)"
+  else
+    echo "No host vsock modules found for $(uname -r); skipping guest depmod." >&2
+  fi
 fi
 for required in usr/bin/python3 usr/bin/busybox bin/bash sbin/ip; do
   if [[ ! -e "$ROOTFS_TREE/$required" ]]; then
