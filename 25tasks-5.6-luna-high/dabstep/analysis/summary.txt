@@ -1,0 +1,42 @@
+ task lvl  steps llm len cut tool terr fin max  time_s  llm_s   prompt   compl  reason cached%     KB  answer
+ 2121 hard     5   5   0   4    5    1   y   -     279    276    35001    2509     105     12%    123  '-0.10269600000000'
+ 1470 hard     1   1   0   1    1    0   y   -      69     68     2083     895       0      0%     34  'Not Applicable'
+   30 easy     4   4   0   4    4    0   y   -      23     18    20474     588       0      0%     92  'yes'
+ 1805 hard     4   4   0   4    4    1   y   -     137    135    41561    4573       0      0%   8716  '17, 36, 51, 65, 107, 123, 150, 163, 183, 276, 286, 304, 359, 384, 427,'
+ 2463 hard     8   8   0   6    8    2   y   -     101     98    68595    3110     325     31%    169  '-5.24362600000000'
+ 2581 hard     9   9   0   8    9    2   y   -     184    155   123728    6356     841     17%    259  'TransactPlus:2159.80'
+ 1756 hard     7   7   0   7    7    1   y   -      96     83    63136    2758       0      0%    160  '36, 51, 53, 64, 107, 123, 150, 163, 231, 249, 276, 286, 347, 381, 384,'
+   25 easy     5   5   0   5    5    1   y   -      22     22    24726     666       0      0%     97  '2429'
+ 2748 hard    11  11   0   9   11    3   y   -     238    210   118031    7594    1302     26%    246  'B:199.29'
+ 1789 hard     7   7   0   7    7    1   y   -     139    126   147378    3769       0      0%    284  '12, 84, 134, 162, 187, 217, 280, 300, 332, 364, 367, 431, 433, 491, 50'
+   51 easy     4   4   0   4    4    0   y   -      18     17    22063     539       0      0%    101  '41679'
+ 1519 hard     6   6   0   4    6    2   y   -     218    205   124997    6661     784     32%    415  'GlobalCard'
+ 1460 hard     5   5   0   5    5    1   y   -      62     62    34921    1427       0      0%    754  "['E']"
+ 1514 hard    10  10   0   9   10    1   y   -     107    104   126606    3114     179     14%    232  'NexPay'
+   72 easy     5   5   0   5    5    1   y   -      21     18    23159     537       0      0%     93  'Belles_cookbook_store, Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_'
+ 1763 hard     7   7   0   7    7    0   y   -      96     91    72450    2817       0      0%    193  '29, 36, 51, 64, 65, 89, 107, 123, 150, 163, 276, 304, 381, 384, 428, 4'
+ 1274 hard     7   7   0   5    7    1   y   -      54     54    58926    2231     517     28%    239  '0.126459'
+ 1749 hard    19  19   0  10   19    4   y   -     542    511   632836   23742   10690     65%    717  '12387.68'
+ 1462 hard     6   6   0   5    6    0   y   -      55     54    75309    1848     302     11%    209  "['E']"
+ 2553 hard     6   6   0   6    6    2   y   -     116    105    38039    3255       0      0%    152  'Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_Fine_Steakhouse'
+ 2760 hard    11  11   0   8   10    2   y   -     172    157   119019    5544     948     24%    258  'TransactPlus:36226.31'
+ 1448 hard     9   9   0   8    9    2   y   -      88     79    82046    2286     223     12%   7036  "['E']"
+ 2550 hard    17  17   0  12   17    5   y   -     485    419   379564   16298    3715     43%    503  '-491.36546'
+ 2569 hard     8   8   0   7    8    1   y   -      91     79    60833    2841     268     15%    152  ''
+ 1636 hard     8   8   0   5    8    4   y   -      50     50    66110    2127     494     49%    197  '5.544348'
+
+TOTALS: tasks 25 | final_answer via tool: 25 | hit max_steps: 0 | run errors: 0
+llm calls 189 | llm errors 0 | finish=length 0 | stop_cut 155
+tool calls 188 | tool errors 38
+tokens (streamed calls closed early: local estimates, no reasoning): prompt 2561591 cached 812032 (32%) | completion 108085 reasoning 20693
+time: total task 3463s, llm 3196s, tool 265s; per task median 96s min 18s max 542s
+steps: median 7 | by level: {'easy': [4, 5, 4, 5], 'hard': [5, 1, 4, 8, 9, 7, 11, 7, 6, 5, 10, 7, 7, 19, 6, 6, 11, 9, 17, 8, 8]}
+finish=stop: n=189 median dur 10.7s, median completion 300, median reasoning 0
+client-side stop (streamed): 189 calls, 155 closed at a stop sequence (median time to stop 7.5s; usage estimated locally for 155 calls: their reasoning/cached tokens are unknown)
+  backend-reported usage (34 calls): prompt 949839, cached 812032, completion 48151, reasoning 20693
+  estimated usage (155 calls): prompt ~1611752, visible completion ~59934
+finish reasons: {'stop': 189}
+step errors: {'AgentParsingError': 1, 'AgentExecutionError': 38}
+usage {'x-codex-primary-used-percent': '5', 'x-codex-secondary-used-percent': '4', 'x-codex-primary-window-minutes': '300', 'x-codex-primary-over-secondary-limit-percent': '0', 'x-codex-secondary-window-minutes': '10080', 'x-codex-primary-reset-after-seconds': '5449', 'x-codex-secondary-reset-after-seconds': '508754', 'x-codex-primary-reset-at': '1795664630', 'x-codex-secondary-reset-at': '1796167936'}
+usage {'x-codex-primary-used-percent': '8', 'x-codex-secondary-used-percent': '4', 'x-codex-primary-window-minutes': '300', 'x-codex-primary-over-secondary-limit-percent': '0', 'x-codex-secondary-window-minutes': '10080', 'x-codex-primary-reset-after-seconds': '2020', 'x-codex-secondary-reset-after-seconds': '505326', 'x-codex-primary-reset-at': '1795664630', 'x-codex-secondary-reset-at': '1796167935'}
+trace size total 21.9 MB

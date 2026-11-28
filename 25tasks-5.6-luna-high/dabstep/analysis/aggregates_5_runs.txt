@@ -1,0 +1,23 @@
+                                             (first)          -stopfix            -instr   -instr-250steps  -instr-250steps-fixedinterp
+tasks without data code                            7                 7                 0                 0                            0
+final answers without data code                    7                 6                 0                 0                            0
+no-code replies                                   55                53                 4                 9                            1
+parsing errors                                    31                10                 4                 9                            1
+max_steps hits                                    10                 7                11                 0                            0
+ended with final_answer                           15                18                14                25                           25
+operation-limit errors                             5                 5                17                27                           14
+import-not-allowed errors                         13                13                17                20                           18
+tool errors                                       26                36                61                94                           38
+LLM calls                                        194               178               212               296                          189
+tool calls                                       151               161               197               287                          188
+steps per task: median                             8                 7                 9                 8                            7
+steps per task: max                               10                10                10                53                           19
+tasks over 10 steps                                0                 0                 0                 8                            4
+task time: total min                              89                58                51                94                           58
+task time: median s                              241               101                82                70                           96
+task time: max s                                 463               339               348              1735                          542
+5h usage % (first→last)                          7→3               1→3               6→8               0→5                          5→8
+answers equal to (first): 5/15 tasks where both runs answered (1470, 25, 1519, 1514, 1274, 1749, 2553, 2550, 2569, 1636 differ)
+answers equal to -stopfix: 7/18 tasks where both runs answered (2121, 1470, 1805, 1756, 1789, 1519, 1460, 72, 1763, 1274, 1749 differ)
+answers equal to -instr: 10/14 tasks where both runs answered (1470, 2463, 2569, 1636 differ)
+answers equal to -instr-250steps: 12/25 tasks where both runs answered (1470, 1805, 2463, 2581, 2748, 1789, 1763, 1274, 1749, 2760, 1448, 2550, 2569 differ)

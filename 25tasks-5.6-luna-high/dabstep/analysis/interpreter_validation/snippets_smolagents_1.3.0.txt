@@ -1,0 +1,53 @@
+DIFF chained_assign           smol="<InterpreterError: Code execution failed at line 'a = b = [0]' because of the following error:\nAssign failed: expected 1 values but got 2.>"
+                              cpy ='[0, 1] [0, 1]\n'
+DIFF numpy_eq                 smol='False 0\n'
+                              cpy ='[False, True, False] 2\n'
+DIFF call_from_dict           smol="<InterpreterError: Code execution failed at line 'print(d['f'](1))' because of the following error:\nCannot subscript object of type dict>"
+                              cpy ='2\n'
+DIFF kwargs                   smol='<TypeError: keywords must be strings>'
+                              cpy ="(1, 2, {'c': 3}) (1, 5, {}) (0, 1, {})\n"
+DIFF final_in_try             smol='caught FinalAnswerException\n'
+                              cpy ='caught FinalAnswer\n'
+DIFF dictcomp_if              smol="<InterpreterError: Code execution failed at line 'print({k: v for k, v in [(1, 2), (3, 4)] if k > 1}, {x for x in [1, 1, 2]})' because of t>"
+                              cpy ='{3: 4} {1, 2}\n'
+DIFF fstring                  smol='3.14159 3.14159 s|\n'
+                              cpy ='3.14 3.14159    s|\n'
+DIFF print_sep_end            smol='1 2\na b\n'
+                              cpy ='1, 2!\na b\n'
+DIFF star_unpack              smol="<InterpreterError: Code execution failed at line 'a, *b = [1, 2, 3]' because of the following error:\nCannot unpack tuple of wrong size>"
+                              cpy ='1 [2, 3]\n'
+DIFF while_else               smol=''
+                              cpy ='while-else\n'
+DIFF for_else                 smol=''
+                              cpy ='for-else\n'
+DIFF closure                  smol="<InterpreterError: Code execution failed at line 'print(mk(2)(3))' because of the following error:\nThis is not a correct function: <ast.Cal>"
+                              cpy ='5\n'
+DIFF default_mutable          smol="<InterpreterError: Code execution failed at line 'print(f(1), f(2))' because of the following error:\nObject False has no attribute append>"
+                              cpy ='[1] [2]\n'
+DIFF del_item                 smol="<InterpreterError: Code execution failed at line 'del d['a']' because of the following error:\nDelete is not supported.>"
+                              cpy ="{'b': 2} [2, 3]\n"
+DIFF walrus                   smol="<InterpreterError: Code execution failed at line 'if (n := 3) > 2:\n    print(n)' because of the following error:\nNamedExpr is not supported>"
+                              cpy ='3\n'
+DIFF next_default             smol="<TypeError: 'list' object is not an iterator>"
+                              cpy ='None\n'
+DIFF bool_ops_value           smol='True False False\n'
+                              cpy ='default [] None\n'
+DIFF nested_func_continue     smol='[1, 2, 3, 4]\n'
+                              cpy ='[2, 4]\n'
+DIFF continue_in_try          smol='[1, 1, 3]\n'
+                              cpy ='[1, 3]\n'
+DIFF continue_in_with         smol="['data/context/manual.md']\n"
+                              cpy ='[]\n'
+DIFF collections              smol="<InterpreterError: Code execution failed at line 'd['k'].append(1)' because of the following error:\nCould not index defaultdict(<class 'lis>"
+                              cpy ="[('a', 2)] {'k': [1]}\n"
+DIFF multi_target_for_dict    smol='a\nb\n'
+                              cpy ='b\n'
+DIFF try_return_bare          smol='False False\n'
+                              cpy ='True False\n'
+DIFF try_return_exc           smol='False False\n'
+                              cpy ='True False\n'
+DIFF try_break                smol='3\n'
+                              cpy ='2\n'
+DIFF try_continue             smol='[1, 2, 3]\n'
+                              cpy ='[1, 3]\n'
+checked 65 snippets

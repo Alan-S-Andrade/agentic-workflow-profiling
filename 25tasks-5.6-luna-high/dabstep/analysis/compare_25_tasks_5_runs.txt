@@ -1,0 +1,156 @@
+runs: 
+  a = /home/cc/runs/dabstep25-gpt56luna-high 
+  b = /home/cc/runs/dabstep25-gpt56luna-high-stopfix 
+  c = /home/cc/runs/dabstep25-gpt56luna-high-instr 
+  d = /home/cc/runs/dabstep25-gpt56luna-high-instr-250steps 
+  e = /home/cc/runs/dabstep25-gpt56luna-high-instr-250steps-fixedinterp
+== 2121
+  a: steps 10 | data code actions  5 | no-code replies  2 | max_steps fallback               | '-15.24075300000000'
+  b: steps  8 | data code actions  1 | no-code replies  7 | final_answer, code: computed     | '0.0'
+  c: steps  7 | data code actions  4 | no-code replies  0 | final_answer, code: constant     | '-0.10269600000000'
+  d: steps  8 | data code actions  5 | no-code replies  1 | final_answer, code: computed     | '-0.10269600000000'
+  e: steps  5 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | '-0.10269600000000'
+== 1470
+  a: steps 10 | data code actions  7 | no-code replies  3 | final_answer, code: constant     | '3, 4, 5, 7, 8, 9, 11, 15, 17, 18, 20, 21, 22, 25, 27, 30, 34, 36, 38, '
+  b: steps  5 | data code actions  4 | no-code replies  0 | final_answer, code: computed     | '34, 106, 109, 141, 154, 175, 186, 194, 220, 252, 275, 305, 360, 369, 4'
+  c: steps  7 | data code actions  5 | no-code replies  1 | final_answer, code: computed     | '34, 106, 109, 141, 154, 175, 186, 194, 220, 252, 275, 305, 360, 369, 4'
+  d: steps  4 | data code actions  4 | no-code replies  0 | final_answer, code: computed     | '34, 106, 109, 141, 154, 175, 186, 194, 220, 252, 275, 305, 360, 369, 4'
+  e: steps  1 | data code actions  1 | no-code replies  0 | final_answer, code: computed     | 'Not Applicable'
+== 30
+  a: steps  1 | data code actions  0 | no-code replies  0 | final_answer, code: constant     | 'yes'
+  b: steps  5 | data code actions  0 | no-code replies  3 | final_answer, code: constant     | 'yes'
+  c: steps  4 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | 'yes'
+  d: steps  6 | data code actions  4 | no-code replies  0 | final_answer, code: constant     | 'yes'
+  e: steps  4 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | 'yes'
+== 1805
+  a: steps 10 | data code actions  7 | no-code replies  1 | max_steps fallback               | 'I’m going to recompute the rule intersection using direct set operatio'
+  b: steps  3 | data code actions  0 | no-code replies  2 | final_answer, code: constant     | 'Not Applicable'
+  c: steps 10 | data code actions  7 | no-code replies  0 | max_steps fallback               | 'Thought: The prior computation exceeded the operation limit because it'
+  d: steps 13 | data code actions  9 | no-code replies  1 | final_answer, code: computed     | '17, 36, 51, 107, 123, 141, 150, 163, 183, 276, 286, 304, 359, 384, 427'
+  e: steps  4 | data code actions  3 | no-code replies  0 | final_answer, code: computed     | '17, 36, 51, 65, 107, 123, 150, 163, 183, 276, 286, 304, 359, 384, 427,'
+== 2463
+  a: steps  8 | data code actions  5 | no-code replies  1 | final_answer, code: constant     | '-5.24362600000000'
+  b: steps 10 | data code actions  6 | no-code replies  1 | max_steps fallback               | '-70.14260000000000'
+  c: steps  7 | data code actions  5 | no-code replies  0 | final_answer, code: computed     | '-5.243626'
+  d: steps  7 | data code actions  5 | no-code replies  0 | final_answer, code: computed     | '-5.243626'
+  e: steps  8 | data code actions  5 | no-code replies  0 | final_answer, code: constant     | '-5.24362600000000'
+== 2581
+  a: steps 10 | data code actions  6 | no-code replies  0 | max_steps fallback               | 'I’ll recompute the January fee totals with an indexed, single-pass app'
+  b: steps 10 | data code actions  7 | no-code replies  0 | max_steps fallback               | 'I’m going to apply the documented fee formula to January transactions '
+  c: steps 10 | data code actions  6 | no-code replies  0 | max_steps fallback               | 'Thought: I will handle schemes with no applicable rule for a transacti'
+  d: steps 15 | data code actions  7 | no-code replies  0 | final_answer, code: constant     | 'GlobalCard:2159.72'
+  e: steps  9 | data code actions  6 | no-code replies  0 | final_answer, code: constant     | 'TransactPlus:2159.80'
+== 1756
+  a: steps 10 | data code actions  4 | no-code replies  5 | max_steps fallback               | 'I’ll now match the June 2023 merchant profile and monthly metrics agai'
+  b: steps  2 | data code actions  0 | no-code replies  1 | final_answer, code: constant     | 'FEE-001, FEE-002'
+  c: steps 10 | data code actions  8 | no-code replies  0 | max_steps fallback               | 'Thought: The documented fee-rule matching and transaction-level verifi'
+  d: steps 20 | data code actions 14 | no-code replies  1 | final_answer, code: constant     | '36, 51, 53, 64, 107, 123, 150, 163, 231, 249, 276, 286, 347, 381, 384,'
+  e: steps  7 | data code actions  5 | no-code replies  0 | final_answer, code: constant     | '36, 51, 53, 64, 107, 123, 150, 163, 231, 249, 276, 286, 347, 381, 384,'
+== 25
+  a: steps  4 | data code actions  0 | no-code replies  2 | final_answer, code: constant     | 'Not Applicable'
+  b: steps 10 | data code actions  0 | no-code replies 10 | max_steps fallback               | '5'
+  c: steps  5 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | '2429'
+  d: steps  5 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | '2429'
+  e: steps  5 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | '2429'
+== 2748
+  a: steps 10 | data code actions  4 | no-code replies  5 | max_steps fallback               | ''
+  b: steps 10 | data code actions  8 | no-code replies  0 | max_steps fallback               | 'I’m checking the applicable fee-rule combinations one more time, using'
+  c: steps 10 | data code actions  5 | no-code replies  0 | max_steps fallback               | 'Thought: I will reduce the fee-rule search to the merchant’s fixed att'
+  d: steps 20 | data code actions 10 | no-code replies  3 | final_answer, code: constant     | 'A:39.21'
+  e: steps 11 | data code actions  7 | no-code replies  0 | final_answer, code: constant     | 'B:199.29'
+== 1789
+  a: steps 10 | data code actions  7 | no-code replies  0 | max_steps fallback               | '12, 38, 84, 134, 138, 140, 162, 187, 204, 217, 280, 300, 301, 332, 364'
+  b: steps  7 | data code actions  4 | no-code replies  0 | final_answer, code: constant     | '12, 16, 36, 51, 64, 65, 79, 84, 95, 107, 123, 134, 141, 150, 162, 163,'
+  c: steps 10 | data code actions  7 | no-code replies  0 | max_steps fallback               | 'Thought: The prior output is internally inconsistent: a rule whose MCC'
+  d: steps  8 | data code actions  5 | no-code replies  1 | final_answer, code: constant     | '12, 16, 36, 51, 64, 65, 79, 84, 95, 107, 123, 134, 141, 150, 162, 163,'
+  e: steps  7 | data code actions  5 | no-code replies  0 | final_answer, code: constant     | '12, 84, 134, 162, 187, 217, 280, 300, 332, 364, 367, 431, 433, 491, 50'
+== 51
+  a: steps  4 | data code actions  4 | no-code replies  0 | final_answer, code: computed     | '41679'
+  b: steps  5 | data code actions  4 | no-code replies  0 | final_answer, code: computed     | '41679'
+  c: steps  5 | data code actions  4 | no-code replies  0 | final_answer, code: computed     | '41679'
+  d: steps  5 | data code actions  4 | no-code replies  0 | final_answer, code: computed     | '41679'
+  e: steps  4 | data code actions  4 | no-code replies  0 | final_answer, code: computed     | '41679'
+== 1519
+  a: steps  3 | data code actions  0 | no-code replies  2 | final_answer, code: constant     | 'Visa'
+  b: steps  1 | data code actions  0 | no-code replies  0 | final_answer, code: constant     | 'Visa'
+  c: steps  8 | data code actions  5 | no-code replies  1 | final_answer, code: constant     | 'GlobalCard'
+  d: steps 10 | data code actions  6 | no-code replies  0 | final_answer, code: constant     | 'GlobalCard'
+  e: steps  6 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | 'GlobalCard'
+== 1460
+  a: steps  8 | data code actions  7 | no-code replies  0 | final_answer, code: computed     | "['E']"
+  b: steps  5 | data code actions  5 | no-code replies  4 | final_answer, code: computed     | "['C']"
+  c: steps 10 | data code actions  7 | no-code replies  0 | max_steps fallback               | 'Thought: The documented fee formula and the computed NexPay credit-rul'
+  d: steps  7 | data code actions  6 | no-code replies  0 | final_answer, code: computed     | "['E']"
+  e: steps  5 | data code actions  4 | no-code replies  0 | final_answer, code: computed     | "['E']"
+== 1514
+  a: steps  9 | data code actions  0 | no-code replies  8 | final_answer, code: constant     | 'American Express'
+  b: steps  7 | data code actions  4 | no-code replies  1 | final_answer, code: constant     | 'NexPay'
+  c: steps 10 | data code actions  6 | no-code replies  1 | final_answer, code: computed     | 'NexPay'
+  d: steps  8 | data code actions  4 | no-code replies  1 | final_answer, code: constant     | 'NexPay'
+  e: steps 10 | data code actions  8 | no-code replies  0 | final_answer, code: constant     | 'NexPay'
+== 72
+  a: steps  4 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | 'Belles_cookbook_store, Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_'
+  b: steps  4 | data code actions  1 | no-code replies  1 | final_answer, code: computed     | 'AI_Pro_Labs, Belles_cookbook_store, Book_Haven, Bookworm_Central, Brun'
+  c: steps  5 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | 'Belles_cookbook_store, Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_'
+  d: steps  5 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | 'Belles_cookbook_store, Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_'
+  e: steps  5 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | 'Belles_cookbook_store, Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_'
+== 1763
+  a: steps 10 | data code actions  8 | no-code replies  0 | max_steps fallback               | '29, 36, 51, 64, 65, 89, 107, 123, 150, 163, 276, 304, 381, 384, 428, 4'
+  b: steps  4 | data code actions  0 | no-code replies  3 | final_answer, code: constant     | 'Not Applicable'
+  c: steps 10 | data code actions  7 | no-code replies  0 | max_steps fallback               | 'Thought: The prior outputs are internally inconsistent, so I will relo'
+  d: steps 10 | data code actions  5 | no-code replies  0 | final_answer, code: computed     | '1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,'
+  e: steps  7 | data code actions  6 | no-code replies  0 | final_answer, code: constant     | '29, 36, 51, 64, 65, 89, 107, 123, 150, 163, 276, 304, 381, 384, 428, 4'
+== 1274
+  a: steps  3 | data code actions  0 | no-code replies  2 | final_answer, code: constant     | '0.200000'
+  b: steps 10 | data code actions  0 | no-code replies  9 | final_answer, code: constant     | '0.150000'
+  c: steps  6 | data code actions  5 | no-code replies  0 | final_answer, code: constant     | '0.126459'
+  d: steps  5 | data code actions  4 | no-code replies  0 | final_answer, code: computed     | '0.12551578947368427'
+  e: steps  7 | data code actions  5 | no-code replies  0 | final_answer, code: constant     | '0.126459'
+== 1749
+  a: steps  4 | data code actions  0 | no-code replies  3 | final_answer, code: constant     | 'Not Applicable'
+  b: steps  3 | data code actions  1 | no-code replies  0 | final_answer, code: computed     | '0.0'
+  c: steps 10 | data code actions  4 | no-code replies  0 | max_steps fallback               | 'Thought: I will use vectorized rule matching rather than nested Python'
+  d: steps 29 | data code actions 19 | no-code replies  1 | final_answer, code: computed     | '71.542341'
+  e: steps 19 | data code actions 15 | no-code replies  0 | final_answer, code: computed     | '12387.68'
+== 1462
+  a: steps 10 | data code actions  7 | no-code replies 10 | max_steps fallback               | '["A"]'
+  b: steps 10 | data code actions 10 | no-code replies 10 | max_steps fallback               | '["C"]'
+  c: steps  5 | data code actions  5 | no-code replies  0 | final_answer, code: computed     | "['E']"
+  d: steps  8 | data code actions  6 | no-code replies  0 | final_answer, code: computed     | "['E']"
+  e: steps  6 | data code actions  6 | no-code replies  0 | final_answer, code: computed     | "['E']"
+== 2553
+  a: steps  6 | data code actions  4 | no-code replies  0 | final_answer, code: constant     | 'Belles_cookbook_store'
+  b: steps  8 | data code actions  5 | no-code replies  0 | final_answer, code: constant     | 'Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_Fine_Steakhouse'
+  c: steps  6 | data code actions  4 | no-code replies  0 | final_answer, code: computed     | 'Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_Fine_Steakhouse'
+  d: steps  6 | data code actions  4 | no-code replies  0 | final_answer, code: constant     | 'Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_Fine_Steakhouse'
+  e: steps  6 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | 'Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_Fine_Steakhouse'
+== 2760
+  a: steps 10 | data code actions  5 | no-code replies  2 | max_steps fallback               | 'I’m validating the fee aggregation with a reduced matching pass that s'
+  b: steps 10 | data code actions  8 | no-code replies  0 | max_steps fallback               | '```py\nimport csv, json, re\nfrom collections import defaultdict, Counte'
+  c: steps 10 | data code actions  6 | no-code replies  0 | max_steps fallback               | 'Thought: The prior calculation still hit the operation limit because i'
+  d: steps 14 | data code actions  7 | no-code replies  0 | final_answer, code: constant     | 'GlobalCard:7282.20'
+  e: steps 11 | data code actions  7 | no-code replies  1 | final_answer, code: constant     | 'TransactPlus:36226.31'
+== 1448
+  a: steps 10 | data code actions  9 | no-code replies  4 | max_steps fallback               | '["E"]'
+  b: steps 10 | data code actions  8 | no-code replies  1 | final_answer, code: computed     | "['E']"
+  c: steps 10 | data code actions  7 | no-code replies  0 | max_steps fallback               | 'Thought: I will apply the documented fee formula to the applicable Nex'
+  d: steps 16 | data code actions 11 | no-code replies  0 | final_answer, code: computed     | "['A']"
+  e: steps  9 | data code actions  7 | no-code replies  0 | final_answer, code: computed     | "['E']"
+== 2550
+  a: steps  5 | data code actions  0 | no-code replies  4 | final_answer, code: constant     | 'Not Applicable'
+  b: steps 10 | data code actions  5 | no-code replies  0 | max_steps fallback               | 'I will now apply the documented fee formula to the 2023 Rafa_AI transa'
+  c: steps 10 | data code actions  4 | no-code replies  0 | max_steps fallback               | 'Thought: I will avoid Python-level iteration over the large payments f'
+  d: steps 53 | data code actions 27 | no-code replies  0 | final_answer, code: constant     | '-442.306676'
+  e: steps 17 | data code actions 12 | no-code replies  0 | final_answer, code: computed     | '-491.36546'
+== 2569
+  a: steps  7 | data code actions  6 | no-code replies  0 | final_answer, code: computed     | 'Rafa_AI'
+  b: steps  5 | data code actions  5 | no-code replies  0 | final_answer, code: computed     | ''
+  c: steps  9 | data code actions  5 | no-code replies  1 | final_answer, code: computed     | 'Rafa_AI'
+  d: steps  7 | data code actions  4 | no-code replies  0 | final_answer, code: constant     | 'Belles_cookbook_store, Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_'
+  e: steps  8 | data code actions  6 | no-code replies  0 | final_answer, code: constant     | ''
+== 1636
+  a: steps  8 | data code actions  4 | no-code replies  1 | final_answer, code: constant     | '5.610599'
+  b: steps  9 | data code actions  4 | no-code replies  0 | final_answer, code: constant     | '5.544348'
+  c: steps  7 | data code actions  4 | no-code replies  0 | final_answer, code: constant     | '5.610599'
+  d: steps  7 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | '5.544348'
+  e: steps  8 | data code actions  3 | no-code replies  0 | final_answer, code: constant     | '5.544348'

@@ -1,0 +1,16 @@
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{'task': 1, 'run_start': 1, 'message': 10, 'llm_call': 5, 'tool_call': 5, 'run_end': 1}
+  llm  step 0: 4.8s finish=stop usage={'prompt_tokens': 2096, 'completion_tokens': 110, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=4756 used%=6 err=None
+  llm  step 1: 19.8s finish=stop usage={'prompt_tokens': 2364, 'completion_tokens': 246, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=19812 used%=6 err=None
+  llm  step 2: 4.2s finish=stop usage={'prompt_tokens': 2911, 'completion_tokens': 113, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=4174 used%=6 err=None
+  llm  step 3: 13.8s finish=stop usage={'prompt_tokens': 7779, 'completion_tokens': 516, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=13737 used%=6 err=None
+  llm  step 4: 19.1s finish=stop usage={'prompt_tokens': 19771, 'completion_tokens': 442, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=19092 used%=6 err=None
+  tool step 0: 0.00s code=163ch out=25ch logs=213ch final=False err=None
+  tool step 1: 0.00s code=225ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 2: 0.00s code=226ch out=4ch logs=20072ch final=False err=None
+  tool step 3: 0.42s code=1489ch out=4ch logs=27856ch final=False err=None
+  tool step 4: 0.01s code=812ch out=5ch logs=160ch final=True err=None
+prompts and raw replies of all 5 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 5 tool calls: same outputs/errors
+run_end: {'answer': "['E']", 'error': None, 'n_steps': 5, 'elapsed_s': 62.124555349349976} | steps: [(0, None), (1, 'AgentExecutionError'), (2, None), (3, None), (4, None)]
