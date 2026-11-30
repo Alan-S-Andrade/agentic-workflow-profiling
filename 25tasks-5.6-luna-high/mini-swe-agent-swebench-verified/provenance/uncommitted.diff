@@ -1,0 +1,666 @@
+diff --git a/docs/usage/output_files.md b/docs/usage/output_files.md
+index 54d20668..c0703a7c 100644
+--- a/docs/usage/output_files.md
++++ b/docs/usage/output_files.md
+@@ -94,6 +94,55 @@ Messages follow the [OpenAI chat format](https://platform.openai.com/docs/api-re
+ ```
+ 
+ 
++Observation messages also carry `start_time`, `end_time` and `duration_s` of the command in `extra`.
++With `LitellmModel`, assistant messages carry `extra.response_ms` (provider latency as measured by LiteLLM) and
++`extra.rate_limit_headers` (e.g. `x-codex-primary-used-percent` for ChatGPT-subscription usage), and
++`info.model_state` records the LiteLLM version and the session id (see `use_session_id`).
++Docker environments record the container and the exact image used under `info.environment_state`
++(`image.id`, `image.repo_digests`), since tags like `:latest` can move.
++
++## Trace files (`.trace.jsonl`)
++
++`mini-extra swebench` also writes `<instance_id>/<instance_id>.trace.jsonl` for every instance
++(set `agent.trace_path` to get one from any other run script).
++It is an append-only event log, one JSON object per line, written as events happen (so it survives crashes),
++with everything needed to replay a run: the full conversation, every LLM call and every tool call, with timings.
++
++Every event has `event` (its type) and `time` (unix timestamp when it was written). Events, in order:
++
++```json
++// Only for SWE-bench: the full dataset instance and how long pulling/starting the container took
++{"event": "instance", "instance": {...}, "env_start_time": 1706000000.0, "env_startup_s": 12.3}
++
++// Run configuration (same as `info` in the trajectory file, incl. environment_state)
++{"event": "run_start", "info": {...}}
++
++// Every message appended to the conversation, with its position. Together these are exactly `messages`
++// in the trajectory file; assistant messages include `tool_calls` and the raw API response in `extra.response`.
++{"event": "message", "index": 0, "message": {"role": "system", "content": "..."}}
++
++// One per LLM call. The prompt was messages[:n_input_messages]; the response (or format error)
++// is the message at index n_input_messages. `error` is only present if the call raised.
++{"event": "llm_call", "step": 1, "n_input_messages": 2,
++ "start_time": ..., "end_time": ..., "duration_s": 3.2, "error": {"type": "FormatError", "message": ""}}
++
++// One per executed tool call, in execution order, with the full (untruncated) output.
++// `action` is what was passed to the environment; `tool_call_id` links it to the assistant message.
++{"event": "tool_call", "step": 1, "action": {"command": "ls -la", "tool_call_id": "call_abc"},
++ "start_time": ..., "end_time": ..., "duration_s": 0.04,
++ "output": "...", "returncode": 0, "exception_info": ""}
++
++// The command that submits has "submitted": true and the submission as output.
++// Unlike the trajectory file, tool calls that ran before it in the same response are kept.
++{"event": "tool_call", "step": 30, "action": {...}, "output": "diff --git ...", "returncode": 0, "submitted": true, ...}
++
++// Final state (same as `info` in the trajectory file), also written if the run crashes
++{"event": "run_end", "info": {...}, "elapsed_s": 412.5}
++```
++
++To replay the tool calls, start a container from `info.environment_state.image` with the `info.config.environment`
++settings and run each `tool_call` event's `action` in order.
++
+ ## `preds.json` format
+ 
+ The predictions file aggregates results from all instances in a format compatible with SWE-bench evaluation:
+diff --git a/src/minisweagent/agents/default.py b/src/minisweagent/agents/default.py
+index ca310e37..edf3dd4e 100644
+--- a/src/minisweagent/agents/default.py
++++ b/src/minisweagent/agents/default.py
+@@ -6,13 +6,14 @@ import json
+ import logging
+ import time
+ import traceback
++from contextlib import contextmanager
+ from pathlib import Path
+ 
+ from jinja2 import StrictUndefined, Template
+ from pydantic import BaseModel
+ 
+ from minisweagent import Environment, Model, __version__
+-from minisweagent.exceptions import FormatError, InterruptAgentFlow, LimitsExceeded, TimeExceeded
++from minisweagent.exceptions import FormatError, InterruptAgentFlow, LimitsExceeded, Submitted, TimeExceeded
+ from minisweagent.utils.serialize import recursive_merge
+ 
+ 
+@@ -33,6 +34,9 @@ class AgentConfig(BaseModel):
+     """Exit after this many format errors in a row (0 = no limit)."""
+     output_path: Path | None = None
+     """Save the trajectory to this path."""
++    trace_path: Path | None = None
++    """Append a JSONL event trace (every message, LLM call and tool call, with timings) to this path.
++    Unlike the trajectory, it is written as events happen. See docs/usage/output_files.md for the format."""
+ 
+ 
+ class DefaultAgent:
+@@ -68,9 +72,34 @@ class DefaultAgent:
+ 
+     def add_messages(self, *messages: dict) -> list[dict]:
+         self.logger.debug(messages)  # set log level to debug to see
+-        self.messages.extend(messages)
++        for message in messages:
++            self.trace("message", index=len(self.messages), message=message)
++            self.messages.append(message)
+         return list(messages)
+ 
++    def trace(self, event: str, **data) -> None:
++        """Append one event to the JSONL trace file (if `trace_path` is set)."""
++        if path := self.config.trace_path:
++            path.parent.mkdir(parents=True, exist_ok=True)
++            with path.open("a") as f:
++                f.write(json.dumps({"event": event, "time": time.time(), **data}, default=repr) + "\n")
++
++    @contextmanager
++    def _traced(self, event: str, **record):
++        """Time the enclosed block and write it to the trace, including any exception it raises."""
++        record["start_time"] = time.time()
++        try:
++            yield record
++        except Submitted:
++            raise
++        except BaseException as e:
++            record["error"] = {"type": type(e).__name__, "message": str(e)}
++            raise
++        finally:
++            record["end_time"] = time.time()
++            record["duration_s"] = record["end_time"] - record["start_time"]
++            self.trace(event, **record)
++
+     def handle_uncaught_exception(self, e: Exception) -> list[dict]:
+         return self.add_messages(
+             self.model.format_message(
+@@ -89,38 +118,42 @@ class DefaultAgent:
+         """Run step() until agent is finished. Returns dictionary with exit_status, submission keys."""
+         self.extra_template_vars |= {"task": task, **kwargs}
+         self.messages = []
++        self.trace("run_start", info=self.serialize()["info"])
+         self.add_messages(
+             self.model.format_message(role="system", content=self._render_template(self.config.system_template)),
+             self.model.format_message(role="user", content=self._render_template(self.config.instance_template)),
+         )
+-        while True:
+-            try:
+-                self.step()
+-                self.n_consecutive_format_errors = 0  # reset on any clean step
+-            except FormatError as e:
+-                # The call was billed before parsing failed, so query() never got to charge it.
+-                self.cost += e.messages[0].get("extra", {}).get("cost", 0.0)
+-                self.n_consecutive_format_errors += 1
+-                if 0 < self.config.max_consecutive_format_errors <= self.n_consecutive_format_errors:
+-                    self.add_messages(
+-                        *e.messages,
+-                        {
+-                            "role": "exit",
+-                            "content": "RepeatedFormatError",
+-                            "extra": {"exit_status": "RepeatedFormatError", "submission": ""},
+-                        },
+-                    )
+-                else:
++        try:
++            while True:
++                try:
++                    self.step()
++                    self.n_consecutive_format_errors = 0  # reset on any clean step
++                except FormatError as e:
++                    # The call was billed before parsing failed, so query() never got to charge it.
++                    self.cost += e.messages[0].get("extra", {}).get("cost", 0.0)
++                    self.n_consecutive_format_errors += 1
++                    if 0 < self.config.max_consecutive_format_errors <= self.n_consecutive_format_errors:
++                        self.add_messages(
++                            *e.messages,
++                            {
++                                "role": "exit",
++                                "content": "RepeatedFormatError",
++                                "extra": {"exit_status": "RepeatedFormatError", "submission": ""},
++                            },
++                        )
++                    else:
++                        self.add_messages(*e.messages)
++                except InterruptAgentFlow as e:
+                     self.add_messages(*e.messages)
+-            except InterruptAgentFlow as e:
+-                self.add_messages(*e.messages)
+-            except Exception as e:
+-                self.handle_uncaught_exception(e)
+-                raise
+-            finally:
+-                self.save(self.config.output_path)
+-            if self.messages[-1].get("role") == "exit":
+-                break
++                except Exception as e:
++                    self.handle_uncaught_exception(e)
++                    raise
++                finally:
++                    self.save(self.config.output_path)
++                if self.messages[-1].get("role") == "exit":
++                    break
++        finally:
++            self.trace("run_end", info=self.serialize()["info"], elapsed_s=time.time() - self._start_time)
+         return self.messages[-1].get("extra", {})
+ 
+     def step(self) -> list[dict]:
+@@ -146,16 +179,31 @@ class DefaultAgent:
+                 }
+             )
+         self.n_calls += 1
+-        message = self.model.query(self.messages)
++        # The prompt is messages[:n_input_messages]; the response (or format error) becomes messages[n_input_messages].
++        with self._traced("llm_call", step=self.n_calls, n_input_messages=len(self.messages)):
++            message = self.model.query(self.messages)
+         self.cost += message.get("extra", {}).get("cost", 0.0)
+         self.add_messages(message)
+         return message
+ 
+     def execute_actions(self, message: dict) -> list[dict]:
+         """Execute actions in message, add observation messages, return them."""
+-        outputs = [self.env.execute(action) for action in message.get("extra", {}).get("actions", [])]
++        outputs = [self.execute_action(action) for action in message.get("extra", {}).get("actions", [])]
+         return self.add_messages(*self.model.format_observation_messages(message, outputs, self.get_template_vars()))
+ 
++    def execute_action(self, action: dict) -> dict:
++        """Execute a single action (tool call) in the environment, recording its timing and result in the trace."""
++        with self._traced("tool_call", step=self.n_calls, action=action) as record:
++            try:
++                output = self.env.execute(action)
++            except Submitted as e:
++                # Environments raise before returning the output; returncode was 0 and the output was the submission
++                record |= {"returncode": 0, "output": e.messages[0]["content"], "submitted": True}
++                raise
++            record |= output
++        output["extra"] = output.get("extra", {}) | {k: record[k] for k in ("start_time", "end_time", "duration_s")}
++        return output
++
+     def serialize(self, *extra_dicts) -> dict:
+         """Serialize agent state to a json-compatible nested dictionary for saving."""
+         last_message = self.messages[-1] if self.messages else {}
+diff --git a/src/minisweagent/agents/interactive.py b/src/minisweagent/agents/interactive.py
+index 01e77e0c..dd1139df 100644
+--- a/src/minisweagent/agents/interactive.py
++++ b/src/minisweagent/agents/interactive.py
+@@ -129,7 +129,7 @@ class InteractiveAgent(DefaultAgent):
+         try:
+             self._ask_confirmation_or_interrupt(commands)
+             for action in actions:
+-                outputs.append(self.env.execute(action))
++                outputs.append(self.execute_action(action))
+         except Submitted as e:
+             self._check_for_new_task_or_submit(e)
+         finally:
+diff --git a/src/minisweagent/environments/docker.py b/src/minisweagent/environments/docker.py
+index 42e65e35..44212d00 100644
+--- a/src/minisweagent/environments/docker.py
++++ b/src/minisweagent/environments/docker.py
+@@ -1,3 +1,4 @@
++import json
+ import logging
+ import os
+ import platform
+@@ -55,6 +56,7 @@ class DockerEnvironment:
+         """
+         self.logger = logger or logging.getLogger("minisweagent.environment")
+         self.container_id: str | None = None
++        self.image_info: dict = {}
+         self.config = config_class(**kwargs)
+         self._start_container()
+ 
+@@ -67,10 +69,21 @@ class DockerEnvironment:
+                 "config": {
+                     "environment": self.config.model_dump(mode="json"),
+                     "environment_type": f"{self.__class__.__module__}.{self.__class__.__name__}",
+-                }
++                },
++                "environment_state": {"container_id": self.container_id, "image": self.image_info},
+             }
+         }
+ 
++    def _inspect_image(self) -> dict:
++        """Pin down the exact image that was used (tags like `:latest` can move)."""
++        cmd = [self.config.executable, "image", "inspect", "--format", "{{json .}}", self.config.image]
++        result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
++        if result.returncode != 0:
++            self.logger.warning(f"Could not inspect image {self.config.image}: {result.stderr.strip()}")
++            return {}
++        data = json.loads(result.stdout)
++        return {"id": data.get("Id"), "repo_digests": data.get("RepoDigests"), "created": data.get("Created")}
++
+     def _start_container(self):
+         """Start the Docker container and return the container ID."""
+         container_name = f"minisweagent-{uuid.uuid4().hex[:8]}"
+@@ -97,6 +110,7 @@ class DockerEnvironment:
+         )
+         self.logger.info(f"Started container {container_name} with ID {result.stdout.strip()}")
+         self.container_id = result.stdout.strip()
++        self.image_info = self._inspect_image()
+ 
+     def execute(self, action: dict, cwd: str = "", *, timeout: int | None = None) -> dict[str, Any]:
+         """Execute a command in the Docker container and return the result as a dict."""
+diff --git a/src/minisweagent/models/litellm_model.py b/src/minisweagent/models/litellm_model.py
+index 84b5d548..428d53be 100644
+--- a/src/minisweagent/models/litellm_model.py
++++ b/src/minisweagent/models/litellm_model.py
+@@ -2,7 +2,9 @@ import json
+ import logging
+ import os
+ import time
++import uuid
+ from collections.abc import Callable
++from importlib.metadata import version
+ from pathlib import Path
+ from typing import Any, Literal
+ 
+@@ -44,6 +46,28 @@ class LitellmModelConfig(BaseModel):
+     """Template used to render the observation after executing an action."""
+     multimodal_regex: str = ""
+     """Regex to extract multimodal content. Empty string disables multimodal processing."""
++    use_session_id: bool = False
++    """Send one `litellm_session_id` for all calls of this model instance (one per run or SWE-bench instance).
++    The `chatgpt/` provider sends it as its session header, which the backend needs to reuse its prompt cache."""
++    chatgpt_base_instructions: str | None = None
++    """For `chatgpt/` models: replaces the Codex CLI instructions that LiteLLM prepends to every request
++    (they are omitted when the system prompt contains this text, so set it to the system prompt to send only that)."""
++
++
++def _response_metadata(response) -> dict:
++    """Provider latency and rate-limit headers (e.g. ChatGPT subscription usage) that LiteLLM keeps out of the response body."""
++    hidden = getattr(response, "_hidden_params", None)
++    hidden = hidden if isinstance(hidden, dict) else {}
++    headers = hidden.get("additional_headers") if isinstance(hidden.get("additional_headers"), dict) else {}
++    response_ms = hidden.get("_response_ms")
++    return {
++        "response_ms": response_ms if isinstance(response_ms, (int, float)) else None,
++        "rate_limit_headers": {
++            k.removeprefix("llm_provider-"): v
++            for k, v in headers.items()
++            if ("ratelimit" in k or "x-codex-" in k) and "turn-state" not in k
++        },
++    }
+ 
+ 
+ class LitellmModel:
+@@ -60,14 +84,19 @@ class LitellmModel:
+         self.config = config_class(**kwargs)
+         if self.config.litellm_model_registry and Path(self.config.litellm_model_registry).is_file():
+             litellm.utils.register_model(json.loads(Path(self.config.litellm_model_registry).read_text()))
++        self.session_id = f"mswea-{uuid.uuid4().hex}" if self.config.use_session_id else None
++        if self.config.chatgpt_base_instructions:
++            # LiteLLM only reads this from the environment; the rendered system prompt has no trailing newline
++            os.environ["CHATGPT_DEFAULT_INSTRUCTIONS"] = self.config.chatgpt_base_instructions.strip()
+ 
+     def _query(self, messages: list[dict[str, str]], **kwargs):
++        session = {"litellm_session_id": self.session_id} if self.session_id else {}
+         try:
+             return litellm.completion(
+                 model=self.config.model_name,
+                 messages=messages,
+                 tools=[BASH_TOOL],
+-                **(self.config.model_kwargs | kwargs),
++                **(self.config.model_kwargs | session | kwargs),
+             )
+         except litellm.exceptions.AuthenticationError as e:
+             e.message += " You can permanently set your API key with `mini-extra config set KEY VALUE`."
+@@ -82,7 +111,7 @@ class LitellmModel:
+         for attempt in retry(logger=logger, abort_exceptions=self.abort_exceptions):
+             with attempt:
+                 response = self._query(self._prepare_messages_for_api(messages), **kwargs)
+-        cost_output = self._calculate_cost(response)
++        cost_output = self._calculate_cost(response) | _response_metadata(response)
+         GLOBAL_MODEL_STATS.add(cost_output["cost"])
+         # Note: all model.query() implementations must persist the response and cost on FormatError.
+         try:
+@@ -160,5 +189,6 @@ class LitellmModel:
+                     "model": self.config.model_dump(mode="json"),
+                     "model_type": f"{self.__class__.__module__}.{self.__class__.__name__}",
+                 },
++                "model_state": {"session_id": self.session_id, "litellm_version": version("litellm")},
+             }
+         }
+diff --git a/src/minisweagent/run/benchmarks/swebench.py b/src/minisweagent/run/benchmarks/swebench.py
+index 7ecaff02..16bafbf4 100644
+--- a/src/minisweagent/run/benchmarks/swebench.py
++++ b/src/minisweagent/run/benchmarks/swebench.py
+@@ -128,9 +128,11 @@ def process_instance(
+     """Process a single SWEBench instance."""
+     instance_id = instance["instance_id"]
+     instance_dir = output_dir / instance_id
++    trace_path = instance_dir / f"{instance_id}.trace.jsonl"
+     # avoid inconsistent state if something here fails and there's leftover previous files
+     remove_from_preds_file(output_dir / "preds.json", instance_id)
+     (instance_dir / f"{instance_id}.traj.json").unlink(missing_ok=True)
++    trace_path.unlink(missing_ok=True)
+     model = get_model(config=config.get("model", {}))
+     task = instance["problem_statement"]
+ 
+@@ -143,13 +145,17 @@ def process_instance(
+     extra_info = {}
+ 
+     try:
++        env_start_time = time.time()
+         env = get_sb_environment(config, instance)
+         agent = ProgressTrackingAgent(
+             model,
+             env,
+             progress_manager=progress_manager,
+             instance_id=instance_id,
+-            **config.get("agent", {}),
++            **(config.get("agent", {}) | {"trace_path": trace_path}),
++        )
++        agent.trace(
++            "instance", instance=instance, env_start_time=env_start_time, env_startup_s=time.time() - env_start_time
+         )
+         info = agent.run(task)
+         exit_status = info.get("exit_status")
+diff --git a/tests/run/test_swebench.py b/tests/run/test_swebench.py
+index 6eb0d5ea..c3b6e2c0 100644
+--- a/tests/run/test_swebench.py
++++ b/tests/run/test_swebench.py
+@@ -75,6 +75,17 @@ def test_swebench_end_to_end(github_test_data, tmp_path, workers, container_exec
+     traj_output_file = tmp_path / instance_id / f"{instance_id}.traj.json"
+     output_trajectory = json.loads(traj_output_file.read_text())
+     assert output_trajectory["messages"][-1]["content"] == last_message
++    assert output_trajectory["info"]["environment_state"]["image"]["id"].startswith("sha256:")
++
++    trace_file = tmp_path / instance_id / f"{instance_id}.trace.jsonl"
++    trace = [json.loads(line) for line in trace_file.read_text().splitlines()]
++    assert [e["event"] for e in trace[:2]] == ["instance", "run_start"]
++    assert trace[0]["instance"]["instance_id"] == instance_id
++    assert [e["message"] for e in trace if e["event"] == "message"] == output_trajectory["messages"]
++    assert [e["action"]["command"] for e in trace if e["event"] == "tool_call"] == [
++        a["command"] for m in output_trajectory["messages"] for a in m.get("extra", {}).get("actions", [])
++    ]
++    assert trace[-1]["event"] == "run_end" and trace[-1]["info"]["exit_status"] == "Submitted"
+ 
+ 
+ def test_get_image_name_with_existing_image_name():
+diff --git a/src/minisweagent/config/benchmarks/swebench_chatgpt.yaml b/src/minisweagent/config/benchmarks/swebench_chatgpt.yaml
+new file mode 100644
+index 00000000..1974d27d
+--- /dev/null
++++ b/src/minisweagent/config/benchmarks/swebench_chatgpt.yaml
+@@ -0,0 +1,22 @@
++# Overlay for swebench.yaml: use a ChatGPT-subscription model through LiteLLM's `chatgpt/` provider (OAuth).
++#   mini-extra swebench -c swebench.yaml -c swebench_chatgpt.yaml ...
++# Log in once per machine (device code; tokens go to ~/.config/litellm/chatgpt/auth.json and refresh automatically):
++#   python -c "from litellm.llms.chatgpt.authenticator import Authenticator; Authenticator().get_access_token()"
++agent:
++  # Same text as in swebench.yaml; the anchor keeps model.chatgpt_base_instructions identical to it.
++  system_template: &system_prompt |
++    You are a helpful assistant that can interact with a computer shell to solve programming tasks.
++
++model:
++  model_name: "chatgpt/gpt-5.6-luna"
++  # Subscription calls have no per-token price, so cost is always 0: cost_limit never triggers, step_limit does.
++  cost_tracking: "ignore_errors"
++  # Otherwise LiteLLM prepends the Codex CLI prompt (~1.6k tokens) to every request; now only the system prompt is sent.
++  chatgpt_base_instructions: *system_prompt
++  # One session per instance; the ChatGPT backend reuses its prompt cache only within a session.
++  use_session_id: true
++  model_kwargs:
++    # Without it, LiteLLM sends no reasoning setting and the model does not reason at all.
++    # Was "medium" for the first 7 instances in ~/runs/swebench25-gpt56luna (stopped 2026-11-25).
++    reasoning_effort: "high"
++    # parallel_tool_calls (from swebench.yaml) is dropped by LiteLLM for chatgpt/; the backend allows them anyway.
+diff --git a/tests/agents/test_trace.py b/tests/agents/test_trace.py
+new file mode 100644
+index 00000000..d6bee700
+--- /dev/null
++++ b/tests/agents/test_trace.py
+@@ -0,0 +1,129 @@
++import json
++from pathlib import Path
++
++import pytest
++import yaml
++
++from minisweagent.agents.default import DefaultAgent
++from minisweagent.environments.local import LocalEnvironment
++from minisweagent.exceptions import FormatError, Submitted
++from minisweagent.models.test_models import DeterministicToolcallModel, make_toolcall_output
++
++SUBMIT = "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo my-patch"
++
++
++@pytest.fixture
++def toolcall_config():
++    return yaml.safe_load(Path("src/minisweagent/config/mini.yaml").read_text())["agent"]
++
++
++def make_model(steps: list[list[str]]) -> DeterministicToolcallModel:
++    outputs = []
++    for i, commands in enumerate(steps):
++        ids = [f"call_{i}_{j}" for j in range(len(commands))]
++        tool_calls = [
++            {"id": id_, "type": "function", "function": {"name": "bash", "arguments": json.dumps({"command": cmd})}}
++            for id_, cmd in zip(ids, commands)
++        ]
++        actions = [{"command": cmd, "tool_call_id": id_} for id_, cmd in zip(ids, commands)]
++        outputs.append(make_toolcall_output(f"thought {i}", tool_calls, actions))
++    return DeterministicToolcallModel(outputs=outputs)
++
++
++def read_trace(path: Path) -> list[dict]:
++    return [json.loads(line) for line in path.read_text().splitlines()]
++
++
++def run_agent(tmp_path: Path, config: dict, model) -> tuple[DefaultAgent, list[dict]]:
++    (workdir := tmp_path / "work").mkdir()
++    agent = DefaultAgent(model, LocalEnvironment(cwd=str(workdir)), **config, trace_path=tmp_path / "t.trace.jsonl")
++    agent.run("task")
++    return agent, read_trace(tmp_path / "t.trace.jsonl")
++
++
++def test_trace_is_complete_and_replayable(tmp_path, toolcall_config):
++    steps = [["echo hello", "printf 'a\\nb\\n' | wc -l"], ["echo data > f.txt", "cat f.txt; exit 3"], [SUBMIT]]
++    agent, events = run_agent(tmp_path, toolcall_config, make_model(steps))
++
++    assert events[0]["event"] == "run_start" and events[-1]["event"] == "run_end"
++    assert events[-1]["info"]["exit_status"] == "Submitted"
++    messages = [e["message"] for e in events if e["event"] == "message"]
++    assert messages == json.loads(json.dumps(agent.messages))
++    assert [e["index"] for e in events if e["event"] == "message"] == list(range(len(messages)))
++
++    llm_calls = [e for e in events if e["event"] == "llm_call"]
++    assert [e["step"] for e in llm_calls] == [1, 2, 3]
++    assert all(messages[e["n_input_messages"]]["role"] == "assistant" for e in llm_calls)
++    assert all(e["end_time"] >= e["start_time"] and "error" not in e for e in llm_calls)
++
++    tool_calls = [e for e in events if e["event"] == "tool_call"]
++    assert [e["action"]["command"] for e in tool_calls] == [cmd for step in steps for cmd in step]
++    assert [e["step"] for e in tool_calls] == [1, 1, 2, 2, 3]
++    assert [e["action"]["tool_call_id"] for e in tool_calls] == [
++        "call_0_0",
++        "call_0_1",
++        "call_1_0",
++        "call_1_1",
++        "call_2_0",
++    ]
++    assert [(e["output"], e["returncode"]) for e in tool_calls[:4]] == [
++        ("hello\n", 0),
++        ("2\n", 0),
++        ("", 0),
++        ("data\n", 3),
++    ]
++    assert tool_calls[-1] | {"output": "my-patch\n", "returncode": 0, "submitted": True} == tool_calls[-1]
++    assert all(e["duration_s"] >= 0 and "error" not in e for e in tool_calls)
++
++    observations = [m for m in agent.messages if m["role"] == "tool"]
++    assert [m["extra"]["duration_s"] for m in observations] == [e["duration_s"] for e in tool_calls[:4]]
++
++    (replay_dir := tmp_path / "replay").mkdir()
++    replay_env = LocalEnvironment(cwd=str(replay_dir))
++    for event in tool_calls[:-1]:
++        assert replay_env.execute(event["action"])["output"] == event["output"]
++    with pytest.raises(Submitted):
++        replay_env.execute(tool_calls[-1]["action"])
++
++
++def test_trace_keeps_parallel_tool_calls_before_submit(tmp_path, toolcall_config):
++    agent, events = run_agent(tmp_path, toolcall_config, make_model([["echo before", SUBMIT, "echo after"]]))
++    tool_calls = [e for e in events if e["event"] == "tool_call"]
++    assert [(e["action"]["command"], e["output"]) for e in tool_calls] == [
++        ("echo before", "before\n"),
++        (SUBMIT, "my-patch\n"),
++    ]
++    assert not any(m["role"] == "tool" for m in agent.messages)  # the trajectory itself drops them
++
++
++class RaisingModel(DeterministicToolcallModel):
++    def __init__(self, **kwargs):
++        super().__init__(**kwargs)
++        self.errors = [
++            FormatError({"role": "user", "content": "bad format", "extra": {"interrupt_type": "FormatError"}}),
++            RuntimeError("boom"),
++        ]
++
++    def query(self, messages, **kwargs):
++        raise self.errors.pop(0)
++
++
++def test_trace_records_errors_and_still_ends(tmp_path, toolcall_config):
++    with pytest.raises(RuntimeError, match="boom"):
++        run_agent(tmp_path, toolcall_config, RaisingModel(outputs=[]))
++    events = read_trace(tmp_path / "t.trace.jsonl")
++    llm_calls = [e for e in events if e["event"] == "llm_call"]
++    assert [e["error"] for e in llm_calls] == [
++        {"type": "FormatError", "message": ""},
++        {"type": "RuntimeError", "message": "boom"},
++    ]
++    messages = [e["message"] for e in events if e["event"] == "message"]
++    assert messages[llm_calls[0]["n_input_messages"]]["content"] == "bad format"
++    assert messages[-1]["extra"]["exit_status"] == "RuntimeError"
++    assert events[-1]["event"] == "run_end" and events[-1]["info"]["exit_status"] == "RuntimeError"
++
++
++def test_no_trace_file_without_trace_path(tmp_path, toolcall_config):
++    agent = DefaultAgent(make_model([[SUBMIT]]), LocalEnvironment(cwd=str(tmp_path)), **toolcall_config)
++    assert agent.run("task")["exit_status"] == "Submitted"
++    assert list(tmp_path.iterdir()) == []
+diff --git a/tests/models/test_litellm_chatgpt.py b/tests/models/test_litellm_chatgpt.py
+new file mode 100644
+index 00000000..71820f0a
+--- /dev/null
++++ b/tests/models/test_litellm_chatgpt.py
+@@ -0,0 +1,69 @@
++import os
++from importlib.metadata import version
++
++import litellm
++import pytest
++from jinja2 import StrictUndefined, Template
++from litellm.integrations.custom_logger import CustomLogger
++
++from minisweagent.config import get_config_from_spec
++from minisweagent.models.litellm_model import LitellmModel
++from minisweagent.utils.serialize import recursive_merge
++
++TOOL_CALLS = [{"id": "call_1", "type": "function", "function": {"name": "bash", "arguments": '{"command": "ls"}'}}]
++
++
++class SessionRecorder(CustomLogger):
++    def __init__(self):
++        super().__init__()
++        self.sessions = []
++
++    def log_pre_api_call(self, model, messages, kwargs):
++        self.sessions.append((kwargs.get("litellm_params") or {}).get("litellm_session_id"))
++
++
++@pytest.fixture
++def recorder():
++    previous, recorder = litellm.callbacks, SessionRecorder()
++    litellm.callbacks = [recorder]
++    yield recorder
++    litellm.callbacks = previous
++
++
++def make_model(**kwargs) -> LitellmModel:
++    model_kwargs = {"mock_response": "ok", "mock_tool_calls": TOOL_CALLS}
++    return LitellmModel(model_name="gpt-4o", cost_tracking="ignore_errors", model_kwargs=model_kwargs, **kwargs)
++
++
++def test_session_id_is_stable_per_model_and_recorded(recorder):
++    first, second, plain = make_model(use_session_id=True), make_model(use_session_id=True), make_model()
++    messages = [{"role": "user", "content": "hi"}]
++    for model in (first, first, second, plain):
++        message = model.query(messages)
++        assert message["extra"]["actions"] == [{"command": "ls", "tool_call_id": "call_1"}]
++        assert {"response_ms", "rate_limit_headers"} <= message["extra"].keys()
++    assert recorder.sessions == [first.session_id, first.session_id, second.session_id, None]
++    assert first.session_id != second.session_id and first.session_id.startswith("mswea-")
++    assert first.serialize()["info"]["model_state"] == {
++        "session_id": first.session_id,
++        "litellm_version": version("litellm"),
++    }
++    assert plain.serialize()["info"]["model_state"]["session_id"] is None
++
++
++def test_chatgpt_overlay_sends_only_the_system_prompt(monkeypatch):
++    monkeypatch.setenv("CHATGPT_DEFAULT_INSTRUCTIONS", "placeholder")  # restored after the test
++    config = recursive_merge(get_config_from_spec("swebench.yaml"), get_config_from_spec("swebench_chatgpt.yaml"))
++    model_config = config["model"]
++    assert model_config["model_name"] == "chatgpt/gpt-5.6-luna"
++    assert model_config["model_kwargs"] == {
++        "drop_params": True,
++        "parallel_tool_calls": True,
++        "reasoning_effort": "high",
++    }
++    assert config["agent"]["instance_template"] == get_config_from_spec("swebench.yaml")["agent"]["instance_template"]
++    LitellmModel(**{k: v for k, v in model_config.items() if k != "model_class"})
++    rendered_system_prompt = Template(config["agent"]["system_template"], undefined=StrictUndefined).render()
++    # LiteLLM drops its Codex prompt only if the system prompt contains the configured base instructions
++    assert os.environ["CHATGPT_DEFAULT_INSTRUCTIONS"] in rendered_system_prompt
++    assert rendered_system_prompt == get_config_from_spec("swebench.yaml")["agent"]["system_template"].strip()

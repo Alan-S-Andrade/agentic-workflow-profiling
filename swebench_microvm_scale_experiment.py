@@ -15,13 +15,16 @@ The remote service contract is intentionally small and trace-friendly:
   {"turn": 1, "commands": ["..."], "done": false,
    "inference_seconds": 0.0}
 
-``inference_seconds`` is optional metadata for measurement; the guest never
-sleeps on it.  The network round trip is the inference work in this experiment.
+``inference_seconds`` carries the recorded inference duration. With
+``--replay-inference-latency`` the guest waits out the remaining duration after
+the network request.
 """
 from __future__ import annotations
 
 import argparse
 import base64
+import gzip
+import hashlib
 import http.server
 import ipaddress
 import json
@@ -33,13 +36,16 @@ import select
 import shutil
 import signal
 import socket
+import statistics
 import subprocess
+import sys
 import tempfile
 import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from pathlib import Path
 
 
@@ -52,17 +58,32 @@ DEFAULT_TRACE_ROOT = ROOT / "yig"
 class MemoryGuard(Exception):
     """Admission stopped before the host reached the configured OOM guard."""
 GUEST_INFERENCE = r'''#!/usr/bin/env python3
-import base64, json, os, subprocess, sys, tempfile, time
+import base64, json, os, resource, subprocess, sys, tempfile, time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 MAX_CAPTURE = 65536
+PROFILE_SHELL = os.environ.get('MICROVM_PROFILE_SHELL') == '1'
 def command(cmd):
     begun = time.time()
+    start_monotonic = time.monotonic()
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
-        result = subprocess.run(["chroot", "/rw", "/bin/bash", "-lc", "cd /testbed && " + cmd], stdin=subprocess.DEVNULL, stdout=out, stderr=err, check=False)
+        before = resource.getrusage(resource.RUSAGE_CHILDREN)
+        argv = ["chroot", "/rw", "/bin/bash", "-lc", "cd /testbed && " + cmd]
+        shell_records = []
+        if PROFILE_SHELL:
+            with tempfile.NamedTemporaryFile() as profile:
+                argv[-1] = 'cd /testbed && kill -USR1 "$$" && ' + cmd
+                wrapper = [sys.executable, '/usr/local/bin/profile-shell-commands.py',
+                           '--output', profile.name, '--shell-gate', '--']
+                result = subprocess.run(wrapper + argv, stdin=subprocess.DEVNULL, stdout=out, stderr=err, check=False)
+                shell_records = [json.loads(line) for line in profile]
+        else:
+            result = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=out, stderr=err, check=False)
+        after = resource.getrusage(resource.RUSAGE_CHILDREN)
+        cpu_seconds = (after.ru_utime - before.ru_utime) + (after.ru_stime - before.ru_stime)
         osize, esize = out.tell(), err.tell(); out.seek(0); err.seek(0)
-        return {'command': cmd, 'started_at': begun, 'finished_at': time.time(), 'elapsed_seconds': time.time() - begun, 'returncode': result.returncode, 'stdout': out.read(MAX_CAPTURE).decode('utf-8', 'replace'), 'stderr': err.read(MAX_CAPTURE).decode('utf-8', 'replace'), 'stdout_truncated': osize > MAX_CAPTURE, 'stderr_truncated': esize > MAX_CAPTURE}
+        return {'command': cmd, 'started_at': begun, 'finished_at': time.time(), 'elapsed_seconds': time.monotonic() - start_monotonic, 'cpu_seconds': cpu_seconds, 'returncode': result.returncode, 'stdout': out.read(MAX_CAPTURE).decode('utf-8', 'replace'), 'stderr': err.read(MAX_CAPTURE).decode('utf-8', 'replace'), 'stdout_truncated': osize > MAX_CAPTURE, 'stderr_truncated': esize > MAX_CAPTURE}, shell_records
 def request_turn(endpoint, instance_id, session_id, turn, timeout):
     payload = json.dumps({'instance_id': instance_id, 'session_id': session_id, 'turn': turn}).encode()
     request = Request(endpoint, data=payload, headers={'Content-Type': 'application/json', 'Accept': 'application/json'}, method='POST')
@@ -97,10 +118,50 @@ def main():
     replay = Path('/rw/replay'); replay.mkdir(parents=True, exist_ok=True)
     tool_records = (replay / 'guest-tools.jsonl').open('w'); turn_records = (replay / 'guest-turns.jsonl').open('w')
     failures = tools = 0; turn = 1
-    serial_path = '/dev/ttyAMA0' if os.uname().machine in ('aarch64', 'arm64') else '/dev/ttyS0'
+    gate = os.environ.get('MICROVM_REACTIVE_GATE')
+    serial_path = ('/dev/hvc0' if gate else
+                   '/dev/ttyAMA0' if os.uname().machine in ('aarch64', 'arm64') else '/dev/ttyS0')
     serial = open(serial_path, 'w', buffering=1)
+    wake_gate = os.environ.get('MICROVM_REACTIVE_WAKE_GATE')
+    turn_gate = os.environ.get('MICROVM_REACTIVE_TURN_GATE')
+    def await_gate(url):
+        while True:
+            try:
+                with urlopen(url, timeout=10) as response:
+                    if response.status == 204:
+                        return
+            except (URLError, TimeoutError):
+                # A paused VM can wake with an expired gate connection.
+                pass
+            time.sleep(0.2)
+    def event(kind, **fields):
+        row = {'timestamp': time.time(), 'kind': kind, 'turn': turn, **fields}
+        serial.write('REACTIVE_EVENT ' + base64.b64encode(json.dumps(row).encode()).decode() + '\n')
     try:
+      if gate:
+        await_gate(gate)
+      idle_every = int(os.environ.get('MICROVM_IDLE_EVERY') or '0')
+      idle_seconds = float(os.environ.get('MICROVM_IDLE_SECONDS') or '0')
       while turn <= max_turns:
+        if idle_every and turn > 1 and (turn - 1) % idle_every == 0:
+            if wake_gate:
+                marker = replay / 'checkpoint-probe'
+                token = os.urandom(32)
+                marker.write_bytes(token)
+            if gate:
+                event('waiting_user')
+            if turn_gate:
+                await_gate(turn_gate + '/' + str(turn))
+            elif wake_gate:
+                await_gate(wake_gate)
+                if marker.read_bytes() != token:
+                    raise RuntimeError('workspace did not survive checkpoint restore')
+                event('restored_workspace_verified')
+                wake_gate = None
+            else:
+                time.sleep(idle_seconds)
+        if gate:
+            event('waiting_inference')
         started = time.time(); inference_started = time.monotonic()
         serial.write('REPLAY_REQUEST ' + base64.b64encode(json.dumps({'turn': turn, 'timestamp': started}).encode()).decode() + '\n')
         response = request_turn(endpoint, instance_id, session_id, turn, timeout)
@@ -109,11 +170,26 @@ def main():
         inference_elapsed = time.monotonic() - inference_started
         serial.write('REPLAY_INFERENCE_DONE ' + base64.b64encode(json.dumps({'turn': turn, 'timestamp': time.time()}).encode()).decode() + '\n')
         turn_failures = 0
+        tool_elapsed = 0.0
         for action, cmd in enumerate(response.get('commands', []), 1):
-            record = command(cmd); record.update({'turn': turn, 'action': action}); tool_records.write(json.dumps(record) + '\n'); tool_records.flush()
+            if gate:
+                event('tool_start', action=action)
+            record, shell_records = command(cmd); record.update({'turn': turn, 'action': action}); tool_records.write(json.dumps(record) + '\n'); tool_records.flush()
+            profile = {key: record[key] for key in ('turn', 'action', 'cpu_seconds', 'elapsed_seconds', 'returncode')}
+            serial.write('REPLAY_TOOL ' + base64.b64encode(json.dumps(profile).encode()).decode() + '\n')
+            for row in shell_records:
+                row.update(turn=turn, action=action)
+                serial.write('REPLAY_COMMAND ' + base64.b64encode(json.dumps(row).encode()).decode() + '\n')
+            tool_elapsed += record['elapsed_seconds']
+            if gate:
+                event('tool_done', action=action, started_at=record['started_at'],
+                      finished_at=record['finished_at'], elapsed_seconds=record['elapsed_seconds'],
+                      returncode=record['returncode'])
             tools += 1; turn_failures += record['returncode'] != 0
         failures += turn_failures
         turn_record = {'turn': turn, 'started_at': started, 'finished_at': time.time(), 'inference_elapsed_seconds': inference_elapsed, 'server_inference_seconds': response.get('inference_seconds'), 'tool_commands': len(response.get('commands', [])), 'tool_failures': turn_failures}
+        turn_record['tool_elapsed_seconds'] = tool_elapsed
+        turn_record['done'] = bool(response.get('done', False))
         turn_records.write(json.dumps(turn_record) + '\n'); turn_records.flush()
         serial.write('REPLAY_TURN ' + base64.b64encode(json.dumps(turn_record).encode()).decode() + '\n')
         if response.get('done', False): break
@@ -126,6 +202,8 @@ def main():
       raise
     finally:
       tool_records.close(); turn_records.close()
+    if gate:
+        event('replay_done')
     serial.write('REPLAY_DONE\n'); serial.close()
     (replay / 'summary.json').write_text(json.dumps({'instance_id': instance_id, 'session_id': session_id, 'inference_endpoint': endpoint, 'tools': tools, 'tool_failures': failures, 'turns': turn}, indent=2) + '\n')
 if __name__ == '__main__': main()
@@ -136,10 +214,14 @@ import posixpath
 import tarfile
 from urllib.request import Request, urlopen
 
-url = os.environ["MICROVM_ARTIFACT_ENDPOINT"]
 root = "/rw"
-request = Request(url, headers={"Accept": "application/gzip"})
-with urlopen(request, timeout=900) as response:
+device = os.environ.get("MICROVM_ARTIFACT_DEVICE")
+if device:
+    source = open(device, "rb")
+else:
+    request = Request(os.environ["MICROVM_ARTIFACT_ENDPOINT"], headers={"Accept": "application/gzip"})
+    source = urlopen(request, timeout=900)
+with source as response:
     with tarfile.open(fileobj=response, mode="r|gz") as archive:
         for member in archive:
             name = posixpath.normpath(member.name).lstrip("/")
@@ -188,7 +270,8 @@ if ! "$ip_bin" link set lo up || ! "$ip_bin" link set "$netdev" up || ! "$ip_bin
     /usr/bin/busybox poweroff -f
     exit 3
 fi
-if [ -z "$artifact_endpoint" ]; then
+artifact_device=$(getarg microvm_artifact_device)
+if [ -z "$artifact_endpoint" ] && [ -z "$artifact_device" ]; then
     echo "missing guest artifact endpoint" >&2
     /usr/bin/busybox poweroff -f
     exit 3
@@ -199,12 +282,38 @@ mount --bind /proc /rw/proc
 mount --bind /sys /rw/sys
 mount --bind /dev /rw/dev
 export MICROVM_ARTIFACT_ENDPOINT="$artifact_endpoint"
+export MICROVM_ARTIFACT_DEVICE="$artifact_device"
+if [ -n "$artifact_device" ]; then
+    for attempt in $(seq 1 100); do
+        [ -b "$artifact_device" ] && break
+        /usr/bin/busybox sleep 0.1
+    done
+    if [ ! -b "$artifact_device" ]; then
+        echo "Local artifact disk $artifact_device did not appear" >&2
+        echo "ARTIFACT_FETCH_FAILED" > "$serial_dev"
+        /usr/bin/busybox poweroff -f
+        exit 4
+    fi
+    echo "ARTIFACT_SOURCE_LOCAL" > "$serial_dev"
+fi
 if ! /usr/bin/python3 /usr/local/bin/fetch-swebench-artifact.py; then
     echo "ARTIFACT_FETCH_FAILED" > "$serial_dev"
     /usr/bin/busybox poweroff -f
     exit 4
 fi
 echo "ARTIFACT_READY" > "$serial_dev"
+export MICROVM_REACTIVE_GATE="$(getarg microvm_reactive_gate)"
+export MICROVM_REACTIVE_WAKE_GATE="$(getarg microvm_reactive_wake_gate)"
+export MICROVM_REACTIVE_TURN_GATE="$(getarg microvm_reactive_turn_gate)"
+export MICROVM_IDLE_EVERY="$(getarg microvm_idle_every)"
+export MICROVM_IDLE_SECONDS="$(getarg microvm_idle_seconds)"
+export MICROVM_PROFILE_SHELL="$(getarg microvm_profile_shell)"
+if [ "$(getarg microvm_capacity_hold)" = 1 ]; then
+    echo "CAPACITY_HELD" > "$serial_dev"
+    /usr/bin/busybox sleep 86400
+    /usr/bin/busybox poweroff -f
+    exit 0
+fi
 TMPDIR=/rw/tmp MICROVM_INSTANCE_ID="$instance_id" MICROVM_SESSION_ID="$session_id" MICROVM_INFERENCE_ENDPOINT="$inference_endpoint" MICROVM_INFERENCE_TIMEOUT="${inference_timeout:-120}" MICROVM_MAX_TURNS="${max_turns:-1000}" MICROVM_REPLAY_INFERENCE_LATENCY="${replay_latency:-0}" /usr/bin/python3 /usr/local/bin/swebench-remote-inference.py
 status=$?
     /usr/bin/busybox poweroff -f
@@ -305,6 +414,12 @@ if ! /usr/bin/python3 /usr/local/bin/fetch-swebench-artifact.py; then
     exit 4
 fi
 echo "ARTIFACT_READY" > /dev/ttyAMA0
+if [ "$(getarg microvm_capacity_hold)" = 1 ]; then
+    echo "CAPACITY_HELD" > /dev/ttyAMA0
+    /usr/bin/busybox sleep 86400
+    /usr/bin/busybox poweroff -f
+    exit 0
+fi
 TMPDIR=/rw/tmp MICROVM_INSTANCE_ID="$instance_id" MICROVM_SESSION_ID="$session_id" MICROVM_INFERENCE_ENDPOINT="$inference_endpoint" MICROVM_INFERENCE_TIMEOUT="${inference_timeout:-120}" MICROVM_MAX_TURNS="${max_turns:-1000}" MICROVM_REPLAY_INFERENCE_LATENCY="${replay_latency:-0}" /usr/bin/python3 /usr/local/bin/swebench-remote-inference.py
 status=$?
 /usr/bin/busybox poweroff -f
@@ -393,6 +508,124 @@ def numa_node_memory_bytes(node_id: int) -> tuple[int, int]:
     return _node_meminfo(node)
 
 
+class CpuFrequencyController:
+    """Temporarily clamp the CPUFreq policies belonging to two NUMA nodes."""
+
+    def __init__(self, local_node: int, remote_node: int,
+                 local_mhz: int, remote_mhz: int) -> None:
+        self.local_node = local_node
+        self.remote_node = remote_node
+        self.targets = {local_node: local_mhz * 1000, remote_node: remote_mhz * 1000}
+        self.changed: list[dict] = []
+
+    @staticmethod
+    def _write_pair(min_path: Path, max_path: Path,
+                    target_min: int, target_max: int,
+                    verify: bool = True) -> None:
+        current_min = int(min_path.read_text().strip())
+        if target_max < current_min:
+            min_path.write_text(str(target_min))
+            max_path.write_text(str(target_max))
+        else:
+            max_path.write_text(str(target_max))
+            min_path.write_text(str(target_min))
+        if verify and (int(min_path.read_text().strip()) != target_min or
+                       int(max_path.read_text().strip()) != target_max):
+            raise RuntimeError(f"CPUFreq policy did not accept {target_min}..{target_max} kHz")
+
+    def apply(self) -> list[dict]:
+        if os.geteuid() != 0:
+            raise RuntimeError("remote-node frequency control requires root; run the client through sudo")
+        node_cpus: dict[int, set[int]] = {}
+        for node_id in self.targets:
+            cpulist = Path(f"/sys/devices/system/node/node{node_id}/cpulist")
+            if not cpulist.is_file():
+                raise RuntimeError(f"NUMA node {node_id} has no readable CPU list")
+            node_cpus[node_id] = set(parse_cpu_list(cpulist.read_text().strip()))
+        if node_cpus[self.local_node] & node_cpus[self.remote_node]:
+            raise RuntimeError("local and remote NUMA nodes report overlapping CPU lists")
+
+        policy_root = Path("/sys/devices/system/cpu/cpufreq")
+        policies = sorted(policy_root.glob("policy*"), key=lambda path: int(path.name[6:]))
+        if not policies:
+            raise RuntimeError(f"no CPUFreq policies found under {policy_root}")
+        covered = {node_id: set() for node_id in self.targets}
+        planned: list[dict] = []
+        for policy in policies:
+            related_path = policy / "related_cpus"
+            if not related_path.is_file():
+                raise RuntimeError(f"{policy} has no related_cpus attribute")
+            policy_cpus = set(parse_cpu_list(related_path.read_text().strip()))
+            owners = [node_id for node_id, cpus in node_cpus.items() if policy_cpus & cpus]
+            if not owners:
+                continue
+            if len(owners) != 1 or not policy_cpus <= node_cpus[owners[0]]:
+                raise RuntimeError(f"{policy} controls CPUs across NUMA node boundaries: {sorted(policy_cpus)}")
+            node_id = owners[0]
+            covered[node_id].update(policy_cpus)
+            minimum = policy / "scaling_min_freq"
+            maximum = policy / "scaling_max_freq"
+            if not minimum.is_file() or not maximum.is_file():
+                raise RuntimeError(f"{policy} does not expose writable frequency limits")
+            target = self.targets[node_id]
+            cpu_min = int((policy / "cpuinfo_min_freq").read_text().strip())
+            cpu_max = int((policy / "cpuinfo_max_freq").read_text().strip())
+            if not cpu_min <= target <= cpu_max:
+                raise RuntimeError(f"{policy}: {target} kHz is outside supported range {cpu_min}..{cpu_max} kHz")
+            available = policy / "scaling_available_frequencies"
+            if available.is_file() and target not in {int(value) for value in available.read_text().split()}:
+                raise RuntimeError(f"{policy}: {target} kHz is not an available frequency")
+            planned.append({"policy": policy.name, "cpus": sorted(policy_cpus), "node": node_id,
+                            "target_khz": target, "min_path": minimum, "max_path": maximum,
+                            "old_min_khz": int(minimum.read_text().strip()),
+                            "old_max_khz": int(maximum.read_text().strip())})
+        for node_id, cpus in node_cpus.items():
+            if covered[node_id] != cpus:
+                missing = sorted(cpus - covered[node_id])
+                raise RuntimeError(f"NUMA node {node_id} CPUs have no frequency policy: {missing}")
+
+        try:
+            for policy in planned:
+                self.changed.append(policy)
+                self._write_pair(policy["min_path"], policy["max_path"],
+                                 policy["target_khz"], policy["target_khz"])
+        except BaseException:
+            self.restore()
+            raise
+        return [{key: value for key, value in policy.items()
+                 if key not in {"min_path", "max_path"}} for policy in planned]
+
+    def restore(self) -> None:
+        pending = list(self.changed)
+        observations = {}
+        for attempt in range(5):
+            for policy in reversed(pending):
+                try:
+                    self._write_pair(policy["min_path"], policy["max_path"],
+                                     policy["old_min_khz"], policy["old_max_khz"],
+                                     verify=False)
+                except Exception as exc:
+                    observations[policy["policy"]] = str(exc)
+            pending = []
+            for policy in self.changed:
+                try:
+                    actual = (int(policy["min_path"].read_text().strip()),
+                              int(policy["max_path"].read_text().strip()))
+                    if actual != (policy["old_min_khz"], policy["old_max_khz"]):
+                        observations[policy["policy"]] = f"read back {actual[0]}..{actual[1]} kHz"
+                        pending.append(policy)
+                except Exception as exc:
+                    observations[policy["policy"]] = str(exc)
+                    pending.append(policy)
+            if not pending:
+                self.changed.clear()
+                return
+            time.sleep(0.05 * (attempt + 1))
+        self.changed = pending
+        raise RuntimeError("failed to restore CPU frequency limits: " + "; ".join(
+            f"{policy['policy']}: {observations[policy['policy']]}" for policy in pending))
+
+
 def proc_meminfo_bytes() -> dict[str, int]:
     values = {}
     for line in Path("/proc/meminfo").read_text().splitlines():
@@ -422,7 +655,8 @@ def host_cpu_ticks() -> tuple[int, int, dict[str, dict[str, int]]]:
         if not fields or (fields[0] != "cpu" and not re.fullmatch(r"cpu\d+", fields[0])):
             continue
         values = [int(value) for value in fields[1:]]
-        total = sum(values)
+        # Linux already counts guest and guest_nice in user and nice.
+        total = sum(values[:8])
         idle = sum(values[index] for index in (3, 4) if index < len(values))
         if fields[0] == "cpu":
             aggregate = (total, idle)
@@ -836,6 +1070,46 @@ def load_instance_ids(inference_endpoint: str, catalog: str | None,
     return unique
 
 
+def cache_workspace_artifacts(cache_root: Path, endpoint: str,
+                              instance_ids: list[str]) -> dict[str, str]:
+    """Prepare read-only raw gzip disks before the timed experiment."""
+    namespace = hashlib.sha256(endpoint.encode()).hexdigest()[:16]
+    cache = (cache_root / namespace).resolve()
+    cache.mkdir(parents=True, exist_ok=True)
+    artifacts = {}
+    for instance_id in instance_ids:
+        disk = cache / f"{instance_id}.img"
+        if disk.is_file():
+            with disk.open("rb") as stream:
+                if stream.read(2) != b"\x1f\x8b" or disk.stat().st_size % 4096:
+                    raise RuntimeError(f"invalid cached workspace image: {disk}")
+        else:
+            print(f"Caching workspace for {instance_id}", flush=True)
+            request = urllib.request.Request(artifact_url(endpoint, instance_id),
+                                             headers={"Accept": "application/gzip"})
+            with tempfile.TemporaryDirectory(prefix=".download-", dir=cache) as temp:
+                partial = Path(temp) / "workspace.img"
+                with urllib.request.urlopen(request, timeout=900) as response, partial.open("wb") as stream:
+                    header = response.read(2)
+                    if header != b"\x1f\x8b":
+                        raise RuntimeError(f"workspace response for {instance_id} was not gzip")
+                    stream.write(header)
+                    while chunk := response.read(8 * 2**20):
+                        if shutil.disk_usage(cache).free < len(chunk) + 2**30:
+                            raise RuntimeError(f"insufficient workspace cache space on {cache}")
+                        stream.write(chunk)
+                    size = stream.tell()
+                # Detect a broken export before publishing a persistent cache entry.
+                with gzip.open(partial, "rb") as verify:
+                    while verify.read(8 * 2**20):
+                        pass
+                with partial.open("rb+") as stream:
+                    stream.truncate((size + 4095) // 4096 * 4096)
+                os.replace(partial, disk)
+        artifacts[instance_id] = str(disk)
+    return artifacts
+
+
 def prepare_guest(rootfs_tree: Path, rootfs: Path, slurm_vsock: bool = False) -> None:
     """Install the bootstrap runner and rebuild the shared base disk."""
     with tempfile.TemporaryDirectory(prefix="swebench-guest-") as temp:
@@ -849,6 +1123,7 @@ def prepare_guest(rootfs_tree: Path, rootfs: Path, slurm_vsock: bool = False) ->
             (runner, rootfs_tree / "usr/local/bin/swebench-remote-inference.py"),
             (fetch, rootfs_tree / "usr/local/bin/fetch-swebench-artifact.py"),
             (init, rootfs_tree / "sbin/init"),
+            (ROOT / "profile_shell_commands.py", rootfs_tree / "usr/local/bin/profile-shell-commands.py"),
         ]
         if slurm_vsock:
             proxy.write_text(GUEST_VSOCK_PROXY)
@@ -881,8 +1156,18 @@ def prepare_guest(rootfs_tree: Path, rootfs: Path, slurm_vsock: bool = False) ->
                 partial = rootfs.with_name(rootfs.name + ".partial")
                 call("cp", "--sparse=always", image.name, str(partial))
                 os.replace(partial, rootfs)
-        else:
+        elif rootfs.exists():
             sudo("mkfs.ext4", "-F", "-q", "-d", str(rootfs_tree), str(rootfs))
+        else:
+            # Match the client setup's 2 GiB sparse bootstrap disk. Publish
+            # the new image only after mkfs has populated it successfully.
+            with tempfile.TemporaryDirectory(prefix=".scale-rootfs-", dir=rootfs.parent) as staging:
+                image = Path(staging) / "bootstrap.ext4"
+                with image.open("wb") as disk:
+                    disk.truncate(2 * 1024**3)
+                sudo("mkfs.ext4", "-F", "-q", "-d", str(rootfs_tree), str(image))
+                image.chmod(0o644)
+                os.replace(image, rootfs)
 
 
 def default_uplink() -> str:
@@ -1058,8 +1343,10 @@ class VM:
     def __init__(self, run_dir: Path, session: int, manifest: dict,
                  memory_ceiling_mib: int, allow_swap: bool, slurm_vsock: bool = False,
                  numa_node: int | None = None, tiered_memory: bool = False,
-                 guest_vcpus: int = 0, replay_inference_latency: bool = False) -> None:
+                 guest_vcpus: int = 0, replay_inference_latency: bool = False,
+                 capacity_hold: bool = False) -> None:
         self.run_dir, self.session, self.manifest = run_dir, session, manifest
+        self.remote_session_id = uuid.uuid4().hex
         self.vm_dir = run_dir / "vms" / f"session-{session:03d}"; self.vm_dir.mkdir(parents=True)
         self.cgroup = Path(f"/sys/fs/cgroup/swebench-microvm-{os.getpid()}-{session}")
         self.memory_ceiling_mib = memory_ceiling_mib
@@ -1069,11 +1356,17 @@ class VM:
         self.tiered_memory = tiered_memory
         self.guest_vcpus = guest_vcpus
         self.replay_inference_latency = replay_inference_latency
+        self.capacity_hold = capacity_hold
         runtime_root = Path(os.environ.get("MICROVM_VSOCK_DIR", "/tmp"))
         self.runtime_dir = runtime_root / f"vm-{os.getpid()}-{session:03d}"
         self.runtime_dir.mkdir(parents=True, exist_ok=True)
         self.forwarder: HostVsockTcpForwarder | None = None
         self.proc: subprocess.Popen | None = None
+        self.reactive_telemetry = False
+
+    @property
+    def telemetry_path(self) -> Path:
+        return self.vm_dir / ("telemetry.log" if getattr(self, "reactive_telemetry", False) else "serial.log")
 
     def prepare_cgroup(self) -> None:
         if self.slurm_vsock:
@@ -1083,27 +1376,58 @@ class VM:
         if swap_limit.exists() and not self.allow_swap:
             sudo("sh", "-c", f"echo 0 > {swap_limit}")
 
+    def reactive_command(self, cpus: list[int]) -> list[str]:
+        (self.cgroup / "cpuset.mems").write_text(str(self.numa_node))
+        if (self.cgroup / "cpuset.mems.effective").read_text().strip() != str(self.numa_node):
+            raise RuntimeError(f"cannot restrict VM {self.session} memory to node {self.numa_node}")
+        return ["sh", "-ec", 'echo "$$" > "$1/cgroup.procs"; shift; exec "$@"',
+                "vm-cgroup", str(self.cgroup), "taskset", "-c", format_cpu_list(cpus)]
+
     def start(self, rootfs: Path, kernel: Path, initramfs: Path | None,
               network: dict[str, str] | None, inference_endpoint: str,
               artifact_endpoint: str,
-              inference_timeout: float, max_turns: int, slurm_vsock: bool = False) -> None:
-        cpus = cpuset()
+              inference_timeout: float, max_turns: int, slurm_vsock: bool = False,
+              *, reactive_gate: str | None = None, reactive_cpus: list[int] | None = None,
+              idle_every: int = 0, idle_seconds: float = 0,
+              reactive_wake_gate: str | None = None, reactive_turn_gate: str | None = None,
+              local_artifact: str | None = None, profile_shell: bool = False) -> None:
+        cpus = reactive_cpus if reactive_cpus is not None else cpuset()
+        self.reactive_telemetry = reactive_gate is not None
         cpu_arg = format_cpu_list(cpus)
         guest_vcpus = self.guest_vcpus or len(cpus)
         guest_cpu_arg = format_cpu_list(range(guest_vcpus))
         command = ["taskset", "-c", cpu_arg]
-        if not self.tiered_memory:
+        if reactive_gate is not None:
+            command = self.reactive_command(cpus)
+        elif not self.tiered_memory:
             command.extend(["numactl", f"--membind={self.numa_node}"])
         command.extend(["cloud-hypervisor", "--kernel", str(kernel)])
         if initramfs is not None:
             command.extend(["--initramfs", str(initramfs)])
         command.extend(["--disk", f"path={rootfs},image_type=raw,readonly=on"])
+        if local_artifact:
+            if slurm_vsock:
+                raise ValueError("the local artifact disk requires the TAP guest bootstrap")
+            command.append(f"path={local_artifact},image_type=raw,readonly=on")
         serial_console = "ttyAMA0" if os.uname().machine in ("aarch64", "arm64") else "ttyS0"
         cmdline = (f"root=/dev/vda rootfstype=ext4 ro fsck.mode=skip init=/sbin/init console={serial_console} panic=-1 "
-                   f"microvm_instance={self.manifest['instance_id']} microvm_session={self.session} "
+                   f"microvm_instance={self.manifest['instance_id']} microvm_session={self.remote_session_id} "
                    f"microvm_inference={inference_endpoint} microvm_artifact={artifact_endpoint} "
                    f"microvm_timeout={inference_timeout} microvm_max_turns={max_turns} "
-                   f"microvm_replay_latency={int(self.replay_inference_latency)}")
+                   f"microvm_replay_latency={int(self.replay_inference_latency)} "
+                   f"microvm_capacity_hold={int(self.capacity_hold)}")
+        if reactive_gate is not None:
+            cmdline += f" microvm_reactive_gate={reactive_gate}/{self.session}"
+        if idle_every:
+            cmdline += f" microvm_idle_every={idle_every} microvm_idle_seconds={idle_seconds}"
+        if reactive_wake_gate is not None:
+            cmdline += f" microvm_reactive_wake_gate={reactive_wake_gate}/{self.session}"
+        if reactive_turn_gate is not None:
+            cmdline += f" microvm_reactive_turn_gate={reactive_turn_gate}/{self.session}"
+        if local_artifact:
+            cmdline += " microvm_artifact_device=/dev/vdb"
+        if profile_shell:
+            cmdline += " microvm_profile_shell=1"
         if slurm_vsock:
             vsock_path = self.runtime_dir / "vsock.sock"
             self.forwarder = HostVsockTcpForwarder(vsock_path, inference_endpoint)
@@ -1116,7 +1440,8 @@ class VM:
             cmdline += f" microvm_ip={network['ip']} microvm_gateway={network['gateway']}"
         command.extend(["--memory", "size=0", "--memory-zone", f"size={self.memory_ceiling_mib}M,id=mem0",
                         "--numa", f"guest_numa_id=0,cpus={guest_cpu_arg},memory_zones=mem0", "--cpus", f"boot={guest_vcpus},max={guest_vcpus}",
-                        "--console", "off", "--serial", f"file={self.vm_dir / 'serial.log'}",
+                        "--console", f"file={self.telemetry_path}" if self.reactive_telemetry else "off",
+                        "--serial", f"file={self.vm_dir / 'serial.log'}",
                         "--api-socket", f"path={self.runtime_dir / 'api.sock'}", "--cmdline", cmdline])
         launched_at = time.time()
         self.proc = subprocess.Popen(command, stdout=(self.vm_dir / "vmm.stdout").open("w"), stderr=subprocess.STDOUT, start_new_session=True)
@@ -1125,10 +1450,14 @@ class VM:
         (self.vm_dir / "sandbox.json").write_text(json.dumps({
             "pid": self.proc.pid, "start_ticks": start_ticks,
             "launched_at": launched_at, "instance_id": self.manifest["instance_id"],
-            "session": self.session, "serial_path": str((self.vm_dir / "serial.log").resolve()),
-            "cpu_affinity": cpu_arg, "memory_policy": "default" if self.tiered_memory else f"bind:{self.numa_node}"},
+            "session": self.session, "remote_session_id": self.remote_session_id,
+            "serial_path": str((self.vm_dir / "serial.log").resolve()),
+            "telemetry_path": str(self.telemetry_path.resolve()),
+            "local_artifact": local_artifact,
+            "cpu_affinity": cpu_arg,
+            "memory_policy": "default" if self.tiered_memory else f"bind:{self.numa_node}"},
             indent=2) + "\n")
-        if not slurm_vsock:
+        if not slurm_vsock and reactive_gate is None:
             sudo("sh", "-c", f"echo {self.proc.pid} > {self.cgroup}/cgroup.procs")
 
     def sample(self) -> dict:
@@ -1146,16 +1475,16 @@ class VM:
         return self.proc is not None and self.proc.poll() is not None
 
     def read_jsonl(self, guest_path: str) -> list[dict]:
-        if guest_path != "/replay/guest-turns.jsonl":
+        marker_name = {"/replay/guest-turns.jsonl": "REPLAY_TURN",
+                       "/replay/guest-tools.jsonl": "REPLAY_TOOL",
+                       "/replay/shell-commands.jsonl": "REPLAY_COMMAND"}.get(guest_path)
+        if marker_name is None:
             return []
-        rows = []
         try:
-            text = (self.vm_dir / "serial.log").read_text(errors="replace")
-            for encoded in re.findall(r"REPLAY_TURN ([A-Za-z0-9+/=]+)", text):
-                rows.append(json.loads(base64.b64decode(encoded).decode()))
-        except (FileNotFoundError, ValueError, json.JSONDecodeError):
-            pass
-        return rows
+            return [row for marker, row in decode_guest_telemetry(self.telemetry_path.read_bytes())
+                    if marker == marker_name and row is not None]
+        except FileNotFoundError:
+            return []
 
     def guest_ready(self) -> bool:
         try:
@@ -1164,33 +1493,52 @@ class VM:
             return False
         return "ARTIFACT_READY" in serial and "ARTIFACT_FETCH_FAILED" not in serial
 
+    def capacity_held(self) -> bool:
+        try:
+            return "CAPACITY_HELD" in (self.vm_dir / "serial.log").read_text(errors="replace")
+        except FileNotFoundError:
+            return False
+
     def replay_complete(self) -> bool:
         try:
-            return "REPLAY_DONE" in (self.vm_dir / "serial.log").read_text(errors="replace")
+            return b"REPLAY_DONE" in self.telemetry_path.read_bytes()
         except FileNotFoundError:
             return False
 
     def replay_error(self) -> str | None:
         try:
-            serial = (self.vm_dir / "serial.log").read_text(errors="replace")
-            encoded = re.findall(r"REPLAY_ERROR ([A-Za-z0-9+/=]+)", serial)
-            if encoded:
-                return json.loads(base64.b64decode(encoded[-1]).decode()).get("error", "unknown guest error")
-        except (FileNotFoundError, ValueError, json.JSONDecodeError):
-            pass
-        return None
+            errors = [row for marker, row in decode_guest_telemetry(self.telemetry_path.read_bytes())
+                      if marker == "REPLAY_ERROR" and row is not None]
+            return errors[-1].get("error", "unknown guest error") if errors else None
+        except FileNotFoundError:
+            return None
 
     def stop(self) -> None:
         if self.proc is not None and self.proc.poll() is None:
             os.killpg(self.proc.pid, signal.SIGTERM)
             try: self.proc.wait(timeout=10)
-            except subprocess.TimeoutExpired: os.killpg(self.proc.pid, signal.SIGKILL)
+            except subprocess.TimeoutExpired:
+                os.killpg(self.proc.pid, signal.SIGKILL)
+                self.proc.wait(timeout=10)
         if self.forwarder is not None:
             self.forwarder.close()
             self.forwarder = None
         if not self.slurm_vsock:
             try: sudo("rmdir", str(self.cgroup))
             except subprocess.CalledProcessError: pass
+
+
+GUEST_TELEMETRY_MARKER = re.compile(rb"(REPLAY_TURN|REPLAY_TOOL|REPLAY_COMMAND|REPLAY_ERROR|REACTIVE_EVENT) ([A-Za-z0-9+/=]*)")
+
+
+def decode_guest_telemetry(raw: bytes):
+    for match in GUEST_TELEMETRY_MARKER.finditer(raw):
+        marker = match[1].decode("ascii")
+        try:
+            value = json.loads(base64.b64decode(match[2], validate=True).decode("utf-8"))
+        except ValueError:
+            value = None
+        yield marker, value if isinstance(value, dict) else None
 
 
 def nearest_sample(samples: list[dict], timestamp: float, before: bool) -> dict | None:
@@ -1221,6 +1569,25 @@ def sessions_for_stage(unique: list[dict], count: int, rng: random.Random) -> li
         copy["repetition"] = 1
         result.append(copy)
     return result
+
+
+def session_timing(stage_dir: Path) -> dict:
+    """Separate VM startup from remote trace replay for one session."""
+    sandbox = json.loads((stage_dir / "vms/session-001/sandbox.json").read_text())
+    turns = [json.loads(line) for line in (stage_dir / "turn-resource.jsonl").read_text().splitlines() if line.strip()]
+    if not turns:
+        raise RuntimeError(f"no replay turns recorded for {sandbox['instance_id']} in {stage_dir}")
+    first_turn = min(turn["started_at"] for turn in turns)
+    last_turn = max(turn["finished_at"] for turn in turns)
+    startup = first_turn - sandbox["launched_at"]
+    replay = last_turn - first_turn
+    if startup < 0 or replay < 0:
+        raise RuntimeError(f"negative end-to-end duration for {sandbox['instance_id']} in {stage_dir}")
+    return {"instance_id": sandbox["instance_id"],
+            "end_to_end_seconds": startup + replay,
+            "startup_seconds": startup,
+            "replay_phase_seconds": replay,
+            "turns": len(turns)}
 
 
 def load_admission_schedule(path: Path, count: int) -> dict:
@@ -1265,13 +1632,15 @@ def admit_staggered(vms, offsets, launch, gate, guard: threading.Event,
 class WorkflowStartGate:
     """Release simultaneous workflows together, or staggered workflows independently."""
 
-    def __init__(self, host: str, sessions: list[int], independent: bool = False) -> None:
+    def __init__(self, host: str, sessions: list[int], independent: bool = False,
+                 *, polling: bool = False) -> None:
         self.sessions = set(sessions)
         self.independent = independent
         self.arrived: set[int] = set()
         self.started_at: dict[int, float] = {}
         self.lock = threading.Lock()
         self.released = threading.Event()
+        self.released_sessions: set[int] = set()
         gate = self
 
         class Handler(http.server.BaseHTTPRequestHandler):
@@ -1286,6 +1655,11 @@ class WorkflowStartGate:
                 with gate.lock:
                     gate.arrived.add(session)
                     gate.started_at.setdefault(session, time.time())
+                    released = session in gate.released_sessions or gate.released.is_set()
+                if polling:
+                    self.send_response(204 if released else 202)
+                    self.end_headers()
+                    return
                 if not gate.independent and not gate.released.wait(timeout=900):
                     self.send_error(504)
                     return
@@ -1300,6 +1674,12 @@ class WorkflowStartGate:
         self.url = f"http://{host}:{self.server.server_port}"
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
+
+    def release_session(self, session: int) -> None:
+        if session not in self.sessions:
+            raise ValueError(f"unknown workflow session {session}")
+        with self.lock:
+            self.released_sessions.add(session)
 
     def ready(self) -> bool:
         with self.lock:
@@ -1323,6 +1703,10 @@ def run_stage(stage_dir: Path, manifests: list[dict], args, rootfs: Path, kernel
               args.slurm_vsock, args.numa_node, args.tiered_memory,
               args.guest_vcpus, args.replay_inference_latency)
            for index, manifest in enumerate(manifests)]
+    local_artifacts = args.local_artifacts
+    storage_policy = ("read-only cached workspace disk extracted into per-VM guest tmpfs"
+                      if local_artifacts else
+                      "minimal read-only bootstrap disk; complete SWE-bench image streamed from the remote server into per-VM guest tmpfs; no per-VM environment disk")
     (stage_dir / "run-plan.json").write_text(json.dumps({"concurrency": len(vms), "sessions": [v.manifest for v in vms], "seed": args.seed,
         "guest_visible_vcpus": args.guest_vcpus or len(cpuset()), "guest_memory_ceiling_mib": memory_ceiling,
         "replay_inference_latency": args.replay_inference_latency,
@@ -1333,10 +1717,15 @@ def run_stage(stage_dir: Path, manifests: list[dict], args, rootfs: Path, kernel
                             if args.numa_node is not None else
                             "no per-session CPU or memory quota; shared all-NUMA host capacity"),
         "admission_schedule": str(args.admission_schedule) if args.admission_schedule else None,
+        "cpu_numa_node": args.cpu_node,
+        "host_cpus": cpuset(),
         "memory_numa_node": args.numa_node,
+        "cpu_frequency_limits_mhz": ({"node0": args.local_core_frequency_mhz,
+                                      f"node{args.remote_node}": args.remote_core_frequency_mhz}
+                                     if args.remote_node is not None else None),
         "host_memory_threshold_percent": args.memory_threshold_percent,
         "swap_policy": "allow" if args.allow_swap else "disabled",
-        "guest_storage_policy": "minimal read-only bootstrap disk; complete SWE-bench image streamed from the remote server into per-VM guest tmpfs; no per-VM environment disk",
+        "guest_storage_policy": storage_policy,
         "guest_network_mode": "vsock host proxy" if args.slurm_vsock else "tap with host NAT",
         "resource_sampling": "Cloud Hypervisor process PSS and CPU time" if args.slurm_vsock else "per-VM cgroup",
         "artifact_endpoints": {str(v.session): artifact_url(args.inference_endpoint, v.manifest["instance_id"], args.artifact_endpoint_template, args.artifact_arch) for v in vms},
@@ -1463,7 +1852,10 @@ def run_stage(stage_dir: Path, manifests: list[dict], args, rootfs: Path, kernel
             try:
                 vm.start(rootfs, kernel, initramfs, network.config(vm.session) if network else None, args.inference_endpoint,
                          artifact_url(args.inference_endpoint, vm.manifest["instance_id"], args.artifact_endpoint_template, args.artifact_arch),
-                         args.inference_timeout_seconds, args.max_turns, args.slurm_vsock)
+                         args.inference_timeout_seconds, args.max_turns, args.slurm_vsock,
+                         local_artifact=local_artifacts.get(vm.manifest["instance_id"]),
+                         idle_every=args.idle_every, idle_seconds=args.idle_seconds,
+                         profile_shell=args.profile_shell_commands)
             except BaseException as exc:
                 launch_errors.append(exc)
         if args.admission_schedule_data is None:
@@ -1509,6 +1901,15 @@ def run_stage(stage_dir: Path, manifests: list[dict], args, rootfs: Path, kernel
             network.close()
     turn_rows = [row for vm in vms for row in summarize_turns(vm, samples[vm.session])]
     (stage_dir / "turn-resource.jsonl").write_text("".join(json.dumps(row) + "\n" for row in turn_rows))
+    with (stage_dir / "tool-resource.jsonl").open("w") as stream:
+        for vm in vms:
+            for row in vm.read_jsonl("/replay/guest-tools.jsonl"):
+                stream.write(json.dumps({"trace_id": vm.manifest["instance_id"], **row}) + "\n")
+    if args.profile_shell_commands:
+        with (stage_dir / "shell-command-resource.jsonl").open("w") as stream:
+            for vm in vms:
+                for row in vm.read_jsonl("/replay/shell-commands.jsonl"):
+                    stream.write(json.dumps({"trace_id": vm.manifest["instance_id"], **row}) + "\n")
     result = {"concurrency": len(vms), "elapsed_seconds": time.time() - started, "sessions_completed": sum(vm.replay_complete() for vm in vms),
               "sessions_launched": sum(vm.proc is not None for vm in vms),
               "sessions_exited": sum(vm.done() for vm in vms),
@@ -1524,6 +1925,129 @@ def run_stage(stage_dir: Path, manifests: list[dict], args, rootfs: Path, kernel
               "peak_aggregate_vmm_pss_bytes": max((sum(r["vmm_pss_bytes"] for r in group) for group in zip(*samples.values())), default=0)}
     (stage_dir / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
+
+
+def run_capacity_stage(stage_dir: Path, manifests: list[dict], args, rootfs: Path,
+                       kernel: Path, initramfs: Path | None) -> dict:
+    """Admit fully loaded guest tmpfs sandboxes and hold them simultaneously."""
+    stage_dir.mkdir(parents=True)
+    system_wide = args.numa_node is None
+    # Keep guest-visible RAM identical in both placement cases. Only the host
+    # NUMA placement and the amount of host RAM available to admit VMs change.
+    memory_ceiling = args.guest_memory_ceiling_mib or numa_node_memory_bytes(0)[0] // 1024**2
+    max_sessions = len(manifests)
+    network_sessions = list(range(1, max_sessions + 1))
+    (stage_dir / "run-plan.json").write_text(json.dumps({
+        "mode": "resident_sandbox_capacity", "max_sessions": max_sessions,
+        "sessions": manifests, "host_cpus": cpuset(),
+        "cpu_numa_node": args.cpu_node,
+        "memory_policy": "all host NUMA nodes" if system_wide else "bind:0",
+        "guest_memory_ceiling_mib": memory_ceiling,
+        "memory_threshold_percent": args.memory_threshold_percent,
+        "swap_policy": "host and per-VM cgroup swap disabled",
+        "guest_state": "SWE-bench artifact extracted into tmpfs; guest held before replay",
+    }, indent=2) + "\n")
+
+    def memory_state() -> dict:
+        node0_total, node0_used = numa_node_memory_bytes(0)
+        node1_total, node1_used = numa_node_memory_bytes(1)
+        host_total, host_used = host_memory_bytes(), host_used_bytes()
+        threshold = args.memory_threshold_percent / 100.0
+        node0_headroom = int(node0_total * threshold) - node0_used
+        host_headroom = int(host_total * threshold) - host_used
+        return {"timestamp": time.time(), "node0_total_bytes": node0_total,
+                "node0_used_bytes": node0_used, "node1_total_bytes": node1_total,
+                "node1_used_bytes": node1_used, "host_total_bytes": host_total,
+                "host_used_bytes": host_used,
+                "node0_headroom_bytes": node0_headroom,
+                "host_headroom_bytes": host_headroom,
+                "limit_reached": host_headroom <= 0 if system_wide else node0_headroom <= 0,
+                "guarded_pool": "host_total" if system_wide else "node0"}
+
+    network = StageNetwork(args.network_subnet, args.inference_endpoint,
+                           args.network_interface, os.getpid(), network_sessions)
+    active: list[VM] = []
+    held: list[VM] = []
+    checkpoints = []
+    attempted_launches = 0
+    reason = "max_sessions_reached"
+    try:
+        network.setup()
+        for index, manifest in enumerate(manifests, 1):
+            state = memory_state()
+            if state["limit_reached"]:
+                reason = "memory_threshold_reached_before_admission"
+                break
+            vm = VM(stage_dir, index, manifest, memory_ceiling, False, False,
+                    args.numa_node, False, args.guest_vcpus, False, capacity_hold=True)
+            vm.prepare_cgroup()
+            active.append(vm)
+            vm.start(rootfs, kernel, initramfs, network.config(vm.session),
+                     args.inference_endpoint,
+                     artifact_url(args.inference_endpoint, vm.manifest["instance_id"],
+                                  args.artifact_endpoint_template, args.artifact_arch),
+                     args.inference_timeout_seconds, args.max_turns, False)
+            attempted_launches += 1
+            deadline = time.monotonic() + args.capacity_load_timeout_seconds
+            while not vm.capacity_held():
+                if memory_state()["limit_reached"]:
+                    reason = "memory_threshold_reached_during_admission"
+                    break
+                if any(loaded.done() for loaded in held):
+                    raise RuntimeError("an earlier held sandbox exited during admission")
+                if vm.done():
+                    raise RuntimeError(f"session {vm.session} exited before its SWE-bench sandbox was held; see {vm.vm_dir / 'serial.log'}")
+                if time.monotonic() >= deadline:
+                    raise RuntimeError(f"session {vm.session} did not load its SWE-bench sandbox within {args.capacity_load_timeout_seconds} seconds")
+                time.sleep(0.25)
+            if reason == "memory_threshold_reached_during_admission":
+                break
+            time.sleep(args.capacity_settle_seconds)
+            state = memory_state()
+            if state["limit_reached"]:
+                reason = "memory_threshold_reached_after_loading"
+                break
+            if any(loaded.done() or not loaded.capacity_held() for loaded in held + [vm]):
+                raise RuntimeError("a held sandbox exited before the capacity checkpoint")
+            held.append(vm)
+            state.update({"resident_sandboxes": len(held),
+                          "aggregate_cgroup_memory_bytes": sum(
+                              cgroup_value(loaded.cgroup, "memory.current") for loaded in held),
+                          "instance_id": vm.manifest["instance_id"]})
+            checkpoints.append(state)
+            with (stage_dir / "capacity-checkpoints.jsonl").open("a") as stream:
+                stream.write(json.dumps(state) + "\n")
+            print(f"{stage_dir.name}: {len(held)} distinct sandboxes held, "
+                  f"system RAM used {state['host_used_bytes'] / 1024**3:.1f} GiB", flush=True)
+        result = {"max_resident_sandboxes": len(held),
+                  "attempted_vm_launches": attempted_launches,
+                  "max_sessions_tested": max_sessions, "stop_reason": reason,
+                  "bounded_by_memory": reason.startswith("memory_threshold"),
+                  "memory_threshold_percent": args.memory_threshold_percent,
+                  "memory_policy": "all host NUMA nodes" if system_wide else "bind:0",
+                  "sandbox_placements": [{"instance_id": vm.manifest["instance_id"],
+                                          "session": vm.session, "memory_policy": vm.numa_node,
+                                          "cgroup_memory_bytes": cgroup_value(vm.cgroup, "memory.current")}
+                                         for vm in held],
+                  "host_swap_bytes": swap_bytes(), "last_safe_checkpoint": checkpoints[-1] if checkpoints else None,
+                  "final_memory_state": memory_state()}
+        (stage_dir / "capacity-summary.json").write_text(json.dumps(result, indent=2) + "\n")
+        return result
+    finally:
+        cleanup_errors = []
+        for vm in reversed(active):
+            try:
+                vm.stop()
+            except Exception as exc:
+                cleanup_errors.append(f"session {vm.session}: {exc}")
+        try:
+            network.close()
+        except Exception as exc:
+            cleanup_errors.append(f"network: {exc}")
+        if cleanup_errors:
+            if sys.exc_info()[1] is None:
+                raise RuntimeError("capacity cleanup failed: " + "; ".join(cleanup_errors))
+            print("capacity cleanup also failed: " + "; ".join(cleanup_errors), file=sys.stderr)
 
 
 def main() -> None:
@@ -1552,6 +2076,18 @@ def main() -> None:
     parser.add_argument("--instance-id", dest="instance_ids", action="append", default=[],
                         help="explicit remote instance ID (repeatable; no local traces are read)")
     parser.add_argument("--stages", type=int, nargs="+", default=DEFAULT_STAGES)
+    parser.add_argument("--serial-sessions", type=int,
+                        help="run this many traces one VM at a time and report mean launch-to-last-turn time")
+    parser.add_argument("--local-artifact-cache", type=Path,
+                        help="load workspaces from read-only artifact disks in this cache")
+    parser.add_argument("--idle-every", type=int, default=0,
+                        help="insert a synthetic user wait after every N turns (0 disables it)")
+    parser.add_argument("--idle-seconds", type=float, default=10.0,
+                        help="duration of each synthetic user wait")
+    parser.add_argument("--capacity-hold", action="store_true",
+                        help="admit one sandbox at a time, hold each after its artifact loads into tmpfs, and measure simultaneous RAM capacity")
+    parser.add_argument("--capacity-load-timeout-seconds", type=float, default=900.0)
+    parser.add_argument("--capacity-settle-seconds", type=float, default=3.0)
     parser.add_argument("--admission-schedule", type=Path,
                         help="ordered session launch offsets for a single stage")
     parser.add_argument("--tiered-memory", action="store_true",
@@ -1560,6 +2096,8 @@ def main() -> None:
                         help="guest vCPUs per VM; 0 uses all CPUs in the host affinity set")
     parser.add_argument("--replay-inference-latency", action="store_true",
                         help="wait for each trace's recorded inference duration before running its tools")
+    parser.add_argument("--profile-shell-commands", action="store_true",
+                        help="measure CPU time for individual external commands in guest tool calls")
     parser.add_argument("--fast-node-min-free-gib", type=float, default=5.0,
                         help="stop tiered admission if node 0 free memory reaches this reserve")
     parser.add_argument("--seed", type=int, default=20261001)
@@ -1569,6 +2107,14 @@ def main() -> None:
     parser.add_argument("--guest-memory-ceiling-mib", type=int)
     parser.add_argument("--numa-node", type=int,
                         help="bind host allocations and the memory guard to this NUMA node")
+    parser.add_argument("--cpu-node", type=int,
+                        help="pin microVM VMMs to the available CPUs listed for this NUMA node")
+    parser.add_argument("--remote-node", type=int,
+                        help="bind memory to this node, set local/remote CPUFreq limits for the run, then restore them; combine with --cpu-node to select compute")
+    parser.add_argument("--local-core-frequency-mhz", type=int, default=2000,
+                        help="NUMA node 0 CPU frequency limit in remote-node mode (default: 2000 MHz)")
+    parser.add_argument("--remote-core-frequency-mhz", type=int, default=1400,
+                        help="remote NUMA node CPU frequency limit (default: 1400 MHz)")
     parser.add_argument("--inference-timeout-seconds", type=float, default=120.0)
     parser.add_argument("--max-turns", type=int, default=1000)
     parser.add_argument("--network-subnet", default="10.250.0.0/24",
@@ -1589,14 +2135,59 @@ def main() -> None:
             raise SystemExit("serve port must be in [1, 65535]")
         serve_traces(args.trace_root, args.serve_host, args.serve_port)
         return
+    if args.remote_node is not None:
+        if args.remote_node == 0:
+            raise SystemExit("--remote-node must identify a NUMA node other than node 0")
+        if args.tiered_memory:
+            raise SystemExit("--remote-node cannot be combined with --tiered-memory")
+        if args.numa_node is not None and args.numa_node != args.remote_node:
+            raise SystemExit("--remote-node and --numa-node specify different memory nodes")
+        if args.cpu_node is not None and args.cpu_node not in (0, args.remote_node):
+            raise SystemExit("--remote-node compute must use node 0 or the selected remote node")
+        if args.local_core_frequency_mhz <= 0 or args.remote_core_frequency_mhz <= 0:
+            raise SystemExit("CPU frequency limits must be positive MHz values")
+        args.numa_node = args.remote_node
+        if args.cpu_node is None:
+            args.cpu_node = 0
+    if args.capacity_hold:
+        if args.serial_sessions is not None or args.admission_schedule or args.tiered_memory or args.slurm_vsock:
+            raise SystemExit("--capacity-hold cannot be combined with serial sessions, admission schedule, tiered memory, or slurm-vsock")
+        if args.remote_node is not None or args.allow_swap:
+            raise SystemExit("--capacity-hold uses the existing host frequency policy and requires swap disabled")
+        if len(args.stages) != 1 or args.stages[0] < 1:
+            raise SystemExit("--capacity-hold requires one positive --stages count")
+        if args.cpu_node != 0 or args.numa_node not in (None, 0):
+            raise SystemExit("--capacity-hold requires --cpu-node 0 and optional --numa-node 0")
+        if args.capacity_load_timeout_seconds <= 0 or args.capacity_settle_seconds < 0:
+            raise SystemExit("capacity timeout must be positive and settle time nonnegative")
+    if args.cpu_node is not None:
+        if os.environ.get("MICROVM_CPUSET"):
+            raise SystemExit("--cpu-node cannot be combined with MICROVM_CPUSET")
+        node_cpus_file = Path(f"/sys/devices/system/node/node{args.cpu_node}/cpulist")
+        if not node_cpus_file.is_file():
+            raise SystemExit(f"NUMA node {args.cpu_node} does not have a readable CPU list")
+        node_cpus = parse_cpu_list(node_cpus_file.read_text().strip())
+        allowed_cpus = set(os.sched_getaffinity(0))
+        selected_cpus = sorted(set(node_cpus) & allowed_cpus)
+        if not selected_cpus:
+            raise SystemExit(f"no CPUs from NUMA node {args.cpu_node} are available to this process")
+        os.environ["MICROVM_CPUSET"] = format_cpu_list(selected_cpus)
     if args.output is None:
         raise SystemExit("--output is required unless --serve is used")
+    if args.serial_sessions is not None:
+        if args.serial_sessions < 1:
+            raise SystemExit("--serial-sessions must be positive")
+        if args.admission_schedule:
+            raise SystemExit("--serial-sessions cannot be combined with --admission-schedule")
+        if tuple(args.stages) != DEFAULT_STAGES:
+            raise SystemExit("--serial-sessions cannot be combined with --stages")
+        args.stages = [1]
     if args.admission_schedule:
         if len(args.stages) != 1 or args.stages[0] < 1:
             raise SystemExit("--admission-schedule requires one positive --stages count")
         args.admission_schedule_data = load_admission_schedule(args.admission_schedule, args.stages[0])
     else:
-        if tuple(args.stages) != DEFAULT_STAGES:
+        if args.serial_sessions is None and not args.capacity_hold and tuple(args.stages) != DEFAULT_STAGES:
             raise SystemExit(f"stages must be exactly {DEFAULT_STAGES} without --admission-schedule")
         args.admission_schedule_data = None
     if args.tiered_memory and args.numa_node is not None:
@@ -1609,6 +2200,12 @@ def main() -> None:
     if not 1.0 <= args.memory_threshold_percent < 100.0: raise SystemExit("memory threshold must be in [1, 100)")
     if args.inference_timeout_seconds <= 0: raise SystemExit("inference timeout must be positive")
     if args.max_turns <= 0: raise SystemExit("max-turns must be positive")
+    if args.idle_every < 0 or not math.isfinite(args.idle_seconds) or args.idle_seconds < 0:
+        raise SystemExit("synthetic user wait settings must be nonnegative and finite")
+    if args.local_artifact_cache and (args.slurm_vsock or args.capacity_hold):
+        raise SystemExit("--local-artifact-cache requires TAP replay mode")
+    if args.profile_shell_commands and (args.slurm_vsock or args.capacity_hold):
+        raise SystemExit("--profile-shell-commands requires TAP replay mode")
     validate_inference_endpoint(args.inference_endpoint)
     if args.slurm_vsock:
         if args.artifact_arch != "arm64":
@@ -1634,28 +2231,43 @@ def main() -> None:
                                          args.instance_ids_file, args.instance_ids)
     if args.run and not instance_ids:
         raise SystemExit("the remote catalog must contain at least one trace")
+    args.local_artifacts = {}
     unique = [{"instance_id": instance_id, "repetition": 0} for instance_id in instance_ids]
     rng = random.Random(args.seed); rng.shuffle(unique)
     args.output.mkdir(parents=True, exist_ok=False)
-    plan = {"stages": list(args.stages), "remote_instances": len(unique), "seed": args.seed,
+    plan = {"stages": list(args.stages), "serial_sessions": args.serial_sessions,
+            "capacity_hold": args.capacity_hold,
+            "remote_instances": len(unique), "seed": args.seed,
             "admission_schedule": str(args.admission_schedule) if args.admission_schedule else None,
             "tiered_memory": args.tiered_memory,
             "guest_vcpus": args.guest_vcpus or len(cpuset()),
             "replay_inference_latency": args.replay_inference_latency,
+            "profile_shell_commands": args.profile_shell_commands,
+            "idle_every": args.idle_every, "idle_seconds": args.idle_seconds,
+            "local_artifact_cache": str(args.local_artifact_cache) if args.local_artifact_cache else None,
             "fast_node_min_free_gib": args.fast_node_min_free_gib if args.tiered_memory else None,
             "arch": args.artifact_arch,
             "inference_endpoint": args.inference_endpoint,
             "instance_catalog_url": args.instance_catalog_url or catalog_url(args.inference_endpoint),
             "selection": "distinct traces until the remote pool is exhausted; seeded trace repeats above pool size",
-            "guest_execution": "remote turn-by-turn inference; returned bash tools execute locally",
+            "guest_execution": ("artifact loaded into guest tmpfs and held before inference"
+                                if args.capacity_hold else
+                                "remote turn-by-turn inference; returned bash tools execute locally"),
             "artifact_endpoint_template": args.artifact_endpoint_template or "<inference-origin>/v1/artifacts/{instance_id}?arch={architecture}",
             "artifact_arch": args.artifact_arch,
-            "guest_storage": "minimal read-only bootstrap disk; complete SWE-bench image streamed from the remote server into per-VM guest tmpfs; no trace data or environment disk packaged on the client",
+            "guest_storage": ("read-only cached workspace disk extracted into per-VM guest tmpfs"
+                              if args.local_artifact_cache else
+                              "minimal read-only bootstrap disk; complete SWE-bench image streamed from the remote server into per-VM guest tmpfs; no trace data or environment disk packaged on the client"),
             "guest_network": {"subnet": args.network_subnet, "nat_destination": urllib.parse.urlsplit(args.inference_endpoint).hostname},
             "guest_initramfs": str(initramfs) if initramfs else None,
             "guest_network_mode": "vsock host proxy" if args.slurm_vsock else "tap with host NAT",
             "memory_threshold_percent": args.memory_threshold_percent,
+            "cpu_numa_node": args.cpu_node,
             "memory_numa_node": args.numa_node,
+            "remote_node_mode": args.remote_node is not None,
+            "cpu_frequency_limits_mhz": ({"node0": args.local_core_frequency_mhz,
+                                          f"node{args.remote_node}": args.remote_core_frequency_mhz}
+                                         if args.remote_node is not None else None),
             "memory_capacity_bytes": (numa_node_memory_bytes(args.numa_node)[0]
                                        if args.numa_node is not None else host_memory_bytes()),
             "host_numa_nodes": [node.name for node in numa_nodes()],
@@ -1673,6 +2285,9 @@ def main() -> None:
     if not all(shutil.which(x) for x in required): raise SystemExit(f"missing required host tools: {', '.join(x for x in required if not shutil.which(x))}")
     if swap_bytes() and not args.allow_swap:
         raise SystemExit("swap is enabled; disable host swap before an in-memory run")
+    if args.local_artifact_cache:
+        args.local_artifacts = cache_workspace_artifacts(args.local_artifact_cache,
+                                                        args.inference_endpoint, instance_ids)
     if args.numa_node is not None:
         node_total, node_used = numa_node_memory_bytes(args.numa_node)
         memory_threshold_bytes = int(node_total * args.memory_threshold_percent / 100.0)
@@ -1680,29 +2295,84 @@ def main() -> None:
             raise SystemExit(f"NUMA node {args.numa_node} is already above its memory threshold")
     else:
         memory_threshold_bytes = int(host_memory_bytes() * args.memory_threshold_percent / 100.0)
-    results = []
-    for count in args.stages:
-        current_used = (numa_node_memory_bytes(args.numa_node)[1] if args.numa_node is not None
-                        else host_used_bytes())
-        if current_used >= memory_threshold_bytes:
-            results.append({"concurrency": count, "skipped": True, "stop_reason": "host memory guard reached before admission"})
-            break
-        if args.tiered_memory:
-            node_total, node_used = numa_node_memory_bytes(0)
-            if node_total - node_used <= args.fast_node_min_free_gib * 1024**3:
-                results.append({"concurrency": count, "skipped": True,
-                                "stop_reason": "fast node free-memory reserve reached before admission"})
+    frequency_controller = None
+    previous_signal_handlers = {}
+
+    def restore_before_exit(signum, frame):
+        raise KeyboardInterrupt(f"received signal {signum}")
+
+    try:
+        if args.remote_node is not None or args.capacity_hold:
+            for signum in (signal.SIGTERM, signal.SIGHUP):
+                previous_signal_handlers[signum] = signal.getsignal(signum)
+                signal.signal(signum, restore_before_exit)
+        if args.remote_node is not None:
+            frequency_controller = CpuFrequencyController(
+                local_node=0, remote_node=args.remote_node,
+                local_mhz=args.local_core_frequency_mhz,
+                remote_mhz=args.remote_core_frequency_mhz)
+            plan["cpu_frequency_policies"] = frequency_controller.apply()
+            (args.output / "experiment-plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+        if args.capacity_hold:
+            result = run_capacity_stage(args.output / f"capacity-{args.stages[0]:03d}",
+                                        sessions_for_stage(unique, args.stages[0], rng),
+                                        args, rootfs, kernel, initramfs)
+            (args.output / "experiment-summary.json").write_text(json.dumps([result], indent=2) + "\n")
+            print(f"Maximum held sandboxes: {result['max_resident_sandboxes']} "
+                  f"({result['stop_reason']})", flush=True)
+            return
+        results = []
+        timing_samples = []
+        run_counts = [1] * args.serial_sessions if args.serial_sessions is not None else args.stages
+        for sample_index, count in enumerate(run_counts, 1):
+            current_used = (numa_node_memory_bytes(args.numa_node)[1] if args.numa_node is not None
+                            else host_used_bytes())
+            if current_used >= memory_threshold_bytes:
+                results.append({"concurrency": count, "skipped": True, "stop_reason": "host memory guard reached before admission"})
                 break
+            if args.tiered_memory:
+                node_total, node_used = numa_node_memory_bytes(0)
+                if node_total - node_used <= args.fast_node_min_free_gib * 1024**3:
+                    results.append({"concurrency": count, "skipped": True,
+                                    "stop_reason": "fast node free-memory reserve reached before admission"})
+                    break
+            try:
+                stage_dir = args.output / (f"sample-{sample_index:03d}" if args.serial_sessions is not None else f"sessions-{count:03d}")
+                manifests = ([unique[(sample_index - 1) % len(unique)]] if args.serial_sessions is not None
+                             else sessions_for_stage(unique, count, rng))
+                result = run_stage(stage_dir, manifests, args, rootfs, kernel, initramfs, memory_threshold_bytes)
+                results.append(result)
+                if args.serial_sessions is not None and result["sessions_completed"] == 1:
+                    timing_samples.append({"sample": sample_index, **session_timing(stage_dir)})
+                if result.get("memory_guard_triggered"):
+                    results.append({"skipped_remaining": True, "stop_reason": "host memory guard reached during stage"})
+                    break
+            except MemoryGuard as exc:
+                results.append({"concurrency": count, "skipped": True, "stop_reason": str(exc)})
+                break
+        (args.output / "experiment-summary.json").write_text(json.dumps(results, indent=2) + "\n")
+        if args.serial_sessions is not None:
+            durations = [row["end_to_end_seconds"] for row in timing_samples]
+            replay_durations = [row["replay_phase_seconds"] for row in timing_samples]
+            startup_durations = [row["startup_seconds"] for row in timing_samples]
+            timing = {"requested_sessions": args.serial_sessions, "completed_sessions": len(durations),
+                      "mean_end_to_end_seconds": statistics.fmean(durations) if durations else None,
+                      "median_end_to_end_seconds": statistics.median(durations) if durations else None,
+                      "mean_startup_seconds": statistics.fmean(startup_durations) if startup_durations else None,
+                      "mean_replay_phase_seconds": statistics.fmean(replay_durations) if replay_durations else None,
+                      "measurement": "VM launch through completion of the last replay turn; includes boot and artifact load",
+                      "replay_phase_measurement": "first replay turn request through completion of the last replay turn; excludes boot and artifact loading",
+                      "samples": timing_samples}
+            (args.output / "session-timing-summary.json").write_text(json.dumps(timing, indent=2) + "\n")
+            print(f"Completed {len(durations)}/{args.serial_sessions} sessions; "
+                  f"mean end-to-end: {timing['mean_end_to_end_seconds']} seconds")
+    finally:
         try:
-            result = run_stage(args.output / f"sessions-{count:03d}", sessions_for_stage(unique, count, rng), args, rootfs, kernel, initramfs, memory_threshold_bytes)
-            results.append(result)
-            if result.get("memory_guard_triggered"):
-                results.append({"skipped_remaining": True, "stop_reason": "host memory guard reached during stage"})
-                break
-        except MemoryGuard as exc:
-            results.append({"concurrency": count, "skipped": True, "stop_reason": str(exc)})
-            break
-    (args.output / "experiment-summary.json").write_text(json.dumps(results, indent=2) + "\n")
+            if frequency_controller is not None:
+                frequency_controller.restore()
+        finally:
+            for signum, handler in previous_signal_handlers.items():
+                signal.signal(signum, handler)
     print(args.output)
 
 

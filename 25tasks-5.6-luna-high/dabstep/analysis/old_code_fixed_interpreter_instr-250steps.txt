@@ -1,0 +1,27 @@
+run: /home/cc/runs/dabstep25-gpt56luna-high-instr-250steps
+ 2121   7 actions,  0 with another outcome (final/error/ok)  same answer
+ 1470   4 actions,  0 with another outcome (final/error/ok)  same answer
+   30   6 actions,  0 with another outcome (final/error/ok)  same answer
+ 1805  12 actions,  1 with another outcome (final/error/ok)  same answer
+ 2463   7 actions,  1 with another outcome (final/error/ok)  DIFFERENT  recorded '-5.243626' -> final '-5.24362600000000'
+ 2581  15 actions,  1 with another outcome (final/error/ok)  same answer
+ 1756  19 actions,  1 with another outcome (final/error/ok)  same answer
+   25   5 actions,  0 with another outcome (final/error/ok)  same answer
+ 2748  17 actions,  0 with another outcome (final/error/ok)  same answer
+ 1789   7 actions,  0 with another outcome (final/error/ok)  same answer
+   51   5 actions,  0 with another outcome (final/error/ok)  same answer
+ 1519  10 actions,  1 with another outcome (final/error/ok)  same answer
+ 1460   7 actions,  0 with another outcome (final/error/ok)  same answer
+ 1514   7 actions,  1 with another outcome (final/error/ok)  same answer
+   72   5 actions,  0 with another outcome (final/error/ok)  same answer
+ 1763  10 actions,  3 with another outcome (final/error/ok)  DIFFERENT  recorded '1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1' -> final '29, 36, 51, 64, 65, 89, 107, 123, 150, 163, 276, 304, 381, 3'
+ 1274   5 actions,  1 with another outcome (final/error/ok)  DIFFERENT  recorded '0.12551578947368427' -> final '0.125516'
+ 1749  28 actions,  6 with another outcome (final/error/ok)  DIFFERENT  recorded '71.542341' -> final '61.91'
+ 1462   8 actions,  2 with another outcome (final/error/ok)  same answer
+ 2553   6 actions,  0 with another outcome (final/error/ok)  same answer
+ 2760  14 actions,  3 with another outcome (final/error/ok)  same answer
+ 1448  16 actions,  2 with another outcome (final/error/ok)  same answer
+ 2550  53 actions, 11 with another outcome (final/error/ok)  same answer
+ 2569   7 actions,  1 with another outcome (final/error/ok)  same answer
+ 1636   7 actions,  1 with another outcome (final/error/ok)  same answer
+TOTALS: {'same answer': 21, 'DIFFERENT': 4}

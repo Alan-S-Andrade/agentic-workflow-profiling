@@ -106,7 +106,7 @@ def read_archive(archive):
     return sessions, counts, source
 
 
-def extract_gaps(archives, output, workers):
+def extract_gaps(archives, output, workers, new_session_arrivals=False):
     sessions, counts, sources = {}, Counter(), []
     with ProcessPoolExecutor(max_workers=min(workers, len(archives))) as pool:
         for partial, partial_counts, source in pool.map(read_archive, archives):
@@ -122,10 +122,22 @@ def extract_gaps(archives, output, workers):
                     existing[turn_id] = info
     gap_values = array.array("d")
     with output.open("w") as stream:
+        if new_session_arrivals:
+            first_by_session = sorted(
+                (min(turns.values(), key=lambda turn: turn["start"])["start"], session_id)
+                for session_id, turns in sessions.items() if turns)
+            for (before, previous), (after, following) in zip(first_by_session, first_by_session[1:]):
+                gap = after - before
+                stream.write(json.dumps({"previous_session_id": previous, "next_session_id": following,
+                                         "previous_session_start": before, "next_session_start": after,
+                                         "gap_seconds": gap}) + "\n")
+                gap_values.append(gap)
         for session_id in sorted(sessions):
             turns = sorted(sessions[session_id].values(), key=lambda t: (t["start"], t["turn_id"]))
             if len(turns) > 1:
                 counts["sessions_with_multiple_user_turns"] += 1
+            if new_session_arrivals:
+                continue
             for previous, following in zip(turns, turns[1:]):
                 gap = following["start"] - previous["start"]
                 row = {"session_id": session_id, "previous_turn_id": previous["turn_id"],
@@ -139,9 +151,15 @@ def extract_gaps(archives, output, workers):
     return gap_values, dict(counts), sources
 
 
-def make_schedule(pool, values, count, seed, scale):
+def make_schedule(pool, values, count, seed, scale, new_session_arrivals=False):
     rng = random.Random(seed)
-    indices = [rng.randrange(len(values)) for _ in range(count - 1)]
+    if new_session_arrivals:
+        if count - 1 > len(values):
+            raise ValueError("the trace window has fewer session starts than requested")
+        start = rng.randrange(len(values) - count + 2)
+        indices = list(range(start, start + count - 1))
+    else:
+        indices = [rng.randrange(len(values)) for _ in range(count - 1)]
     wanted, examples = set(indices), {}
     with pool.open() as stream:
         for index, line in enumerate(stream):
@@ -157,8 +175,12 @@ def make_schedule(pool, values, count, seed, scale):
         rows.append({"session": number, "gap_seconds": gap, "launch_offset_seconds": offset,
                      "azure_gap_index": index, "azure_source": examples[index]})
     return {"format": "microvm-admission-schedule-v1", "source_url": SOURCE,
-            "gap_definition": "next user-initiated prompt start minus previous user-initiated prompt start, within the same Azure session",
-            "interpretation": "synthetic VM inter-arrivals sampled with replacement; one complete original YIG trace per VM",
+            "gap_definition": ("successive first observed user-initiated calls in distinct Azure sessions"
+                               if new_session_arrivals else
+                               "next user-initiated prompt start minus previous user-initiated prompt start, within the same Azure session"),
+            "interpretation": ("contiguous window of recorded session starts; one complete YIG trace per VM"
+                               if new_session_arrivals else
+                               "synthetic VM inter-arrivals sampled with replacement; one complete original YIG trace per VM"),
             "seed": seed, "gap_scale": scale, "clipping": None,
             "empirical_gap_count": len(values), "sessions": rows}
 
@@ -167,6 +189,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--azure-root", type=Path, default=Path(".tools/azure-copilot-2026"))
     parser.add_argument("--gap-pool", type=Path, help="reuse previously extracted azure-user-prompt-gaps.jsonl")
+    parser.add_argument("--new-session-arrivals", action="store_true",
+                        help="use the ordered first observed user calls across Azure sessions")
     parser.add_argument("--output", type=Path, default=Path("traces/azure-yig-admission"))
     parser.add_argument("--sessions", type=int, default=128)
     parser.add_argument("--seed", type=int, default=20261001)
@@ -185,12 +209,13 @@ def main():
         archives = sorted(args.azure_root.glob("date.*.tar.gz"))
         if not archives:
             parser.error("no Azure daily archives found; download them from " + SOURCE)
-        pool = args.output / "azure-user-prompt-gaps.jsonl"
-        values, counts, sources = extract_gaps(archives, pool, args.workers)
+        pool = args.output / ("azure-session-start-gaps.jsonl" if args.new_session_arrivals
+                              else "azure-user-prompt-gaps.jsonl")
+        values, counts, sources = extract_gaps(archives, pool, args.workers, args.new_session_arrivals)
     if not values or any(not math.isfinite(v) or v < 0 for v in values):
         parser.error("gap pool must contain finite, nonnegative observed intervals")
     ordered = sorted(values)
-    schedule = make_schedule(pool, values, args.sessions, args.seed, args.gap_scale)
+    schedule = make_schedule(pool, values, args.sessions, args.seed, args.gap_scale, args.new_session_arrivals)
     summary = {"source_url": SOURCE, "archives": sources, "counts": counts,
                "gap_definition": schedule["gap_definition"], "gap_pool": str(pool.resolve()),
                "seconds": {"min": ordered[0], "mean": sum(values) / len(values), "max": ordered[-1],

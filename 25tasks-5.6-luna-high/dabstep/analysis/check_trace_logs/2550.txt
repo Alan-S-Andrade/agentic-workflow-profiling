@@ -1,0 +1,40 @@
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{'task': 1, 'run_start': 1, 'message': 34, 'llm_call': 17, 'tool_call': 17, 'run_end': 1}
+  llm  step 0: 3.5s finish=stop usage={'prompt_tokens': 2078, 'completion_tokens': 117, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=3540 used%=5 err=None
+  llm  step 1: 3.1s finish=stop usage={'prompt_tokens': 2364, 'completion_tokens': 91, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=3129 used%=5 err=None
+  llm  step 2: 2.9s finish=stop usage={'prompt_tokens': 2744, 'completion_tokens': 105, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2897 used%=5 err=None
+  llm  step 3: 10.6s finish=stop usage={'prompt_tokens': 7786, 'completion_tokens': 456, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=10553 used%=5 err=None
+  llm  step 4: 12.9s finish=stop usage={'prompt_tokens': 9477, 'completion_tokens': 521, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=12833 used%=5 err=None
+  llm  step 5: 21.0s finish=stop usage={'prompt_tokens': 11120, 'completion_tokens': 834, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=20960 used%=5 err=None
+  llm  step 6: 27.3s finish=stop usage={'prompt_tokens': 15721, 'completion_tokens': 1039, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=27281 used%=5 err=None
+  llm  step 7: 23.6s finish=stop usage={'prompt_tokens': 18080, 'completion_tokens': 622, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=23565 used%=6 err=None
+  llm  step 8: 21.9s finish=stop usage={'prompt_tokens': 19417, 'completion_tokens': 786, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=21832 used%=6 err=None
+  llm  step 9: 19.8s finish=stop usage={'prompt_tokens': 21324, 'completion_tokens': 563, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=19735 used%=6 err=None
+  llm  step 10: 31.8s finish=stop usage={'prompt_tokens': 28088, 'completion_tokens': 1706, 'reasoning_tokens': 868, 'cached_tokens': 21248} stop_cut=False response_ms=31743 used%=6 err=None
+  llm  step 11: 45.7s finish=stop usage={'prompt_tokens': 31473, 'completion_tokens': 2409, 'reasoning_tokens': 682, 'cached_tokens': 27904} stop_cut=False response_ms=45637 used%=6 err=None
+  llm  step 12: 41.4s finish=stop usage={'prompt_tokens': 37255, 'completion_tokens': 2139, 'reasoning_tokens': 722, 'cached_tokens': 31232} stop_cut=False response_ms=41351 used%=6 err=None
+  llm  step 13: 43.8s finish=stop usage={'prompt_tokens': 40056, 'completion_tokens': 990, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=43760 used%=6 err=None
+  llm  step 14: 28.0s finish=stop usage={'prompt_tokens': 42260, 'completion_tokens': 1484, 'reasoning_tokens': 58, 'cached_tokens': 39936} stop_cut=False response_ms=27963 used%=6 err=None
+  llm  step 15: 39.2s finish=stop usage={'prompt_tokens': 44634, 'completion_tokens': 2085, 'reasoning_tokens': 1385, 'cached_tokens': 42112} stop_cut=False response_ms=39132 used%=6 err=None
+  llm  step 16: 42.9s finish=stop usage={'prompt_tokens': 45687, 'completion_tokens': 351, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=42899 used%=6 err=None
+  tool step 0: 0.00s code=217ch out=2ch logs=172ch final=False err=None
+  tool step 1: 0.00s code=169ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 2: 0.00s code=182ch out=4ch logs=23928ch final=False err=None
+  tool step 3: 0.00s code=1412ch out=4ch logs=2131ch final=False err=None
+  tool step 4: 3.68s code=1527ch out=4ch logs=1334ch final=False err=None
+  tool step 5: 4.74s code=2157ch out=4ch logs=7601ch final=False err=None
+  tool step 6: 11.10s code=3476ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 7: 4.49s code=2246ch out=0ch logs=0ch final=None err=TypeError
+  tool step 8: 11.89s code=2842ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 9: 2.41s code=2097ch out=1172ch logs=14615ch final=False err=None
+  tool step 10: 0.14s code=1310ch out=4ch logs=7102ch final=False err=None
+  tool step 11: 5.09s code=2968ch out=1ch logs=8584ch final=False err=None
+  tool step 12: 7.84s code=1696ch out=799ch logs=1893ch final=False err=None
+  tool step 13: 11.65s code=3427ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 14: 1.84s code=2706ch out=30ch logs=489ch final=False err=None
+  tool step 15: 0.08s code=1065ch out=26ch logs=278ch final=False err=None
+  tool step 16: 0.28s code=977ch out=10ch logs=0ch final=True err=None
+prompts and raw replies of all 17 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 17 tool calls: same outputs/errors
+run_end: {'answer': '-491.36546', 'error': None, 'n_steps': 17, 'elapsed_s': 484.83132147789} | steps: [(0, None), (1, 'AgentExecutionError'), (2, None), (3, None), (4, None), (5, None), (6, 'AgentExecutionError'), (7, 'AgentExecutionError'), (8, 'AgentExecutionError'), (9, None), (10, None), (11, None), (12, None), (13, 'AgentExecutionError'), (14, None), (15, None), (16, None)]

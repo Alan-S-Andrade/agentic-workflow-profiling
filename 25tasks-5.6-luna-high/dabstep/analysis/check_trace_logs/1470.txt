@@ -1,0 +1,8 @@
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{'task': 1, 'run_start': 1, 'message': 2, 'llm_call': 1, 'tool_call': 1, 'run_end': 1}
+  llm  step 0: 68.4s finish=stop usage={'prompt_tokens': 2083, 'completion_tokens': 895, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=68364 used%=7 err=None
+  tool step 0: 0.49s code=2602ch out=14ch logs=0ch final=True err=None
+prompts and raw replies of all 1 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 1 tool calls: same outputs/errors
+run_end: {'answer': 'Not Applicable', 'error': None, 'n_steps': 1, 'elapsed_s': 68.90330386161804} | steps: [(0, None)]

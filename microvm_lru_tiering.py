@@ -45,9 +45,9 @@ def node_cpus(node):
     return cpus
 
 
-def set_process_affinity(pid, node):
+def set_process_affinity(pid, node, *, cpus=None):
     """Set affinity for every current VMM thread to CPUs on one NUMA node."""
-    cpus = node_cpus(node)
+    cpus = node_cpus(node) if cpus is None else set(cpus)
     tasks = Path(f"/proc/{pid}/task")
     changed = 0
     errors = []

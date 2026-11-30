@@ -1,0 +1,10 @@
+PYTHONHASHSEED=1
+  first sample line, recorded: account_type null 0 unique sample ["['R']", "['H']", "['S']", "['F']", "['R', 'D', 'H', 'F', 'S']", 
+  first sample line, replayed: account_type null 0 unique sample ["['R']", "['H', 'D']", "['R', 'D']", "['R', 'D', 'H', 'F', 'S']",
+step 4: same except the order-dependent 'unique sample' lists (32 lines differ there, rest identical)
+replayed all 10 tool calls of 1514; only step 4 differs, as above
+PYTHONHASHSEED=2
+  first sample line, recorded: account_type null 0 unique sample ["['R']", "['H']", "['S']", "['F']", "['R', 'D', 'H', 'F', 'S']", 
+  first sample line, replayed: account_type null 0 unique sample ["['F']", "['S', 'R']", "['S']", "['R', 'D', 'H', 'F', 'S']", "['F
+step 4: same except the order-dependent 'unique sample' lists (32 lines differ there, rest identical)
+replayed all 10 tool calls of 1514; only step 4 differs, as above

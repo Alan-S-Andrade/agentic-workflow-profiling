@@ -1,0 +1,18 @@
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{'task': 1, 'run_start': 1, 'message': 12, 'llm_call': 6, 'tool_call': 6, 'run_end': 1}
+  llm  step 0: 117.6s finish=stop usage={'prompt_tokens': 2063, 'completion_tokens': 2427, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=117504 used%=7 err=None
+  llm  step 1: 6.5s finish=stop usage={'prompt_tokens': 7361, 'completion_tokens': 244, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=6484 used%=7 err=None
+  llm  step 2: 6.8s finish=stop usage={'prompt_tokens': 12760, 'completion_tokens': 235, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=6830 used%=7 err=None
+  llm  step 3: 15.3s finish=stop usage={'prompt_tokens': 27172, 'completion_tokens': 795, 'reasoning_tokens': 317, 'cached_tokens': 12672} stop_cut=False response_ms=15312 used%=7 err=None
+  llm  step 4: 53.1s finish=stop usage={'prompt_tokens': 35841, 'completion_tokens': 2874, 'reasoning_tokens': 467, 'cached_tokens': 27008} stop_cut=False response_ms=53004 used%=7 err=None
+  llm  step 5: 6.1s finish=stop usage={'prompt_tokens': 39800, 'completion_tokens': 86, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=6113 used%=7 err=None
+  tool step 0: 0.00s code=9934ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 1: 0.01s code=684ch out=12ch logs=24154ch final=False err=None
+  tool step 2: 0.15s code=547ch out=891ch logs=41625ch final=False err=None
+  tool step 3: 0.19s code=1396ch out=85703ch logs=1212ch final=False err=None
+  tool step 4: 11.68s code=4160ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 5: 0.00s code=26ch out=10ch logs=0ch final=True err=None
+prompts and raw replies of all 6 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 6 tool calls: same outputs/errors
+run_end: {'answer': 'GlobalCard', 'error': None, 'n_steps': 6, 'elapsed_s': 217.66200637817383} | steps: [(0, 'AgentExecutionError'), (1, None), (2, None), (3, None), (4, 'AgentExecutionError'), (5, None)]

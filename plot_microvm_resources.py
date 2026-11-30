@@ -36,6 +36,9 @@ def stage_points(stage_dir: Path, bin_seconds: float,
         rows = read_jsonl(host_sample_file)
         if not rows:
             raise ValueError(f"no host samples in {stage_dir}")
+        plan_file = stage_dir / "run-plan.json"
+        plan = json.loads(plan_file.read_text()) if plan_file.exists() else {}
+        cpu_keys = [f"cpu{cpu}" for cpu in plan.get("host_cpus", [])]
         stage_start = min(float(row["timestamp"]) for row in rows)
         previous = None
         latest: dict[float, dict] = {}
@@ -54,13 +57,21 @@ def stage_points(stage_dir: Path, bin_seconds: float,
                                   / float(row["host_memory_total_bytes"]))
             cpu_percent = 0.0
             if previous is not None:
-                total_delta = (int(row["host_cpu_total_ticks"])
-                                - int(previous["host_cpu_total_ticks"]))
-                idle_delta = (int(row["host_cpu_idle_ticks"])
-                              - int(previous["host_cpu_idle_ticks"]))
+                cores_now = row.get("host_cpu_cores", {})
+                cores_before = previous.get("host_cpu_cores", {})
+                if cpu_keys and all(key in cores_now and key in cores_before for key in cpu_keys):
+                    total_delta = sum(int(cores_now[key]["total_ticks"])
+                                      - int(cores_before[key]["total_ticks"]) for key in cpu_keys)
+                    idle_delta = sum(int(cores_now[key]["idle_ticks"])
+                                     - int(cores_before[key]["idle_ticks"]) for key in cpu_keys)
+                else:
+                    total_delta = (int(row["host_cpu_total_ticks"])
+                                   - int(previous["host_cpu_total_ticks"]))
+                    idle_delta = (int(row["host_cpu_idle_ticks"])
+                                  - int(previous["host_cpu_idle_ticks"]))
                 if total_delta > 0 and idle_delta >= 0:
                     cpu_percent = 100.0 * (total_delta - idle_delta) / total_delta
-            points.append((timestamp, memory_percent, cpu_percent,
+            points.append((stage_start + timestamp, memory_percent, cpu_percent,
                            int(row.get("resident_sessions", concurrency))))
             previous = row
         return stage_start, points
@@ -95,7 +106,7 @@ def stage_points(stage_dir: Path, bin_seconds: float,
     points = []
     for timestamp in sorted(bins):
         values = bins[timestamp].values()
-        points.append((timestamp,
+        points.append((stage_start + timestamp,
                        100.0 * sum(value[0] for value in values) / memory_capacity_gib,
                        100.0 * sum(value[1] for value in values) / cpu_capacity_cores,
                        len(values)))
@@ -296,49 +307,64 @@ def plot(trace_root: Path, output: Path, requested_stages: list[int],
                            if (stage / "run-plan.json").exists()), None)
         plan = json.loads(stage_plan.read_text()) if stage_plan else {}
         tiered = "external tier controller" in plan.get("resource_policy", "")
-        subtitle = ("Node 0 is the fast memory tier; resident sessions reflect staggered admission."
-                    if tiered else "Memory use is measured on the selected NUMA node.")
+        numa_node = plan.get("memory_numa_node")
+        if tiered:
+            subtitle = "Node 0 is the fast memory tier; resident sessions reflect staggered admission."
+            memory_label = "Node-0 memory (%)"
+        elif numa_node is not None:
+            subtitle = f"Memory use is measured on NUMA node {numa_node}."
+            memory_label = f"NUMA node {numa_node} memory (%)"
+        else:
+            subtitle = "Memory use is measured across the whole host."
+            memory_label = "Host memory (%)"
         guard_percent = None if tiered else plan.get("host_memory_threshold_percent")
         write_svg_plot(output, plotted_points, stage_starts, requested_stages,
-                       subtitle, guard_percent)
+                       subtitle, guard_percent, memory_label)
         print(f"wrote {output}")
         print("measured stages:", ", ".join(str(stage) for stage in sorted(measured)))
         print("CDF skipped: matplotlib is not installed; the three-axis SVG was rendered with the standard library")
         return
 
-    fig, memory_axis = plt.subplots(figsize=(12, 6), constrained_layout=True)
+    fig, memory_axis = plt.subplots(figsize=(13, 6.5), constrained_layout=True)
     cpu_axis = memory_axis.twinx()
-    sessions_axis = memory_axis.twinx()
-    sessions_axis.spines.right.set_position(("outward", 62))
     minutes = [point[0] for point in plotted_points]
     memory_percent = [point[1] for point in plotted_points]
     cpu_values = [point[2] for point in plotted_points]
+    stage_plan = next((stage / "run-plan.json" for stage in discover_stages(trace_root).values()
+                       if (stage / "run-plan.json").exists()), None)
+    run_plan = json.loads(stage_plan.read_text()) if stage_plan else {}
+    cpu_node = run_plan.get("cpu_numa_node")
+    memory_node = run_plan.get("memory_numa_node")
+    cpu_label = (f"NUMA node {cpu_node} CPU utilization (%)" if cpu_node is not None
+                 else "CPU utilization on selected CPUs (%)")
+    memory_label = (f"NUMA node {memory_node} memory utilization (%)"
+                    if memory_node is not None else "Host memory utilization (%)")
     memory_axis.plot(minutes, memory_percent, color="tab:blue", linewidth=1.5,
-                     label="Memory")
+                     label=(f"Node {memory_node} memory" if memory_node is not None else "Host memory"))
     cpu_axis.plot(minutes, cpu_values, color="tab:orange", linewidth=1.5,
-                  label="System-wide CPU utilization")
-    session_values = [point[3] for point in plotted_points]
-    sessions_axis.step(minutes, session_values, where="post", color="tab:green",
-                       linewidth=1.5, label="Concurrent sessions")
-    cpu_label = "Host CPU utilization on sampled CPUs (%)"
-    memory_axis.set_ylabel("Memory utilization (%)", color="tab:blue")
+                  label=(f"Node {cpu_node} CPU" if cpu_node is not None else "Selected CPU set"))
+    memory_axis.set_ylabel(memory_label, color="tab:blue")
     memory_axis.tick_params(axis="y", labelcolor="tab:blue")
     cpu_axis.set_ylabel(cpu_label, color="tab:orange")
     cpu_axis.tick_params(axis="y", labelcolor="tab:orange")
-    sessions_axis.set_ylabel("Concurrent sessions", color="tab:green")
-    sessions_axis.tick_params(axis="y", labelcolor="tab:green")
     memory_axis.set_xlabel("Minutes since experiment start")
     memory_axis.set_title("SWE-bench microVM resource usage")
     memory_axis.grid(True, alpha=0.25)
     cpu_max = max(100.0, max(cpu_values, default=0.0) * 1.05)
     cpu_axis.set_ylim(0, cpu_max)
-    memory_axis.legend(loc="upper left")
-    cpu_axis.legend(loc="upper right")
-    sessions_axis.set_ylim(0, max(requested_stages, default=1) * 1.15)
-    sessions_axis.legend(loc="center right")
-
     memory_max = max(100.0, max(point[1] for point in plotted_points) * 1.05)
     memory_axis.set_ylim(0, memory_max)
+    guard_percent = run_plan.get("host_memory_threshold_percent")
+    if guard_percent is not None:
+        memory_axis.axhline(float(guard_percent), color="tab:red", linestyle=":",
+                            linewidth=1.3, label=f"Memory guard ({guard_percent:g}%)")
+    handles, labels = [], []
+    for axis in (memory_axis, cpu_axis):
+        axis_handles, axis_labels = axis.get_legend_handles_labels()
+        handles.extend(axis_handles)
+        labels.extend(axis_labels)
+    memory_axis.legend(handles, labels, loc="upper center", ncol=3,
+                       bbox_to_anchor=(0.5, 1.0), framealpha=0.9)
     for concurrency in requested_stages:
         x = stage_starts.get(concurrency)
         if x is None:
@@ -350,8 +376,7 @@ def plot(trace_root: Path, output: Path, requested_stages: list[int],
             else:
                 print(f"warning: no samples for concurrency {concurrency}; marker omitted")
                 continue
-        for axis in (memory_axis, cpu_axis):
-            axis.axvline(x, color="0.35", linestyle="--", linewidth=1)
+        memory_axis.axvline(x, color="0.35", linestyle="--", linewidth=0.9, alpha=0.7)
         memory_axis.text(x, memory_max * 0.98, f"{concurrency} sessions", rotation=90,
                          va="top", ha="right", fontsize=9, color="0.25")
 
@@ -365,7 +390,8 @@ def plot(trace_root: Path, output: Path, requested_stages: list[int],
 
 def write_svg_plot(output: Path, points: list[tuple], stage_starts: dict[int, float],
                    requested_stages: list[int], subtitle: str = "",
-                   guard_percent: float | None = None) -> None:
+                   guard_percent: float | None = None,
+                   memory_label: str = "Memory utilization (%)") -> None:
     """Render the CPU, memory, and session plot without optional packages."""
     width, height = 1500, 820
     left, right, top, bottom = 100, 190, 90, 100
@@ -414,10 +440,10 @@ def write_svg_plot(output: Path, points: list[tuple], stage_starts: dict[int, fl
         parts.append(f'<text x="{x+4:.2f}" y="{top+18}" class="small" fill="#374151" transform="rotate(90 {x+4:.2f} {top+18})">{stage} sessions</text>')
     if guard_percent is not None:
         parts.extend([f'<line x1="{left}" y1="{y_pos(guard_percent,100):.2f}" x2="{left+graph_w}" y2="{y_pos(guard_percent,100):.2f}" stroke="#991b1b" stroke-dasharray="6 5"/>',
-                      f'<text x="{left+graph_w-4}" y="{y_pos(guard_percent,100)-6:.2f}" text-anchor="end" class="small" fill="#991b1b">{guard_percent:g}% node memory guard</text>'])
+                      f'<text x="{left+graph_w-4}" y="{y_pos(guard_percent,100)-6:.2f}" text-anchor="end" class="small" fill="#991b1b">{guard_percent:g}% memory guard</text>'])
     parts.extend([f'<text x="{left}" y="{height-28}" class="small" fill="#374151">Minutes since experiment start</text>',
                   f'<text x="20" y="{top-14}" class="small" fill="{colors["cpu"]}">Whole-host CPU (%)</text>',
-                  f'<text x="{left+graph_w+7}" y="{top-14}" class="small" fill="{colors["memory"]}">Node-0 memory (%)</text>',
+                  f'<text x="{left+graph_w+7}" y="{top-14}" class="small" fill="{colors["memory"]}">{memory_label}</text>',
                   f'<text x="{left+graph_w+94}" y="{top-14}" class="small" fill="{colors["sessions"]}">Sessions</text>',
                   f'<text x="100" y="70" class="small" fill="#4b5563">{subtitle}</text>',
                   '</svg>'])
