@@ -1,0 +1,2 @@
+impl	scale	status	avgLatencyMs	throughput	tasks	shuffleReadMB	shuffleWriteMB	cpuTimeMs	peakMemMB	cartesianPairs	joinPairs
+Submission	10k	OK	67107	149	157	197.49322891235352	156.48175430297852	50079	101.99974060058594	0	3504

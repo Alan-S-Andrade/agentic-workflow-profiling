@@ -1,0 +1,161 @@
+{
+    "schema_version": 1,
+    "id": "fe4c92fd-624f-471b-8808-bef5a3e9f4b4",
+    "task_name": "terminal-bench/freecad-impeller",
+    "trial_name": "freecad-impeller__tPW9UZj",
+    "trial_uri": "file:///users/alanuiuc/terminal-bench/results/luna-timing/20261201T173658.405305Z/jobs/03-freecad-impeller/freecad-impeller__tPW9UZj",
+    "task_id": {
+        "path": "/users/alanuiuc/terminal-bench/tasks/freecad-impeller"
+    },
+    "source": null,
+    "task_checksum": "3e4699af3f5b431bdd830a2eab24cde75b01a8c9d158f6fcf8b5f80d470bfd36",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/users/alanuiuc/terminal-bench/tasks/freecad-impeller",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "freecad-impeller__tPW9UZj",
+        "trials_dir": "/users/alanuiuc/terminal-bench/results/luna-timing/20261201T173658.405305Z/jobs/03-freecad-impeller",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "timed_terminus:TimedTerminus",
+            "import_path": null,
+            "model_name": "openai/gpt-6-luna",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": "openai_responses",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 300,
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "e369c0d7-ae4e-4cd6-a7ff-1670d7627c82",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "gpt-6-luna",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 436906,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 19918,
+        "cost_usd": 0.018995425000000003,
+        "model_usage": {
+            "gpt-6-luna": {
+                "n_input_tokens": 436906,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 19918,
+                "cost_usd": 0.018995425000000003
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 19,
+            "api_request_times_msec": [
+                4167.840242385864,
+                3512.9966735839844,
+                9407.39631652832,
+                5912.828683853149,
+                42806.56313896179,
+                4369.56000328064,
+                2801.6130924224854,
+                2921.4885234832764,
+                22894.280195236206,
+                2782.349109649658,
+                15496.20246887207,
+                2356.961965560913,
+                15774.67155456543,
+                15266.361474990845,
+                5287.216901779175,
+                7980.277299880981,
+                10462.029218673706,
+                3289.180040359497,
+                1831.132411956787
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-01T18:29:10.480238Z",
+    "finished_at": "2026-12-01T18:49:06.919409Z",
+    "environment_setup": {
+        "started_at": "2026-12-01T18:29:10.518847Z",
+        "finished_at": "2026-12-01T18:29:21.518176Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-01T18:29:21.518260Z",
+        "finished_at": "2026-12-01T18:29:46.050299Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-01T18:29:46.050702Z",
+        "finished_at": "2026-12-01T18:37:42.145335Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-01T18:37:55.341603Z",
+        "finished_at": "2026-12-01T18:49:06.919360Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

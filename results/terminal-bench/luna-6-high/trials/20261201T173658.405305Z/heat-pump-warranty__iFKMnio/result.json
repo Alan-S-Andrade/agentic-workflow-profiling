@@ -1,0 +1,215 @@
+{
+    "schema_version": 1,
+    "id": "a32ada9a-1b53-48c8-b1eb-2746957f244a",
+    "task_name": "terminal-bench/heat-pump-warranty",
+    "trial_name": "heat-pump-warranty__iFKMnio",
+    "trial_uri": "file:///users/alanuiuc/terminal-bench/results/luna-timing/20261201T173658.405305Z/jobs/09-heat-pump-warranty/heat-pump-warranty__iFKMnio",
+    "task_id": {
+        "path": "/users/alanuiuc/terminal-bench/tasks/heat-pump-warranty"
+    },
+    "source": null,
+    "task_checksum": "780defee988b46719cdb7f2ea8a8c33918d1ede34d876f45bc6cf647fe5c3764",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/users/alanuiuc/terminal-bench/tasks/heat-pump-warranty",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "heat-pump-warranty__iFKMnio",
+        "trials_dir": "/users/alanuiuc/terminal-bench/results/luna-timing/20261201T173658.405305Z/jobs/09-heat-pump-warranty",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "timed_terminus:TimedTerminus",
+            "import_path": null,
+            "model_name": "openai/gpt-6-luna",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": "openai_responses",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 300,
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "0832b8e6-f6c9-4b06-86a0-cfa40ce45dec",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "gpt-6-luna",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 5053225,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 92153,
+        "cost_usd": 0.113591435,
+        "model_usage": {
+            "gpt-6-luna": {
+                "n_input_tokens": 5053225,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 92153,
+                "cost_usd": 0.113591435
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 73,
+            "api_request_times_msec": [
+                3056.5969944000244,
+                2572.8673934936523,
+                3752.0883083343506,
+                4989.335060119629,
+                3937.07013130188,
+                3752.415418624878,
+                2318.7613487243652,
+                2791.645288467407,
+                6214.825868606567,
+                6269.851446151733,
+                6520.028829574585,
+                3963.432788848877,
+                3032.7370166778564,
+                4221.574544906616,
+                5115.271091461182,
+                4065.402030944824,
+                3834.53106880188,
+                4136.899709701538,
+                2541.3308143615723,
+                2911.020278930664,
+                1880.2297115325928,
+                3098.1693267822266,
+                4666.703462600708,
+                17672.792196273804,
+                2533.09965133667,
+                10550.034284591675,
+                4890.224933624268,
+                39473.64902496338,
+                9252.531051635742,
+                2106.797933578491,
+                2746.0525035858154,
+                27541.935443878174,
+                14798.892498016357,
+                11940.340280532837,
+                2065.978765487671,
+                1868.8483238220215,
+                16397.908926010132,
+                3405.860662460327,
+                6492.422342300415,
+                2580.106735229492,
+                24810.536861419678,
+                2145.9362506866455,
+                14436.87391281128,
+                1943.652868270874,
+                16788.970232009888,
+                3685.6689453125,
+                29190.176963806152,
+                6909.7959995269775,
+                6164.126873016357,
+                45336.669921875,
+                4998.255252838135,
+                40990.082025527954,
+                39621.386766433716,
+                78927.06084251404,
+                5477.134704589844,
+                5250.721216201782,
+                36346.27723693848,
+                4796.107053756714,
+                14983.750581741333,
+                8694.735765457153,
+                4730.131149291992,
+                4615.33784866333,
+                4565.070152282715,
+                6813.580274581909,
+                8546.334028244019,
+                3812.285900115967,
+                3896.791696548462,
+                7455.871343612671,
+                3668.9822673797607,
+                24354.64334487915,
+                10527.365446090698,
+                6808.833837509155,
+                3619.302749633789
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-01T20:06:55.052846Z",
+    "finished_at": "2026-12-01T20:25:50.755123Z",
+    "environment_setup": {
+        "started_at": "2026-12-01T20:06:55.126488Z",
+        "finished_at": "2026-12-01T20:09:11.702882Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-01T20:09:11.703111Z",
+        "finished_at": "2026-12-01T20:09:39.039515Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-01T20:09:39.040445Z",
+        "finished_at": "2026-12-01T20:23:50.247342Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-01T20:24:18.909689Z",
+        "finished_at": "2026-12-01T20:25:50.755072Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

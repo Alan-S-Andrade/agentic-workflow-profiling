@@ -1,0 +1,202 @@
+{
+    "schema_version": 1,
+    "id": "95ff9ae5-65fc-491b-82a5-704e221a3d64",
+    "task_name": "terminal-bench/batched-eval-parity",
+    "trial_name": "batched-eval-parity__bM5KF5u",
+    "trial_uri": "file:///users/alanuiuc/terminal-bench/results/luna-timing/20261201T134424.861144Z/jobs/01-batched-eval-parity/batched-eval-parity__bM5KF5u",
+    "task_id": {
+        "path": "/users/alanuiuc/terminal-bench/tasks/batched-eval-parity"
+    },
+    "source": null,
+    "task_checksum": "ee2719c266dda8db5d8096386991fc2d6b1c6cf15edd205505770f9b2adb496a",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/users/alanuiuc/terminal-bench/tasks/batched-eval-parity",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "batched-eval-parity__bM5KF5u",
+        "trials_dir": "/users/alanuiuc/terminal-bench/results/luna-timing/20261201T134424.861144Z/jobs/01-batched-eval-parity",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "timed_terminus:TimedTerminus",
+            "import_path": null,
+            "model_name": "openai/gpt-6-luna",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": "openai_responses",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 300,
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "c9b87e60-36a2-45ca-85eb-0be8a487ead3",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "gpt-6-luna",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2722022,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 61545,
+        "cost_usd": 0.06810568999999997,
+        "model_usage": {
+            "gpt-6-luna": {
+                "n_input_tokens": 2722022,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 61545,
+                "cost_usd": 0.06810568999999997
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 60,
+            "api_request_times_msec": [
+                4812.039375305176,
+                4253.015995025635,
+                5796.363115310669,
+                3961.092710494995,
+                5492.520809173584,
+                3324.174165725708,
+                3574.094772338867,
+                4839.082956314087,
+                2779.287099838257,
+                10289.35432434082,
+                2356.6858768463135,
+                3097.3026752471924,
+                2775.0442028045654,
+                3937.8433227539062,
+                3311.476707458496,
+                5897.659540176392,
+                4478.140115737915,
+                2681.6725730895996,
+                4064.664363861084,
+                3780.534029006958,
+                1954.7195434570312,
+                2541.3763523101807,
+                2591.3703441619873,
+                3237.708806991577,
+                12808.005571365356,
+                2565.3445720672607,
+                3671.6043949127197,
+                77953.97448539734,
+                17890.671968460083,
+                12288.936614990234,
+                14463.177680969238,
+                21528.506755828857,
+                20335.5929851532,
+                16658.111572265625,
+                4727.857351303101,
+                6425.794839859009,
+                7465.524673461914,
+                45469.666719436646,
+                24298.70629310608,
+                6404.97899055481,
+                6632.800817489624,
+                11651.38053894043,
+                15412.742614746094,
+                8065.671920776367,
+                6995.420694351196,
+                10927.881956100464,
+                16618.70837211609,
+                30193.994998931885,
+                7688.293695449829,
+                14803.481340408325,
+                7152.247905731201,
+                18711.80272102356,
+                13765.314102172852,
+                12916.881084442139,
+                31665.07387161255,
+                18131.123542785645,
+                11666.794538497925,
+                26433.50124359131,
+                9554.13269996643,
+                23468.6439037323
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-01T13:44:32.023667Z",
+    "finished_at": "2026-12-01T14:07:51.332163Z",
+    "environment_setup": {
+        "started_at": "2026-12-01T13:44:32.069225Z",
+        "finished_at": "2026-12-01T13:44:42.925060Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-01T13:44:42.925152Z",
+        "finished_at": "2026-12-01T13:45:10.095060Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-01T13:45:10.095454Z",
+        "finished_at": "2026-12-01T13:59:58.967406Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-01T14:00:11.481727Z",
+        "finished_at": "2026-12-01T14:07:51.332098Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

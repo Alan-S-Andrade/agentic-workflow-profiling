@@ -1,0 +1,5 @@
+SAVED /app/part.FCStd
+TIP PlatformEdgeRounds R0.30 platform edge rounds
+SOLIDS 1 VOLUME 10242.40945389643
+BOUNDS BoundBox (-16.1818, -16.1818, 0, 16.1818, 16.1818, 34.65)
+BODY_OBJECTS [('HousingProfile', 'Sketcher::SketchObject'), ('HousingPad', 'PartDesign::Pad'), ('PlatformProfile', 'Sketcher::SketchObject'), ('PlatformPad', 'PartDesign::Pad'), ('BoreAndFixingHoles', 'Sketcher::SketchObject'), ('ThroughHoles', 'PartDesign::Pocket'), ('CounterboreProfile', 'Sketcher::SketchObject'), ('AxialCounterbore', 'PartDesign::Pocket'), ('PlatformEdgeRounds', 'PartDesign::Fillet')]

@@ -1,0 +1,606 @@
+{
+  "trials": [
+    {
+      "trial": "20261201T134424.861144Z/jobs/01-batched-eval-parity/batched-eval-parity__bM5KF5u",
+      "task": "batched-eval-parity",
+      "task_source": "tasks/batched-eval-parity",
+      "task_version": "3.1.1",
+      "recorded_task_digest": "sha256:2b3807d80298223c2645c072a37bbdb30c07e20bb009f23e79f943d3ccae25d4",
+      "source_task_digest": "sha256:2b3807d80298223c2645c072a37bbdb30c07e20bb009f23e79f943d3ccae25d4",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T134424.861144Z/batched-eval-parity__bM5KF5u",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 61,
+          "api_request": 68,
+          "api_response": 68,
+          "replay_inferences": 60,
+          "model_result": 60,
+          "terminal_command": 69,
+          "terminal_command_end": 69,
+          "terminal_capture": 60,
+          "terminal_result": 60,
+          "model_call_error": 1
+        },
+        "http_status": {
+          "200": 60,
+          "400": 8
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "8396f0755202f298d7d03e7270ce2f6d389d3e3c9f8f9b8567c4d09a15f622a6"
+      }
+    },
+    {
+      "trial": "20261201T134424.861144Z/jobs/03-bun-sourcemap-leak/bun-sourcemap-leak__EKq8XG8",
+      "task": "bun-sourcemap-leak",
+      "task_source": "tasks/bun-sourcemap-leak",
+      "task_version": "2.2.0",
+      "recorded_task_digest": "sha256:4e24f82c709aae0ffe10460f996dd757abcc36481f534b1275242a04f6a98d6c",
+      "source_task_digest": "sha256:4e24f82c709aae0ffe10460f996dd757abcc36481f534b1275242a04f6a98d6c",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T134424.861144Z/bun-sourcemap-leak__EKq8XG8",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 7,
+          "api_request": 7,
+          "api_response": 7,
+          "replay_inferences": 7,
+          "model_result": 7,
+          "terminal_command": 7,
+          "terminal_command_end": 7,
+          "terminal_capture": 7,
+          "terminal_result": 7
+        },
+        "http_status": {
+          "200": 7
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "499acd3ce0f2bc52ae3c694c79d1a7e151c7078451215170575d248cfe71eb9a"
+      }
+    },
+    {
+      "trial": "20261201T134424.861144Z/jobs/04-cad-model/cad-model__u6fKHUW",
+      "task": "cad-model",
+      "task_source": "tasks/cad-model",
+      "task_version": "2.0.5",
+      "recorded_task_digest": "sha256:c15cb9468d54c925889a2fe78303535440ed880861c11f309f9bb0dbfabd3806",
+      "source_task_digest": "sha256:c15cb9468d54c925889a2fe78303535440ed880861c11f309f9bb0dbfabd3806",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T134424.861144Z/cad-model__u6fKHUW",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 53,
+          "api_request": 53,
+          "api_response": 53,
+          "replay_inferences": 53,
+          "model_result": 53,
+          "terminal_command": 66,
+          "terminal_command_end": 66,
+          "terminal_capture": 53,
+          "terminal_result": 53
+        },
+        "http_status": {
+          "200": 53
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "75d90df2bdc60a527c2b636662e8ba2b5ee247226bab5ca8e489e37d5b0f3174"
+      }
+    },
+    {
+      "trial": "20261201T134424.861144Z/jobs/05-cargo-flight-dispatch/cargo-flight-dispatch__JpcAESn",
+      "task": "cargo-flight-dispatch",
+      "task_source": "tasks/cargo-flight-dispatch",
+      "task_version": "2.4.0",
+      "recorded_task_digest": "sha256:5dcad0abf34fcc721b28695554dea0e83218b93d5859915b7f59bc766d81f91c",
+      "source_task_digest": "sha256:5dcad0abf34fcc721b28695554dea0e83218b93d5859915b7f59bc766d81f91c",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T134424.861144Z/cargo-flight-dispatch__JpcAESn",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 12,
+          "api_request": 12,
+          "api_response": 12,
+          "replay_inferences": 12,
+          "model_result": 12,
+          "terminal_command": 20,
+          "terminal_command_end": 20,
+          "terminal_capture": 12,
+          "terminal_result": 12
+        },
+        "http_status": {
+          "200": 12
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "2143cfc11749ee76560d2dae594622e6aef2b182759781a3a5bdabf73a93e7ac"
+      }
+    },
+    {
+      "trial": "20261201T134424.861144Z/jobs/06-cumulative-layout-shift/cumulative-layout-shift__qLDpNWJ",
+      "task": "cumulative-layout-shift",
+      "task_source": "tasks/cumulative-layout-shift",
+      "task_version": "2.1.0",
+      "recorded_task_digest": "sha256:d494fb1eb6949a5c9fa2a26c9c4d74b90121abf0e1d0088f89b88879b6e02a83",
+      "source_task_digest": "sha256:d494fb1eb6949a5c9fa2a26c9c4d74b90121abf0e1d0088f89b88879b6e02a83",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T134424.861144Z/cumulative-layout-shift__qLDpNWJ",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 117,
+          "api_request": 117,
+          "api_response": 117,
+          "replay_inferences": 117,
+          "model_result": 117,
+          "terminal_command": 157,
+          "terminal_command_end": 157,
+          "terminal_capture": 117,
+          "terminal_result": 117
+        },
+        "http_status": {
+          "200": 117
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "41996d71474ebc650c9e844105764a964090e18b655e105bc9e76d361fec2558"
+      }
+    },
+    {
+      "trial": "20261201T134424.861144Z/jobs/07-data-anonymization/data-anonymization__oA3RWx4",
+      "task": "data-anonymization",
+      "task_source": "tasks/data-anonymization",
+      "task_version": "2.1.1",
+      "recorded_task_digest": "sha256:3fc26b444a25d9888ae75c42c5e8cb72754f2ede1809cb6891352f80bfe8daf1",
+      "source_task_digest": "sha256:3fc26b444a25d9888ae75c42c5e8cb72754f2ede1809cb6891352f80bfe8daf1",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T134424.861144Z/data-anonymization__oA3RWx4",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 48,
+          "api_request": 48,
+          "api_response": 48,
+          "replay_inferences": 48,
+          "model_result": 47,
+          "terminal_command": 48,
+          "terminal_command_end": 48,
+          "terminal_capture": 47,
+          "terminal_result": 47,
+          "model_call_error": 1
+        },
+        "http_status": {
+          "200": 48
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "4737af5381bdf26619662994823033e180a5e91df9edd0e5cd94871f81c0ec23"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/01-distributed-dedup/distributed-dedup__Y8fW6Qf",
+      "task": "distributed-dedup",
+      "task_source": "tasks/distributed-dedup",
+      "task_version": "2.4.0",
+      "recorded_task_digest": "sha256:9d67ab9fe371dda9d02f22b320047aedbc632ddf27a65412e08afb255e5ef089",
+      "source_task_digest": "sha256:9d67ab9fe371dda9d02f22b320047aedbc632ddf27a65412e08afb255e5ef089",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/distributed-dedup__Y8fW6Qf",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 10,
+          "api_request": 10,
+          "api_response": 10,
+          "replay_inferences": 10,
+          "model_result": 10,
+          "terminal_command": 16,
+          "terminal_command_end": 16,
+          "terminal_capture": 10,
+          "terminal_result": 10
+        },
+        "http_status": {
+          "200": 10
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "dc6a4a76e86c3de09abba25397d9af41815982a1b2856967ce8aa52897760bfa"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/02-foodstuff-beta-activity/foodstuff-beta-activity__xS9oWg9",
+      "task": "foodstuff-beta-activity",
+      "task_source": "tasks/foodstuff-beta-activity",
+      "task_version": "2.0.8",
+      "recorded_task_digest": "sha256:9cf6b76c41fc249c1203b503b225f715837165b28d857fd8c7081d8468efc032",
+      "source_task_digest": "sha256:9cf6b76c41fc249c1203b503b225f715837165b28d857fd8c7081d8468efc032",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/foodstuff-beta-activity__xS9oWg9",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 11,
+          "api_request": 11,
+          "api_response": 11,
+          "replay_inferences": 11,
+          "model_result": 11,
+          "terminal_command": 16,
+          "terminal_command_end": 16,
+          "terminal_capture": 11,
+          "terminal_result": 11
+        },
+        "http_status": {
+          "200": 11
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "ece4f885c999eeb304a28006830192a98a8f43a176cee86e4279a660fc5d5e2d"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/03-freecad-impeller/freecad-impeller__tPW9UZj",
+      "task": "freecad-impeller",
+      "task_source": "tasks/freecad-impeller",
+      "task_version": "2.3.0",
+      "recorded_task_digest": "sha256:5e97d26ceb37dd3ef83b4cc37e44c7a5235c74cc035d0c7d936d5f7a812a8034",
+      "source_task_digest": "sha256:5e97d26ceb37dd3ef83b4cc37e44c7a5235c74cc035d0c7d936d5f7a812a8034",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/freecad-impeller__tPW9UZj",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 19,
+          "api_request": 19,
+          "api_response": 19,
+          "replay_inferences": 19,
+          "model_result": 19,
+          "terminal_command": 23,
+          "terminal_command_end": 23,
+          "terminal_capture": 19,
+          "terminal_result": 19
+        },
+        "http_status": {
+          "200": 19
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "4eec69fcaab5b36d94f4385cef34a4a5113c2affa0f5ecc12338abb38f14baee"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/04-freecad-platform-drawing/freecad-platform-drawing__2dfsJgC",
+      "task": "freecad-platform-drawing",
+      "task_source": "tasks/freecad-platform-drawing",
+      "task_version": "2.4.0",
+      "recorded_task_digest": "sha256:8063339afbb0736a3152d8a035b52af90962c7e63ea3fe7fe507f5d0297f086b",
+      "source_task_digest": "sha256:8063339afbb0736a3152d8a035b52af90962c7e63ea3fe7fe507f5d0297f086b",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/freecad-platform-drawing__2dfsJgC",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 64,
+          "api_request": 64,
+          "api_response": 64,
+          "replay_inferences": 64,
+          "model_result": 64,
+          "terminal_command": 62,
+          "terminal_command_end": 62,
+          "terminal_capture": 64,
+          "terminal_result": 64
+        },
+        "http_status": {
+          "200": 64
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "1475936e5280250ccad830066499a07b231fa61e579981c191b342a8f64d5fbf"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/05-freecad-spring-clip/freecad-spring-clip__TMHRYyB",
+      "task": "freecad-spring-clip",
+      "task_source": "tasks/freecad-spring-clip",
+      "task_version": "2.3.0",
+      "recorded_task_digest": "sha256:49bcf75c3059502a4028445edf6ce7e603edaf21a9f4517c9cad569d7f94c8b3",
+      "source_task_digest": "sha256:49bcf75c3059502a4028445edf6ce7e603edaf21a9f4517c9cad569d7f94c8b3",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/freecad-spring-clip__TMHRYyB",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 15,
+          "api_request": 15,
+          "api_response": 15,
+          "replay_inferences": 15,
+          "model_result": 15,
+          "terminal_command": 22,
+          "terminal_command_end": 22,
+          "terminal_capture": 15,
+          "terminal_result": 15
+        },
+        "http_status": {
+          "200": 15
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "c81c8a06322367145719a2f47a94322b3107d480a717fdf0b69c35a4bd39d7fd"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/06-freight-dispatch-shift/freight-dispatch-shift__bFMicdx",
+      "task": "freight-dispatch-shift",
+      "task_source": "tasks/freight-dispatch-shift",
+      "task_version": "2.2.0",
+      "recorded_task_digest": "sha256:03f38327fd75230fc590cf3d595d2966cf6982062499747c5ce6f3cbe3438d4d",
+      "source_task_digest": "sha256:03f38327fd75230fc590cf3d595d2966cf6982062499747c5ce6f3cbe3438d4d",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/freight-dispatch-shift__bFMicdx",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 26,
+          "api_request": 26,
+          "api_response": 26,
+          "replay_inferences": 26,
+          "model_result": 26,
+          "terminal_command": 47,
+          "terminal_command_end": 47,
+          "terminal_capture": 26,
+          "terminal_result": 26
+        },
+        "http_status": {
+          "200": 26
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "4dbbfbcac4940e513a5da0aafcd4fb695b7e54295a37e8ec0808b933ed5de372"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/07-glycan-ms2-elucidation/glycan-ms2-elucidation__i77haVB",
+      "task": "glycan-ms2-elucidation",
+      "task_source": "tasks/glycan-ms2-elucidation",
+      "task_version": "2.0.6",
+      "recorded_task_digest": "sha256:1451ea2672a756f2a7a9ab50e33dfec42fa2469eec989906430fc54bc0b73c0b",
+      "source_task_digest": "sha256:1451ea2672a756f2a7a9ab50e33dfec42fa2469eec989906430fc54bc0b73c0b",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/glycan-ms2-elucidation__i77haVB",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 8,
+          "api_request": 8,
+          "api_response": 8,
+          "replay_inferences": 8,
+          "model_result": 8,
+          "terminal_command": 9,
+          "terminal_command_end": 9,
+          "terminal_capture": 8,
+          "terminal_result": 8
+        },
+        "http_status": {
+          "200": 8
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "2110514df21eaea679aa4a64ab427d65a129fc78fab0ef4fa1320f0b6672437f"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/08-gsea-proteomics/gsea-proteomics__hjse5j8",
+      "task": "gsea-proteomics",
+      "task_source": "tasks/gsea-proteomics",
+      "task_version": "2.0.8",
+      "recorded_task_digest": "sha256:74968d0feb07071d0a4e01f4578d033200f7a7e5e69bf2ca20761c78fe3d2b30",
+      "source_task_digest": "sha256:74968d0feb07071d0a4e01f4578d033200f7a7e5e69bf2ca20761c78fe3d2b30",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/gsea-proteomics__hjse5j8",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 21,
+          "api_request": 21,
+          "api_response": 21,
+          "replay_inferences": 21,
+          "model_result": 21,
+          "terminal_command": 36,
+          "terminal_command_end": 36,
+          "terminal_capture": 21,
+          "terminal_result": 21
+        },
+        "http_status": {
+          "200": 21
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "0fd3c4b56de1c96b12e9c0a2a19af57eb6167a995c604a7df9d87b8dea9dae4b"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/09-heat-pump-warranty/heat-pump-warranty__iFKMnio",
+      "task": "heat-pump-warranty",
+      "task_source": "tasks/heat-pump-warranty",
+      "task_version": "4.1.0",
+      "recorded_task_digest": "sha256:0f05b2e0eafe4afe716dd3a2a887d11c764d78ee3c81599d0a61cfd2ba267c6e",
+      "source_task_digest": "sha256:0f05b2e0eafe4afe716dd3a2a887d11c764d78ee3c81599d0a61cfd2ba267c6e",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/heat-pump-warranty__iFKMnio",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 73,
+          "api_request": 73,
+          "api_response": 73,
+          "replay_inferences": 73,
+          "model_result": 73,
+          "terminal_command": 78,
+          "terminal_command_end": 78,
+          "terminal_capture": 73,
+          "terminal_result": 73
+        },
+        "http_status": {
+          "200": 73
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "0c6a95acaa9531f19b9ad57211ac4b4ce7a23eb776d1f5eb182021152f365d88"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/10-intrastat-meldung/intrastat-meldung__DgH3Qfg",
+      "task": "intrastat-meldung",
+      "task_source": "tasks/intrastat-meldung",
+      "task_version": "4.1.0",
+      "recorded_task_digest": "sha256:f4af814094e9f646df41060a1fa50ae84cb523421641682915387ee020da178d",
+      "source_task_digest": "sha256:f4af814094e9f646df41060a1fa50ae84cb523421641682915387ee020da178d",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/intrastat-meldung__DgH3Qfg",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 90,
+          "api_request": 90,
+          "api_response": 90,
+          "replay_inferences": 90,
+          "model_result": 90,
+          "terminal_command": 141,
+          "terminal_command_end": 141,
+          "terminal_capture": 90,
+          "terminal_result": 90
+        },
+        "http_status": {
+          "200": 90
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "38578b788a1b43063a5d5939fbbfbdbcf8f48266fdbb886bbcbab9a0d3950f86"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/11-ks-solver-cpp/ks-solver-cpp__F6f2CNW",
+      "task": "ks-solver-cpp",
+      "task_source": "tasks/ks-solver-cpp",
+      "task_version": "2.2.1",
+      "recorded_task_digest": "sha256:d381844d4a6e1e8a9def6f954961d6df27d56a9aad8dcee74fadf88e9c9794df",
+      "source_task_digest": "sha256:d381844d4a6e1e8a9def6f954961d6df27d56a9aad8dcee74fadf88e9c9794df",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/ks-solver-cpp__F6f2CNW",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 14,
+          "api_request": 14,
+          "api_response": 14,
+          "replay_inferences": 14,
+          "model_result": 14,
+          "terminal_command": 11,
+          "terminal_command_end": 11,
+          "terminal_capture": 12,
+          "terminal_result": 12
+        },
+        "http_status": {
+          "200": 14
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "e508f703a9b9cc3d3be5087b96221c391bb6e2685ca05dff5e26b1555a696006"
+      }
+    },
+    {
+      "trial": "20261201T173658.405305Z/jobs/12-lake-temp-glm/lake-temp-glm__Q4HJM5C",
+      "task": "lake-temp-glm",
+      "task_source": "tasks/lake-temp-glm",
+      "task_version": "2.1.1",
+      "recorded_task_digest": "sha256:104b9daab49b89a036bfa605a83383d1f3a7289534688c02bf9f1e257deb5788",
+      "source_task_digest": "sha256:104b9daab49b89a036bfa605a83383d1f3a7289534688c02bf9f1e257deb5788",
+      "model": "openai/gpt-6-luna",
+      "reasoning_effort": "high",
+      "reward": 0.0,
+      "directory": "trials/20261201T173658.405305Z/lake-temp-glm__Q4HJM5C",
+      "task_inputs_copied": true,
+      "replay": {
+        "events": {
+          "model_call": 13,
+          "api_request": 13,
+          "api_response": 13,
+          "replay_inferences": 13,
+          "model_result": 13,
+          "terminal_command": 12,
+          "terminal_command_end": 12,
+          "terminal_capture": 13,
+          "terminal_result": 13
+        },
+        "http_status": {
+          "200": 13
+        },
+        "requests_without_response": 0,
+        "responses_without_request": 0,
+        "commands_without_end": 0,
+        "sha256": "c8748b48d4fa6f7956fd0b3a93dd977886d70e4a53a9c0cfbaee0b6fdbf05a3d"
+      }
+    }
+  ],
+  "excluded": {
+    "incomplete_or_trial_error": 17,
+    "no_full_recording": 36
+  },
+  "unreadable_or_incomplete_replays": []
+}

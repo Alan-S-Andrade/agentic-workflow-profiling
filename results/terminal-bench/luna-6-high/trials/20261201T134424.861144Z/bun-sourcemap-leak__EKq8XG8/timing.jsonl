@@ -1,0 +1,14 @@
+{"turn": 1, "kind": "llm_seconds", "seconds": 4.339028030008194}
+{"turn": 1, "kind": "tool_seconds", "seconds": 0.35311866899428423}
+{"turn": 2, "kind": "llm_seconds", "seconds": 4.906645242997911}
+{"turn": 2, "kind": "tool_seconds", "seconds": 0.3569467580091441}
+{"turn": 3, "kind": "llm_seconds", "seconds": 83.8115624780039}
+{"turn": 3, "kind": "tool_seconds", "seconds": 1.1785426400019787}
+{"turn": 4, "kind": "llm_seconds", "seconds": 9.194466740998905}
+{"turn": 4, "kind": "tool_seconds", "seconds": 1.6810198930033948}
+{"turn": 5, "kind": "llm_seconds", "seconds": 28.971832317998633}
+{"turn": 5, "kind": "tool_seconds", "seconds": 2.1876549050066387}
+{"turn": 6, "kind": "llm_seconds", "seconds": 2.9175722210056847}
+{"turn": 6, "kind": "tool_seconds", "seconds": 0.1795087470090948}
+{"turn": 7, "kind": "llm_seconds", "seconds": 5.729727447003825}
+{"turn": 7, "kind": "tool_seconds", "seconds": 0.1776998220011592}

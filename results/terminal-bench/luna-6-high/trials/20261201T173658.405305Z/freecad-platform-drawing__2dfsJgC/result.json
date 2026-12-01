@@ -1,0 +1,206 @@
+{
+    "schema_version": 1,
+    "id": "89e409ed-731c-4597-81ca-dfb7c94c444b",
+    "task_name": "terminal-bench/freecad-platform-drawing",
+    "trial_name": "freecad-platform-drawing__2dfsJgC",
+    "trial_uri": "file:///users/alanuiuc/terminal-bench/results/luna-timing/20261201T173658.405305Z/jobs/04-freecad-platform-drawing/freecad-platform-drawing__2dfsJgC",
+    "task_id": {
+        "path": "/users/alanuiuc/terminal-bench/tasks/freecad-platform-drawing"
+    },
+    "source": null,
+    "task_checksum": "96616ee20b5bb571668bd6fcf7d8e6ecfc90904ff7287f4b393f3213e46e4a0a",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/users/alanuiuc/terminal-bench/tasks/freecad-platform-drawing",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "freecad-platform-drawing__2dfsJgC",
+        "trials_dir": "/users/alanuiuc/terminal-bench/results/luna-timing/20261201T173658.405305Z/jobs/04-freecad-platform-drawing",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "timed_terminus:TimedTerminus",
+            "import_path": null,
+            "model_name": "openai/gpt-6-luna",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": "openai_responses",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 300,
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "ed5580ca-f476-4a71-aaf3-c14652003917",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "gpt-6-luna",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2207919,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 51249,
+        "cost_usd": 0.05808738999999999,
+        "model_usage": {
+            "gpt-6-luna": {
+                "n_input_tokens": 2207919,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 51249,
+                "cost_usd": 0.05808738999999999
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 64,
+            "api_request_times_msec": [
+                3617.5742149353027,
+                3116.4259910583496,
+                5289.441108703613,
+                8236.165523529053,
+                2545.945644378662,
+                14270.15495300293,
+                3714.2550945281982,
+                2912.0171070098877,
+                2555.954933166504,
+                1532.928466796875,
+                2004.2357444763184,
+                3250.7333755493164,
+                1478.5144329071045,
+                1789.350986480713,
+                1994.4517612457275,
+                8973.759174346924,
+                3186.887264251709,
+                2021.012783050537,
+                7144.965887069702,
+                1546.9038486480713,
+                6244.248151779175,
+                2644.340753555298,
+                4119.43793296814,
+                3758.3987712860107,
+                1704.7321796417236,
+                1807.629108428955,
+                7078.191757202148,
+                1617.6607608795166,
+                1669.7394847869873,
+                7608.778715133667,
+                1542.8671836853027,
+                2167.696714401245,
+                15121.325016021729,
+                1816.5624141693115,
+                10190.664529800415,
+                1615.485429763794,
+                1582.9885005950928,
+                6279.482126235962,
+                1787.3752117156982,
+                1695.2629089355469,
+                18370.383977890015,
+                1359.7490787506104,
+                25710.797548294067,
+                3153.3987522125244,
+                10190.37413597107,
+                1889.8358345031738,
+                17821.069955825806,
+                1708.6262702941895,
+                11210.590839385986,
+                3009.84787940979,
+                13286.752700805664,
+                3849.379539489746,
+                13788.91396522522,
+                1408.5431098937988,
+                4031.343936920166,
+                1501.9598007202148,
+                70759.95421409607,
+                51034.013509750366,
+                14691.146850585938,
+                11004.684448242188,
+                7416.709661483765,
+                15431.2584400177,
+                4879.14776802063,
+                3286.3337993621826
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-01T18:49:15.532744Z",
+    "finished_at": "2026-12-01T19:12:33.622732Z",
+    "environment_setup": {
+        "started_at": "2026-12-01T18:49:15.580399Z",
+        "finished_at": "2026-12-01T18:49:27.879282Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-01T18:49:27.879432Z",
+        "finished_at": "2026-12-01T18:49:52.350970Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-01T18:49:52.352019Z",
+        "finished_at": "2026-12-01T19:01:35.706321Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-01T19:01:48.542321Z",
+        "finished_at": "2026-12-01T19:12:33.622676Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

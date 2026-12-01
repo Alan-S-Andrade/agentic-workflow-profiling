@@ -1,0 +1,150 @@
+{
+    "schema_version": 1,
+    "id": "5b2a1547-c34f-445f-8e85-1f5f55b163b8",
+    "task_name": "terminal-bench/glycan-ms2-elucidation",
+    "trial_name": "glycan-ms2-elucidation__i77haVB",
+    "trial_uri": "file:///users/alanuiuc/terminal-bench/results/luna-timing/20261201T173658.405305Z/jobs/07-glycan-ms2-elucidation/glycan-ms2-elucidation__i77haVB",
+    "task_id": {
+        "path": "/users/alanuiuc/terminal-bench/tasks/glycan-ms2-elucidation"
+    },
+    "source": null,
+    "task_checksum": "a9352527eb8c29995e10a26ca7bd988d0ad0f5ebab85363028c1009670e98267",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/users/alanuiuc/terminal-bench/tasks/glycan-ms2-elucidation",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "glycan-ms2-elucidation__i77haVB",
+        "trials_dir": "/users/alanuiuc/terminal-bench/results/luna-timing/20261201T173658.405305Z/jobs/07-glycan-ms2-elucidation",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "timed_terminus:TimedTerminus",
+            "import_path": null,
+            "model_name": "openai/gpt-6-luna",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": "openai_responses",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "max_turns": 300,
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "d61e7a84-6366-47aa-9fad-e5a10e10236d",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "gpt-6-luna",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 70335,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 17952,
+        "cost_usd": 0.01229316,
+        "model_usage": {
+            "gpt-6-luna": {
+                "n_input_tokens": 70335,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 17952,
+                "cost_usd": 0.01229316
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 8,
+            "api_request_times_msec": [
+                3793.3571338653564,
+                2240.469217300415,
+                3327.2883892059326,
+                5386.964559555054,
+                8129.878520965576,
+                97549.80492591858,
+                2110.961675643921,
+                13483.395338058472
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-01T19:47:29.584592Z",
+    "finished_at": "2026-12-01T19:53:53.576526Z",
+    "environment_setup": {
+        "started_at": "2026-12-01T19:47:29.614767Z",
+        "finished_at": "2026-12-01T19:48:42.506787Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-01T19:48:42.507096Z",
+        "finished_at": "2026-12-01T19:48:57.054165Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-01T19:48:57.055046Z",
+        "finished_at": "2026-12-01T19:51:39.426864Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-01T19:51:52.788053Z",
+        "finished_at": "2026-12-01T19:53:53.576451Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

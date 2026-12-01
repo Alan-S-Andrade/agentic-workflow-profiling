@@ -1,0 +1,2236 @@
+[?2004hroot@4c298f3c9919:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@4c298f3c9919:/app# clear
+[?2004l[H[J[3J[?2004hroot@4c298f3c9919:/app# pwd && ls -la /app && file /app/schematic.png
+[?2004l/app
+total 140
+drwxr-xr-x 1 root root   4096 Dec  1 14:44 .
+drwxr-xr-x 1 root root   4096 Dec  1 14:44 ..
+-rwxr-xr-x 1 root root 129854 Nov 30 04:02 schematic.png
+bash: file: command not found
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png')
+[?2004l[?2004h> print('size:', im.size, 'mode:', im.mode)
+[?2004l[?2004h> im.thumbnail((1200,1200))
+[?2004l[?2004h> im.save('/tmp/schematic_preview.png')
+[?2004l[?2004h> PY
+[?2004lTraceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'PIL'
+[?2004hroot@4c298f3c9919:/app# which FreeCAD freecad freecadcmd openscad python3 || true; ls /usr/lib | grep -i freecad || true; python3 - <<'PY'
+[?2004l[?2004h> for m in ['FreeCAD','cadquery','OCP','OCC']:
+[?2004l[?2004h>  try:
+[?2004l[?2004h>   x=__import__(m); print(m, 'available', getattr(x,'__file__',None))
+[?2004l[?2004h>  except Exception as e: print(m, 'unavailable:',e)
+[?2004l[?2004h> PY
+[?2004l/usr/local/bin/python3
+FreeCAD unavailable: No module named 'FreeCAD'
+cadquery unavailable: No module named 'cadquery'
+OCP unavailable: No module named 'OCP'
+OCC unavailable: No module named 'OCC'
+[?2004hroot@4c298f3c9919:/app# for c in identify convert magick chafa viu img2txt tesseract ffmpeg gm gnuplot openscad freecad FreeCADCmd; do command -v "$c" 2>/dev/null || true; done; python3 - <<'PY'
+[?2004l[?2004h> p='/app/schematic.png'
+[?2004l[?2004h> b=open(p,'rb').read()
+[?2004l[?2004h> print('PNG signature:', b[:8], 'dimensions:', int.from_bytes(b[16:20],'big'), 'x', int.from_bytes(b[20:24],'big'), 'bit depth:',b[24], 'color type:',b[25])
+[?2004l[?2004h> PY
+[?2004lPNG signature: b'\x89PNG\r\n\x1a\n' dimensions: 1044 x 521 bit depth: 8 color type: 6
+[?2004hroot@4c298f3c9919:/app# ls -la /usr/bin | grep -Ei 'python|freecad|cad|image|png|ocr|convert|magick|ffmpeg'; ls -la /usr/local/lib/python*/site-packages 2>/dev/null | head -80; dpkg -l 2>/dev/null | grep -Ei 'freecad|opencascade|python3-(pil|occ|numpy)|imagemagick|tesseract' || true
+[?2004llrwxrwxrwx 1 root root        24 Aug 10 12:06 pdb3.13 -> ../lib/python3.13/pdb.py
+lrwxrwxrwx 1 root root        31 Jun 30  2025 py3versions -> ../share/python3/py3versions.py
+lrwxrwxrwx 1 root root        10 Jun 30  2025 python3 -> python3.13
+-rwxr-xr-x 1 root root   6832784 Aug 10 12:06 python3.13
+total 24
+drwxr-xr-x 4 root root 4096 Sep 19 01:06 .
+drwxr-xr-x 1 root root 4096 Sep 19 01:06 ..
+-rw-r--r-- 1 root root  119 Sep 19 01:06 README.txt
+drwxr-xr-x 5 root root 4096 Sep 19 01:06 pip
+drwxr-xr-x 2 root root 4096 Sep 19 01:06 pip-25.0.1.dist-info
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> import struct,zlib
+[?2004l[?2004h> b=open('/app/schematic.png','rb').read(); p=8; chunks=[]
+[?2004l[?2004h> while p<len(b):
+[?2004l[?2004h>  n=struct.unpack('>I',b[p:p+4])[0]; typ=b[p+4:p+8]; data=b[p+8:p+8+n]; p+=n+12
+[?2004l[?2004h>  if typ==b'IHDR': print('IHDR',struct.unpack('>IIBBBBB',data))
+[?2004l[?2004h>  if typ==b'IDAT': chunks.append(data)
+[?2004l[?2004h>  if typ==b'IEND': break
+[?2004l[?2004h> print('chunks',len(chunks),'compressed bytes',sum(map(len,chunks)))
+[?2004l[?2004h> PY
+[?2004lIHDR (1044, 521, 8, 6, 0, 0, 0)
+chunks 2 compressed bytes 129735
+[?2004hroot@4c298f3c9919:/app# cat > /tmp/render_png.py <<'PY'
+[?2004l[?2004h> import struct,zlib
+[?2004l[?2004h> b=open('/app/schematic.png','rb').read(); p=8; dat=[]
+[?2004l[?2004h> while p<len(b):
+[?2004l[?2004h>  n=struct.unpack('>I',b[p:p+4])[0]; typ=b[p+4:p+8]; chunk=b[p+8:p+8+n]; p+=n+12
+[?2004l[?2004h>  if typ==b'IHDR': w,h,depth,ct,comp,filt,inter=struct.unpack('>IIBBBBB',chunk)
+[?2004l[?2004h>  elif typ==b'IDAT': dat.append(chunk)
+[?2004l[?2004h>  elif typ==b'IEND': break
+[?2004l[?2004h> assert depth==8 and ct==6 and inter==0
+[?2004l[?2004h> raw=zlib.decompress(b''.join(dat)); stride=w*4; rows=[]; prev=bytearray(stride); pos=0
+[?2004l[?2004h> for y in range(h):
+[?2004l[?2004h>  f=raw[pos]; pos+=1; cur=bytearray(raw[pos:pos+stride]); pos+=stride
+[?2004l[?2004h>  for i in range(stride):
+[?2004l[?2004h>   a=cur[i-4] if i>=4 else 0; up=prev[i]; ul=prev[i-4] if i>=4 else 0
+[?2004l[?2004h>   if f==1: cur[i]=(cur[i]+a)&255
+[?2004l[?2004h>   elif f==2: cur[i]=(cur[i]+up)&255
+[?2004l[?2004h>   elif f==3: cur[i]=(cur[i]+((a+up)//2))&255
+[?2004l[?2004h>   elif f==4:
+[?2004l[?2004h>    q=a+up-ul; pa=abs(q-a); pb=abs(q-up); pc=abs(q-ul); pred=a if pa<=pb and pa<=pc else (up if pb<=pc else ul); cur[i]=(cur[i]+pred)&255
+[?2004l[?2004h>   elif f!=0: raise ValueError(f)
+[?2004l[?2004h>  rows.append(cur); prev=cur
+[?2004l[?2004h> # Render each output cell using the fraction of dark pixels, preserving fine schematic lines.
+[?2004l[?2004h> W=174; H=87; chars=' .:-=+*#%@'
+[?2004l[?2004h> for oy in range(H):
+[?2004l[?2004h>  y0=oy*h//H; y1=(oy+1)*h//H
+[?2004l[?2004h>  line=[]
+[?2004l[?2004h>  for ox in range(W):
+[?2004l[?2004h>   x0=ox*w//W; x1=(ox+1)*w//W; dark=0; count=0
+[?2004l[?2004h>   for y in range(y0,y1):
+[?2004l[?2004h>    r=rows[y]
+[?2004l[?2004h>    for x in range(x0,x1):
+[?2004l[?2004h>     i=x*4; lum=(299*r[i]+587*r[i+1]+114*r[i+2])//1000
+[?2004l[?2004h>     alpha=r[i+3]; lum=(lum*alpha+255*(255-alpha))//255
+[?2004l[?2004h>     dark+=255-lum; count+=1
+[?2004l[?2004h>   coverage=dark/(255*count)
+[?2004l[?2004h>   # Strongly emphasize drafting strokes and keep white background blank.
+[?2004l[?2004h>   idx=min(len(chars)-1,int(coverage*len(chars)*1.8))
+[?2004l[?2004h>   line.append(chars[idx])
+[?2004l[?2004h>  print(''.join(line).rstrip())
+[?2004l[?2004h> PY
+[?2004l[?2004hroot@4c298f3c9919:/app# python3 /tmp/render_png.py
+[?2004lpython3 -m pip --version; ls -la /root/.cache/pip 2>/dev/null | head; cat /etc/os-release
+
+
+
+
+
+                    +===  .:  -. *=:-*-:- =:= -                             :::.
+                    :-==  . . #- ++*=%--= *++.-                           .:   .:
+                    +---  :.  +- --.-=:+..----+                          .: .:   :
+                 ..                                                     .: :-:-   :                                                                          .
+                 .            .:  + +: ..   +                          .: .--:-    :
+                      .      .    + --  .  +*                         .:  -===-::::-:
+                  .   .    .  :.  =.#:  :  :+                        .: :: .        .:
+                   .                                                .: -   ::::::::::-:       .: --=: +=.:+:.:
+                                                                   .: :  .:           .:  ...  .. +.= ++*=%=-=
+                    .                                             .:  : .: :.        . .:     :. =++= ==:-+:*:
+                     .                                           .: .:: : - :           .-
+                      ::-::::::::::-::-::::::::-........:.       : :--:.. : :          . ::
+                     -%            :  ..        -       +       .  =--.:  -:.            ..:
+                    : .-:.         :  ..         :      #       :  =--.:         .         .:
+                    :  -:::        :  ..          -     .       :  .:. :                .   .:
+                    - -:.--        :  ..          ..    .        :   . :           .    .    ::
+                    : :::-:        :  ..           :    .         :  : :                .   . ..
+                    :  --:.        :  ..   :-=-    :    .          : : :     .        ..   .   :
+              ==    :              :  ..  :   :-    :   .           :: :           .:: -:..     .                                  .-:
+             ::-    :              :  ..  :   :..   :                = :       .   -   * :.     :                                  =--*#:
+              =*    :              :  ..  :    ::   : .+:+            ::          : . .=. :     :                                 ---=###                :=+###+=
+               =    -              :  :. .:    -:   :  =:*             = .        :   .    .    :                                 +--##%#=         .-+*%%%####***#=**=
+            -:::: : :              :  ..  :    ::   :  -:+              :         :   :    :    :                                :--=%@@##.       #%#######%@%****%%#%-
+            =.+:*== :              :  ..  :   :..   :                    : .      :   .   ..    :                                =--*#+###*      =@%#%@@@@@@@@@@%##@%#@.
+            -=- =+= :              :  ..  :   --    :   .                 :       : .:- . :     :                         .:---: +--##*####-     @@@@@@@@@@@@@@@@@%%@%%%
+                    :  --:.        :  ..   ::=-    :    .                  :       = =.  :.     :                       .==-+*+-*---%#######    .@@@@@@@@@@@@@@@@@@%%@#@-
+                    : :::-:        :  ..     .     :    .                   :     . :=.::..    ..                      :=--%##@*+--+#######%    =@@@@@@@@@@@@@@@@@@@%%@#@
+                    -.-::--        :  ..           .    .                    :   .         .   -.                     =----=*#+-+--########%    :@@@@#@@@@@@@@@@@@@@%%%%%+
+                    : :*:::        :  ..          -     .                     : .           . :.=*                  :=---------+=--%######*+:    #@@@@@@@@@@@@@@@@@@@%%@@@.
+                    :.*.-.         :  ..         :      *                      -             ::   ..   .+.+:+..=.  -=-+**=-----+--+######*=-=     @@@@@@@@@@@@@@@@@@@@%%@%#
+                     =             :  ..        -       +                      .-           :..     .  :%:+.= -+.  +-*##%@-----+--######+=--=:    .@@@@@@@@@@@@@@@@@@@@%%%%
+                    . ::-::::::::::=::--:::::::-........-.                       ::       .:           :*-+-=:-*.  @*-+**-----==--%###*=-----=.    -@@@@@@@@@@@@@@@@@@@@%%+
+                   .                                                               :::::::                         @@@%#+-----*#**###+=-------=     +@@@@@@@@@@@@@@@@@@@%#-
+                  .                                                                                                @@@@@@@@#*=*@@@#*+=---------=     %@@@@@@@@@@@@@@@@@@@%-
+                 .          . .                                                . ::=-... :   :                     #@@@@@@@@@@@@@@*=-------------     @@@@@@@@@@@@@@@@@@@@-
+       *:+.+:   .   ..:    .*:#     ...                                        :==+%=##= #=  %-                     :+#@@@@@@@@@@@=------+%#----=:    :@@@@@@@@@@@@@@@@%%@+
+       %:= +        :-=.....+:+:....-=:                    :-                   @.+%:@%.:##--#*                         :=*@@@@@@@*-----=*%@@+---=     =@@@@@@@@@%%%%%%%%@*
+       =-- -                 .-                          .:. :                     .                                        .=*%@@@=----=  .@@+---=     %@@@%%%%%%%%%%%%%@#
+                                                         @+   :                                                 *:+ +.           =@%----=    %@---=.    =%%%%%%%@@#@%%%%%@@
+                         = +       .                  : +=     -                                            .  .@.+ *:            =@#----.   .@*----    -%%%%%%@#  .%%%%%%@.
+                         + =:...:#=.   -*+.           @+        :                .: =.+ -=---=--                =:-.+.             #@+---=    *%---=    .@%%%%@@    .@%%%%@-
+                         =.+:      .                 :@@         :              ... = =.::#*++++ ..        .                        %@=---=   =%----:    @%%%%@+     *%%%%@=
+                                   .                   .          -              :. =:*..:=====+   .     .+                         .@@----=. =#----:    #%%%%@-     -%%%%@+
+                                   :::-                      ..    :                                ::--.+:         ..               -@%----==+------    *%%%%@-     -%%%%@*
+                                   :  ..                     .:     :                              :%   -:          :.                +@#-----------:    =%%%%@+     =%%%%@*
+                                   :  ..                     :=      :                            : .:   :          =:                 *@%---------=.    -%%%%@%.    %%%%%@=
+                                   -..:.                      .       :                          ..  -::  -         .                   *@@=-------=      @%%%%@#:  *%%%%%@:
+                                   -  ..                               :                         -  - .:.  :                             -@@@+---=+       *%%%%%@@%%%%%%%@@
+                                   :  ..                                :                       -   .. -   ..                              +@@@@@*        .@%%%%%%%%%%%%%@+
+         ....                      -..:.                                 -          :=.=..     :     .-     :                                 ::           =@%%%%%%%%%%%@@
+         .=:+...                   :  ..                    ----          :          +==::..  ..             -    .*-*-.                                    *%%%%%%%%%%@@:
+          ==+  .                   :  ..                    +=+=           :        .--*     .:               -   .=+=+.                                     *@%%%%%%%@@:
+               .                   :  ..           #=* +    ====           .:                -=-             =-:  .=:=:                                       :#@%%%@@#
+               :                   :  ..       ..  %-=.#-                 .:                :  +.           =: ..                                               .-=-.
+               *.                  -::-.     .     ::. =                 #%                 :     .........     :
+               =                   :  ..   ..                         . -%                  :         .         :
+               .... -:::::::::::::::   . -.                           %*.                   :...................:
+                    : .....            -+-                   :-       @@                    . ..:..      .....  :   -:
+                    :  . .             :.                    :-      ..:                    :  ..:    .   .. .  :   -:
+                    -..:.:............. :.                   .:                             :  ..:    .   ....  :   :.
+         :     -    :..................- -.                                                 :       :---.       :
+        .=     +    .                   -.:.                                                .     .:..:.::      :
+        .-     =.   .                    - :. .                                             .     -::  .:::     :
+         .     .    .                     - ::        ----                                  .    :-       =     :
+               .    .      :+-+            - :.  ....+++-:                                  :    =        =     -
+       .#==         -+*.... + *.....++-    .- ::     =*==                                   =    .-      .-     =
+       *#-+         .      .:-+           .  -.:.                                           +     ::: ..::.    :-
+        .::                                  =-.:.                                          :-     . .:...     =.
+                                            #  - :.                                          --      .:.     .-:
+         :                                 .:   - :.                                         .:::           ::-
+        :=                                 +:    - :.                                          -.:::    .:::::
+         -                                 -      -.:           :*                              .::..:-:..::
+        ...........                                : .       .   +                                 .:::::
+                                                    . .     .   ..
+                                                     . .  :=                                         +=
+                                                      . ..+                                          =+
+                                                       . .                                           :*
+                                                        :                                             :.
+                                                      :*                                           =:=-+.=
+                                                      -                                            :--.+*=
+                                                     .                                             -:. :-:
+
+[?2004hroot@4c298f3c9919:/app# python3 -m pip --version; ls -la /root/.cache/pip 2>/dev/null | head; cat /etc/os-release
+[?2004lpip 25.0.1 from /usr/local/lib/python3.12/site-packages/pip (python 3.12)
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+[?2004hroot@4c298f3c9919:/app# python3 -m pip install --disable-pip-version-check pillow
+[?2004lCollecting pillow
+  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/7.1 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m7.1/7.1 MB[0m [31m76.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m7.1/7.1 MB[0m [31m76.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m7.1/7.1 MB[0m [31m14.9 MB/s[0m eta [36m0:00:00[0m
+[?25hInstalling collected packages: pillow
+Successfully installed pillow-13.0.0
+[33mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.[0m[33m
+[0m[?2004hroot@4c298f3c9919:/app# apt-cache policy freecad python3-pil tesseract-ocr imagemagick 2>/dev/null | head -80; grep -R '^deb ' /etc/apt/sources.list /etc/apt/sources.list.d 2>/dev/null | head
+[?2004lfreecad:
+  Installed: (none)
+  Candidate: 1.0.0+dfsg-8+deb13u3
+  Version table:
+     1.0.0+dfsg-8+deb13u3 500
+        500 http://deb.debian.org/debian trixie/main amd64 Packages
+        500 http://deb.debian.org/debian-security trixie-security/main amd64 Packages
+python3-pil:
+  Installed: (none)
+  Candidate: 11.1.0-5+deb13u4
+  Version table:
+     11.1.0-5+deb13u4 500
+        500 http://deb.debian.org/debian trixie/main amd64 Packages
+     11.1.0-5+deb13u3 500
+        500 http://deb.debian.org/debian-security trixie-security/main amd64 Packages
+tesseract-ocr:
+  Installed: (none)
+  Candidate: 5.5.0-1+b1
+  Version table:
+     5.5.0-1+b1 500
+        500 http://deb.debian.org/debian trixie/main amd64 Packages
+imagemagick:
+  Installed: (none)
+  Candidate: 8:7.1.1.43+dfsg1-1+deb13u14
+  Version table:
+     8:7.1.1.43+dfsg1-1+deb13u14 500
+        500 http://deb.debian.org/debian trixie/main amd64 Packages
+        500 http://deb.debian.org/debian-security trixie-security/main amd64 Packages
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image, ImageOps
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('RGB')
+[?2004l[?2004h> print('size',im.size)
+[?2004l[?2004h> print('bounds',im.getbbox())
+[?2004l[?2004h> g=ImageOps.grayscale(im)
+[?2004l[?2004h> print('gray histogram cutoffs:',g.getextrema(), 'dark pixels',sum(1 for p in g.getdata() if p<180),'pixels',im.width*im.height)
+[?2004l[?2004h> # ASCII min-pool rendering catches fine drafting marks. Render grayscale-dark coverage.
+[?2004l[?2004h> W,H=174,87
+[?2004l[?2004h> chars=' .:-=+*#%@'
+[?2004l[?2004h> for oy in range(H):
+[?2004l[?2004h>  y0=oy*im.height//H; y1=(oy+1)*im.height//H; s=''
+[?2004l[?2004h>  for ox in range(W):
+[?2004l[?2004h>   x0=ox*im.width//W; x1=(ox+1)*im.width//W
+[?2004l[?2004h>   vals=[g.getpixel((x,y)) for y in range(y0,y1) for x in range(x0,x1)]
+[?2004l[?2004h>   dark=sum(max(0,210-v) for v in vals)/(max(1,len(vals))*210)
+[?2004l[?2004h>   s+=chars[min(9,int(dark*10))]
+[?2004l[?2004h>  print(s.rstrip())
+[?2004l[?2004h> PY
+[?2004lsize (1044, 521)
+bounds (0, 0, 1044, 521)
+<stdin>:6: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+gray histogram cutoffs: (0, 255) dark pixels 42543 pixels 543924
+
+
+
+apt-get update -qq && apt-cache policy tesseract-ocr freecad python3-pil imagemagick | head -100
+
+
+                    :...      .  :. .:. . . . .
+                     ...      -. :::.-... ::: .                            .    .
+                    :...      :. .. .. :  ....:                                  .
+                                                                           ....   .
+                                  : :       :                              ....    .
+                                  : ..     ::                             .....    ..
+                                  . -      .:                           ..           .
+                                                                       .    .        ..          .... :. .:  .
+                                                                          .            .          : : :::.-...
+                                                                                        .        .::. .. .:.:.
+                                                                      . . . .            .
+                      .            .  ..       .                 . ..       .             .
+                     .-                         .       :          ...    ..               .
+                       .                         .      :          ...                      .
+                    .  .  .                       .                                          .
+                    . .  ..                                      .
+                    .    ..                        .              .
+                    .  ...                 ....                    .                           .
+              ..    .                         ..                    .               .  ..                                           ..
+               .    .                     .                          .             .   :                                           .  :-.
+              .:    .                                  :.:            .           .    .  .                                       .   -:-                ..:--::.
+               .    .                                  : :             .                                                          .  :--::          .::------::::::::.
+            .       .                                  . :              .                                                        .   -==:-        ----------=-::::----.
+            . . :.. .                     .                              .                                                       .  .:.-:::      :=---==++*****+-:----=
+            ... .:. .                         ..                          .       .  ..   .                                ..... .  :::-:::.     =++*************+--=---
+                    .  ...                 ....                            .       . .   .                               .  ... :   -::::::-     ************+=***+--=-=.
+                    .   ...                        .                        .       ..  .                              ..  -:-=:.  .:::::::-    :*************=****=----=
+                    . .  ..                                                  .                 .                      .     ::. .  ::::::::-     ***=:**************-----:
+                    . .:  .                       .                           .                 .:                   .         .   -:::::::..    -*******************--===
+                      : .                        .      :                      .                        : : :  .   .  ..:      .  .::::::.. .     =******************+--=--
+                     .                          .       :                       .                       - : : .:   . .::-=     .  ::::::.    .     +******************=----
+                       .           .  ..       .                                 .         .            :.:.. .:   +: .::     .   -::::.           .*******************---:
+                                                                                                                   *+=-:.     :-:::::.        .     :*******************--.
+                                                                                                                   *+======-: :===::.          .     =******************+-.
+                                                                                   ..        .                     -+=============.             .     +*****************+=.
+       :.: :.               -.-                                                 :::=.--. -.  -.                      :-===========       .-:          .************++==--=:
+       -.: :         ..     :.:     ...                    ..                   = :- =-  --..--                          :-=======:      -=++.   .     :*****++==--------=:
+       ... .                  .                           .                                                                  .:-===     .   ==.   .     -+=--------------=-
+                                                         *:                                                     : : :            .=-    .    -=         :-------==-=-----=-
+                         . :                          . ::     .                                                = : :             :=:         -:   .    .------+-   ------=
+                         . .     -.    .::            +:                            : : ........                . . :              -=.   .    :-   .     =----=+     =----=.
+                         . :                         .++                            : .  .-:::::                                    ==    .   .-         =----+:     :----=:
+                                                                  .                 . :   .....:          :                          ==    .  .:    .    -----=.     .----=:
+                                      .                                                               .. :                           .=-     ..     .    :----=.     .----=:
+                                                              .                                    .-   .           .                 :=-           .    :----=:     :----=:
+                                                             ..      .                               .   .          ..                 -+-               .----=-     -----=:
+                                   .                                  .                              . .  .                             :+=.       .      =----=-   :-----+.
+                                   .                                                             .  .      .                             .+*=.    .       :-----==-------=+
+                                                                                                .      .                                   :+**++-         =-------------+:
+                                   .                                     .           : .       .      .                                       ..           :------------=+
+          : :                                               ....                     :.:                     .     :.:.                                     -----------=*.
+          :.:                                               :.:.                     ..:      .               .    .:.:                                      :=-------=+.
+                                                   -.: :    .:.:                             ...             :.    . .                                        .-=---=+-
+                                                   -.: -.                  .                .  :            ..                                                   ...
+               :                   .  .                .                 ==
+               .                                                        .=
+                    . .                  .                            =-                    .
+                    .                  .:.                    .       *+                                            .
+                    .                                         .        .                                            .
+                    .                   .                                                        .
+         .     .                       . .                                                           ...
+         .     :                        . .                                                        .     .
+         .     .                         . .                                                      ..    ...
+                                          . .         ....                                        .       .
+                            :.:            . .       :::..                                  .    :        .     .
+        -:.          ::     : :     ::.     . .      .:..                                   .     .       .     .
+       :-.:                 ..:              . .                                            .      .    .       .
+         ..                                  .. .                                           ..                 .
+                                            -  . .                                           ..               ..
+                                                . .                                           ..            ...
+         :                                 :     . .                                           . .           .
+         .                                 .      .              :                               .    .    .
+                                                   .             :
+
+                                                           .                                         :.
+                                                          :                                          .:
+                                                                                                      :
+
+                                                       :                                           . ... .
+                                                      .                                             .. .:.
+                                                                                                   .    .
+
+[?2004hroot@4c298f3c9919:/app# apt-get update -qq && apt-cache policy tesseract-ocr freecad python3-pil imagemagick | head -100
+[?2004ltesseract-ocr:
+  Installed: (none)
+  Candidate: 5.5.0-1+b1
+  Version table:
+     5.5.0-1+b1 500
+        500 http://deb.debian.org/debian trixie/main amd64 Packages
+freecad:
+  Installed: (none)
+  Candidate: 1.0.0+dfsg-8+deb13u3
+  Version table:
+     1.0.0+dfsg-8+deb13u3 500
+        500 http://deb.debian.org/debian trixie/main amd64 Packages
+        500 http://deb.debian.org/debian-security trixie-security/main amd64 Packages
+python3-pil:
+  Installed: (none)
+  Candidate: 11.1.0-5+deb13u4
+  Version table:
+     11.1.0-5+deb13u4 500
+        500 http://deb.debian.org/debian trixie/main amd64 Packages
+     11.1.0-5+deb13u3 500
+        500 http://deb.debian.org/debian-security trixie-security/main amd64 Packages
+imagemagick:
+  Installed: (none)
+  Candidate: 8:7.1.1.43+dfsg1-1+deb13u14
+  Version table:
+     8:7.1.1.43+dfsg1-1+deb13u14 500
+        500 http://deb.debian.org/debian trixie/main amd64 Packages
+        500 http://deb.debian.org/debian-security trixie-security/main amd64 Packages
+[?2004hroot@4c298f3c9919:/app# DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tesseract-ocr
+[?2004lExtracting templates from packages: 39%Extracting templates from packages: 78%Extracting templates from packages: 100%
+Preconfiguring packages ...
+Selecting previously unselected package krb5-locales.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6742 files and directories currently installed.)
+Preparing to unpack .../00-krb5-locales_1.21.3-5+deb13u2_all.deb ...
+Unpacking krb5-locales (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../01-libbrotli1_1.1.0-2+deb13u1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+Selecting previously unselected package libpng16-16t64:amd64.
+Preparing to unpack .../02-libpng16-16t64_1.6.48-1+deb13u6_amd64.deb ...
+Unpacking libpng16-16t64:amd64 (1.6.48-1+deb13u6) ...
+Selecting previously unselected package libfreetype6:amd64.
+Preparing to unpack .../03-libfreetype6_2.13.3+dfsg-1+deb13u2_amd64.deb ...
+Unpacking libfreetype6:amd64 (2.13.3+dfsg-1+deb13u2) ...
+Selecting previously unselected package fonts-dejavu-mono.
+Preparing to unpack .../04-fonts-dejavu-mono_2.37-8_all.deb ...
+Unpacking fonts-dejavu-mono (2.37-8) ...
+Selecting previously unselected package fonts-dejavu-core.
+Preparing to unpack .../05-fonts-dejavu-core_2.37-8_all.deb ...
+Unpacking fonts-dejavu-core (2.37-8) ...
+Selecting previously unselected package fontconfig-config.
+Preparing to unpack .../06-fontconfig-config_2.15.0-2.3_amd64.deb ...
+Unpacking fontconfig-config (2.15.0-2.3) ...
+Selecting previously unselected package libfontconfig1:amd64.
+Preparing to unpack .../07-libfontconfig1_2.15.0-2.3_amd64.deb ...
+Unpacking libfontconfig1:amd64 (2.15.0-2.3) ...
+Selecting previously unselected package fontconfig.
+Preparing to unpack .../08-fontconfig_2.15.0-2.3_amd64.deb ...
+Unpacking fontconfig (2.15.0-2.3) ...
+python3 - <<'PY'
+from PIL import Image,ImageOps,ImageEnhance,ImageFilter
+im=Image.open('/app/schematic.png').convert('RGB')
+g=ImageOps.grayscale(im)
+# retain original and make contrast enhanced image for OCR
+ImageOps.autocontrast(g, cutoff=1).resize((2088,1042)).save('/tmp/schematic_ocr.png')
+PY
+tesseract /tmp/schematic_ocr.png stdout --psm 11 2>/dev/null
+Selecting previously unselected package libxml2:amd64.
+Preparing to unpack .../09-libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3_amd64.deb ...
+Unpacking libxml2:amd64 (2.12.7+dfsg+really2.9.14-2.1+deb13u3) ...
+Selecting previously unselected package libarchive13t64:amd64.
+Preparing to unpack .../10-libarchive13t64_3.7.4-4+deb13u1_amd64.deb ...
+Unpacking libarchive13t64:amd64 (3.7.4-4+deb13u1) ...
+apt-get -s install freecad 2>/dev/null | tail -10
+Selecting previously unselected package libatomic1:amd64.
+Preparing to unpack .../11-libatomic1_14.2.0-19_amd64.deb ...
+Unpacking libatomic1:amd64 (14.2.0-19) ...
+Selecting previously unselected package libpixman-1-0:amd64.
+Preparing to unpack .../12-libpixman-1-0_0.44.0-3_amd64.deb ...
+Unpacking libpixman-1-0:amd64 (0.44.0-3) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../13-libxau6_1%3a1.0.11-1_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.11-1) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../14-libxdmcp6_1%3a1.1.5-1_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.5-1) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../15-libxcb1_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb1:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../16-libx11-data_2%3a1.8.12-1_all.deb ...
+Unpacking libx11-data (2:1.8.12-1) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../17-libx11-6_2%3a1.8.12-1_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.8.12-1) ...
+Selecting previously unselected package libxcb-render0:amd64.
+Preparing to unpack .../18-libxcb-render0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-render0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxcb-shm0:amd64.
+Preparing to unpack .../19-libxcb-shm0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-shm0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../20-libxext6_2%3a1.3.4-1+b3_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1+b3) ...
+Selecting previously unselected package libxrender1:amd64.
+Preparing to unpack .../21-libxrender1_1%3a0.9.12-1_amd64.deb ...
+Unpacking libxrender1:amd64 (1:0.9.12-1) ...
+Selecting previously unselected package libcairo2:amd64.
+Preparing to unpack .../22-libcairo2_1.18.4-1+b1_amd64.deb ...
+Unpacking libcairo2:amd64 (1.18.4-1+b1) ...
+Selecting previously unselected package libcom-err2:amd64.
+Preparing to unpack .../23-libcom-err2_1.47.2-3+b12_amd64.deb ...
+Unpacking libcom-err2:amd64 (1.47.2-3+b12) ...
+Selecting previously unselected package libkrb5support0:amd64.
+Preparing to unpack .../24-libkrb5support0_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libk5crypto3:amd64.
+Preparing to unpack .../25-libk5crypto3_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libkeyutils1:amd64.
+Preparing to unpack .../26-libkeyutils1_1.6.3-6_amd64.deb ...
+Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+Selecting previously unselected package libkrb5-3:amd64.
+Preparing to unpack .../27-libkrb5-3_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libgssapi-krb5-2:amd64.
+Preparing to unpack .../28-libgssapi-krb5-2_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libunistring5:amd64.
+Preparing to unpack .../29-libunistring5_1.3-2_amd64.deb ...
+Unpacking libunistring5:amd64 (1.3-2) ...
+Selecting previously unselected package libidn2-0:amd64.
+Preparing to unpack .../30-libidn2-0_2.3.8-2_amd64.deb ...
+Unpacking libidn2-0:amd64 (2.3.8-2) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../31-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../32-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libldap2:amd64.
+Preparing to unpack .../33-libldap2_2.6.10+dfsg-1_amd64.deb ...
+Unpacking libldap2:amd64 (2.6.10+dfsg-1) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../34-libnghttp2-14_1.64.0-1.1+deb13u2_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+Selecting previously unselected package libnghttp3-9:amd64.
+Preparing to unpack .../35-libnghttp3-9_1.8.0-1_amd64.deb ...
+Unpacking libnghttp3-9:amd64 (1.8.0-1) ...
+Selecting previously unselected package libpsl5t64:amd64.
+Preparing to unpack .../36-libpsl5t64_0.21.2-1.1+b1_amd64.deb ...
+Unpacking libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+Selecting previously unselected package libp11-kit0:amd64.
+Preparing to unpack .../37-libp11-kit0_0.25.5-3_amd64.deb ...
+Unpacking libp11-kit0:amd64 (0.25.5-3) ...
+Selecting previously unselected package libtasn1-6:amd64.
+Preparing to unpack .../38-libtasn1-6_4.20.0-2+deb13u1_amd64.deb ...
+Unpacking libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+Selecting previously unselected package libgnutls30t64:amd64.
+Preparing to unpack .../39-libgnutls30t64_3.8.9-3+deb13u4_amd64.deb ...
+Unpacking libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../40-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+Selecting previously unselected package libssh2-1t64:amd64.
+Preparing to unpack .../41-libssh2-1t64_1.11.1-1+deb13u2_amd64.deb ...
+Unpacking libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+Selecting previously unselected package libcurl4t64:amd64.
+Preparing to unpack .../42-libcurl4t64_8.14.1-2+deb13u7_amd64.deb ...
+Unpacking libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+Selecting previously unselected package libdatrie1:amd64.
+Preparing to unpack .../43-libdatrie1_0.2.13-3+b1_amd64.deb ...
+Unpacking libdatrie1:amd64 (0.2.13-3+b1) ...
+Selecting previously unselected package libdeflate0:amd64.
+Preparing to unpack .../44-libdeflate0_1.23-2_amd64.deb ...
+Unpacking libdeflate0:amd64 (1.23-2) ...
+Selecting previously unselected package libfribidi0:amd64.
+Preparing to unpack .../45-libfribidi0_1.0.16-1_amd64.deb ...
+Unpacking libfribidi0:amd64 (1.0.16-1) ...
+Selecting previously unselected package libgif7:amd64.
+Preparing to unpack .../46-libgif7_5.2.2-1+deb13u1_amd64.deb ...
+Unpacking libgif7:amd64 (5.2.2-1+deb13u1) ...
+Selecting previously unselected package libglib2.0-0t64:amd64.
+Preparing to unpack .../47-libglib2.0-0t64_2.84.4-3~deb13u5_amd64.deb ...
+Unpacking libglib2.0-0t64:amd64 (2.84.4-3~deb13u5) ...
+Selecting previously unselected package libglib2.0-data.
+Preparing to unpack .../48-libglib2.0-data_2.84.4-3~deb13u5_all.deb ...
+Unpacking libglib2.0-data (2.84.4-3~deb13u5) ...
+Selecting previously unselected package libgomp1:amd64.
+Preparing to unpack .../49-libgomp1_14.2.0-19_amd64.deb ...
+Unpacking libgomp1:amd64 (14.2.0-19) ...
+Selecting previously unselected package libgraphite2-3:amd64.
+Preparing to unpack .../50-libgraphite2-3_1.3.14-2+deb13u1_amd64.deb ...
+Unpacking libgraphite2-3:amd64 (1.3.14-2+deb13u1) ...
+Selecting previously unselected package libharfbuzz0b:amd64.
+Preparing to unpack .../51-libharfbuzz0b_10.2.0-1+deb13u1_amd64.deb ...
+Unpacking libharfbuzz0b:amd64 (10.2.0-1+deb13u1) ...
+Selecting previously unselected package libicu76:amd64.
+Preparing to unpack .../52-libicu76_76.1-4_amd64.deb ...
+Unpacking libicu76:amd64 (76.1-4) ...
+Selecting previously unselected package libjbig0:amd64.
+Preparing to unpack .../53-libjbig0_2.1-6.1+b2_amd64.deb ...
+Unpacking libjbig0:amd64 (2.1-6.1+b2) ...
+Selecting previously unselected package libjpeg62-turbo:amd64.
+Preparing to unpack .../54-libjpeg62-turbo_1%3a2.1.5-4_amd64.deb ...
+Unpacking libjpeg62-turbo:amd64 (1:2.1.5-4) ...
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../55-libldap-common_2.6.10+dfsg-1_all.deb ...
+Unpacking libldap-common (2.6.10+dfsg-1) ...
+Selecting previously unselected package libopenjp2-7:amd64.
+Preparing to unpack .../56-libopenjp2-7_2.5.3-2.1~deb13u2_amd64.deb ...
+Unpacking libopenjp2-7:amd64 (2.5.3-2.1~deb13u2) ...
+Selecting previously unselected package liblerc4:amd64.
+Preparing to unpack .../57-liblerc4_4.0.0+ds-5_amd64.deb ...
+Unpacking liblerc4:amd64 (4.0.0+ds-5) ...
+Selecting previously unselected package libsharpyuv0:amd64.
+Preparing to unpack .../58-libsharpyuv0_1.5.0-0.1_amd64.deb ...
+Unpacking libsharpyuv0:amd64 (1.5.0-0.1) ...
+Selecting previously unselected package libwebp7:amd64.
+Preparing to unpack .../59-libwebp7_1.5.0-0.1_amd64.deb ...
+Unpacking libwebp7:amd64 (1.5.0-0.1) ...
+Selecting previously unselected package libtiff6:amd64.
+Preparing to unpack .../60-libtiff6_4.7.0-3+deb13u3_amd64.deb ...
+Unpacking libtiff6:amd64 (4.7.0-3+deb13u3) ...
+Selecting previously unselected package libwebpmux3:amd64.
+Preparing to unpack .../61-libwebpmux3_1.5.0-0.1_amd64.deb ...
+Unpacking libwebpmux3:amd64 (1.5.0-0.1) ...
+Selecting previously unselected package libleptonica6:amd64.
+Preparing to unpack .../62-libleptonica6_1.84.1-4_amd64.deb ...
+Unpacking libleptonica6:amd64 (1.84.1-4) ...
+Selecting previously unselected package libthai-data.
+Preparing to unpack .../63-libthai-data_0.1.29-2_all.deb ...
+Unpacking libthai-data (0.1.29-2) ...
+Selecting previously unselected package libthai0:amd64.
+Preparing to unpack .../64-libthai0_0.1.29-2+b1_amd64.deb ...
+Unpacking libthai0:amd64 (0.1.29-2+b1) ...
+Selecting previously unselected package libpango-1.0-0:amd64.
+Preparing to unpack .../65-libpango-1.0-0_1.56.3-1_amd64.deb ...
+Unpacking libpango-1.0-0:amd64 (1.56.3-1) ...
+Selecting previously unselected package libpangoft2-1.0-0:amd64.
+Preparing to unpack .../66-libpangoft2-1.0-0_1.56.3-1_amd64.deb ...
+Unpacking libpangoft2-1.0-0:amd64 (1.56.3-1) ...
+Selecting previously unselected package libpangocairo-1.0-0:amd64.
+Preparing to unpack .../67-libpangocairo-1.0-0_1.56.3-1_amd64.deb ...
+Unpacking libpangocairo-1.0-0:amd64 (1.56.3-1) ...
+Selecting previously unselected package libsasl2-modules:amd64.
+Preparing to unpack .../68-libsasl2-modules_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-modules:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libtesseract5:amd64.
+Preparing to unpack .../69-libtesseract5_5.5.0-1+b1_amd64.deb ...
+Unpacking libtesseract5:amd64 (5.5.0-1+b1) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../70-publicsuffix_20250328.1952-0.1_all.deb ...
+Unpacking publicsuffix (20250328.1952-0.1) ...
+Selecting previously unselected package shared-mime-info.
+Preparing to unpack .../71-shared-mime-info_2.4-5+b2_amd64.deb ...
+Unpacking shared-mime-info (2.4-5+b2) ...
+Selecting previously unselected package tesseract-ocr-eng.
+Preparing to unpack .../72-tesseract-ocr-eng_1%3a4.1.0-2_all.deb ...
+Unpacking tesseract-ocr-eng (1:4.1.0-2) ...
+Selecting previously unselected package tesseract-ocr-osd.
+Preparing to unpack .../73-tesseract-ocr-osd_1%3a4.1.0-2_all.deb ...
+Unpacking tesseract-ocr-osd (1:4.1.0-2) ...
+Selecting previously unselected package tesseract-ocr.
+Preparing to unpack .../74-tesseract-ocr_5.5.0-1+b1_amd64.deb ...
+Unpacking tesseract-ocr (5.5.0-1+b1) ...
+Selecting previously unselected package xdg-user-dirs.
+Preparing to unpack .../75-xdg-user-dirs_0.18-2_amd64.deb ...
+Unpacking xdg-user-dirs (0.18-2) ...
+Setting up libgraphite2-3:amd64 (1.3.14-2+deb13u1) ...
+Setting up libpixman-1-0:amd64 (0.44.0-3) ...
+Setting up libsharpyuv0:amd64 (1.5.0-0.1) ...
+Setting up libxau6:amd64 (1:1.0.11-1) ...
+Setting up libxdmcp6:amd64 (1:1.1.5-1) ...
+Setting up libkeyutils1:amd64 (1.6.3-6) ...
+Setting up libxcb1:amd64 (1.17.0-2+b1) ...
+Setting up liblerc4:amd64 (4.0.0+ds-5) ...
+Setting up libdatrie1:amd64 (0.2.13-3+b1) ...
+Setting up xdg-user-dirs (0.18-2) ...
+Setting up libxcb-render0:amd64 (1.17.0-2+b1) ...
+Setting up libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+Setting up libsasl2-modules:amd64 (2.1.28+dfsg1-9) ...
+Setting up libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+Setting up libdeflate0:amd64 (1.23-2) ...
+Setting up tesseract-ocr-eng (1:4.1.0-2) ...
+Setting up krb5-locales (1.21.3-5+deb13u2) ...
+Setting up libxcb-shm0:amd64 (1.17.0-2+b1) ...
+Setting up libcom-err2:amd64 (1.47.2-3+b12) ...
+Setting up libgomp1:amd64 (14.2.0-19) ...
+Setting up libldap-common (2.6.10+dfsg-1) ...
+Setting up libjbig0:amd64 (2.1-6.1+b2) ...
+Setting up libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+Setting up libglib2.0-data (2.84.4-3~deb13u5) ...
+Setting up libjpeg62-turbo:amd64 (1:2.1.5-4) ...
+Setting up libx11-data (2:1.8.12-1) ...
+Setting up libfribidi0:amd64 (1.0.16-1) ...
+Setting up libp11-kit0:amd64 (0.25.5-3) ...
+Setting up libunistring5:amd64 (1.3-2) ...
+Setting up fonts-dejavu-mono (2.37-8) ...
+Setting up libpng16-16t64:amd64 (1.6.48-1+deb13u6) ...
+Setting up libatomic1:amd64 (14.2.0-19) ...
+Setting up fonts-dejavu-core (2.37-8) ...
+Setting up libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+Setting up libnghttp3-9:amd64 (1.8.0-1) ...
+Setting up libwebp7:amd64 (1.5.0-0.1) ...
+Setting up libgif7:amd64 (5.2.2-1+deb13u1) ...
+Setting up libtiff6:amd64 (4.7.0-3+deb13u3) ...
+Setting up libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+Setting up libopenjp2-7:amd64 (2.5.3-2.1~deb13u2) ...
+Setting up libx11-6:amd64 (2:1.8.12-1) ...
+Setting up libthai-data (0.1.29-2) ...
+Setting up libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+Setting up libicu76:amd64 (76.1-4) ...
+Setting up tesseract-ocr-osd (1:4.1.0-2) ...
+Setting up libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+Setting up libwebpmux3:amd64 (1.5.0-0.1) ...
+Setting up publicsuffix (20250328.1952-0.1) ...
+Setting up libxml2:amd64 (2.12.7+dfsg+really2.9.14-2.1+deb13u3) ...
+Setting up libldap2:amd64 (2.6.10+dfsg-1) ...
+Setting up libxrender1:amd64 (1:0.9.12-1) ...
+Setting up fontconfig-config (2.15.0-2.3) ...
+Setting up libxext6:amd64 (2:1.3.4-1+b3) ...
+Setting up libleptonica6:amd64 (1.84.1-4) ...
+Setting up libidn2-0:amd64 (2.3.8-2) ...
+Setting up libthai0:amd64 (0.1.29-2+b1) ...
+Setting up libglib2.0-0t64:amd64 (2.84.4-3~deb13u5) ...
+No schema files found: doing nothing.
+Setting up libfreetype6:amd64 (2.13.3+dfsg-1+deb13u2) ...
+Setting up shared-mime-info (2.4-5+b2) ...
+Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+Setting up libharfbuzz0b:amd64 (10.2.0-1+deb13u1) ...
+Setting up libfontconfig1:amd64 (2.15.0-2.3) ...
+Setting up libarchive13t64:amd64 (3.7.4-4+deb13u1) ...
+Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+Setting up fontconfig (2.15.0-2.3) ...
+Regenerating fonts cache... done.
+Setting up libpango-1.0-0:amd64 (1.56.3-1) ...
+Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+Setting up libcairo2:amd64 (1.18.4-1+b1) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+Setting up libpangoft2-1.0-0:amd64 (1.56.3-1) ...
+Setting up libpangocairo-1.0-0:amd64 (1.56.3-1) ...
+Setting up libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+Setting up libtesseract5:amd64 (5.5.0-1+b1) ...
+Setting up tesseract-ocr (5.5.0-1+b1) ...
+Processing triggers for libc-bin (2.41-12+deb13u4) ...
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image,ImageOps
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L')
+[?2004l[?2004h> im=ImageOps.autocontrast(im,cutoff=1).resize((2088,1042))
+[?2004l[?2004h> im.save('/tmp/schematic_ocr.png')
+[?2004l[?2004h> PY
+[?2004l[?2004hroot@4c298f3c9919:/app# tesseract /tmp/schematic_ocr.png stdout --psm 11 2>/dev/null
+[?2004l2X © 6 THRU ALL
+
+12V 4
+
+(D 33 THRU
+
+SYM
+
+75
+
+211°,
+
+R37.5
+
+cif
+
+R17
+
+73
+
+VIEW A-A
+
+van
+
+R15
+
+13-4 +
+
+() 12 THRU
+
+13
+
+R16 >>
+
+75°
+
+55
+
+a
+
+Qa
+
+wi
+
+a Sh a Sea 2
+
+45
+
+73
+
+45°
+
+see lee"
+
+yt
+
+S
+
+SYM
+[?2004hroot@4c298f3c9919:/app# apt-get -s install freecad 2>/dev/null | tail -15; command -v tesseract; ls -lh /tmp/schematic_ocr.png 2>/dev/null
+[?2004lConf python3-requests (2.32.3+dfsg-5+deb13u1 Debian:13.8/stable [all])
+Conf python3-pooch (1.8.2-1 Debian:13.8/stable [all])
+Conf python3-pyside2.qtprintsupport (5.15.16-3.1 Debian:13.8/stable [amd64])
+Conf python3-pyside2.qtwebchannel (5.15.16-3.1 Debian:13.8/stable [amd64])
+Conf python3-pyside2.qtwebengine (5.15.16-3.1 Debian:13.8/stable [amd64])
+Conf python3-pyside2.qtwebenginecore (5.15.16-3.1 Debian:13.8/stable [amd64])
+Conf python3-pyside2.qtwebenginewidgets (5.15.16-3.1 Debian:13.8/stable [amd64])
+Conf python3-tqdm (4.67.1-5 Debian:13.8/stable [all])
+Conf qt5-gtk-platformtheme (5.15.15+dfsg-6+deb13u1 Debian:13.8/stable [amd64])
+Conf qttranslations5-l10n (5.15.15-2 Debian:13.8/stable [all])
+Conf qtwayland5 (5.15.15-3 Debian:13.8/stable [amd64])
+Conf systemd-cryptsetup (257.13-1~deb13u1 Debian:13.8/stable [amd64])
+Conf usb-modeswitch-data (20191128-7 Debian:13.8/stable [all])
+Conf usb-modeswitch (2.6.1-4+b2 Debian:13.8/stable [amd64])
+Conf wpasupplicant (2:2.10-24 Debian:13.8/stable [amd64])
+/usr/bin/tesseract
+-rw-r--r-- 1 root root 184K Dec  1 14:47 /tmp/schematic_ocr.png
+[?2004hroot@4c298f3c9919:/app# tesseract /tmp/schematic_ocr.png /tmp/ocr --psm 11 tsv 2>/dev/null; python3 - <<'PY'
+[?2004l[?2004h> import csv
+[?2004l[?2004h> with open('/tmp/ocr.tsv') as f:
+[?2004l[?2004h>  for r in csv.DictReader(f,delimiter='\t'):
+[?2004l[?2004h>   t=r['text'].strip()
+[?2004l[?2004h>   if t: print(f"{t:16s} x={r['left']} y={r['top']} w={r['width']} h={r['height']} conf={r['conf']}")
+[?2004l[?2004h> PY
+[?2004l2X               x=240 y=60 w=48 h=30 conf=95.050552
+©                x=312 y=59 w=26 h=31 conf=21.396774
+6                x=360 y=60 w=19 h=31 conf=68.727844
+THRU             x=394 y=60 w=91 h=31 conf=68.727844
+ALL              x=501 y=60 w=63 h=30 conf=96.365280
+12V              x=408 y=108 w=132 h=32 conf=62.367119
+4                x=514 y=104 w=31 h=51 conf=96.597130
+(D               x=1130 y=146 w=24 h=29 conf=39.996548
+33               x=1166 y=146 w=42 h=31 conf=96.250320
+THRU             x=1222 y=146 w=91 h=31 conf=96.250320
+SYM              x=146 y=327 w=79 h=31 conf=96.241745
+75               x=657 y=302 w=41 h=30 conf=96.114960
+211°,            x=243 y=194 w=385 h=244 conf=44.312027
+R37.5            x=1246 y=411 w=99 h=31 conf=92.447083
+cif              x=1383 y=284 w=235 h=182 conf=48.581615
+R17              x=84 y=481 w=65 h=29 conf=95.696777
+73               x=330 y=476 w=44 h=30 conf=96.630760
+VIEW             x=954 y=474 w=96 h=30 conf=92.171608
+A-A              x=1064 y=474 w=74 h=30 conf=89.975044
+van              x=674 y=491 w=80 h=49 conf=30.582169
+R15              x=1288 y=516 w=120 h=38 conf=0.000000
+13-4             x=300 y=529 w=200 h=44 conf=66.366249
++                x=470 y=508 w=30 h=72 conf=32.148621
+()               x=968 y=541 w=26 h=30 conf=40.997807
+12               x=1007 y=542 w=41 h=30 conf=69.980682
+THRU             x=1060 y=542 w=92 h=30 conf=96.797897
+13               x=114 y=654 w=40 h=30 conf=96.787682
+R16              x=613 y=682 w=64 h=30 conf=63.693443
+>>               x=721 y=662 w=45 h=30 conf=63.693443
+75°              x=1014 y=652 w=60 h=31 conf=96.483574
+55               x=1379 y=658 w=45 h=30 conf=96.713219
+a                x=1115 y=734 w=185 h=6 conf=1.461174
+Qa               x=1134 y=744 w=52 h=8 conf=50.501099
+wi               x=1268 y=744 w=53 h=8 conf=42.390347
+a                x=1115 y=777 w=15 h=3 conf=39.103016
+Sh               x=1150 y=774 w=20 h=6 conf=16.541206
+a                x=1183 y=775 w=17 h=5 conf=23.754646
+Sea              x=1232 y=761 w=28 h=28 conf=9.275131
+2                x=1286 y=775 w=3 h=5 conf=3.758705
+45               x=87 y=836 w=43 h=32 conf=97.004402
+73               x=330 y=830 w=44 h=30 conf=95.727051
+45°              x=636 y=818 w=62 h=32 conf=96.912567
+see              x=1196 y=869 w=25 h=9 conf=0.000000
+lee"             x=1224 y=869 w=36 h=10 conf=0.000000
+yt               x=715 y=912 w=79 h=37 conf=61.720097
+S                x=619 y=916 w=69 h=96 conf=89.841507
+SYM              x=1190 y=995 w=80 h=31 conf=95.559708
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L')
+[?2004l[?2004h> # Four cropped quadrants, 2x original scale in PNG for closer visual/text inspection.
+[?2004l[?2004h> for name,box in [('tl',(0,0,522,260)),('tr',(522,0,1044,260)),('bl',(0,260,522,521)),('br',(522,260,1044,521))]:
+[?2004l[?2004h>  im.crop(box).resize(((box[2]-box[0])*2,(box[3]-box[1])*2)).save('/tmp/'+name+'.png')
+[?2004l[?2004h> print('quadrants saved')
+[?2004l[?2004h> PY
+[?2004lquadrants saved
+apt-get -s install freecad 2>/dev/null | tail -15
+[?2004hroot@4c298f3c9919:/app# apt-get -s install freecad 2>/dev/null | tail -15
+[?2004lConf python3-requests (2.32.3+dfsg-5+deb13u1 Debian:13.8/stable [all])
+Conf python3-pooch (1.8.2-1 Debian:13.8/stable [all])
+Conf python3-pyside2.qtprintsupport (5.15.16-3.1 Debian:13.8/stable [amd64])
+Conf python3-pyside2.qtwebchannel (5.15.16-3.1 Debian:13.8/stable [amd64])
+Conf python3-pyside2.qtwebengine (5.15.16-3.1 Debian:13.8/stable [amd64])
+Conf python3-pyside2.qtwebenginecore (5.15.16-3.1 Debian:13.8/stable [amd64])
+Conf python3-pyside2.qtwebenginewidgets (5.15.16-3.1 Debian:13.8/stable [amd64])
+Conf python3-tqdm (4.67.1-5 Debian:13.8/stable [all])
+Conf qt5-gtk-platformtheme (5.15.15+dfsg-6+deb13u1 Debian:13.8/stable [amd64])
+Conf qttranslations5-l10n (5.15.15-2 Debian:13.8/stable [all])
+Conf qtwayland5 (5.15.15-3 Debian:13.8/stable [amd64])
+Conf systemd-cryptsetup (257.13-1~deb13u1 Debian:13.8/stable [amd64])
+Conf usb-modeswitch-data (20191128-7 Debian:13.8/stable [all])
+Conf usb-modeswitch (2.6.1-4+b2 Debian:13.8/stable [amd64])
+Conf wpasupplicant (2:2.10-24 Debian:13.8/stable [amd64])
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L')
+[?2004l[?2004h> # Render top half with ~4x8 source pixels per output character, matching terminal cell aspect.
+[?2004l[?2004h> W,H=260,33
+[?2004l[?2004h> chars=' .:-=+*#%@'
+[?2004l[?2004h> for oy in range(H):
+[?2004l[?2004h>  y0=oy*260//H; y1=(oy+1)*260//H; row=[]
+[?2004l[?2004h>  for ox in range(W):
+[?2004l[?2004h>   x0=ox*im.width//W; x1=(ox+1)*im.width//W
+[?2004l[?2004h>   n=tot=0
+[?2004l[?2004h>   for y in range(y0,y1):
+[?2004l[?2004h>    for x in range(x0,x1):
+[?2004l[?2004h>     v=im.getpixel((x,y)); tot+=1
+[?2004l[?2004h>     if v<170: n+=1
+[?2004l[?2004h>   c=n/tot
+[?2004l[?2004h>   row.append(chars[min(9,int(c*26))])
+[?2004l[?2004h>  print(''.join(row).rstrip())
+[?2004l[?2004h> PY
+[?2004l
+
+
+                               - : :             :-.   :. . .   . .
+                              #@%%@%     .   @@  =@%@@*@@=@ @  @@ @ @*                                          ====+===:
+                              @@=@*@         @@=  @=%==@@-@@# =@@@@@%@:                                       +*  ---   =*:
+                                                                                                            +*  =*#%@*    =*:                                                                                                              -
+                                                   @@.@@-        @@                                       +*    @+% %=  ----#@:
+                                                   *@.@@.       =@@                                     =#  +=+-*+#=-----     =#
+                                                                                                      =*: =*    ==*=----+*=---=*#+            .  =@+*@: *@+#==@@:% %
+                                                                                                    =*:  *.  ===                  *+             =%@=@%  @*@@*@@:@:@
+                                                                                                  -*: .-*+  *: +=+=:                *+           :*:=*   -.-..=:::*
+                                 *+==----------------%----@---------====            +            +- -+%*@  *. +.  #.                  *+
+                               ==@@                  *    @             =+:         @           -=  @%#-@  *   ===                      *+
+                              #.  -%=+-+             *    @               =*       .#           +.  =*%+@  @                              *+
+                              @   %+=-%.%            *    @                .%                    #=     *  *                                +-
+                              @   %-++#+-            *    @       =%=.      .*                    :#:   *  *                                 :*
+                     *%*      @    ===-:             *    @     += :+*+.     %                      =*: @  @                  ===-=*=         .%                                                     ..
+                    %@-+      @                      *    @    %     ==#      %                       =*%  *                *+    @. =*        :+                                                  =+=-=+@@@
+                     %@@      @                      *    @    %      % %     *   @@:@%                 =*:*               #     .@    %        %                                                 ==   =@@@@@                    .=*%@@@@@@@@@@@%=
+                   : ..%-  .  @                      *    @   .*      # %     *   @#=@@                   =%:             ==     :      %       #                                                 @   :@@@@@@@-           :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+
+                  @@:@@-@@@@  @                      *    @    %     .*+-     %   .  -                      =*:           :#           :+       %                                                %.   @@@@@@@@@+         +@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                  *@- @ @%@@  @    .=--              *    @    .+   =*+=     *:                               =*:          +=   @=    :%        %                                     ===-***-+==#   %@@@@@@@@@@%       .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=
+                              @   #*===*.            *    @      ==%#=       %                                  =*:         :+=.@   ===        *:                                  =+=  @@@@@@# @   .@@@@@@@@@@@@=      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*
+                              @   #*..@ @            *    @                 #                                     =#           :+-=-          =#                                :**     +@@@@@-%=   @@@@@@@@@@@@@*      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*
+                              %  :@#####             *    @                #                                        +*                       ==-@@-                           ++-              @   +@@@@@@@@@@@@=@       @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%
+                               #*@-  :               *    @              *+        .@                                 +*                   =*              @@#*@-*@= *@-    #=  @@@@@@.       @    @@@@@@@@@@#   -%       =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                              -:-===-----------------%----@----------====           @                                   ===-           .===                @@=%@%@@ -@@@    @%. @@@@@@.      ++   @@@@@@@@%      : #=       @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+
+                                                                                                                           .===-+++-===:                       :      :     @@@@@@@@%+:      @@@@#@@@@@@.      .    -#       =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                                                                                                                                                                            @@@@@@@@@@@@@@@@@@@@@@@@@-    ..          *=       @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+          =#=.% =#=              :       +@@=@%        .                                                               @:@#@@@*@@@@  @@    @@                                %@@@@@@@@@@@@@@@@@@@@@          -*%+      :#.      :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+          @@@ @ .@.           :#@@       -@ %@@       =@@=.                             =+=                            .@%+@@@-@@@- *@@@-=%@@@                                    .=#@@@@@@@@@@@@@@ ..      %@@@@@@@     *=       @@@@@@@@@@@@@@@@@@@@@@@@@@@@@*
+          =-* # =.                           -                                        @@:  -=.                                                                         -+ := .*:           :+%@@@@@@*       @    *@@@*    =*       :@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L')
+[?2004l[?2004h> box=(0,0,522,260); W,H=128,32; chars=' .:-=+*#%@'
+[?2004l[?2004h> for oy in range(H):
+[?2004l[?2004h>  y0=box[1]+oy*(box[3]-box[1])//H; y1=box[1]+(oy+1)*(box[3]-box[1])//H; row=''
+[?2004l[?2004h>  for ox in range(W):
+[?2004l[?2004h>   x0=box[0]+ox*(box[2]-box[0])//W; x1=box[0]+(ox+1)*(box[2]-box[0])//W
+[?2004l[?2004h>   vals=[im.getpixel((x,y)) for y in range(y0,y1) for x in range(x0,x1)]
+[?2004l[?2004h>   c=sum(v<160 for v in vals)/len(vals)
+[?2004l[?2004h>   idx=0 if c<.008 else 1 if c<.02 else 2 if c<.045 else 3 if c<.08 else 4 if c<.14 else 5 if c<.22 else 6 if c<.32 else 8
+[?2004l[?2004h>   row+=chars[idx]
+[?2004l[?2004h>  print(row.rstrip())
+[?2004l[?2004h> PY
+[?2004l
+
+
+                              +====-    :    =  =*==--++ = =  := = =-                                             ::
+                             =+%:%%:        +%+ -%-%%*%%+% %  %%-% %*                                         ++++==+++
+                             +%%+**=   -    %**  * %++**=*%+ =%*%*%*%=                                      +*: =++:  =*+
+                                              :   -- --    :     =                                        +*: =+****    =*+
+                                                  =%-%%=       :%%                                     :**:  =%%%+**==+===+%+
+                                             :     %-%*-   :   -*%:                                   *+ =++=:              :%*
+                                                                                                    +*: *+   +++++=====+======:*
+                                                                                                  +*:  *   ++ :+=
+                                   -================================                            =*: +=**  *: *+ :*
+                               :*%==                *    *         -+=++          :%           ++ =**%+* +-  %=++:
+                              += *%-==              *    *              ++        *%           *  *%++*= *
+                             +=  =+*++*=            *    *               :*-                   *   ===+  %
+                             *   * % =**            *    *                 *-                   **:   +  *
+                             *   :++%++:            *    *     =++**+=      *                     +*: *  *                   -+=
+                    *%%+     *                      *    *    +=    *=*     *                       +**  *                =++=
+                    *%%+     *                      *    *    *      *=+    -+  =%%:%+                *+ *               ++    -
+                      **     *                      *    *   -*      * *     *   *%+%%                 :*%              -*
+                  %+-%%-%-%= *                      *    *    *      *-*    -*   * +*+                   :*+            +=     -
+                  %% **=%%*% *                      *    *    +=    *=*     +                              :*+           *    *=
+                  --         *    ++*++:            *    *     -++*%++      *                                :*+          *+  %-
+                             %   * %-=+*            *    *                 +-                                  :**:        :+=+=
+                             ++  %%++**+            *    *                *-                                      +*
+                              ++*%==++              *    *              +*        *%                               :*+
+                               =+=+:                *    *          =+=+:         :%                                 :+++
+                                   =================================:              -                                     ++=+=+=
+
+          =*-=+ **-                     =%%-%%                                                                       %-%*%%%+%%*
+          %%% % =%           :=%%%       %++*%       +%%+-                             ++-                           =%%*%%%=%%%
+          *+* % *:                      := :*=                                      =%*=  ==                          :  ::: : :
+[?2004hroot@4c298f3c9919:/app# printf '\033[41m  RED SAMPLE  \033[0m\n'; python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L')
+[?2004l[?2004h> # Top-right quarter at a compact fit-to-terminal resolution.
+[?2004l[?2004h> box=(522,0,1044,260); W,H=128,32; chars=' .:-=+*#%@'
+[?2004l[?2004h> for oy in range(H):
+[?2004l[?2004h>  y0=oy*(box[3]-box[1])//H; y1=(oy+1)*(box[3]-box[1])//H; row=''
+[?2004l[?2004h>  for ox in range(W):
+[?2004l[?2004h>   x0=box[0]+ox*(box[2]-box[0])//W; x1=box[0]+(ox+1)*(box[2]-box[0])//W
+[?2004l[?2004h>   vals=[im.getpixel((x,y)) for y in range(y0,y1)] for_dummy=0
+[?2004l[?2004h> PY
+[?2004l[41m  RED SAMPLE  [0m
+  File "<stdin>", line 9
+    vals=[im.getpixel((x,y)) for y in range(y0,y1)] for_dummy=0
+                                                    ^^^^^^^^^
+SyntaxError: invalid syntax
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L')
+[?2004l[?2004h> box=(522,0,1044,260); W,H=128,32
+[?2004l[?2004h> small=im.crop(box).resize((W,H),Image.Resampling.BOX)
+[?2004l[?2004h> for y in range(H):
+[?2004l[?2004h>  row=''
+[?2004l[?2004h>  for x in range(W):
+[?2004l[?2004h>   v=small.getpixel((x,y)); d=255-v
+[?2004l[?2004h>   idx=0 if d<4 else 1 if d<10 else 2 if d<20 else 3 if d<32 else 4 if d<48 else 5 if d<68 else 6 if d<92 else 8
+[?2004l[?2004h>   row+=' .:-=+*#%@'[idx]
+[?2004l[?2004h>  print(row.rstrip())
+[?2004l[?2004h> PY
+[?2004l
+
+
+
+
+
+                                                                                                       ::
+
+            .
+-    :::: -:-- =%-+% :%+%=%=%%+=%
+:=- -     :=:: +*++*  *:%:%=**=**
+ :-==
+:  -.=-
+  .:  :=-
+  -     :==.
+ ::    .:.-=.
+-=    :.    +:
++=-==:       +                                                   =+++===
+%.:::=       .=                                                :*====%%%%-                       .-==++*+++=:
+.:   :-       +                                                *++++%%%%%%+            .=++***%%%%%%%%%%%***%%******:
+..   .=       +                                               +++++%%%%%%%%*          *%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%+
+ ::. +        +                                     :-=====-:-*+++*%%%*%%%%%%.       +%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%:
+  .=+.       =:                                 .=++++***%%++%++++%%%%%%%%%%%%.     :%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%:
+---  ::     =-                                =++====*%%%%%**++++%%%%%%%%%%%%%:     =%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%-
+       ::  =-=**.       .            .     -+++============+*++++%%%%%%%%%%%**=      +%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%:
+         ++.   ::::.   :-*+:++-++ .*=-   =+++***%%%+=======%++++%%%%%%%%%%*+++*-      :%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%-
+      -==  :.      ....--%%-+%.*.:=*%-   %*++%%%%%%+======*++++*%%%%%%%*+++==++++.      +%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%-
+------.                .:::.-:.. :.-.:   %%%%%%%***+======%%%**%%%%%**++==+======+=      .%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*
+                                         %%%%%%%%%%%%%%%%*%%%%%%%**++==++==========+.      -%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*
+*  *%.  .%*                               +*%%%%%%%%%%%%%%%%%%%*+++==+====+**+======+=       *%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+- =%*%=-**%=                                   .-=+*%%%%%%%%%%%%+++======*%%%%%%*====++.      :%%%%%%%%%%%%%%%%%%%%%%%%%%%%.
+                                    :=:.= .=:           :=+**%%%%*======+-   .+%%%+====*:       %%%%%%%%%%%%%%%%%%%%%%%%%%%+
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L')
+[?2004l[?2004h> box=(522,260,1044,521); W,H=128,32
+[?2004l[?2004h> small=im.crop(box).resize((W,H),Image.Resampling.BOX)
+[?2004l[?2004h> for y in range(H):
+[?2004l[?2004h>  row=''
+[?2004l[?2004h>  for x in range(W):
+[?2004l[?2004h>   d=255-small.getpixel((x,y))
+[?2004l[?2004h>   idx=0 if d<4 else 1 if d<10 else 2 if d<20 else 3 if d<32 else 4 if d<48 else 5 if d<68 else 6 if d<92 else 8
+[?2004l[?2004h>   row+=' .:-=+*#%@'[idx]
+[?2004l[?2004h>  print(row.rstrip())
+[?2004l[?2004h> PY
+[?2004l                               .::::+%*.%:=%=                  +%%%+=====+      *%%+====*.      *%%%%%%%%%%%%+:=+%%%%%%%%%%%
+- +*=-+:*+==+:                ::    -=+ +.=+=                   :%%%*====++.     *%%=====*      -%%%%%%%%%%+      +%%%%%%%%%.
+: +++*%-%%+*%-:::::         -:.                                   +%%%+====+=.   .%%=====+-      %%%%%%%%%%        *%%%%%%%%=
+: :::::.:-.--     .---=--::**:.............::.                     .*%%*=====++==+*=======+      *%%%%%%%%*        =%%%%%%%%+
+                 :=** :  -+-               -+                        -%%%*===============+-      -%%%%%%%%%:       *%%%%%%%%+
+                =-  +==-:  -=              =+                          +%%%%+===========++        %%%%%%%%%%=    .*%%%%%%%%%.
+              :+:::-=.-.+::::=-             :                            =%%%%%*+=====*+=         :%%%%%%%%%%%%*%%%%%%%%%%%*
+             =-     =---=     -=            .                               -*%%%%%%%%=            -%%%%%%%%%%%%%%%%%%%%%%%
+*-+=....   -=.        -        .=:      :-+=-+-:                                                    .*%%%%%%%%%%%%%%%%%%%*
+*=  ....::=-          :          -=.    -+**+*=-                                                      -*%%%%%%%%%%%%%%%%-
+        ==-+*=        :        -*+-=-   :-=:-=::                                                         -+*%%%%%%%%*-
+       =:   :.::::::. : .:::::::.   :=      :
+       +.... . ....:::-:::.... ......=      :
+       +:::=::=::=::::-::::=::-::=:::+     .-
+       +   .=:==-.    :    ..--:=.   =     +*
+       +:::-=:==--:-::-::::-:==:=--::+.::::-=:
+       +         .----=----.         =
+       +        ==----=----==        =
+       +       -*-    :    :++       +
+       *       -+.    :     ==       *
+       +=       -=--:.:.---==       ++
+       .+=-      :::-=+=-:::      -=+
+         =+=--        :        --===
+           -===------:-:------===-
+              :------=+=-------
+                      .
+                    +++=
+                    ++%=
+                      ==
+                  *+-**:%:*=
+                  +* +-=+%=*
+
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L')
+[?2004l[?2004h> box=(0,260,522,521); W,H=128,32
+[?2004l[?2004h> small=im.crop(box).resize((W,H),Image.Resampling.BOX)
+[?2004l[?2004h> for y in range(H):
+[?2004l[?2004h>  row=''
+[?2004l[?2004h>  for x in range(W):
+[?2004l[?2004h>   d=255-small.getpixel((x,y))
+[?2004l[?2004h>   idx=0 if d<4 else 1 if d<10 else 2 if d<20 else 3 if d<32 else 4 if d<48 else 5 if d<68 else 6 if d<92 else 8
+[?2004l[?2004h>   row+=' .:-=+*#%@'[idx]
+[?2004l[?2004h>  print(row.rstrip())
+[?2004l[?2004h> PY
+[?2004l                             -      .+.:+:          :    -                      :  %%=      --
+                             -       %::+*::::::**+--    ==+*-::.              +%%:.          --                      .:-- -+ ++
+                             -       =.=+=          -    -                     %*%-            .--                    :::-  % =*
+                             -                      =-----.................................:..   .--                   ::   -.--
+                             -                      +    =                                .%        --
+                             -                      +::::=                                -%          --
+                             -                    .:+. . =...                              -            --
+                             -                      +....=                                 -              --
+              +=:+*          -                      +....=                               ==.==              --              =*++
+              =+-*%::::-     -                      +    =                 :: ::  .     -**-**               .--            -* +
+                       -     -                      +    =            ::::.%%-=* %*     -++-++                -=:
+                      =*     -      :               *----=        .:::     *+::+:**.       -                %%:
+                      -*     :      :               +    =     :::.                        -           .+ -%%.
+                     ::::::::+---=--=--=------------:    = -*+:                            -           %%*.
+                             +   :-.=:-.                 :+-.                             -%          -%+%.
+           ..:.......::::::::+----=-=-=-------------------:==::::::::::::::::::::::::::::::+:.
+             *        -*     -                           -=-:==.
+            :%.       =*     -                           - :=- -=.  :.
+             :         -     -                           -   :=- -+-           *==+==-
+           :* ++       :     --=+-::::::-*%-%*:::::::=++=-     :== -=:::::::::*%***=-
+          -%%-*%             - .-:      :*.=+*       :-. -    :: :==:==        .::-
+            -:=-             :                                   -*-==-==
+             -               :                                  -*:  .=- ==.
+            :%               :                                  %:     :=- -=.
+           .:+::::::::::::::::......... ........... . ..........+ .......:===::           .....+%:
+                                                                           .:: ::       ::.    +-
+                                                                             .:: ::   *+.
+                                                                               .:: :-+-
+                                                                                 .=: :
+                                                                                *%-..
+                                                                              :::
+                                                                              .
+[?2004hroot@4c298f3c9919:/app# python3 -m pip install --disable-pip-version-check opencv-python-headless
+[?2004lCollecting opencv-python-headless
+  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting numpy>=2 (from opencv-python-headless)
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl (63.7 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/63.7 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m15.2/63.7 MB[0m [31m89.5 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━━━[0m [32m39.1/63.7 MB[0m [31m104.9 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m62.9/63.7 MB[0m [31m109.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m63.7/63.7 MB[0m [31m109.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m63.7/63.7 MB[0m [31m22.1 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/15.7 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m [32m15.5/15.7 MB[0m [31m119.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m [32m15.5/15.7 MB[0m [31m119.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m [32m15.5/15.7 MB[0m [31m119.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m15.7/15.7 MB[0m [31m21.6 MB/s[0m eta [36m0:00:00[0m
+[?25hInstalling collected packages: numpy, opencv-python-headless
+python3 -m pip index versions cadquery 2>/dev/null | head -3
+Successfully installed numpy-2.5.5 opencv-python-headless-5.1.0.95
+[33mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.[0m[33m
+[0m[?2004hroot@4c298f3c9919:/app# python3 -m pip index versions cadquery 2>/dev/null | head -3
+[?2004lcadquery (2.8.0)
+Available versions: 2.8.0, 2.7.0, 2.6.1, 2.6.0, 2.5.2, 2.4.0, 2.3.1, 2.3.0, 1.2.5, 1.2.4, 1.2.2, 1.2.1, 1.2.0, 1.1.0, 1.0.0, 0.5.2, 0.5.1, 0.4.186, 0.4.185, 0.4.0, 0.3.0, 0.2.0, 0.1.8, 0.1.7, 0.1.5, 0.1.4, 0.1.3, 0.1.2, 0.1.1, 0.1.0
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> import cv2,numpy as np
+[?2004l[?2004h> im=cv2.imread('/app/schematic.png',cv2.IMREAD_GRAYSCALE)
+[?2004l[?2004h> print('shape',im.shape,'gray',np.percentile(im,[0,1,5,10,25,50,75,90,95,99,100]))
+[?2004l[?2004h> for par2 in [18,25,32,40]:
+[?2004l[?2004h>  c=cv2.HoughCircles(cv2.GaussianBlur(im,(9,9),2),cv2.HOUGH_GRADIENT,dp=1.2,minDist=25,param1=100,param2=par2,minRadius=12,maxRadius=230)
+[?2004l[?2004h>  print('\nHough param2',par2)
+[?2004l[?2004h>  if c is not None:
+[?2004l[?2004h>   vals=sorted([(round(float(a)),round(float(b)),round(float(r))) for a,b,r in c[0]],key=lambda q:-q[2])
+[?2004l[?2004h>   print(vals[:50])
+[?2004l[?2004h>  else: print('none')
+[?2004l[?2004h> # Large connected contours after binarization
+[?2004l[?2004h> bw=cv2.threshold(im,205,255,cv2.THRESH_BINARY_INV)[1]
+[?2004l[?2004h> contours,_=cv2.findContours(bw,cv2.RETR_LIST,cv2.CHAIN_APPROX_SIMPLE)
+[?2004l[?2004h> items=[]
+[?2004l[?2004h> for c in contours:
+[?2004l[?2004h>  x,y,w,h=cv2.boundingRect(c); area=cv2.contourArea(c)
+[?2004l[?2004h>  if area>100 and w>15 and h>15: items.append((round(area),x,y,w,h))
+[?2004l[?2004h> print('\nlarge contours',sorted(items,reverse=True)[:35])
+[?2004l[?2004h> PY
+[?2004lshape (521, 1044) gray [  0.  84. 136. 217. 255. 255. 255. 255. 255. 255. 255.]
+
+Hough param2 18
+[(362, 239, 229), (463, 457, 229), (677, 67, 229), (737, 484, 229), (7, 199, 229), (591, 3, 228), (970, 122, 227), (410, 406, 225), (841, 374, 224), (452, 297, 221), (339, 203, 220), (483, 320, 220), (667, 94, 220), (454, 347, 219), (709, 110, 219), (13, 115, 219), (771, 375, 217), (19, 164, 217), (770, 401, 216), (617, 41, 215), (425, 376, 215), (422, 274, 212), (753, 437, 212), (494, 463, 212), (25, 379, 212), (803, 376, 211), (403, 255, 207), (369, 213, 206), (760, 22, 206), (477, 371, 200), (37, 145, 200), (257, 238, 198), (484, 434, 198), (587, 43, 197), (40, 202, 196), (400, 229, 195), (724, 446, 195), (797, 409, 195), (701, 337, 194), (826, 352, 194), (859, 347, 194), (307, 225, 192), (746, 381, 192), (729, 40, 192), (422, 311, 191), (571, 189, 191), (382, 278, 186), (441, 418, 186), (736, 416, 186), (25, 345, 186)]
+
+Hough param2 25
+[(362, 239, 229), (7, 199, 229), (7, 151, 229), (970, 122, 227), (670, 91, 224), (452, 297, 221), (771, 403, 221), (339, 203, 220), (483, 320, 220), (454, 347, 219), (709, 110, 219), (763, 433, 216), (617, 41, 215), (586, 16, 215), (425, 376, 215), (422, 274, 212), (494, 463, 212), (465, 431, 211), (403, 255, 207), (369, 213, 206), (13, 121, 202), (477, 371, 200), (37, 145, 200), (37, 211, 200), (257, 238, 198), (745, 389, 196), (400, 229, 195), (701, 337, 194), (307, 225, 192), (422, 311, 191), (571, 189, 191), (817, 356, 191), (382, 278, 186), (727, 435, 186), (25, 343, 186), (734, 367, 184), (670, 255, 183), (763, 357, 183), (49, 121, 183), (355, 165, 182), (608, 112, 180), (587, 68, 179), (454, 397, 179), (529, 459, 177), (394, 195, 175), (434, 231, 173), (500, 413, 173), (380, 172, 170), (416, 208, 170), (291, 259, 170)]
+
+Hough param2 32
+[(452, 297, 221), (369, 235, 221), (339, 203, 220), (13, 169, 219), (617, 41, 215), (593, 20, 213), (421, 279, 212), (403, 255, 207), (758, 397, 204), (37, 145, 200), (257, 238, 198), (481, 376, 196), (400, 229, 195), (701, 337, 194), (422, 311, 191), (382, 278, 186), (758, 352, 184), (670, 255, 183), (587, 68, 179), (31, 343, 179), (731, 382, 178), (391, 194, 177), (434, 231, 173), (416, 208, 170), (503, 406, 170), (328, 293, 169), (376, 172, 167), (614, 136, 167), (791, 339, 167), (219, 259, 165), (579, 135, 163), (717, 361, 163), (711, 409, 162), (735, 335, 162), (363, 305, 153), (387, 326, 151), (259, 287, 151), (451, 212, 147), (673, 362, 146), (479, 219, 144), (379, 142, 144), (341, 272, 144), (529, 403, 144), (706, 383, 142), (759, 320, 138), (965, 141, 135), (903, 205, 133), (369, 208, 133), (359, 337, 129), (437, 177, 128)]
+
+Hough param2 40
+[(452, 297, 221), (341, 205, 219), (403, 251, 210), (389, 229, 204), (410, 285, 196), (422, 311, 191), (382, 278, 186), (731, 382, 178), (395, 193, 172), (416, 208, 170), (434, 226, 170), (376, 172, 167), (505, 403, 167), (739, 341, 167), (717, 361, 163), (362, 304, 153), (382, 326, 151), (341, 277, 147), (673, 362, 146), (482, 218, 142), (371, 203, 141), (725, 409, 139), (759, 320, 138), (903, 205, 133), (359, 337, 129), (175, 491, 127), (437, 175, 126), (463, 184, 120), (331, 310, 117), (347, 139, 117), (607, 194, 116), (548, 113, 115), (325, 369, 115), (748, 266, 115), (562, 391, 114), (770, 293, 113), (263, 299, 110), (931, 260, 108), (885, 227, 104), (919, 229, 103), (169, 271, 100), (329, 121, 99), (136, 271, 99), (214, 157, 97), (175, 121, 97), (409, 170, 97), (717, 321, 96), (595, 159, 96), (157, 297, 95), (525, 127, 93)]
+
+large contours [(22911, 388, 31, 215, 195), (22536, 76, 49, 271, 199), (21900, 867, 149, 163, 200), (18508, 690, 140, 201, 184), (17074, 538, 265, 171, 199), (15322, 552, 291, 124, 165), (14924, 429, 73, 153, 152), (9782, 121, 96, 92, 124), (8662, 234, 96, 81, 124), (7463, 780, 200, 110, 119), (5495, 120, 290, 195, 174), (3099, 121, 355, 161, 75), (2870, 690, 177, 83, 57), (2552, 388, 32, 116, 116), (2459, 212, 96, 22, 124), (2144, 493, 136, 54, 55), (1687, 586, 392, 56, 41), (1680, 251, 130, 40, 56), (1568, 955, 260, 40, 54), (1530, 760, 141, 50, 86), (1480, 819, 241, 45, 49), (1276, 212, 290, 22, 65), (1204, 587, 400, 53, 32), (1201, 252, 131, 32, 54), (938, 820, 247, 37, 42), (718, 554, 426, 120, 37), (552, 421, 64, 37, 38), (447, 136, 112, 25, 25), (414, 275, 424, 39, 39), (319, 271, 131, 20, 54), (318, 587, 393, 54, 20), (293, 136, 179, 25, 25), (280, 604, 305, 20, 20), (234, 443, 87, 19, 19), (194, 444, 88, 17, 17)]
+[?2004hroot@4c298f3c9919:/app# python3 -m pip install --disable-pip-version-check cadquery
+[?2004lCollecting cadquery
+  Downloading cadquery-2.8.0-py3-none-any.whl.metadata (14 kB)
+Collecting cadquery-ocp<8.0,>=7.9.3.1 (from cadquery)
+  Downloading cadquery_ocp-7.9.3.1.1-cp312-cp312-manylinux_2_31_x86_64.whl.metadata (831 bytes)
+Collecting ezdxf>=1.3.0 (from cadquery)
+  Downloading ezdxf-1.4.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (10 kB)
+Collecting multimethod<2.0,>=1.11 (from cadquery)
+  Downloading multimethod-1.12-py3-none-any.whl.metadata (9.6 kB)
+Collecting nlopt<3.0,>=2.9.0 (from cadquery)
+  Downloading nlopt-2.11.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.1 kB)
+Collecting runtype (from cadquery)
+  Downloading runtype-0.5.3-py3-none-any.whl.metadata (6.4 kB)
+Collecting casadi (from cadquery)
+  Downloading casadi-3.8.2-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (2.2 kB)
+Collecting trame (from cadquery)
+  Downloading trame-4.0.0-py3-none-any.whl.metadata (8.7 kB)
+Collecting trame-vtk (from cadquery)
+  Downloading trame_vtk-2.11.17-py3-none-any.whl.metadata (14 kB)
+Collecting trame-components (from cadquery)
+  Downloading trame_components-2.5.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting trame-vuetify (from cadquery)
+  Downloading trame_vuetify-3.3.0-py3-none-any.whl.metadata (5.5 kB)
+Collecting pyparsing>=3.0.0 (from cadquery)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting scipy (from cadquery)
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting numba (from cadquery)
+  Downloading numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
+Collecting cadquery-ocp-proxy==7.9.3.1.1 (from cadquery-ocp<8.0,>=7.9.3.1->cadquery)
+  Downloading cadquery_ocp_proxy-7.9.3.1.1-py3-none-any.whl.metadata (5.2 kB)
+Collecting vtk==9.6.2 (from cadquery-ocp<8.0,>=7.9.3.1->cadquery)
+  Downloading vtk-9.6.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.6 kB)
+Collecting matplotlib>=2.0.0 (from vtk==9.6.2->cadquery-ocp<8.0,>=7.9.3.1->cadquery)
+  Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting typing_extensions>=4.6.0 (from ezdxf>=1.3.0->cadquery)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: numpy in /usr/local/lib/python3.12/site-packages (from ezdxf>=1.3.0->cadquery) (2.5.5)
+Collecting fonttools (from ezdxf>=1.3.0->cadquery)
+  Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting llvmlite<0.51,>=0.50.0dev0 (from numba->cadquery)
+  Downloading llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting pyyaml (from trame->cadquery)
+  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting trame-client<5,>=4 (from trame->cadquery)
+  Downloading trame_client-4.1.4-py3-none-any.whl.metadata (6.6 kB)
+Collecting trame-common<2,>=1.2.7 (from trame->cadquery)
+  Downloading trame_common-1.3.0-py3-none-any.whl.metadata (4.2 kB)
+Collecting trame-server<5,>=4 (from trame->cadquery)
+  Downloading trame_server-4.1.3-py3-none-any.whl.metadata (9.3 kB)
+Collecting wslink>=2.5.7 (from trame->cadquery)
+  Downloading wslink-2.6.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting more-itertools (from trame-server<5,>=4->trame->cadquery)
+  Downloading more_itertools-11.2.1-py3-none-any.whl.metadata (42 kB)
+Collecting aiohttp<4 (from wslink>=2.5.7->trame->cadquery)
+  Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting msgpack<2,>=1 (from wslink>=2.5.7->trame->cadquery)
+  Downloading msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp<4->wslink>=2.5.7->trame->cadquery)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp<4->wslink>=2.5.7->trame->cadquery)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp<4->wslink>=2.5.7->trame->cadquery)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp<4->wslink>=2.5.7->trame->cadquery)
+  Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+python3 - <<'PY'
+import cv2
+im=cv2.imread('/app/schematic.png',0)
+for th in [180,205,225]:
+ bw=cv2.threshold(im,th,255,cv2.THRESH_BINARY_INV)[1]
+ cs,_=cv2.findContours(bw,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+ boxes=[]
+ for c in cs:
+  x,y,w,h=cv2.boundingRect(c); a=cv2.contourArea(c)
+  if a>500 and w>30 and h>25: boxes.append((round(a),x,y,w,h))
+ print('threshold',th,'large external:',sorted(boxes,reverse=True)[:15])
+PY
+Collecting multidict<8.0,>=4.5 (from aiohttp<4->wslink>=2.5.7->trame->cadquery)
+  Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp<4->wslink>=2.5.7->trame->cadquery)
+  Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp<4->wslink>=2.5.7->trame->cadquery)
+  Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting contourpy>=1.0.1 (from matplotlib>=2.0.0->vtk==9.6.2->cadquery-ocp<8.0,>=7.9.3.1->cadquery)
+  Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib>=2.0.0->vtk==9.6.2->cadquery-ocp<8.0,>=7.9.3.1->cadquery)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib>=2.0.0->vtk==9.6.2->cadquery-ocp<8.0,>=7.9.3.1->cadquery)
+  Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib>=2.0.0->vtk==9.6.2->cadquery-ocp<8.0,>=7.9.3.1->cadquery)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Requirement already satisfied: pillow>=9 in /usr/local/lib/python3.12/site-packages (from matplotlib>=2.0.0->vtk==9.6.2->cadquery-ocp<8.0,>=7.9.3.1->cadquery) (13.0.0)
+Collecting python-dateutil>=2.7 (from matplotlib>=2.0.0->vtk==9.6.2->cadquery-ocp<8.0,>=7.9.3.1->cadquery)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib>=2.0.0->vtk==9.6.2->cadquery-ocp<8.0,>=7.9.3.1->cadquery)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp<4->wslink>=2.5.7->trame->cadquery)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Downloading cadquery-2.8.0-py3-none-any.whl (201 kB)
+Downloading cadquery_ocp-7.9.3.1.1-cp312-cp312-manylinux_2_31_x86_64.whl (67.8 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/67.8 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m19.7/67.8 MB[0m [31m98.7 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━━[0m [32m43.5/67.8 MB[0m [31m108.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.4/67.8 MB[0m [31m111.4 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m67.6/67.8 MB[0m [31m111.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m67.8/67.8 MB[0m [31m23.8 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading cadquery_ocp_proxy-7.9.3.1.1-py3-none-any.whl (3.3 kB)
+Downloading vtk-9.6.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (146.0 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/146.0 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m23.9/146.0 MB[0m [31m119.2 MB/s[0m eta [36m0:00:02[0m[2K   [38;5;197m━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m47.4/146.0 MB[0m [31m118.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━[0m [32m71.3/146.0 MB[0m [31m118.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━[0m [32m95.2/146.0 MB[0m [31m117.9 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━[0m [32m117.2/146.0 MB[0m [31m116.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━[0m [32m141.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m146.0/146.0 MB[0m [31m116.3 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m146.0/146.0 MB[0m [31m23.4 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading ezdxf-1.4.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.2 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/6.2 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━[0m [32m6.0/6.2 MB[0m [31m124.0 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m6.2/6.2 MB[0m [31m17.1 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading multimethod-1.12-py3-none-any.whl (10 kB)
+Downloading nlopt-2.11.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (402 kB)
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading casadi-3.8.2-cp311-abi3-manylinux_2_28_x86_64.whl (93.2 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/93.2 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m23.6/93.2 MB[0m [31m119.0 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━[0m [32m47.4/93.2 MB[0m [31m118.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━[0m [32m71.3/93.2 MB[0m [31m118.0 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m93.1/93.2 MB[0m [31m117.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m93.2/93.2 MB[0m [31m19.4 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading numba-0.68.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.9 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/3.9 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━[0m [32m3.7/3.9 MB[0m [31m126.7 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m3.9/3.9 MB[0m [31m13.1 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading runtype-0.5.3-py3-none-any.whl (31 kB)
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/35.3 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━[0m [32m23.6/35.3 MB[0m [31m118.1 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m35.1/35.3 MB[0m [31m117.9 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m35.1/35.3 MB[0m [31m117.9 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m35.1/35.3 MB[0m [31m117.9 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m35.1/35.3 MB[0m [31m117.9 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m35.1/35.3 MB[0m [31m117.9 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m35.1/35.3 MB[0m [31m117.9 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m35.3/35.3 MB[0m [31m22.2 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading trame-4.0.0-py3-none-any.whl (27 kB)
+Downloading trame_components-2.5.0-py3-none-any.whl (82 kB)
+Downloading trame_vtk-2.11.17-py3-none-any.whl (851 kB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/852.0 kB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m852.0/852.0 kB[0m [31m3.9 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading trame_vuetify-3.3.0-py3-none-any.whl (6.8 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/6.8 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━[0m [32m6.6/6.8 MB[0m [31m122.5 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━[0m [32m6.6/6.8 MB[0m [31m122.5 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m6.8/6.8 MB[0m [31m16.2 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading llvmlite-0.50.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (59.7 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/59.7 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m23.6/59.7 MB[0m [31m117.7 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━[0m [32m46.7/59.7 MB[0m [31m115.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m [32m59.5/59.7 MB[0m [31m116.2 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m59.7/59.7 MB[0m [31m16.8 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading trame_client-4.1.4-py3-none-any.whl (568 kB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/568.3 kB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m568.3/568.3 kB[0m [31m2.1 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading trame_common-1.3.0-py3-none-any.whl (36 kB)
+Downloading trame_server-4.1.3-py3-none-any.whl (55 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading wslink-2.6.0-py3-none-any.whl (37 kB)
+Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/6.7 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━[0m [32m6.6/6.7 MB[0m [31m118.6 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;197m╸[0m[38;5;237m━[0m [32m6.6/6.7 MB[0m [31m118.6 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m6.7/6.7 MB[0m [31m15.7 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/849.2 kB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m849.2/849.2 kB[0m [31m4.1 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/1.9 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━[0m [32m1.8/1.9 MB[0m [31m142.8 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m1.9/1.9 MB[0m [31m7.9 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/9.9 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m [32m9.7/9.9 MB[0m [31m120.7 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;197m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m [32m9.7/9.9 MB[0m [31m120.7 MB/s[0m eta [36m0:00:01[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m9.9/9.9 MB[0m [31m17.7 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading msgpack-1.2.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (475 kB)
+Downloading more_itertools-11.2.1-py3-none-any.whl (74 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (383 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+[?25l   [38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/1.5 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [38;5;70m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m1.5/1.5 MB[0m [31m7.4 MB/s[0m eta [36m0:00:00[0m
+[?25hDownloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, typing_extensions, trame-common, scipy, runtype, pyyaml, pyparsing, propcache, packaging, nlopt, multimethod, multidict, msgpack, more-itertools, llvmlite, kiwisolver, idna, frozenlist, fonttools, cycler, contourpy, casadi, cadquery-ocp-proxy, attrs, aiohappyeyeballs, yarl, trame-client, python-dateutil, numba, ezdxf, aiosignal, trame-vuetify, trame-vtk, trame-components, matplotlib, aiohttp, wslink, vtk, trame-server, cadquery-ocp, trame, cadquery
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 cadquery-2.8.0 cadquery-ocp-7.9.3.1.1 cadquery-ocp-proxy-7.9.3.1.1 casadi-3.8.2 contourpy-1.4.0 cycler-0.12.1 ezdxf-1.4.5 fonttools-4.69.1 frozenlist-1.8.0 idna-3.20 kiwisolver-1.5.1 llvmlite-0.50.0 matplotlib-3.11.2 more-itertools-11.2.1 msgpack-1.2.4 multidict-7.2.1 multimethod-1.12 nlopt-2.11.0 numba-0.68.1 packaging-26.4 propcache-0.5.4 pyparsing-3.3.3 python-dateutil-4.0.0 pyyaml-6.0.4 runtype-0.5.3 scipy-1.18.1 trame-4.0.0 trame-client-4.1.4 trame-common-1.3.0 trame-components-2.5.0 trame-server-4.1.3 trame-vtk-2.11.17 trame-vuetify-3.3.0 typing_extensions-4.16.0 tzdata-2026.6 vtk-9.6.2 wslink-2.6.0 yarl-1.25.1
+[33mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.[0m[33m
+[0m[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> import cv2
+[?2004l[?2004h> im=cv2.imread('/app/schematic.png',0)
+[?2004l[?2004h> for th in [180,205,225]:
+[?2004l[?2004h>  bw=cv2.threshold(im,th,255,cv2.THRESH_BINARY_INV)[1]
+[?2004l[?2004h>  cs,_=cv2.findContours(bw,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+[?2004l[?2004h>  boxes=[]
+[?2004l[?2004h>  for c in cs:
+[?2004l[?2004h>   x,y,w,h=cv2.boundingRect(c); a=cv2.contourArea(c)
+[?2004l[?2004h>   if a>500 and w>30 and h>25: boxes.append((round(a),x,y,w,h))
+[?2004l[?2004h>  print('threshold',th,'large external:',sorted(boxes,reverse=True)[:15])
+[?2004l[?2004h> PY
+[?2004lthreshold 180 large external: [(22872, 388, 31, 200, 195), (22442, 120, 96, 195, 125), (21814, 868, 149, 162, 200), (18435, 690, 140, 200, 184), (16936, 552, 283, 124, 181), (5423, 120, 290, 195, 173)]
+threshold 205 large external: [(22911, 388, 31, 215, 195), (22536, 76, 49, 271, 199), (21900, 867, 149, 163, 200), (18508, 690, 140, 201, 184), (17074, 538, 265, 171, 199), (5495, 120, 290, 195, 174)]
+threshold 225 large external: [(22999, 387, 31, 235, 195), (22848, 75, 49, 272, 199), (21978, 867, 149, 163, 200), (18595, 689, 140, 202, 185), (17237, 537, 265, 173, 202), (5972, 120, 290, 261, 174)]
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L')
+[?2004l[?2004h> box=(680,130,900,335); W,H=108,52
+[?2004l[?2004h> small=im.crop(box).resize((W,H),Image.Resampling.BOX)
+[?2004l[?2004h> for y in range(H):
+[?2004l[?2004h>  row=''
+[?2004l[?2004h>  for x in range(W):
+[?2004l[?2004h>   d=255-small.getpixel((x,y))
+[?2004l[?2004h>   idx=0 if d<4 else 1 if d<9 else 2 if d<18 else 3 if d<30 else 4 if d<45 else 5 if d<65 else 6 if d<90 else 8
+[?2004l[?2004h>   row+=' .:-=+*#%@'[idx]
+[?2004l[?2004h>  print(row.rstrip())
+[?2004l[?2004h> PY
+[?2004l
+
+                                                      -+*+=-.
+                                                    +%*++++*****%*+.
+                                                  .%*=====++++%%%%%%-
+                                                  %+++++++==%%%%%%%%%+
+                                                 **++++++++%%%%%%%%%%%*                                   .-
+                                                =%++++++++*%%%%%%%%%%%%%                          -+**%%%%%%
+                                                %+++++++++%%%%%%%%%%%%%%%                       =%%%%%%%%%%%
+                                               +*++++++++%%%%%%%%%%%%%%%%%.                    *%%%%%%%%%%%%
+                                              :%++++++++*%%%%%+++%%%%%%%%%%:                  =%%%%%%%%%%%%%
+                              .:-=====-:      %+++++++++%%%%%%=+%%%%%%%%%%%%-                 %%%%%%%%%%%%%%
+                        -+*******++++*******+%%++++++++%%%%%%%%%%%%%%%%%%%%%%+               +%%%%%%%%%%%%%%
+                     =***+++++*%%%%%%%%%+++++%+++++++++%%%%%%%%%%%%%%%%%%%%%%%+             -%%%%%%%%%%%%%%%
+                  -***+++++++%%**%%%%%%%%*++%*++++++++%%%%%%%%%%%%%%%%%%%%%%%%%             %%%%%%%%%%%%%%%%
+               :***++++++++++%%%%%%%%%%%%++*%++++++++%%%%%%%%%%%%%%%%%%%%%%%%%%             *%%%%%%%%%%%%%%%
+             +**++++++++++++++++++***++++++%+++++++++%%%%%%%%%%%%%%%%%%%%%%%%%%             .%%%%%%%%%%%%*%%
+          -**+++++++++++++++++++++++++++++%*++++++++%%%%%%%%%%%%%%%%%%%%%%%%**%:              %%%%%%%%%%%%%%
+       :***++++++++++++++++++++++++++++++*%++++++++*%%%%%%%%%%%%%%%%%%%%%***+++%               %%%%%%%%%%%%%
+     =**++++++%%%%%%%%%*+++++++++++++++++%+++++++++%%%%%%%%%%%%%%%%%%%****+++++*%.              -%%%%%%%%%%%
+    :%++++++*%**%%%%%%%%%+++++++++++++++**++++++++%%%%%%%%%%%%%%%%%****+++++++=++%=               *%%%%%%%%%
+    :%%++++++%%%%%%%%%%%*+++++++++++++++%++++++++*%%%%%%%%%%%%%%%***++++++++=++++=**.              -%%%%%%%%
+    :%%%%%*++++++++++++++++++++++++++++**++++++++%%%%%%%%%%%%%****+++++++=++++=====+%+               *%%%%%%
+    :%%%%%%%%%%%%%*++++++++++++++++++++%%%**++++%%%%%%%%%%%****+++++++=++++==========*%:              :%%%%%
+    :%%%%%%%%%%%%%%%%%%%%%**+++++++++++%%%%%%%%%%%%%%%%%****+++++++=++=+==============+%+               +%%%
+    :%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%*++=%%%%%%%%%%%%%%****++++++++=+++===================*%-              :%%
+     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%****+++++++==+++=======================%=               +
+      =%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%***++++++++=++++==========================**.
+         .=+*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%++++++++=++++========+*%%%%%%+=============+%-
+                 :=+*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%++++=++++==========%%%%%%%%%%%%*============*=
+                         .-+**%%%%%%%%%%%%%%%%%%%%%=++++============%=   :+*%%%%%%%%+==========**
+                                  :=+*%%%%%%%%%%%%%%*===============%        .+%%%%%%%==========+%.
+  +*+   +**+                              :=+*%%%%%%%%==============%           =%%%%%%+=========+%:
+-.=%%  :%*=-                                    -%%%%%%+============*+            +%%%%%*=========+%.
+   %%  =%*%%                                      +%%%%%%============%-            :%%%%%+=========+%
+.  %%  **+%%                                       :%%%%%%*===========%-            .%%%%%==========**
+:  --  .=+-                                          +%%%%%%+==========%*            -%%%%+==========%-
+                                                      .%%%%%%*==========+%=           %%%%+==========+*
+                                                        =%%%%%%+==========**+:        %%%%============%.
+                                                         .%%%%%%*===========+***=:   :%%%=============%-
+----------=---:                                            =%%%%%%+=============+*****+===============%=
+          %-                                                 *%%%%%%==================================%-
+         .%*                                                  :%%%%%%*================================%
+         =%%                                                    =%%%%%%*=============================*+
+         +%%.                                                     *%%%%%%%+=========================+%
+          =.                                                       .*%%%%%%%%+=====================%*
+          =.                                                          =%%%%%%%%%%+==============+%*-
+          =.                                                             =%%%%%%%%%%%%%******%%%*.
+          -.                                                                .=*%%%%%%%%%%%%%%%+
+    =.         .=                                                                 :-=++++==.
+   := +***. +**==:
+   =.=%*=- =%+-:.=
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').resize((260,132),Image.Resampling.BOX)
+[?2004l[?2004h> # braille mapping: left column dots 1,2,3,7; right column dots 4,5,6,8
+[?2004l[?2004h> for by in range(0,132,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,260,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     # dark drafting marks on white paper
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<185:
+[?2004l[?2004h>      bit={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}[(dx,dy)]
+[?2004l[?2004h>      bits|=1<<bit
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣱⠨⠇⠀⠀⠀⠀⢸⡆⠈⠹⠺⠸⠇⢧⠀⠸⠇⢇⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠀⢤⠀⠀⠀⠀⢀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠅⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠓⠀⠀⠀⠀⠈⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⢄⢀⠀⢀⠀⠀⣀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠑⠚⠀⠘⠈⠁⠛⠘⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⡀⠀⡃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠁⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢤⢠⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⠁⢈⣽⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣠⣤⣤⣤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢄⠠⡄⣄⣠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠐⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠁⠀⣾⡿⣿⣿⣄⠀⠀⠀⠀⢀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠁⠁⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠃⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠄⠒⣤⣤⣤⡒⡎⠀⢸⣿⣿⣿⣿⣿⡆⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠂⠁⠀⠀⠉⠉⠉⡸⠀⢀⣿⣿⣿⣿⣿⣿⢇⠀⠀⠀⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⡀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⢸⠇⣙⢈⠃⢐⡅⠀⠀⣅⡐⠿⠿⠷⠀⠀⠀⢠⠃⠀⣼⣿⣿⣿⠟⠋⠀⠀⠢⡀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣷⣶⣦⣤⣄⣸⣿⣶⣿⠿⠋⠁⠀⠀⠀⠀⠀⠐⢄⠀⠀⠀⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡁⠀⠀
+⠀⠀⠀⠀⠀⢰⠆⡆⢰⠀⠀⠀⠀⠀⠀⠀⠤⠀⠀⠀⢈⠇⣸⠀⠀⠀⠀⠤⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡜⠇⣟⢱⢳⠃⠰⢧⠠⠸⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠛⠛⠻⠿⢿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠴⠶⣶⣄⠀⠀⠠⡀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡆⢠⢠⡂⠀⠀⠀⠀⠀⠀⠈⠉⠙⢿⣦⠀⠀⠀⡀⠀⠀⠹⣷⡀⠀⠐⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⠿⠻⢿⣿⣿⣿⣿⣷⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠇⠼⠀⠀⠀⠘⠂⠀⠀⠀⠀⠚⠀⠀⠀⠀⠀⠀⠀⠀⠀⡼⠧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡆⣲⠀⠒⠠⠆⣶⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠈⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣷⡄⠀⠀⢄⠀⠀⢸⡇⠀⠀⢁⠀⠀⠀⢿⣿⣿⣿⣿⠃⠀⠀⠀⢹⣿⣿⣿⣿⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠠⡄⠀⠀⠐⠃⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣦⡀⠀⠈⠐⠊⠁⠀⠀⠸⠀⠀⠀⢸⣿⣿⣿⣿⡀⠀⠀⠀⢸⣿⣿⣿⣿⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠿⣦⣄⡀⠀⠀⠀⡀⠂⠀⠀⠀⠀⢿⣿⣿⣿⣷⣄⣀⣠⣾⣿⣿⣿⡿⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠛⠛⠛⠋⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠃⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠘⠠⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⡀⡀⢀⠀⠀⠀⣛⢜⡃⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠘⠈⠅⠀⠀⠀⠀⢄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠠⠀⠀⠀⠷⠸⠆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠿⣿⣿⣿⣿⣿⡿⠛⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠋⠀⠃⠛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠶⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠁⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠤⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⡼⣆⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠘⠀⠀⠀⠀⠸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢀⡄⡤⠀⠀⠀⠀⠀⠀⠀⠀⢠⠀⠀⠀⠐⡆⢰⠀⠀⠀⠀⢠⠀⠀⠀⠀⠀⠈⠀⡀⠀⠀⠀⠠⠿⢘⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⠸⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠈⠃⠚⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠂⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⣠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠠⡈⣀⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠀⠃⠋⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((522,0,1044,521)).resize((260,260),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,260,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,260,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<185: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⢒⡆⠐⣳⠄⠀⠒⡖⢲⣆⣰⡆⣶⢲⡄⣶⢰⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠈⠢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣈⡗⢤⣩⠇⠀⠀⡇⢸⡏⢹⡇⣿⢻⡀⢿⣸⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠈⠢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠈⠢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠈⠢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠈⠢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠡⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⢩⠃⠂⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⢱⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠤⠤⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⣾⠀⠀⠀⠑⡄⠀⠀⠀⠀⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡴⠁⠀⠀⠀⣠⣿⣿⣶⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠘⡀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡸⢁⠀⠀⠀⣰⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣠⣤⣤⣴⣶⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⣀⣀⣤⣤⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠃⠀⠀⠉⢰⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢠⠁⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡎⠀⠀⠀⢀⣿⣿⡏⠉⣿⣿⣿⣿⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⡠⠃⠀⠀⠀⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠔⠒⠊⣉⣉⣉⣉⠉⠒⠒⣾⠁⠀⠀⠀⣼⣿⣿⣿⣾⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀
+⡀⠤⠔⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⡘⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠖⠉⠀⠀⠀⣾⣿⣿⣿⣿⣿⠆⢠⠇⠀⠀⠀⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡜⠢⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠔⠉⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠁⠀⡞⠀⠀⠀⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠊⠀⠀⠈⠙⠁⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⠀⢀⣀⠀⣀⣀⠀⠀⢀⣀⡀⠀⠀⠀⠀⣀⠔⠊⠀⢀⣀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠁⠀⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋⠁⠱⡀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢀⡠⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣼⠃⠉⢼⡁⠀⡞⠀⠀⠼⢦⡀⠀⠀⠀⢰⡁⠀⠀⠰⣿⣿⣿⣿⣿⡿⠀⠀⠀⠀⠀⠀⠀⢠⠇⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⠁⠀⠀⠀⡀⠑⣄⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠀⠀⠀⠀
+⠀⠀⢀⣀⠠⠔⠊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠘⠂⠙⠚⠃⠘⠁⠐⠂⠓⠚⠁⠀⠀⠀⢸⣿⣶⣤⣤⣀⣉⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⣞⡀⠀⠀⠀⣾⣿⣿⣿⣿⣿⡿⠟⠁⠀⠀⠀⠀⠄⠈⠀⠀⠈⠢⡀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀⠀
+⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣦⣤⣄⣀⡀⠀⠀⣿⣿⣿⣿⣾⣿⣿⣿⣿⠟⠉⠀⠀⠀⢀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠙⢄⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀
+⡄⠀⠀⢀⣄⠀⠀⠀⠀⢀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠋⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠣⡀⠀⠀⠀⠀⠀⠀⠀⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀
+⠇⠀⠀⣾⣹⡄⢠⡄⢀⣾⣹⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠙⠛⠻⠿⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣶⣶⣶⣦⣀⠀⠀⠀⠀⠀⠘⢆⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀
+⠀⠀⠘⠁⠀⠛⠀⠀⠘⠁⠈⠓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠛⠛⠻⠿⢿⣿⣿⣿⣿⣿⣆⠐⠁⠀⠀⠀⠀⠀⠀⡇⠀⠀⠉⠙⢿⣿⣷⣄⠀⠀⠀⠀⠀⢣⡀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣶⣲⡄⠐⡆⠀⣴⡒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠙⢻⣿⣷⡄⠀⠀⠀⠀⠀⠀⢇⠀⠀⠀⠀⠀⠘⢻⣿⣷⡀⠀⠀⠀⠀⠱⡀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠛⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀
+⠀⠀⣀⣀⢀⡀⢀⠀⣀⣀⠀⡀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⢻⡀⠀⡇⠀⣍⣹⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣦⡀⠀⠀⠀⠀⠘⢆⠀⠀⠀⠀⠀⠀⠹⣿⣷⠀⠀⠀⠀⠀⢱⠀⠀⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠋⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀
+⠃⠀⢸⡇⢸⡧⢼⡇⣿⡽⠂⡇⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣷⣄⠀⠀⠀⠀⠈⠢⡀⠀⠀⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀
+⠂⠀⠘⠃⠘⠃⠘⠃⠛⠙⠀⠓⠞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣦⡀⠀⠀⠀⠀⠈⠒⢤⣀⡀⢀⣿⠏⠀⠀⠀⠀⠀⠀⢱⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⠂⠈⠁⠒⠢⢄⠞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣄⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠊⠀⠙⡆⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣷⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠇⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⠁⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠜⠀⠀⠀⢠⠊⠉⠉⠐⡀⠀⠀⠈⠢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣶⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣄⡀⠀⣀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠃⠀⠀⠀⠀⢲⠀⠀⠀⠀⡇⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⢿⣿⣿⣶⣤⣤⣤⣤⣤⡴⠚⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠁⠀⠀⠀⠀
+⣀⡀⡠⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠜⠀⠀⠀⠀⠀⠀⠀⠑⠂⠐⠊⠀⠀⠀⠀⠀⠀⠀⢢⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠛⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠁⠀⠀⠀⠀⠀
+⠶⡄⠑⠂⠀⠀⠀⠀⠀⠀⠀⡰⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⡄⠀⠀⠀⠀⠀⠀⠀⣾⣉⠀⣾⣉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠏⠀⠀⠀⠀⠀⠀⠀
+⠚⠁⠀⠀⠀⠀⠀⠀⠀⢀⠮⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡨⢦⠀⠀⠀⠀⠀⠠⢤⡼⠀⢤⡼⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⡰⠁⠀⠈⠻⠖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠺⠋⠀⠀⠑⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠛⠛⠛⠛⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢸⠀⡀⠀⢀⠀⠀⡀⠀⢀⢀⠀⡀⠀⢀⢀⠀⡀⠀⢀⠀⡀⡀⠀⢀⢀⠀⡀⡀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠠⠀⠠⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠄⠠⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⡃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠤⠒⠈⢉⣉⣉⡉⠁⠒⠄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⡰⢁⠔⠊⠉⠀⠀⠀⠀⠉⠑⠢⡈⠆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⡗⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢾⠀⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢸⡀⠀⠀⠀⠀⠀⠀⠀⠓⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠛⠀⠀⠀⠀⠀⠀⠀⢸⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠘⡵⡀⠀⠀⠀⠀⠀⠀⠈⠄⠑⠢⠤⠀⣀⣀⠀⠤⠐⠊⠠⠁⠀⠀⠀⠀⠀⠀⡠⡻⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠐⡌⠢⡀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠠⠠⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⡱⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠢⡈⠂⢄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠠⠊⡡⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠑⠠⣈⠉⠒⠢⠤⠄⢀⣀⣀⣀⣀⡀⠠⠤⠔⠒⠉⡀⠔⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠒⠂⠤⠤⠤⠠⠀⠤⠤⠤⠐⠒⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡞⠉⡙⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠳⠤⡷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡛⠂⢳⣰⠃⢰⣆⢠⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣹⠆⠀⡇⠀⡾⠸⡞⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((780,0,1044,260)).resize((130,130),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,130,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,130,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<185: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⣀⠤⠤⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⢀⡜⠁⠀⠀⠀⣰⣿⣷⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⡜⢀⠀⠀⠀⣼⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣠⣤⣤⣴⣶⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⣀⣀⣠⣤⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠁⠀⠀⠁⣸⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⢠⣿⣿⡇⢉⣿⣿⣿⣿⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⣾⣿⣿⣷⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀
+⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀
+⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠉⠈⢆⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠀⠀⠀⠀⠀
+⣸⣿⣿⣿⣿⣿⣿⣿⣿⠟⠋⠀⠀⠀⢀⠈⢢⡀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠀⠀⠀⠀
+⣿⣿⣿⣿⣿⣿⡿⠛⠁⠀⠀⠀⠠⠀⠁⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀⠀
+⣿⣿⣿⡿⠟⠁⠀⠀⠀⡀⠀⠁⠀⠀⠀⠀⠀⠀⠈⠣⡀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀
+⡿⠟⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢄⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀
+⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣶⣶⣶⣄⡀⠀⠀⠀⠀⠀⠳⡀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀
+⣷⡤⠂⠀⠀⠀⠀⠀⠀⢸⠀⠀⠈⠉⠻⣿⣿⣦⡀⠀⠀⠀⠀⠘⡄⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀⠀
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/usr/local/lib/python3.12/site-packages/PIL/Image.py", line 1770, in getpixel
+    return self.im.getpixel(tuple(xy))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: image index out of range
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((780,110,1044,420)).resize((130,152),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,152,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,130,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<185: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⢀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⡔⠁⠀⠀⠀⣩⣿⣶⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⡜⠀⠀⠀⠀⣼⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣤⣤⣤⣶⣶⣶⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⡀⢀⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠁⠈⠀⠀⣸⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⢠⣿⣿⡏⢉⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⣾⣿⣿⣷⣾⣿⣿⣿⣿⣿⣷⡄⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀⠀
+⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀
+⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠉⠈⢆⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠀⠀⠀⠀⠀
+⣸⣿⣿⣿⣿⣿⣿⣿⣿⠟⠋⠀⠀⠀⢀⠈⢢⡀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠀⠀⠀⠀
+⣿⣿⣿⣿⣿⣿⡿⠛⠁⠀⠀⠀⠠⠀⠁⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀⠀
+⣿⣿⣿⡿⠟⠁⠀⠀⠀⡀⠀⠁⠀⠀⠀⠀⠀⠀⠈⠣⡀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀
+⡿⠟⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢄⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀
+⡄⠀⠀⠀⠐⠀⠀⠀⠀⠀⣴⣾⣿⣿⣶⣦⣀⠀⠀⠀⠀⠀⠱⡄⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀
+⣿⣄⠈⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠉⠛⢿⣿⣷⣄⠀⠀⠀⠀⠈⡄⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀
+⢿⣿⣧⡀⠀⠀⠀⠀⠀⠸⡀⠀⠀⠀⠀⠀⠙⣿⣿⣆⠀⠀⠀⠀⠘⡄⠀⠀⠀⠀⠀⠀⠀⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠛⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀
+⠀⠻⣿⣿⣆⠀⠀⠀⠀⠀⠳⡀⠀⠀⠀⠀⠀⠈⢿⣿⡆⠀⠀⠀⠀⠸⡄⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠏⠀⠀⠀⠀⠀⠈⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀
+⠀⠀⠈⢿⣿⣷⡀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⢸⣿⡇⠀⠀⠀⠀⠀⢣⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀
+⠀⠀⠀⠀⠹⣿⣿⣆⠀⠀⠀⠀⠀⠑⠢⣄⣀⠀⣸⡿⠁⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⢹⣿⣿⣿⣿⣿⣿⣿⣿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀
+⠀⠀⠀⠀⠀⠈⠻⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣷⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡎⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⢀⣾⣿⣿⣿⣿⣿⣿⣿⣿⠁⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⣿⣿⣶⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣤⣀⣀⣀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⠿⣿⣿⣶⣶⣤⣤⣤⡶⠞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠁⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠁⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((0,0,522,260)).resize((260,130),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,130,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,260,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<185: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⠀⡀⠀⡀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⡀⠀⠀⣀⣀⢀⠀⢀⠀⣀⡀⠀⡀⢀⡀⠀⠀⢀⡀⠀⢀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⣨⠇⢹⣞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣅⠀⠀⢹⡏⢸⡤⢼⠀⣯⡽⠀⡇⢸⡇⠀⠀⣾⢳⠀⢸⠀⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠒⠈⠉⠀⠈⠑⠢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠚⠓⠂⠋⠘⠂⠀⠀⠀⠐⠀⠀⠀⠀⠈⠳⠞⠀⠀⠘⠃⠘⠀⠘⠀⠃⠙⠀⠳⠞⠁⠀⠘⠉⠉⠃⠘⠒⠘⠓⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁⠀⢀⡀⠤⣀⠀⠀⠀⠈⠢⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⢀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁⠀⠀⡔⡡⢒⡉⣉⡆⠀⠀⠀⠀⠈⠢⡀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⠀⠘⠋⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⡴⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁⠀⠀⠀⠰⣰⢡⡃⢀⣜⣀⣀⣀⣀⣀⣀⣀⣈⢦⡀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⠄⠠⠾⠥⠀⠀⠀⠀⠄⠀⠀⠀⠈⠉⠿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁⠀⢀⠄⠂⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠢⡀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁⠀⢀⠔⠁⠀⠀⠀⡠⠤⠒⠒⠒⠒⠒⠒⠂⠀⠀⠈⠉⠉⠉⠉⠉⠉⠢
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁⠀⠀⢀⠆⠀⠀⢀⠔⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡔⠁⠀⢀⡠⠤⢼⠀⠀⢀⠊⠀⢀⠔⠉⠀⢱⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⠂⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⢹⠉⠉⠉⠉⠉⡏⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠁⠒⠤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡈⠀⠀⡔⡡⢒⠩⢽⠀⠀⡌⠀⠀⢸⠀⠀⡠⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡔⠁⠙⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠁⠀⠀⣠⠁⡃⢀⡌⠀⠀⡇⠀⠀⠀⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡘⠀⠀⠀⡰⠋⡉⢉⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢢⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡀⠀⠀⠈⠐⠈⠁⡄⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⢰⠀⡎⠀⠀⡁⢨⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢣⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⢄⠀⠀⠀⠀⠀⡇⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠣⣈⠒⠒⣁⠜⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⡠⠐⠶⡂⢄⡀⠀⠀⠀⠀⠀⠀⢃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⡇⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠒⠦⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⢠⠊⠀⠀⠀⠈⢂⠘⠄⠀⠀⠀⠀⠀⠘⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠒⠈⠉⠉
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣆⣸⣆⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⠀⡆⠘⡄⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢇⠀⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠊⠀⠀⠀⠀⢀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣧⠄⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⢠⠀⡇⠀⠀⠀⠀⠀⡇⠀⠀⠀⠉⡽⠁⣯⣍⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢼⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠃⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⢤⠀⣄⢀⠄⢠⡄⢀⡄⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠸⠀⠀⠀⠀⠀⠀⠀⡌⠀⡇⠀⠀⠀⠀⠀⡇⠀⠀⠀⠼⠁⠐⠦⠞⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠄
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢲⡀⠘⡏⠀⡾⢳⡼⢻⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⢣⠀⠀⠀⠀⠀⢠⠁⡸⠀⠀⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⡄⠀⠀⠀⠀⣀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠀⠀⠁⠀⠁⠈⠁⠈⠀⠀⡇⠀⠀⠀⢀⠤⠐⠂⠤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠱⢄⠀⢀⠔⣁⠜⠀⠀⠀⠀⠀⠀⠸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢄⠀⠀⠀⡿⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⢠⠃⡔⠈⠑⠆⢱⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠀⠀⠀⠀⠀⠀⠀⢠⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⠢⠴⢁⣀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠇⠀⠀⠈⡄⠱⢌⠠⠂⡰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡄⢀⡴⠟⠒⠢⠐⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡰⠁⠀⠀⠀⠀⠀⠀⠀⠀⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢊⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠤⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⡀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠑⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠚⠒⠒⠒⠒⠒⠓⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠑⠢⠄⣀⡀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⡀⢀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡄⠀⣠⢠⡀⣤⣤⢠⡀⣠⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣟⡦⠀⢻⠀⠙⣻⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠤⣤⣤⠀⠀⠀⠀⠀⠀⠀⠀⡼⠁⠉⢼⡃⠀⠀⠀⠀⠀⠀⠀⢠⣤⡤⠤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣤⠏⢸⡇⣿⠶⠈⣧⡟⣶
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠟⡆⠀⢸⠀⢰⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠁⠀⠓⠖⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁⠈⠢⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠀⠘⠃⠛⠛⠀⠛⠀⠛
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/usr/local/lib/python3.12/site-packages/PIL/Image.py", line 1770, in getpixel
+    return self.im.getpixel(tuple(xy))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: image index out of range
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((0,0,522,260)).resize((174,86),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,86,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,174,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<185: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⡄⢄⡠⠀⠀⠀⠀⠀⠀⢠⠀⠀⣤⢠⢀⡀⣤⣀⠀⡄⠀⢠⡀⢠⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠴⠅⠜⠣⠀⠀⠀⠀⠀⠀⠯⠇⠀⠟⠸⠹⠃⠿⠘⠦⠃⠀⠗⠳⠸⠄⠧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁⢀⢀⠀⠀⠑⢄⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢤⠀⡠⡀⠀⠀⠀⠀⠀⠀⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁⠀⠊⠢⠉⡅⠀⠀⠀⠑⢄⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⠀⠴⠅⠀⠀⠄⠀⠀⠚⠛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠠⠀⠀⠂⠀⠈⠀⠀⠀⠀⠀⠈⠑⢄⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠀⠀⠀⠔⠀⠁⠀⠁⠀⠁⠈⠀⠀⠀⠀⠑
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⡀⢀⡇⠀⡐⠀⡀⠂⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢶⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠠⡀⠀⠀⠀⠀⠀⠀⣄⠀⠀⠀⠀⠀⠀⠀⢀⠁⠀⠪⠪⠒⠀⠐⠀⠀⠠⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡌⠀⠀⠕⡀⡐⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢂⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⠠⠀⠀⠑⠐⠈⠀⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡆⠀⠰⡈⠀⠨⠸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠀⠀⠀⠀⠀⢂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠤⠤⠀⠀⠀⠀⡇⠀⠀⠈⠐⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠊⠀⠈⢈⠢⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠐⠀⠰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠄⠒⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠢⡗⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⠀⠀⠀⠀⠀⠆⠀⠀⠀⠁⠀⠀⢤⠄⡤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠁⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠀⡄⡉⢀⠀⡄⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠁⡅⠀⠀⠀⠀⠀⠀⠎⠨⠽⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⡂⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠬⠆⠸⠀⠏⠞⠃⠀⡇⠀⠀⠀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⡀⠀⠀⠔⡐⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠀⠡⠀⠀⢠⡄
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⢠⠠⠒⠢⢡⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠐⠁⠈⠀⠀⠀⠀⡘⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⠀⠀⠀⠀⠀⠀⠁⠠⠜⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢂⠀⣨⠦⢐⠈⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠔⠀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠲⢁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠄⠀⠀⠀⠀⠀⠀⠀⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠠⡀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠈⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠐⠀⠠⠀
+⠀⠀⠀⠀⠀⠀⠀⣀⠀⢀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⢀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡀⡄⡄⡤⢤⣀⡄
+⠀⠀⠀⠀⠀⠀⠀⡷⡃⢸⠀⡸⠁⠀⠀⠀⠀⠀⠀⠀⠐⠒⠓⠀⠀⠀⠀⠀⠎⠠⣹⠀⠀⠀⠀⠀⠘⠒⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠢⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠷⠁⠇⠯⠅⠿⠻
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/usr/local/lib/python3.12/site-packages/PIL/Image.py", line 1770, in getpixel
+    return self.im.getpixel(tuple(xy))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: image index out of range
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((0,260,522,521)).resize((174,84),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,84,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,174,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<185: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢤⠀⢤⠀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡀⠰⠋⠁⠀⠀⠀⠈⠢⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠐⠚⠃⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠟⠳⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⢈⣽
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠈⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⡄⠠⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⡲⢠
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⠒⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡤⡄⢤⠀⣠⠀⠀⠀⠀⢘⡷⢘⡷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠄⠀⠀⠀⠀⠀⠀⠀⠐⠁⠐
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠀⠀⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠟⠇⠸⠀⠯⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡔⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠀⠀⠀⠀⡄⠀⠠⠀⠠⠀⠠⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⡆⠐⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠱⡈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⡇⠀⠀⠀⠀⠀⠀⠀⠋⠙⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀⠀⠀⠀⢠⠀⠀⠀⠀⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠐⠇⠀⠀⠀⠀⠀⠸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠈⠢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠠⢤⠠⢤⠀⠀⠀⠀⠀⢀⡀⠀⠀⠀⠀⠀⠀⡈⠢⠀⠀⠀⠀⠀⠀⠀⣰⣇⠼⡅⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠸⠽⢘⡲⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠃⠐⠼⠀⠀⠀⠀⠀⠈⠉⠀⠀⠀⠀⠀⠀⠈⠢⡀⠁⠀⠀⠀⠀⠀⠀⠁⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠴⠁⠈⠢⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠃⠀⠀⠀⠈⠢⡀⠐⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡞⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((680,130,900,335)).resize((144,136),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,136,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,144,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<185: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⠁⠀⠀⠉⠉⢙⣶⣶⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠋⠀⠀⠀⠀⠀⣴⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠏⢀⡀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣠⣤
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡼⠀⠀⠀⠈⠁⣰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⠁⠀⠀⠀⠀⢀⣿⣿⣿⠛⠛⣿⣿⣿⣿⣿⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⣀⣀⣀⣀⣀⣀⠀⠀⢀⡏⠀⠀⠀⠀⠀⣼⣿⣿⣿⡀⣠⣿⣿⣿⣿⣿⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠔⠊⠉⠉⢀⣀⣠⣤⣄⣀⡀⠉⠉⠙⡾⠀⠀⠀⠀⠀⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠔⠉⠀⠀⠀⠀⣾⣿⣿⣿⣿⣿⣿⣿⡦⠀⢸⠃⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠴⠋⠁⠀⠀⠀⠀⠀⠀⠈⠙⠓⠿⠿⠿⠚⠋⠁⢠⡟⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⢀⡤⠊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⢷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⡠⠞⠉⠀⠀⢀⣀⣤⣤⣤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠃⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠋⠁⠀⠘⢆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⣞⠀⠀⠀⠀⢼⣿⣿⣿⣿⣿⣿⣿⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡟⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⠁⠀⠀⠀⠀⠀⡈⢦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿
+⠀⠀⠀⣿⣧⣄⡀⠀⠀⠉⠛⠛⠛⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀⠀⠀⠀⠀⠔⠈⠀⠀⠱⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⣿⣿⣿
+⠀⠀⠀⣿⣿⣿⣿⣿⣿⣶⣦⣤⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⣤⣤⣄⣀⠀⣼⣿⣿⣿⣿⣿⣿⣿⠟⠋⠀⠀⠀⠀⠀⢀⠀⠈⠀⠀⠀⠀⠀⠀⠈⢧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿
+⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣤⣤⣄⣀⣀⡀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠋⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣿
+⠀⠀⠀⠘⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⠀⠠⠊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠳⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈
+⠀⠀⠀⠀⠀⠀⠉⠛⠛⠿⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣤⣤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢦⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠛⠛⠻⠿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⡠⠀⠀⠀⠀⠀⠀⠀⠀⢠⠞⠛⠛⠿⢿⣿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⢳⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠙⠛⠛⠿⢿⣿⣿⣿⣿⣿⣿⣦⡈⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠈⠛⢿⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠹⡄⠀⠀⠀⠀⠀⠀
+⠀⠴⣶⠀⠀⣰⠶⠶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠻⣿⣿⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⢸⡀⠀⠀⠀⠀⠀⠀⠀⠻⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠸⡄⠀⠀⠀⠀⠀
+⠀⠀⣿⠀⠀⠿⠻⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⢣⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⡆⠀⠀⠀⠀⠀⠀⠸⡄⠀⠀⠀⠀
+⠀⠀⠿⠀⠈⠳⠶⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠈⢣⡀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⢱⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠙⢄⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠀⠀⠀⠀⠀⠀⠀⠈⡇⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠑⠦⣀⠀⠀⠀⠀⢸⣿⠏⠀⠀⠀⠀⠀⠀⠀⠀⢳⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠒⠒⠒⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢠⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡾⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢸⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⠃⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣶⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠋⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⣿⣿⣿⣷⣦⣄⣀⠀⠀⠀⠀⠀⠀⠀⣀⣠⠞⠁⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠿⢿⣿⣿⣿⣿⣶⣶⣶⣾⠿⠋⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⢀⣿⠛⠃⢀⣿⠛⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((0,200,430,521)).resize((130,96),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,96,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,130,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<185: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠚⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠊⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠂⠀⠀⠀⠀⠀⠀⠒⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢸⡇⢸⠀⡹⠀⠀⠀⠀⠀⠀⠀⠀⠒⠂⠀⠀⠀⠀⡸⠁⣙⠄⠀⠀⠀⠀⠒⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⢈⡃⠀⠀⠀⠀⠒⠂⠀⠀⠀⠀⠒⠒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⡆⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠠⡄⠠⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⠢⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡄⢠⠀⡠⠀⠀⠀⠘⣳⢘⡲⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠃⠘⠀⠿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⡄⠀⠀⠀⠀⠀⠄⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠂⢀⣠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣦
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⠀⠈⠉
+⠀⠀⠀⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⣴⢠⡂⠀⠀⠀⠀⠀⠀⠀⠀⠠⠤⠄⠀⠀⠀⠀⢹⠃⠹⡀⠀⠀⠀⠀⠤⠤⠀⠀⠀⠀⠁⢄⠀⠀⠀⠀⠀⠀⠀⠚⠇⠭⠆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠈⠙⠐⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠂⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠁⠀⠀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡖⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((0,200,430,521)).resize((130,96),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,96,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,130,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<240: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣤⠟⠙⡖⠋⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⡠⠊⠀⠀⠀⠀⠐⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠊⠈⠙⠒⠷⠒⠒⠒⠒⠒⠒⠒⠒⠒⠓⠒⠒⠓⠒⠒⠒⠒⠒⠒⠒⠛⠒⠒⠒⠒⠒⠒⠒⠓⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠊⠀⡀⠀⠀⠀⠀⠀⠀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣿⡗⢹⠈⣽⠡⠤⠤⠊⠀⠀⠀⡗⠲⠖⠒⠒⠒⠒⣽⢫⣿⡗⠒⠒⠒⠒⠶⠒⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠶⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠈⠉⠈⠀⠁⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⢀⡀⢀⡀⠀⠀⠀⠀⠀⠀⡀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡿⠁⠀⠈⠳⣄⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠈⣿⣽⣧⠒⠒⠒⠒⠖⠒⡇⠀⠀⡗⠒⠶⠒⠂⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣆⠁⠀⠀⠀⠀⠀⠈⠲⣄⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣃⣀⣀⡃⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣈⣁⣉⣀⣀⣀⣀⣀⣀⡀⠀⠈⠳⣄⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣇⣀⣀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣧⠀⠀⠀⠀⠀⠳⣄⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠤⡧⠄⠄⡧⠤⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠈⠳
+⠀⠀⠀⠀⠀⠀⠀⠀⠠⡄⢤⡄⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡗⠒⠒⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣃⣀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠇⠺⠟⠉⠉⡇⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣄⢤⠀⣤⠀⠀⠀⢸⣷⢾⣷⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⡷⠀⠀⠀⡇⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⡧⠤⠤⡇⠀⠀⠀⠀⣀⠤⠒⠉⠉⠉⠿⠧⠸⠘⠿⠃⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠤⠧⠤⠤⠄⡥⠤⢤⠤⡦⠤⡤⠤⠤⠤⠤⠤⠤⠤⠇⠀⠀⣇⢀⣤⡔⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⢠⣶
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠈⢙⡏⢙⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢯⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡏⠀⠀⠀⠀⠀⠀⠛⠙
+⠀⠀⠀⠀⠀⠀⠀⠉⣏⠉⠉⠉⠉⠉⣏⠉⠉⠁⡏⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⡟⢯⡹⢯⡉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠁⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠈⡏⠀⠀⠀⠀⠈⡏⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠙⢦⡙⢦⡴⠋⠀⠀⠀⠀⠀⢀⣄⣤⣤⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢀⣶⢰⣖⠀⠀⠀⠀⠁⠀⠀⠀⡧⠴⡦⠤⠤⠤⠤⣻⢟⣿⡦⠤⠤⠤⠤⡶⠦⡇⠀⠀⢀⡝⢦⡙⣦⡔⠒⠂⠀⠀⠿⡿⢿⠏⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠈⠙⡙⠛⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠉⠈⠉⠁⠀⠀⠀⠀⠀⠀⠁⠀⠀⠈⠀⣠⠟⢦⡝⢦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠠⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠍⠀⠀⠙⢦⡙⢦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠤⠧⠤⠤⠤⠤⠤⠤⠤⠤⠤⠧⠤⠤⠤⠤⠤⠠⠠⠤⠤⠤⠤⠤⠄⠄⠤⠤⠤⠤⠤⠤⠸⠠⠤⠤⠤⠤⠽⢶⡛⠦⡀⠀⠀⠀⠀⠀⡠⠤⠤⢘⡿⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢤⡈⠢⡀⢀⣤⠎⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢦⡈⠺⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠟⠙⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((680,130,900,335)).resize((144,136),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,136,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,144,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<240: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣤⣄⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⣿⣿⣿⣿⣿⣿⣿⣶⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣠⣤⣤
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣾⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣠⣤⣤⣤⣤⣤⣄⣀⡀⠀⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⠀⠀⠀⣀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⢀⣤⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣿⣿⣿⣿⣿⣿
+⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿
+⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿
+⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿
+⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿
+⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘
+⠀⠀⠀⠀⠀⠈⠙⠛⠻⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠙⠛⠛⠿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⠻⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠛⠛⠻⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀
+⡀⠶⣶⡆⠀⣶⡶⠶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠛⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀
+⠁⠀⣿⡇⠀⠿⠿⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀
+⠆⠀⠿⠇⠘⠿⡾⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣄⡀⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀
+⠤⠤⠤⠤⠤⠤⢤⡤⠤⠤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢸⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣾⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠏⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠙⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠛⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⠁⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⢠⠆⠀⠀⠀⠀⠀⠀⠰⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠛⠋⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⡟⢰⣿⣛⠛⢰⣿⡛⠃⢻⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+[?2004hroot@4c298f3c9919:/app# python3 - <<'PY'
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> im=Image.open('/app/schematic.png').convert('L').crop((650,120,1044,370)).resize((150,96),Image.Resampling.BOX)
+[?2004l[?2004h> bmap={(0,0):0,(0,1):1,(0,2):2,(0,3):6,(1,0):3,(1,1):4,(1,2):5,(1,3):7}
+[?2004l[?2004h> for by in range(0,96,4):
+[?2004l[?2004h>  out=''
+[?2004l[?2004h>  for bx in range(0,150,2):
+[?2004l[?2004h>   bits=0
+[?2004l[?2004h>   for dy in range(4):
+[?2004l[?2004h>    for dx in range(2):
+[?2004l[?2004h>     if im.getpixel((bx+dx,by+dy))<240: bits|=1<<bmap[(dx,dy)]
+[?2004l[?2004h>   out+=chr(0x2800+bits)
+[?2004l[?2004h>  print(out.rstrip())
+[?2004l[?2004h> PY
+[?2004l⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣾⣿⣿⣿⣶⣶⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣤⣤⣤⣴⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⣤⣤⣤⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣤⣴⣶⣶⣶⣤⣤⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢀⠀⠀⠀⠀⣠⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀
+⣶⠂⢰⣖⡺⡄⠀⢰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀
+⠃⠰⠺⠾⢳⠁⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠛⠻⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠙⠛⠻⠿⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟⠉⠛⠿⣿⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀
+⢀⣀⣀⣀⣶⣶⢰⣶⢰⣖⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠻⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠛⠿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀
+⠃⠀⠀⠀⠿⠷⠘⠟⠺⠿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀⠈⠻⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣿⣿⣿⣿⣿⣿⣷⣤⣀⠀⠀⣿⣿⣿⣿⣿⣿⣷⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⡇⠀⠀
+⠒⠒⠒⠒⠒⠒⠒⠒⠒⢲⠒⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⣇⠀⠀⠀⠀⠀⠀⣸⣿⣿⣿⣿⣿⣿⡇⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡏⠀⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣄⠀⠀⠀⠀⣠⣿⣿⣿⣿⣿⣿⣿⠃⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣿⣿⣿⣿⣿⣷⣶⣴⣾⣿⣿⣿⣿⣿⣿⣿⡏⠀⠀⠀
+⢆⠀⠀⠀⠀⠀⠀⡠⠀⠈⠀⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠻⠿⠿⠿⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠀⠀⠀⠀
+⠈⠳⡀⠀⠀⠀⠀⣷⣿⡇⣿⣟⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀
+⣤⡴⠚⢦⠀⠀⠀⢟⠛⠛⠓⠛⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠿⢿⣿⣿⣿⣿⣿⠿⠟⠋⠀⠀⠀⠀⠀⠀⠀
+⠉⠀⠀⠀⢳⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⣂⣒⣒⣒⣸⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+[?2004hroot@4c298f3c9919:/app# cat > /app/build_model.py <<'PY'
+[?2004l[?2004h> import cadquery as cq
+[?2004l[?2004h> from cadquery import exporters
+[?2004l[?2004h> 
+[?2004l[?2004h> # Dimensioned approximation of the schematic's two-eye connecting bracket.
+[?2004l[?2004h> thickness = 13.0
+[?2004l[?2004h> large_outer_r = 37.5
+[?2004l[?2004h> large_bore_r = 16.5       # Ø33 THRU
+[?2004l[?2004h> small_outer_r = 16.0      # R16 feature
+[?2004l[?2004h> small_bore_r = 6.0        # Ø12 THRU
+[?2004l[?2004h> center_spacing = 73.0
+[?2004l[?2004h> web_half_width = 27.5     # 55 mm wide web
+[?2004l[?2004h> 
+[?2004l[?2004h> # Main annular head and secondary eye.
+[?2004l[?2004h> large = cq.Workplane('XY').circle(large_outer_r).extrude(thickness)
+[?2004l[?2004h> small = (cq.Workplane('XY').center(center_spacing, 0)
+[?2004l[?2004h>          .circle(small_outer_r).extrude(thickness))
+[?2004l[?2004h> 
+[?2004l[?2004h> # Broad connecting web, tapering at 45 degrees into the small eye.
+[?2004l[?2004h> web_pts = [
+[?2004l[?2004h>     (20.0, -web_half_width),
+[?2004l[?2004h>     (61.5, -web_half_width),
+[?2004l[?2004h>     (73.0, -16.0),
+[?2004l[?2004h>     (73.0,  16.0),
+[?2004l[?2004h>     (61.5,  web_half_width),
+[?2004l[?2004h>     (20.0,  web_half_width),
+[?2004l[?2004h> ]
+[?2004l[?2004h> web = cq.Workplane('XY').polyline(web_pts).close().extrude(thickness)
+[?2004l[?2004h> part = large.union(web).union(small).clean()
+[?2004l[?2004h> 
+[?2004l[?2004h> # Through holes in the large flange and both eyes.
+[?2004l[?2004h> for x, y, r in [
+[?2004l[?2004h>     (0.0, 0.0, large_bore_r),
+[?2004l[?2004h>     (center_spacing, 0.0, small_bore_r),
+[?2004l[?2004h>     (0.0, -27.5, 3.0),
+[?2004l[?2004h>     (0.0,  27.5, 3.0),
+[?2004l[?2004h> ]:
+[?2004l[?2004h>     cutter = cq.Workplane('XY').center(x, y).circle(r).extrude(thickness)
+[?2004l[?2004h>     part = part.cut(cutter)
+[?2004l[?2004h> 
+[?2004l[?2004h> # A narrow 12 x 4 through-slot in the web, as indicated on the drawing.
+[?2004l[?2004h> slot = (cq.Workplane('XY').center(43.0, 0.0)
+[?2004l[?2004h>         .slot2D(12.0, 4.0, angle=0).extrude(thickness))
+[?2004l[?2004h> part = part.cut(slot).clean()
+[?2004l[?2004h> 
+[?2004l[?2004h> shape = part.val()
+[?2004l[?2004h> print('valid:', shape.isValid())
+[?2004l[?2004h> print('solids:', len(shape.Solids()))
+[?2004l[?2004h> print('volume:', round(shape.Volume(), 3))
+[?2004l[?2004h> print('bbox:', shape.BoundingBox().xmin, shape.BoundingBox().xmax,
+[?2004l[?2004h>       shape.BoundingBox().ymin, shape.BoundingBox().ymax,
+[?2004l[?2004h>       shape.BoundingBox().zmin, shape.BoundingBox().zmax)
+[?2004l[?2004h> exporters.export(part, '/app/out.step', exportType='STEP')
+[?2004l[?2004h> print('exported /app/out.step')
+[?2004l[?2004h> PY
+[?2004l[?2004hroot@4c298f3c9919:/app# python3 /app/build_model.py
+[?2004lTraceback (most recent call last):
+  File "/app/build_model.py", line 1, in <module>
+    import cadquery as cq
+  File "/usr/local/lib/python3.12/site-packages/cadquery/__init__.py", line 10, in <module>
+    from .occ_impl.geom import Plane, BoundBox, Vector, Matrix, Location
+  File "/usr/local/lib/python3.12/site-packages/cadquery/occ_impl/geom.py", line 7, in <module>
+    from OCP.gp import (
+  File "/usr/local/lib/python3.12/site-packages/OCP/__init__.py", line 1, in <module>
+    from OCP.OCP import *
+ImportError: libGL.so.1: cannot open shared object file: No such file or directory
+[?2004hroot@4c298f3c9919:/app# DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libgl1
+[?2004lpython3 /app/build_model.py
+Extracting templates from packages: 96%Extracting templates from packages: 100%
+Selecting previously unselected package libdrm-common.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8153 files and directories currently installed.)
+Preparing to unpack .../00-libdrm-common_2.4.124-2_all.deb ...
+Unpacking libdrm-common (2.4.124-2) ...
+Selecting previously unselected package libdrm2:amd64.
+Preparing to unpack .../01-libdrm2_2.4.124-2_amd64.deb ...
+Unpacking libdrm2:amd64 (2.4.124-2) ...
+Selecting previously unselected package libdrm-amdgpu1:amd64.
+Preparing to unpack .../02-libdrm-amdgpu1_2.4.124-2_amd64.deb ...
+Unpacking libdrm-amdgpu1:amd64 (2.4.124-2) ...
+Selecting previously unselected package libpciaccess0:amd64.
+Preparing to unpack .../03-libpciaccess0_0.17-3+b3_amd64.deb ...
+Unpacking libpciaccess0:amd64 (0.17-3+b3) ...
+Selecting previously unselected package libdrm-intel1:amd64.
+Preparing to unpack .../04-libdrm-intel1_2.4.124-2_amd64.deb ...
+Unpacking libdrm-intel1:amd64 (2.4.124-2) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../05-libedit2_3.1-20250104-1_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20250104-1) ...
+Selecting previously unselected package libelf1t64:amd64.
+Preparing to unpack .../06-libelf1t64_0.192-4_amd64.deb ...
+Unpacking libelf1t64:amd64 (0.192-4) ...
+Selecting previously unselected package libwayland-server0:amd64.
+Preparing to unpack .../07-libwayland-server0_1.23.1-3_amd64.deb ...
+Unpacking libwayland-server0:amd64 (1.23.1-3) ...
+Selecting previously unselected package libz3-4:amd64.
+Preparing to unpack .../08-libz3-4_4.13.3-1_amd64.deb ...
+Unpacking libz3-4:amd64 (4.13.3-1) ...
+Selecting previously unselected package libllvm19:amd64.
+Preparing to unpack .../09-libllvm19_1%3a19.1.7-3+b1_amd64.deb ...
+Unpacking libllvm19:amd64 (1:19.1.7-3+b1) ...
+Selecting previously unselected package libsensors-config.
+Preparing to unpack .../10-libsensors-config_1%3a3.6.2-2_all.deb ...
+Unpacking libsensors-config (1:3.6.2-2) ...
+Selecting previously unselected package libsensors5:amd64.
+Preparing to unpack .../11-libsensors5_1%3a3.6.2-2_amd64.deb ...
+Unpacking libsensors5:amd64 (1:3.6.2-2) ...
+Selecting previously unselected package libx11-xcb1:amd64.
+Preparing to unpack .../12-libx11-xcb1_2%3a1.8.12-1_amd64.deb ...
+Unpacking libx11-xcb1:amd64 (2:1.8.12-1) ...
+Selecting previously unselected package libxcb-dri3-0:amd64.
+Preparing to unpack .../13-libxcb-dri3-0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-dri3-0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxcb-present0:amd64.
+Preparing to unpack .../14-libxcb-present0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-present0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxcb-randr0:amd64.
+Preparing to unpack .../15-libxcb-randr0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-randr0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxcb-sync1:amd64.
+Preparing to unpack .../16-libxcb-sync1_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-sync1:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxcb-xfixes0:amd64.
+Preparing to unpack .../17-libxcb-xfixes0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-xfixes0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxshmfence1:amd64.
+Preparing to unpack .../18-libxshmfence1_1.3.3-1_amd64.deb ...
+Unpacking libxshmfence1:amd64 (1.3.3-1) ...
+Selecting previously unselected package mesa-libgallium:amd64.
+Preparing to unpack .../19-mesa-libgallium_25.0.7-2+deb13u1_amd64.deb ...
+Unpacking mesa-libgallium:amd64 (25.0.7-2+deb13u1) ...
+Selecting previously unselected package libgbm1:amd64.
+Preparing to unpack .../20-libgbm1_25.0.7-2+deb13u1_amd64.deb ...
+Unpacking libgbm1:amd64 (25.0.7-2+deb13u1) ...
+Selecting previously unselected package libglvnd0:amd64.
+Preparing to unpack .../21-libglvnd0_1.7.0-1+b2_amd64.deb ...
+Unpacking libglvnd0:amd64 (1.7.0-1+b2) ...
+Selecting previously unselected package libxcb-glx0:amd64.
+Preparing to unpack .../22-libxcb-glx0_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb-glx0:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libxxf86vm1:amd64.
+Preparing to unpack .../23-libxxf86vm1_1%3a1.1.4-1+b4_amd64.deb ...
+Unpacking libxxf86vm1:amd64 (1:1.1.4-1+b4) ...
+Selecting previously unselected package libvulkan1:amd64.
+Preparing to unpack .../24-libvulkan1_1.4.309.0-1_amd64.deb ...
+Unpacking libvulkan1:amd64 (1.4.309.0-1) ...
+Selecting previously unselected package libgl1-mesa-dri:amd64.
+Preparing to unpack .../25-libgl1-mesa-dri_25.0.7-2+deb13u1_amd64.deb ...
+Unpacking libgl1-mesa-dri:amd64 (25.0.7-2+deb13u1) ...
+Selecting previously unselected package libglx-mesa0:amd64.
+Preparing to unpack .../26-libglx-mesa0_25.0.7-2+deb13u1_amd64.deb ...
+Unpacking libglx-mesa0:amd64 (25.0.7-2+deb13u1) ...
+Selecting previously unselected package libglx0:amd64.
+Preparing to unpack .../27-libglx0_1.7.0-1+b2_amd64.deb ...
+Unpacking libglx0:amd64 (1.7.0-1+b2) ...
+Selecting previously unselected package libgl1:amd64.
+Preparing to unpack .../28-libgl1_1.7.0-1+b2_amd64.deb ...
+Unpacking libgl1:amd64 (1.7.0-1+b2) ...
+Selecting previously unselected package libwayland-client0:amd64.
+Preparing to unpack .../29-libwayland-client0_1.23.1-3_amd64.deb ...
+Unpacking libwayland-client0:amd64 (1.23.1-3) ...
+Selecting previously unselected package mesa-vulkan-drivers:amd64.
+Preparing to unpack .../30-mesa-vulkan-drivers_25.0.7-2+deb13u1_amd64.deb ...
+Unpacking mesa-vulkan-drivers:amd64 (25.0.7-2+deb13u1) ...
+Setting up libxcb-dri3-0:amd64 (1.17.0-2+b1) ...
+Setting up libwayland-server0:amd64 (1.23.1-3) ...
+Setting up libx11-xcb1:amd64 (2:1.8.12-1) ...
+Setting up libpciaccess0:amd64 (0.17-3+b3) ...
+Setting up libxcb-xfixes0:amd64 (1.17.0-2+b1) ...
+Setting up libglvnd0:amd64 (1.7.0-1+b2) ...
+Setting up libxcb-glx0:amd64 (1.17.0-2+b1) ...
+Setting up libedit2:amd64 (3.1-20250104-1) ...
+Setting up libsensors-config (1:3.6.2-2) ...
+Setting up libelf1t64:amd64 (0.192-4) ...
+Setting up libxxf86vm1:amd64 (1:1.1.4-1+b4) ...
+Setting up libxcb-present0:amd64 (1.17.0-2+b1) ...
+Setting up libz3-4:amd64 (4.13.3-1) ...
+Setting up libxcb-sync1:amd64 (1.17.0-2+b1) ...
+Setting up libsensors5:amd64 (1:3.6.2-2) ...
+Setting up libvulkan1:amd64 (1.4.309.0-1) ...
+Setting up libxshmfence1:amd64 (1.3.3-1) ...
+Setting up libxcb-randr0:amd64 (1.17.0-2+b1) ...
+Setting up libdrm-common (2.4.124-2) ...
+Setting up libwayland-client0:amd64 (1.23.1-3) ...
+Setting up libllvm19:amd64 (1:19.1.7-3+b1) ...
+Setting up libdrm2:amd64 (2.4.124-2) ...
+Setting up libdrm-amdgpu1:amd64 (2.4.124-2) ...
+Setting up mesa-vulkan-drivers:amd64 (25.0.7-2+deb13u1) ...
+Setting up libdrm-intel1:amd64 (2.4.124-2) ...
+Setting up mesa-libgallium:amd64 (25.0.7-2+deb13u1) ...
+Setting up libgbm1:amd64 (25.0.7-2+deb13u1) ...
+Setting up libgl1-mesa-dri:amd64 (25.0.7-2+deb13u1) ...
+Setting up libglx-mesa0:amd64 (25.0.7-2+deb13u1) ...
+Setting up libglx0:amd64 (1.7.0-1+b2) ...
+Setting up libgl1:amd64 (1.7.0-1+b2) ...
+Processing triggers for libc-bin (2.41-12+deb13u4) ...
+[?2004hroot@4c298f3c9919:/app# python3 /app/build_model.py
+[?2004lvalid: True
+solids: 1
+volume: 75068.117
+bbox: -37.5 89.0 -37.5 37.5 0.0 13.0
+exported /app/out.step
+[?2004hroot@4c298f3c9919:/app# cat > /app/build_model.py <<'PY'
+[?2004l[?2004h> import cadquery as cq
+[?2004l[?2004h> from cadquery import exporters, importers
+[?2004l[?2004h> 
+[?2004l[?2004h> # Two-eye bracket inferred from the dimensioned orthographic and perspective views.
+[?2004l[?2004h> thickness = 13.0
+[?2004l[?2004h> center_spacing = 73.0
+[?2004l[?2004h> large_outer_r, large_bore_r = 37.5, 16.5  # R37.5 outer, Ø33 through
+[?2004l[?2004h> small_outer_r, small_bore_r = 16.0, 6.0   # R16 eye, Ø12 through
+[?2004l[?2004h> web_half_width = 27.5                     # 55 mm web width
+[?2004l[?2004h> 
+[?2004l[?2004h> # Larger annular flange is to the right in the perspective view.
+[?2004l[?2004h> large = (cq.Workplane('XY').center(center_spacing, 0)
+[?2004l[?2004h>          .circle(large_outer_r).extrude(thickness))
+[?2004l[?2004h> small = cq.Workplane('XY').circle(small_outer_r).extrude(thickness)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Broad link flares from the small eye and meets the large flange at 45-degree shoulders.
+[?2004l[?2004h> web_pts = [
+[?2004l[?2004h>     (10.0, -13.0), (20.0, -web_half_width),
+[?2004l[?2004h>     (61.5, -web_half_width), (73.0, -16.0),
+[?2004l[?2004h>     (73.0,  16.0), (61.5,  web_half_width),
+[?2004l[?2004h>     (20.0,  web_half_width), (10.0,  13.0),
+[?2004l[?2004h> ]
+[?2004l[?2004h> web = cq.Workplane('XY').polyline(web_pts).close().extrude(thickness)
+[?2004l[?2004h> part = large.union(small).union(web).clean()
+[?2004l[?2004h> 
+[?2004l[?2004h> # Through bores and the 2x Ø6 mounting-hole pattern.
+[?2004l[?2004h> for x, y, r in [
+[?2004l[?2004h>     (center_spacing, 0.0, large_bore_r),
+[?2004l[?2004h>     (0.0, 0.0, small_bore_r),
+[?2004l[?2004h>     (center_spacing, -27.5, 3.0),
+[?2004l[?2004h>     (center_spacing,  27.5, 3.0),
+[?2004l[?2004h> ]:
+[?2004l[?2004h>     part = part.cut(cq.Workplane('XY').center(x, y).circle(r).extrude(thickness))
+[?2004l[?2004h> 
+[?2004l[?2004h> # 12 x 4 through-slot in the connecting web.
+[?2004l[?2004h> slot = cq.Workplane('XY').center(42.0, 0.0).slot2D(12.0, 4.0).extrude(thickness)
+[?2004l[?2004h> part = part.cut(slot).clean()
+[?2004l[?2004h> shape = part.val()
+[?2004l[?2004h> print('valid:', shape.isValid(), 'solids:', len(shape.Solids()))
+[?2004l[?2004h> print('volume:', round(shape.Volume(), 3))
+[?2004l[?2004h> bb = shape.BoundingBox()
+[?2004l[?2004h> print('bbox:', tuple(round(v, 3) for v in (bb.xmin,bb.xmax,bb.ymin,bb.ymax,bb.zmin,bb.zmax)))
+[?2004l[?2004h> exporters.export(part, '/app/out.step', exportType='STEP')
+[?2004l[?2004h> # Re-import the neutral file and verify that a solid can be recovered.
+[?2004l[?2004h> roundtrip = importers.importStep('/app/out.step').val()
+[?2004l[?2004h> print('roundtrip valid:', roundtrip.isValid(), 'solids:', len(roundtrip.Solids()), 'volume:', round(roundtrip.Volume(), 3))
+[?2004l[?2004h> PY
+[?2004l[?2004hroot@4c298f3c9919:/app# python3 /app/build_model.py
+[?2004lvalid: True solids: 1
+volume: 71622.904
+bbox: (-16.0, 110.5, -37.5, 37.5, 0.0, 13.0)
+roundtrip valid: True solids: 1 volume: 71622.904
+[?2004hroot@4c298f3c9919:/app# ls -lh /app/out.step && head -5 /app/out.step && grep -m1 'ISO-10303-21' /app/out.step
+[?2004l-rw-r--r-- 1 root root 62K Dec  1 14:59 /app/out.step
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('Open CASCADE Model'),'2;1');
+FILE_NAME('Open CASCADE Shape Model','2026-12-01T14:59:54',('Author'),(
+    'Open CASCADE'),'Open CASCADE STEP processor 7.9','Open CASCADE 7.9'
+ISO-10303-21;
+[?2004hroot@4c298f3c9919:/app# 
