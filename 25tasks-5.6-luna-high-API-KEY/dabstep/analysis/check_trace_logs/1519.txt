@@ -1,0 +1,22 @@
+{'task': 1, 'run_start': 1, 'message': 17, 'llm_call': 9, 'tool_call': 8, 'run_end': 1}
+  llm  step 0: 4.3s finish=stop usage={'prompt_tokens': 2250, 'completion_tokens': 233, 'reasoning_tokens': 159, 'cached_tokens': 0} stop_cut=False response_ms=4275 used%=None err=None
+  llm  step 1: 1.6s finish=stop usage={'prompt_tokens': 2107, 'completion_tokens': 44, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=1619 used%=None err=None
+  llm  step 2: 2.3s finish=stop usage={'prompt_tokens': 2294, 'completion_tokens': 88, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2250 used%=None err=None
+  llm  step 3: 2.0s finish=stop usage={'prompt_tokens': 2670, 'completion_tokens': 83, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=1989 used%=None err=None
+  llm  step 4: 4.4s finish=stop usage={'prompt_tokens': 7688, 'completion_tokens': 195, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=4378 used%=None err=None
+  llm  step 5: 3.6s finish=stop usage={'prompt_tokens': 8269, 'completion_tokens': 173, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=3609 used%=None err=None
+  llm  step 6: 33.2s finish=stop usage={'prompt_tokens': 9502, 'completion_tokens': 2727, 'reasoning_tokens': 226, 'cached_tokens': 8433} stop_cut=False response_ms=33054 used%=None err=None
+  llm  step 7: 10.2s finish=stop usage={'prompt_tokens': 20821, 'completion_tokens': 762, 'reasoning_tokens': 281, 'cached_tokens': 9499} stop_cut=False response_ms=10135 used%=None err=None
+  llm  step 8: 1.5s finish=stop usage={'prompt_tokens': 21527, 'completion_tokens': 32, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=1502 used%=None err=None
+  tool step 1: 0.00s code=135ch out=4ch logs=213ch final=False err=None
+  tool step 2: 0.00s code=177ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 3: 0.00s code=183ch out=4ch logs=23920ch final=False err=None
+  tool step 4: 0.00s code=492ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 5: 0.00s code=500ch out=4ch logs=2097ch final=False err=None
+  tool step 6: 0.27s code=1330ch out=85703ch logs=2767ch final=False err=None
+  tool step 7: 0.04s code=687ch out=4ch logs=444ch final=False err=None
+  tool step 8: 0.00s code=26ch out=10ch logs=0ch final=True err=None
+prompts and raw replies of all 9 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 8 tool calls: same outputs/errors
+run_end: {'answer': 'GlobalCard', 'error': None, 'n_steps': 9, 'elapsed_s': 63.37368822097778} | steps: [(0, 'AgentParsingError'), (1, None), (2, 'AgentExecutionError'), (3, None), (4, 'AgentExecutionError'), (5, None), (6, None), (7, None), (8, None)]

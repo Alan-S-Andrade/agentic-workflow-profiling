@@ -1,0 +1,33 @@
+{'task': 1, 'run_start': 1, 'message': 28, 'llm_call': 14, 'tool_call': 14, 'run_end': 1}
+  llm  step 0: 3.0s finish=stop usage={'prompt_tokens': 2086, 'completion_tokens': 104, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=3024 used%=None err=None
+  llm  step 1: 2.1s finish=stop usage={'prompt_tokens': 2354, 'completion_tokens': 93, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2110 used%=None err=None
+  llm  step 2: 1.9s finish=stop usage={'prompt_tokens': 2747, 'completion_tokens': 104, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=1931 used%=None err=None
+  llm  step 3: 4.9s finish=stop usage={'prompt_tokens': 7793, 'completion_tokens': 303, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=4917 used%=None err=None
+  llm  step 4: 9.0s finish=stop usage={'prompt_tokens': 11932, 'completion_tokens': 413, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=9009 used%=None err=None
+  llm  step 5: 8.9s finish=stop usage={'prompt_tokens': 12762, 'completion_tokens': 348, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=8933 used%=None err=None
+  llm  step 6: 14.4s finish=stop usage={'prompt_tokens': 21761, 'completion_tokens': 1104, 'reasoning_tokens': 379, 'cached_tokens': 12918} stop_cut=False response_ms=14329 used%=None err=None
+  llm  step 7: 8.2s finish=stop usage={'prompt_tokens': 22902, 'completion_tokens': 353, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=8231 used%=None err=None
+  llm  step 8: 21.1s finish=stop usage={'prompt_tokens': 32001, 'completion_tokens': 313, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=21124 used%=None err=None
+  llm  step 9: 15.1s finish=stop usage={'prompt_tokens': 40043, 'completion_tokens': 886, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=15097 used%=None err=None
+  llm  step 10: 20.6s finish=stop usage={'prompt_tokens': 42232, 'completion_tokens': 1514, 'reasoning_tokens': 798, 'cached_tokens': 40158} stop_cut=False response_ms=20546 used%=None err=None
+  llm  step 11: 7.7s finish=stop usage={'prompt_tokens': 43241, 'completion_tokens': 513, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=7688 used%=None err=None
+  llm  step 12: 19.6s finish=stop usage={'prompt_tokens': 46654, 'completion_tokens': 465, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=19578 used%=None err=None
+  llm  step 13: 23.2s finish=stop usage={'prompt_tokens': 47920, 'completion_tokens': 1585, 'reasoning_tokens': 1287, 'cached_tokens': 46762} stop_cut=False response_ms=23135 used%=None err=None
+  tool step 0: 0.00s code=197ch out=2ch logs=172ch final=False err=None
+  tool step 1: 0.00s code=196ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 2: 0.00s code=196ch out=4ch logs=23894ch final=False err=None
+  tool step 3: 0.55s code=843ch out=4ch logs=10459ch final=False err=None
+  tool step 4: 0.03s code=1086ch out=0ch logs=0ch final=None err=ValueError
+  tool step 5: 0.02s code=1091ch out=4ch logs=21680ch final=False err=None
+  tool step 6: 0.00s code=1030ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 7: 1.36s code=1104ch out=4ch logs=25595ch final=False err=None
+  tool step 8: 0.04s code=615ch out=85703ch logs=386ch final=False err=None
+  tool step 9: 11.49s code=2978ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 10: 0.03s code=1233ch out=0ch logs=0ch final=None err=ValueError
+  tool step 11: 0.06s code=1859ch out=4ch logs=4462ch final=False err=None
+  tool step 12: 0.04s code=1594ch out=4ch logs=461ch final=False err=None
+  tool step 13: 0.00s code=350ch out=21ch logs=285ch final=True err=None
+prompts and raw replies of all 14 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 14 tool calls: same outputs/errors
+run_end: {'answer': 'TransactPlus:36226.31', 'error': None, 'n_steps': 14, 'elapsed_s': 173.69349670410156} | steps: [(0, None), (1, 'AgentExecutionError'), (2, None), (3, None), (4, 'AgentExecutionError'), (5, None), (6, 'AgentExecutionError'), (7, None), (8, None), (9, 'AgentExecutionError'), (10, 'AgentExecutionError'), (11, None), (12, None), (13, None)]

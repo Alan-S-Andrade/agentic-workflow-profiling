@@ -1,0 +1,15 @@
+{'task': 1, 'run_start': 1, 'message': 10, 'llm_call': 5, 'tool_call': 5, 'run_end': 1}
+  llm  step 0: 5.2s finish=stop usage={'prompt_tokens': 2071, 'completion_tokens': 129, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=5170 used%=None err=None
+  llm  step 1: 2.6s finish=stop usage={'prompt_tokens': 2367, 'completion_tokens': 132, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2605 used%=None err=None
+  llm  step 2: 3.3s finish=stop usage={'prompt_tokens': 7462, 'completion_tokens': 173, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=3306 used%=None err=None
+  llm  step 3: 5.3s finish=stop usage={'prompt_tokens': 14570, 'completion_tokens': 255, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=5332 used%=None err=None
+  llm  step 4: 9.6s finish=stop usage={'prompt_tokens': 22748, 'completion_tokens': 711, 'reasoning_tokens': 301, 'cached_tokens': 14715} stop_cut=False response_ms=9616 used%=None err=None
+  tool step 0: 0.00s code=212ch out=4ch logs=213ch final=False err=None
+  tool step 1: 0.00s code=246ch out=4ch logs=23920ch final=False err=None
+  tool step 2: 0.01s code=280ch out=4ch logs=20006ch final=False err=None
+  tool step 3: 1.43s code=666ch out=4ch logs=20072ch final=False err=None
+  tool step 4: 0.01s code=455ch out=8ch logs=71ch final=True err=None
+prompts and raw replies of all 5 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 5 tool calls: same outputs/errors
+run_end: {'answer': '0.125516', 'error': None, 'n_steps': 5, 'elapsed_s': 27.5822274684906} | steps: [(0, None), (1, None), (2, None), (3, None), (4, None)]

@@ -1,0 +1,17 @@
+{'task': 1, 'run_start': 1, 'message': 12, 'llm_call': 6, 'tool_call': 6, 'run_end': 1}
+  llm  step 0: 2.7s finish=stop usage={'prompt_tokens': 2094, 'completion_tokens': 113, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2702 used%=None err=None
+  llm  step 1: 2.8s finish=stop usage={'prompt_tokens': 2376, 'completion_tokens': 117, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2766 used%=None err=None
+  llm  step 2: 2.6s finish=stop usage={'prompt_tokens': 2784, 'completion_tokens': 103, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2601 used%=None err=None
+  llm  step 3: 5.8s finish=stop usage={'prompt_tokens': 7827, 'completion_tokens': 364, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=5806 used%=None err=None
+  llm  step 4: 9.2s finish=stop usage={'prompt_tokens': 9215, 'completion_tokens': 451, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=9158 used%=None err=None
+  llm  step 5: 3.3s finish=stop usage={'prompt_tokens': 10342, 'completion_tokens': 84, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=3330 used%=None err=None
+  tool step 0: 0.00s code=217ch out=2ch logs=172ch final=False err=None
+  tool step 1: 0.00s code=181ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 2: 0.00s code=200ch out=4ch logs=23928ch final=False err=None
+  tool step 3: 0.01s code=1105ch out=4ch logs=1766ch final=False err=None
+  tool step 4: 2.33s code=1460ch out=4ch logs=685ch final=False err=None
+  tool step 5: 0.00s code=78ch out=62ch logs=0ch final=True err=None
+prompts and raw replies of all 6 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 6 tool calls: same outputs/errors
+run_end: {'answer': 'Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_Fine_Steakhouse', 'error': None, 'n_steps': 6, 'elapsed_s': 28.80812406539917} | steps: [(0, None), (1, 'AgentExecutionError'), (2, None), (3, None), (4, None), (5, None)]

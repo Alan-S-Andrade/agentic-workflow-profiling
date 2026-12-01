@@ -1,0 +1,58 @@
+diff --git a/astropy/coordinates/sky_coordinate.py b/astropy/coordinates/sky_coordinate.py
+index ab475f7d0..010245c22 100644
+--- a/astropy/coordinates/sky_coordinate.py
++++ b/astropy/coordinates/sky_coordinate.py
+@@ -866,10 +866,23 @@ class SkyCoord(ShapedLikeNDArray):
+             isinstance(self.frame.name, list) and string in self.frame.name
+         )
+ 
+-    def __getattr__(self, attr):
++    def __getattribute__(self, attr):
++        # Let attributes defined on the class, including descriptors, handle
++        # their own exceptions.  In particular, an AttributeError raised by a
++        # property on a SkyCoord subclass should not be mistaken for a missing
++        # attribute on the SkyCoord itself.
++        if any(attr in cls.__dict__ for cls in type(self).__mro__):
++            return super().__getattribute__(attr)
++
++        try:
++            return super().__getattribute__(attr)
++        except AttributeError:
++            return self._skycoord_getattr(attr)
++
++    def _skycoord_getattr(self, attr):
+         """
+-        Overrides getattr to return coordinates that this can be transformed
+-        to, based on the alias attr in the primary transform graph.
++        Return coordinates that this can be transformed to, based on the
++        alias attr in the primary transform graph.
+         """
+         if "_sky_coord_frame" in self.__dict__:
+             if self._is_name(attr):
+@@ -900,7 +913,7 @@ class SkyCoord(ShapedLikeNDArray):
+         )
+ 
+     def __setattr__(self, attr, val):
+-        # This is to make anything available through __getattr__ immutable
++        # This is to make anything available through dynamic attribute lookup immutable
+         if "_sky_coord_frame" in self.__dict__:
+             if self._is_name(attr):
+                 raise AttributeError(f"'{attr}' is immutable")
+@@ -915,7 +928,7 @@ class SkyCoord(ShapedLikeNDArray):
+ 
+         if attr in frame_transform_graph.frame_attributes:
+             # All possible frame attributes can be set, but only via a private
+-            # variable.  See __getattr__ above.
++            # variable.  See _skycoord_getattr above.
+             super().__setattr__("_" + attr, val)
+             # Validate it
+             frame_transform_graph.frame_attributes[attr].__get__(self)
+@@ -942,7 +955,7 @@ class SkyCoord(ShapedLikeNDArray):
+ 
+         if attr in frame_transform_graph.frame_attributes:
+             # All possible frame attributes can be deleted, but need to remove
+-            # the corresponding private variable.  See __getattr__ above.
++            # the corresponding private variable.  See _skycoord_getattr above.
+             super().__delattr__("_" + attr)
+             # Also remove it from the set of extra attributes
+             self._extra_frameattr_names -= {attr}

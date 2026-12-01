@@ -1,0 +1,135 @@
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+index 8253b2f68..d70328a99 100644
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -269,7 +269,7 @@ def _needs_add_brackets(self, expr):
+             return True
+         if any([expr.has(x) for x in (Mod,)]):
+             return True
+-        if expr.is_Add:
++        if expr.is_Add or expr.is_MatAdd:
+             return True
+         return False
+ 
+@@ -300,18 +300,30 @@ def _print_NoneType(self, e):
+ 
+ 
+     def _print_Add(self, expr, order=None):
+-        if self.order == 'none':
++        if self.order == 'none' or order == 'none':
+             terms = list(expr.args)
+         else:
+             terms = self._as_ordered_terms(expr, order=order)
+ 
+         tex = ""
+         for i, term in enumerate(terms):
+-            if i == 0:
++            if i == 0 and term.is_MatMul:
++                coeff, mmul = term.as_coeff_mmul()
++                if coeff.is_negative:
++                    tex += "- "
++                    term = -coeff * mmul
++            elif i == 0:
+                 pass
+             elif _coeff_isneg(term):
+                 tex += " - "
+                 term = -term
++            elif term.is_MatMul:
++                coeff, mmul = term.as_coeff_mmul()
++                if coeff.is_negative:
++                    tex += " - "
++                    term = -coeff * mmul
++                else:
++                    tex += " + "
+             else:
+                 tex += " + "
+             term_tex = self._print(term)
+@@ -1477,9 +1489,7 @@ def _print_Adjoint(self, expr):
+             return r"%s^\dagger" % self._print(mat)
+ 
+     def _print_MatAdd(self, expr):
+-        terms = list(expr.args)
+-        tex = " + ".join(map(self._print, terms))
+-        return tex
++        return self._print_Add(expr, order='none')
+ 
+     def _print_MatMul(self, expr):
+         from sympy import Add, MatAdd, HadamardProduct
+diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py
+index db24f4c61..d83e2cd00 100644
+--- a/sympy/printing/pretty/pretty.py
++++ b/sympy/printing/pretty/pretty.py
+@@ -819,7 +819,7 @@ def _print_BlockMatrix(self, B):
+         return self._print(B.blocks)
+ 
+     def _print_MatAdd(self, expr):
+-        return self._print_seq(expr.args, None, None, ' + ')
++        return self._print_Add(expr, order='none')
+ 
+     def _print_MatMul(self, expr):
+         args = list(expr.args)
+@@ -1409,7 +1409,7 @@ def _print_Mod(self, expr):
+         return pform
+ 
+     def _print_Add(self, expr, order=None):
+-        if self.order == 'none':
++        if self.order == 'none' or order == 'none':
+             terms = list(expr.args)
+         else:
+             terms = self._as_ordered_terms(expr, order=order)
+@@ -1441,6 +1441,13 @@ def pretty_negative(pform, index):
+                 coeff, other = term.as_coeff_mul(rational=False)
+                 pform = self._print(Mul(-coeff, *other, evaluate=False))
+                 pforms.append(pretty_negative(pform, i))
++            elif term.is_MatMul:
++                coeff, mmul = term.as_coeff_mmul()
++                if coeff.is_negative:
++                    pforms.append(pretty_negative(
++                        self._print(-coeff * mmul), i))
++                else:
++                    pforms.append(self._print(term))
+             elif term.is_Rational and term.q > 1:
+                 pforms.append(None)
+                 indices.append(i)
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+index 0baefe0f7..4d53a7de0 100644
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -47,7 +47,7 @@ def emptyPrinter(self, expr):
+             return str(expr)
+ 
+     def _print_Add(self, expr, order=None):
+-        if self.order == 'none':
++        if self.order == 'none' or order == 'none':
+             terms = list(expr.args)
+         else:
+             terms = self._as_ordered_terms(expr, order=order)
+@@ -56,7 +56,17 @@ def _print_Add(self, expr, order=None):
+         l = []
+         for term in terms:
+             t = self._print(term)
+-            if t.startswith('-'):
++            if term.is_MatMul:
++                coeff, mmul = term.as_coeff_mmul()
++                if coeff.is_negative:
++                    sign = "-"
++                    term = -coeff * mmul
++                    t = self._print(term)
++                    if term.is_MatAdd:
++                        t = "(%s)" % t
++                else:
++                    sign = "+"
++            elif t.startswith('-'):
+                 sign = "-"
+                 t = t[1:]
+             else:
+@@ -312,8 +322,7 @@ def _print_HadamardProduct(self, expr):
+             for arg in expr.args])
+ 
+     def _print_MatAdd(self, expr):
+-        return ' + '.join([self.parenthesize(arg, precedence(expr))
+-            for arg in expr.args])
++        return self._print_Add(expr, order='none')
+ 
+     def _print_NaN(self, expr):
+         return 'nan'

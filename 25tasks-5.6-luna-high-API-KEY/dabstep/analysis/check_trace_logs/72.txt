@@ -1,0 +1,16 @@
+{'task': 1, 'run_start': 1, 'message': 11, 'llm_call': 6, 'tool_call': 5, 'run_end': 1}
+  llm  step 0: 2.7s finish=stop usage={'prompt_tokens': 2239, 'completion_tokens': 156, 'reasoning_tokens': 114, 'cached_tokens': 0} stop_cut=False response_ms=2708 used%=None err=None
+  llm  step 1: 1.2s finish=stop usage={'prompt_tokens': 2085, 'completion_tokens': 30, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=1210 used%=None err=None
+  llm  step 2: 2.1s finish=stop usage={'prompt_tokens': 2233, 'completion_tokens': 99, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2095 used%=None err=None
+  llm  step 3: 2.2s finish=stop usage={'prompt_tokens': 2631, 'completion_tokens': 117, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2228 used%=None err=None
+  llm  step 4: 4.7s finish=stop usage={'prompt_tokens': 7713, 'completion_tokens': 262, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=4657 used%=None err=None
+  llm  step 5: 2.8s finish=stop usage={'prompt_tokens': 9743, 'completion_tokens': 74, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2748 used%=None err=None
+  tool step 1: 0.00s code=74ch out=4ch logs=165ch final=False err=None
+  tool step 2: 0.00s code=200ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 3: 0.00s code=244ch out=31ch logs=23902ch final=False err=None
+  tool step 4: 2.87s code=823ch out=4ch logs=4850ch final=False err=None
+  tool step 5: 0.00s code=110ch out=94ch logs=0ch final=True err=None
+prompts and raw replies of all 6 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 5 tool calls: same outputs/errors
+run_end: {'answer': 'Belles_cookbook_store, Crossfit_Hanna, Golfclub_Baron_Friso, Martinis_Fine_Steak', 'error': None, 'n_steps': 6, 'elapsed_s': 18.596254110336304} | steps: [(0, 'AgentParsingError'), (1, None), (2, 'AgentExecutionError'), (3, None), (4, None), (5, None)]

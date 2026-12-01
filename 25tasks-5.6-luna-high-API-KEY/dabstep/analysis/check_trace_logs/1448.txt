@@ -1,0 +1,17 @@
+{'task': 1, 'run_start': 1, 'message': 12, 'llm_call': 6, 'tool_call': 6, 'run_end': 1}
+  llm  step 0: 3.5s finish=stop usage={'prompt_tokens': 2095, 'completion_tokens': 156, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=3511 used%=None err=None
+  llm  step 1: 2.2s finish=stop usage={'prompt_tokens': 10336, 'completion_tokens': 75, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2239 used%=None err=None
+  llm  step 2: 3.5s finish=stop usage={'prompt_tokens': 10554, 'completion_tokens': 151, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=3494 used%=None err=None
+  llm  step 3: 2.6s finish=stop usage={'prompt_tokens': 11071, 'completion_tokens': 179, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2587 used%=None err=None
+  llm  step 4: 10.8s finish=stop usage={'prompt_tokens': 17398, 'completion_tokens': 856, 'reasoning_tokens': 270, 'cached_tokens': 11242} stop_cut=False response_ms=10740 used%=None err=None
+  llm  step 5: 13.8s finish=stop usage={'prompt_tokens': 24289, 'completion_tokens': 330, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=13793 used%=None err=None
+  tool step 0: 0.01s code=397ch out=25ch logs=20072ch final=False err=None
+  tool step 1: 0.00s code=131ch out=4ch logs=213ch final=False err=None
+  tool step 2: 0.00s code=401ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 3: 0.01s code=453ch out=4ch logs=20072ch final=False err=None
+  tool step 4: 0.02s code=837ch out=4ch logs=10954ch final=False err=None
+  tool step 5: 0.02s code=806ch out=5ch logs=159ch final=True err=None
+prompts and raw replies of all 6 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 6 tool calls: same outputs/errors
+run_end: {'answer': "['E']", 'error': None, 'n_steps': 6, 'elapsed_s': 36.54909944534302} | steps: [(0, None), (1, None), (2, 'AgentExecutionError'), (3, None), (4, None), (5, None)]

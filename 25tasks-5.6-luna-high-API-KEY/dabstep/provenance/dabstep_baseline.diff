@@ -1,0 +1,277 @@
+diff --git a/baseline/custom_litellm.py b/baseline/custom_litellm.py
+index e88b73b..9d10933 100644
+--- a/baseline/custom_litellm.py
++++ b/baseline/custom_litellm.py
+@@ -1,13 +1,100 @@
++import time
++from contextlib import nullcontext
+ from typing import Optional
+ 
+ from smolagents import LiteLLMModel
+ from tenacity import retry, stop_after_attempt, before_sleep_log, retry_if_exception_type, wait_exponential, wait_random
+ import litellm
++from litellm.types.utils import Usage
+ import logging
+ 
+ logging.basicConfig(level=logging.WARNING)
+ logger = logging.getLogger(__name__)
+ 
++
++def _provider_applies_stop(model: str) -> bool:
++    try:
++        model_name, provider, *_ = litellm.get_llm_provider(model)
++        return "stop" in (litellm.get_supported_openai_params(model=model_name, custom_llm_provider=provider) or [])
++    except Exception:
++        return True  # unknown provider: send `stop` as usual
++
++
++_completion = litellm.completion
++
++
++def completion_with_client_stop(*args, **kwargs):
++    """litellm.completion, except when the provider can't apply `stop` (e.g. chatgpt/, which then keeps generating
++    past `<end_code>`, inventing observations and further steps, until it hits max_tokens): then stream the reply and
++    close the stream as soon as a stop sequence appears, as an API that supports `stop` would stop there.
++
++    The backend reports usage only at the end of a stream, so for a reply closed early, usage is LiteLLM's local count
++    of the prompt and of the received text, without reasoning or cached tokens; `_hidden_params["client_stop"]`
++    says whether that happened."""
++    stop = kwargs.get("stop")
++    if not stop or kwargs.get("stream") or _provider_applies_stop(kwargs.get("model", "")):
++        return _completion(*args, **kwargs)
++    stop = [stop] if isinstance(stop, str) else list(stop)
++    kwargs = {k: v for k, v in kwargs.items() if k != "stop"}
++    start = time.time()
++    stream = _completion(*args, stream=True, stream_options={"include_usage": True}, **kwargs)
++    # For Responses-API providers (chatgpt/) the response headers (e.g. ChatGPT usage %) sit on the inner iterator
++    inner = getattr(getattr(stream, "completion_stream", None), "streaming_response", None)
++    headers = {**((getattr(inner, "_hidden_params", None) or {}).get("additional_headers") or {}),
++               **((stream._hidden_params or {}).get("additional_headers") or {})}
++    chunks, text, first_token_at, stopped_at, backend_usage = [], "", None, None, None
++    try:
++        for chunk in stream:
++            chunks.append(chunk)
++            if getattr(chunk, "usage", None):
++                backend_usage = chunk.usage
++            delta = chunk.choices[0].delta.content if chunk.choices else None
++            if delta:
++                first_token_at = first_token_at or time.time()
++                scan_from = max(0, len(text) - max(map(len, stop)) + 1)  # a stop sequence may span chunks
++                text += delta
++                if any(s in text[scan_from:] for s in stop):
++                    stopped_at = time.time()
++                    break
++    finally:
++        stream.close()
++    end = time.time()
++    response = litellm.stream_chunk_builder(chunks, messages=kwargs.get("messages"))
++    if backend_usage is not None:
++        response.usage = backend_usage
++    else:  # local estimate; leave reasoning/cached tokens unknown rather than 0
++        response.usage = Usage(prompt_tokens=response.usage.prompt_tokens,
++                               completion_tokens=response.usage.completion_tokens,
++                               total_tokens=response.usage.total_tokens)
++    if stopped_at is not None:
++        response.choices[0].finish_reason = "stop"
++    response._hidden_params = {
++        **(response._hidden_params or {}),
++        **(stream._hidden_params or {}),
++        "additional_headers": headers,
++        "_response_ms": (end - start) * 1000,
++        "client_stop": {
++            "closed_at_stop_sequence": stopped_at is not None,
++            "time_to_first_token_s": first_token_at and first_token_at - start,
++            "time_to_stop_s": stopped_at and stopped_at - start,
++            "usage_from_backend": backend_usage is not None,
++        },
++    }
++    return response
++
++
++litellm.completion = completion_with_client_stop  # smolagents looks it up on the module at call time
++
++
++def with_broken_end_code_stop(stop_sequences):
++    """The model sometimes writes "<end_code" without the ">" and keeps going (more invented steps, whose code blocks
++    smolagents would run together). "<end_code>" starts with "<end_code", so also stopping there ends normal replies at
++    the same place and catches the broken marker too."""
++    if stop_sequences and "<end_code>" in stop_sequences and "<end_code" not in stop_sequences:
++        return [*stop_sequences, "<end_code"]
++    return stop_sequences
++
++
+ class LiteLLMModelWithBackOff(LiteLLMModel):
+     def __init__(self, max_tokens: Optional[int] = 1500, *args, **kwargs):
+         super().__init__(*args, **kwargs)
+@@ -25,5 +112,21 @@ class LiteLLMModelWithBackOff(LiteLLMModel):
+         ))
+     )
+     def __call__(self, *args, **kwargs):
+-        return super().__call__(max_tokens=self.max_tokens, *args, **kwargs)
+-
++        tracer = getattr(self, "tracer", None)  # set by tracing.trace_task
++        if "stop_sequences" in kwargs:
++            kwargs["stop_sequences"] = with_broken_end_code_stop(kwargs["stop_sequences"])
++        elif len(args) > 1:
++            args = (args[0], with_broken_end_code_stop(args[1]), *args[2:])
++        with tracer.llm_call() if tracer else nullcontext({}) as record:
++            message = super().__call__(max_tokens=self.max_tokens, *args, **kwargs)
++            # Cut at the first stop sequence, as an API that supports `stop` would have: a reply streamed by
++            # completion_with_client_stop ends within the chunk holding the stop sequence; a no-op when `stop` was
++            # applied by the provider.
++            stop_sequences = kwargs.get("stop_sequences") or (args[1] if len(args) > 1 else None)
++            cut = None
++            if stop_sequences and message.content:
++                cut = min((i for s in stop_sequences if (i := message.content.find(s)) >= 0), default=None)
++                if cut is not None:
++                    message.content = message.content[:cut]
++            record |= {"agent_content": message.content, "stop_cut": cut is not None}
++        return message
+diff --git a/baseline/run.py b/baseline/run.py
+index 8315c04..3b994f2 100644
+--- a/baseline/run.py
++++ b/baseline/run.py
+@@ -14,6 +14,7 @@ trace_provider.add_span_processor(SimpleSpanProcessor(OTLPSpanExporter(endpoint)
+ SmolagentsInstrumentor().instrument(tracer_provider=trace_provider)
+ 
+ import argparse
++import json
+ import logging
+ import os
+ import time
+@@ -24,6 +25,7 @@ import pandas as pd
+ from dabstep_benchmark.utils import evaluate
+ from smolagents.utils import console
+ from utils import TqdmLoggingHandler
++from tracing import trace_task
+ from constants import REPO_ID
+ from tqdm import tqdm
+ from prompts import (
+@@ -52,11 +54,18 @@ def parse_args():
+     parser.add_argument("--experiment", type=str, default=None)
+     parser.add_argument("--max-tasks", type=int, default=-1)
+     parser.add_argument("--max-steps", type=int, default=10)
++    parser.add_argument("--max-tokens", type=int, default=3000,
++                        help="Output token cap per LLM call (for reasoning models it includes the reasoning tokens)")
+     parser.add_argument("--tasks-ids", type=int, nargs="+", default=None)
+     parser.add_argument("--api-base", type=str, default=None)
+     parser.add_argument("--api-key", type=str, default=None)
+     parser.add_argument("--split", type=str, default="default", choices=["default", "dev"])
+     parser.add_argument("--timestamp", type=str, default=None)
++    parser.add_argument("--fixed-interpreter", action="store_true",
++                        help="Run the agent's code with baseline/fixed_interpreter.py (smolagents v1.26.0's evaluator, "
++                             "which fixes bugs of the 1.3.0 interpreter) instead of smolagents 1.3.0's")
++    parser.add_argument("--model-kwargs", type=json.loads, default={},
++                        help='Extra litellm.completion arguments as JSON, e.g. \'{"reasoning_effort": "high"}\'')
+     return parser.parse_args()
+ 
+ 
+@@ -68,14 +77,16 @@ def run_single_task(
+         ctx_path: str,
+         base_filename: Path,
+         is_dev_data: bool,
+-        max_steps: int
++        max_steps: int,
++        model_kwargs: dict,
++        max_tokens: int = 3000
+ ):
+     if is_reasoning_llm(model_id):
+         prompt = reasoning_llm_task_prompt.format(
+             question=task["question"],
+             guidelines=task["guidelines"]
+         )
+-        agent = create_code_agent_with_reasoning_llm(model_id, api_base, api_key, max_steps, ctx_path)
++        agent = create_code_agent_with_reasoning_llm(model_id, api_base, api_key, max_steps, ctx_path, model_kwargs, max_tokens)
+         prompt = agent.system_prompt + "\n" + prompt
+         agent.system_prompt = ""
+     else:
+@@ -84,10 +95,12 @@ def run_single_task(
+             question=task["question"],
+             guidelines=task["guidelines"]
+         )
+-        agent = create_code_agent_with_chat_llm(model_id, api_base, api_key, max_steps)
++        agent = create_code_agent_with_chat_llm(model_id, api_base, api_key, max_steps, model_kwargs, max_tokens)
+ 
+-    with console.capture() as capture:
++    trace_path = base_filename / "traces" / f"{task['task_id']}.trace.jsonl"
++    with console.capture() as capture, trace_task(trace_path, agent, task, prompt, ctx_path=ctx_path) as traced:
+         answer = agent.run(prompt)
++        traced["answer"] = str(answer)
+ 
+     logger.warning(f"Task id: {task['task_id']}\tQuestion: {task['question']} Answer: {answer}\n{'=' * 50}")
+ 
+@@ -99,6 +112,7 @@ def run_single_task(
+         scores = evaluate(agent_answers=pd.DataFrame([answer_dict]), tasks_with_gt=pd.DataFrame([task]))
+         entry = {**answer_dict, "answer": task["answer"], "score": scores[0]["score"], "level": scores[0]["level"]}
+         append_answer(entry, answers_file)
++        traced["tracer"].event("score", **entry)
+     else:
+         append_answer(answer_dict, answers_file)
+     append_console_output(capture.get(), logs_file)
+@@ -107,6 +121,9 @@ def run_single_task(
+ def main():
+     args = parse_args()
+     logger.warning(f"Starting run with arguments: {args}")
++    if args.fixed_interpreter:
++        import fixed_interpreter
++        fixed_interpreter.install()
+ 
+     ctx_path = download_context(str(Path().resolve()))
+ 
+@@ -144,7 +161,9 @@ def main():
+                ctx_path,
+                base_filename,
+                (args.split == "dev"),
+-               args.max_steps
++               args.max_steps,
++               args.model_kwargs,
++               args.max_tokens
+             )
+             for task in tasks_to_run
+         ]
+diff --git a/baseline/utils.py b/baseline/utils.py
+index 7615794..0f8f58c 100644
+--- a/baseline/utils.py
++++ b/baseline/utils.py
+@@ -1,4 +1,5 @@
+ import json
++import uuid
+ from tqdm import tqdm
+ import logging
+ import threading
+@@ -80,12 +81,18 @@ def append_console_output(captured_text: str, txt_file: Path) -> None:
+     with append_console_output_lock, open(txt_file, "a", encoding="utf-8") as fp:
+         fp.write(captured_text + "\n")
+ 
+-def create_code_agent_with_reasoning_llm(model_id: str, api_base=None, api_key=None, max_steps=10, ctx_path=None):
++def task_model_kwargs(model_kwargs=None) -> dict:
++    # One LiteLLM session per task (agent): the chatgpt/ provider sends it as its session header,
++    # and the backend only reuses its prompt cache within a session.
++    return {"litellm_session_id": f"dabstep-{uuid.uuid4().hex}", **(model_kwargs or {})}
++
++def create_code_agent_with_reasoning_llm(model_id: str, api_base=None, api_key=None, max_steps=10, ctx_path=None, model_kwargs=None, max_tokens=3000):
+     agent = CustomCodeAgent(
+         system_prompt=reasoning_llm_system_prompt,
+         tools=[],
+         model=LiteLLMModelWithBackOff(
+-            model_id=model_id, api_base=api_base, api_key=api_key, max_tokens=None, max_completion_tokens=3000),
++            model_id=model_id, api_base=api_base, api_key=api_key, max_tokens=None, max_completion_tokens=max_tokens,
++            **task_model_kwargs(model_kwargs)),
+         additional_authorized_imports=ADDITIONAL_AUTHORIZED_IMPORTS,
+         max_steps=max_steps,
+         verbosity_level=3,
+@@ -95,11 +102,12 @@ def create_code_agent_with_reasoning_llm(model_id: str, api_base=None, api_key=N
+     agent.system_prompt = agent.system_prompt.format(ctx_path=ctx_path)
+     return agent
+ 
+-def create_code_agent_with_chat_llm(model_id: str, api_base=None, api_key=None, max_steps=10):
++def create_code_agent_with_chat_llm(model_id: str, api_base=None, api_key=None, max_steps=10, model_kwargs=None, max_tokens=3000):
+     agent = CodeAgent(
+         system_prompt=chat_llm_system_prompt,
+         tools=[],
+-        model=LiteLLMModelWithBackOff(model_id=model_id, api_base=api_base, api_key=api_key, max_tokens=3000),
++        model=LiteLLMModelWithBackOff(model_id=model_id, api_base=api_base, api_key=api_key, max_tokens=max_tokens,
++                                     **task_model_kwargs(model_kwargs)),
+         additional_authorized_imports=ADDITIONAL_AUTHORIZED_IMPORTS,
+         max_steps=max_steps,
+         verbosity_level=3,

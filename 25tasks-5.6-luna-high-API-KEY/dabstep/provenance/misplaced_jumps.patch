@@ -1,0 +1,41 @@
+--- a/baseline/fixed_interpreter.py
++++ b/baseline/fixed_interpreter.py
+@@ -15,6 +15,8 @@
+ - what the agent is shown: printed output cut by 1.3.0's truncate_content at MAX_LEN_OUTPUT (50000);
+   an InterpreterError message is the printed output followed by "Code execution failed at line '<statement>' because
+   of the following error:\n<error>"; other exceptions (TypeError, ...) propagate unchanged; syntax errors as before;
++  a break/continue outside a loop or return outside a function is such an InterpreterError, with Python's
++  SyntaxError message (see FixedPythonInterpreter.__call__);
+ - the same authorized imports (1.3.0's BASE_BUILTIN_MODULES plus the agent's) with 1.3.0's rule that authorizing a
+   module also authorizes its submodules. v1.26 checks every module the code reaches (also via attributes, e.g.
+   `os.path`, which is the module `posixpath`) and authorizes only what is listed, so it is given each module, its
+@@ -78,6 +80,11 @@
+         self.value = value
+ 
+ 
++# Python's compile-time error for each, when it is outside any loop (break, continue) or function (return).
++MISPLACED_JUMPS = {BreakException: "'break' outside loop", ContinueException: "'continue' not properly in loop",
++                   ReturnException: "'return' outside function"}
++
++
+ v126.BreakException, v126.ContinueException, v126.ReturnException = BreakException, ContinueException, ReturnException
+ 
+ 
+@@ -122,6 +129,17 @@
+             msg = truncate_content(printed(), max_length=v130.MAX_LEN_OUTPUT)
+             msg += f"Code execution failed at line '{ast.get_source_segment(code_action, node)}' because of the following error:\n{e}"
+             raise v130.InterpreterError(msg)
++        except tuple(MISPLACED_JUMPS) as e:
++            # break/continue outside a loop or return outside a function. Python rejects these when compiling, but
++            # ast.parse doesn't check them, so the code runs until one is reached; as BaseException (above) nothing
++            # caught it here, and it ended the agent's whole run (2026-11-29, DABstep task 1716: a reply's Thought
++            # quoted an `if ...: continue` snippet, which 1.3.0 joins into the code action). The model gets an error,
++            # like any other failure of its code.
++            self.last_print_outputs = printed()
++            msg = truncate_content(printed(), max_length=v130.MAX_LEN_OUTPUT)
++            msg += (f"Code execution failed at line '{ast.get_source_segment(code_action, node)}' because of the "
++                    f"following error:\nSyntaxError: {MISPLACED_JUMPS[type(e)]}")
++            raise v130.InterpreterError(msg)
+         except BaseException:
+             self.last_print_outputs = printed()
+             raise

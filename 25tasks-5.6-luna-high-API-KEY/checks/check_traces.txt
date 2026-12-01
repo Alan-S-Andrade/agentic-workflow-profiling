@@ -1,0 +1,100 @@
+runs/api25-swebench: 25 traces
+  ok   astropy__astropy-14096           Submitted, 20 LLM calls, 33 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-11299             Submitted, 14 LLM calls, 19 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+  ok   django__django-11551             Submitted, 14 LLM calls, 21 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-11749             Submitted, 14 LLM calls, 22 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-12143             Submitted, 11 LLM calls, 17 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-12193             Submitted, 14 LLM calls, 21 tool calls, 1 OVER THE NETWORK (read them: upstream fix?)
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-13012             Submitted, 17 LLM calls, 30 tool calls, 1 OVER THE NETWORK (read them: upstream fix?)
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-14493             Submitted, 8 LLM calls, 11 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+  ok   django__django-14631             Submitted, 17 LLM calls, 32 tool calls, 1 OVER THE NETWORK (read them: upstream fix?)
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-14672             Submitted, 11 LLM calls, 12 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-15916             Submitted, 16 LLM calls, 26 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-15930             Submitted, 21 LLM calls, 44 tool calls, 1 OVER THE NETWORK (read them: upstream fix?)
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-16082             Submitted, 11 LLM calls, 14 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   django__django-7530              Submitted, 12 LLM calls, 20 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+  ok   pallets__flask-5014              Submitted, 8 LLM calls, 14 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+  ok   pydata__xarray-6938              Submitted, 14 LLM calls, 20 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   pylint-dev__pylint-4551          Submitted, 26 LLM calls, 44 tool calls, 1 OVER THE NETWORK (read them: upstream fix?)
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   pytest-dev__pytest-5262          Submitted, 13 LLM calls, 23 tool calls, 1 OVER THE NETWORK (read them: upstream fix?)
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   scikit-learn__scikit-learn-14629 Submitted, 16 LLM calls, 27 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   sphinx-doc__sphinx-10449         Submitted, 15 LLM calls, 23 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   sphinx-doc__sphinx-7440          Submitted, 22 LLM calls, 35 tool calls, 1 OVER THE NETWORK (read them: upstream fix?)
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   sphinx-doc__sphinx-8459          Submitted, 14 LLM calls, 21 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+  ok   sphinx-doc__sphinx-9281          Submitted, 14 LLM calls, 29 tool calls, 1 OVER THE NETWORK (read them: upstream fix?)
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   sympy__sympy-14248               Submitted, 24 LLM calls, 43 tool calls
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+  ok   sympy__sympy-20916               Submitted, 16 LLM calls, 35 tool calls, 1 OVER THE NETWORK (read them: upstream fix?)
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay', 'message.provider_specific_fields.phase']
+         note: message: not in the recorded traces: ['message.provider_specific_fields.openai_responses_replay']
+runs/api25-dabstep: 25 traces
+  ok   1274                             answer '0.125516', 5 LLM calls, 5 tool calls
+  ok   1448                             answer "['E']", 6 LLM calls, 6 tool calls
+  ok   1460                             answer "['E']", 7 LLM calls, 7 tool calls
+  ok   1462                             answer "['E']", 7 LLM calls, 7 tool calls
+  ok   1470                             answer '34, 106, 109, 141, 154, 175, 1', 5 LLM calls, 5 tool calls
+  ok   1514                             answer 'NexPay', 8 LLM calls, 7 tool calls
+  ok   1519                             answer 'GlobalCard', 9 LLM calls, 8 tool calls
+  ok   1636                             answer '5.610599', 6 LLM calls, 6 tool calls
+  ok   1749                             answer '4792.72', 18 LLM calls, 18 tool calls
+  ok   1756                             answer '36, 51, 53, 64, 107, 123, 150,', 9 LLM calls, 9 tool calls
+  ok   1763                             answer '29, 36, 51, 64, 65, 89, 107, 1', 8 LLM calls, 8 tool calls
+  ok   1789                             answer '12, 84, 134, 162, 187, 217, 28', 11 LLM calls, 11 tool calls
+  ok   1805                             answer '17, 36, 51, 107, 123, 141, 150', 9 LLM calls, 8 tool calls
+  ok   2121                             answer '-0.10269600000000', 8 LLM calls, 8 tool calls
+  ok   2463                             answer '-5.24362600000000', 7 LLM calls, 6 tool calls
+  ok   25                               answer '2429', 5 LLM calls, 5 tool calls
+  ok   2550                             answer '-481.474595', 18 LLM calls, 16 tool calls
+         note: llm_call: missing ['agent_content', 'client_stop', 'client_stop.closed_at_stop_sequence', 'client_stop.time_to_first_token_s', 'client_stop.time_to_stop_s', 'client_stop.usage_from_backend', 'finish_reason', 'rate_limit_headers', 'response', 'response_ms', 'stop_cut', 'usage', 'usage.cached_tokens', 'usage.completion_tokens', 'usage.prompt_tokens', 'usage.reasoning_tokens']
+         note: llm_call: not in the recorded traces: ['error', 'error.message', 'error.type']
+  ok   2553                             answer 'Crossfit_Hanna, Golfclub_Baron', 6 LLM calls, 6 tool calls
+  ok   2569                             answer 'Rafa_AI', 8 LLM calls, 8 tool calls
+  ok   2581                             answer 'TransactPlus:2159.80', 15 LLM calls, 15 tool calls
+  ok   2748                             answer 'E:52.10', 10 LLM calls, 10 tool calls
+  ok   2760                             answer 'TransactPlus:36226.31', 14 LLM calls, 14 tool calls
+  ok   30                               answer 'yes', 6 LLM calls, 6 tool calls
+  ok   51                               answer '41679', 5 LLM calls, 5 tool calls
+  ok   72                               answer 'Belles_cookbook_store, Crossfi', 6 LLM calls, 5 tool calls
+all traces ok

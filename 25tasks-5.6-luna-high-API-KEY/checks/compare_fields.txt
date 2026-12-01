@@ -1,0 +1,202 @@
+runs/api25-swebench against 25tasks-5.6-luna-high/mini-swe-agent-swebench-verified
+  same preds.json entry: 25 here, 25 recorded, 4 of 4 known fields used
+  same trace instance: 25 here, 25 recorded, 19 of 19 known fields used
+  same trace llm_call: 382 here, 411 recorded, 8 of 8 known fields used
+  DIFF trace message (assistant): 382 here, 411 recorded, 85 of 123 known fields used (38 rare)
+         MISSING .message.extra.rate_limit_headers.x-codex-active-limit
+         MISSING .message.extra.rate_limit_headers.x-codex-credits-balance
+         MISSING .message.extra.rate_limit_headers.x-codex-credits-has-credits
+         MISSING .message.extra.rate_limit_headers.x-codex-credits-unlimited
+         MISSING .message.extra.rate_limit_headers.x-codex-plan-type
+         MISSING .message.extra.rate_limit_headers.x-codex-primary-over-secondary-limit-percent
+         MISSING .message.extra.rate_limit_headers.x-codex-primary-reset-after-seconds
+         MISSING .message.extra.rate_limit_headers.x-codex-primary-reset-at
+         MISSING .message.extra.rate_limit_headers.x-codex-primary-used-percent
+         MISSING .message.extra.rate_limit_headers.x-codex-primary-window-minutes
+         MISSING .message.extra.rate_limit_headers.x-codex-secondary-reset-after-seconds
+         MISSING .message.extra.rate_limit_headers.x-codex-secondary-reset-at
+         MISSING .message.extra.rate_limit_headers.x-codex-secondary-used-percent
+         MISSING .message.extra.rate_limit_headers.x-codex-secondary-window-minutes
+         MISSING .message.extra.response.usage.attribution
+         MISSING .message.extra.response.usage.attribution.items
+         MISSING .message.extra.response.usage.attribution.items.*
+         MISSING .message.extra.response.usage.attribution.items.*.cache_write_tokens
+         MISSING .message.extra.response.usage.attribution.items.*.cached_tokens
+         MISSING .message.extra.response.usage.attribution.items.*.content
+         MISSING .message.extra.response.usage.attribution.items.*.content[]
+         MISSING .message.extra.response.usage.attribution.items.*.content[].cache_write_tokens
+         MISSING .message.extra.response.usage.attribution.items.*.content[].cached_tokens
+         MISSING .message.extra.response.usage.attribution.items.*.content[].input_tokens
+         MISSING .message.extra.response.usage.attribution.items.*.content[].output_tokens
+         MISSING .message.extra.response.usage.attribution.items.*.input_tokens
+         MISSING .message.extra.response.usage.attribution.items.*.output_tokens
+         MISSING .message.extra.response.usage.attribution.request_fields
+         MISSING .message.extra.response.usage.attribution.request_fields.instructions
+         MISSING .message.extra.response.usage.attribution.request_fields.instructions.cache_write_tokens
+         MISSING .message.extra.response.usage.attribution.request_fields.instructions.cached_tokens
+         MISSING .message.extra.response.usage.attribution.request_fields.instructions.input_tokens
+         MISSING .message.extra.response.usage.attribution.request_fields.instructions.output_tokens
+         MISSING .message.extra.response.usage.attribution.request_fields.tools
+         MISSING .message.extra.response.usage.attribution.request_fields.tools.cache_write_tokens
+         MISSING .message.extra.response.usage.attribution.request_fields.tools.cached_tokens
+         MISSING .message.extra.response.usage.attribution.request_fields.tools.input_tokens
+         MISSING .message.extra.response.usage.attribution.request_fields.tools.output_tokens
+         NEW     .message.extra.rate_limit_headers.x-ratelimit-limit-requests (str)
+         NEW     .message.extra.rate_limit_headers.x-ratelimit-limit-tokens (str)
+         NEW     .message.extra.rate_limit_headers.x-ratelimit-remaining-requests (str)
+         NEW     .message.extra.rate_limit_headers.x-ratelimit-remaining-tokens (str)
+         NEW     .message.extra.rate_limit_headers.x-ratelimit-reset-requests (str)
+         NEW     .message.extra.rate_limit_headers.x-ratelimit-reset-tokens (str)
+         NEW     .message.extra.response.billing (dict)
+         NEW     .message.extra.response.billing.payer (str)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields (dict)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.openai_responses_replay (dict)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.openai_responses_replay.checksum (str)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items (list)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[] (dict)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[].index (number)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[].parts (list)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[].parts[] (number)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[].phase (str)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[].type (str)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.openai_responses_replay.version (number)
+         NEW     .message.extra.response.choices[].message.provider_specific_fields.phase (str)
+         NEW     .message.provider_specific_fields.openai_responses_replay (dict)
+         NEW     .message.provider_specific_fields.openai_responses_replay.checksum (str)
+         NEW     .message.provider_specific_fields.openai_responses_replay.items (list)
+         NEW     .message.provider_specific_fields.openai_responses_replay.items[] (dict)
+         NEW     .message.provider_specific_fields.openai_responses_replay.items[].index (number)
+         NEW     .message.provider_specific_fields.openai_responses_replay.items[].parts (list)
+         NEW     .message.provider_specific_fields.openai_responses_replay.items[].parts[] (number)
+         NEW     .message.provider_specific_fields.openai_responses_replay.items[].phase (str)
+         NEW     .message.provider_specific_fields.openai_responses_replay.items[].type (str)
+         NEW     .message.provider_specific_fields.openai_responses_replay.version (number)
+         NEW     .message.provider_specific_fields.phase (str)
+         TYPE    .message.provider_specific_fields: dict, recorded null
+  same trace message (exit): 25 here, 25 recorded, 10 of 10 known fields used
+  same trace message (system): 25 here, 25 recorded, 7 of 7 known fields used
+  same trace message (tool): 611 here, 640 recorded, 16 of 18 known fields used (2 rare)
+  same trace message (user): 25 here, 25 recorded, 7 of 7 known fields used
+  same trace run_end: 25 here, 25 recorded, 67 of 67 known fields used
+  same trace run_start: 25 here, 25 recorded, 66 of 66 known fields used
+  same trace tool_call: 636 here, 665 recorded, 14 of 17 known fields used (3 rare)
+  DIFF traj.json: 25 here, 25 recorded, 157 of 197 known fields used (40 rare)
+         MISSING .messages[].extra.rate_limit_headers.x-codex-active-limit
+         MISSING .messages[].extra.rate_limit_headers.x-codex-credits-balance
+         MISSING .messages[].extra.rate_limit_headers.x-codex-credits-has-credits
+         MISSING .messages[].extra.rate_limit_headers.x-codex-credits-unlimited
+         MISSING .messages[].extra.rate_limit_headers.x-codex-plan-type
+         MISSING .messages[].extra.rate_limit_headers.x-codex-primary-over-secondary-limit-percent
+         MISSING .messages[].extra.rate_limit_headers.x-codex-primary-reset-after-seconds
+         MISSING .messages[].extra.rate_limit_headers.x-codex-primary-reset-at
+         MISSING .messages[].extra.rate_limit_headers.x-codex-primary-used-percent
+         MISSING .messages[].extra.rate_limit_headers.x-codex-primary-window-minutes
+         MISSING .messages[].extra.rate_limit_headers.x-codex-secondary-reset-after-seconds
+         MISSING .messages[].extra.rate_limit_headers.x-codex-secondary-reset-at
+         MISSING .messages[].extra.rate_limit_headers.x-codex-secondary-used-percent
+         MISSING .messages[].extra.rate_limit_headers.x-codex-secondary-window-minutes
+         MISSING .messages[].extra.response.usage.attribution
+         MISSING .messages[].extra.response.usage.attribution.items
+         MISSING .messages[].extra.response.usage.attribution.items.*
+         MISSING .messages[].extra.response.usage.attribution.items.*.cache_write_tokens
+         MISSING .messages[].extra.response.usage.attribution.items.*.cached_tokens
+         MISSING .messages[].extra.response.usage.attribution.items.*.content
+         MISSING .messages[].extra.response.usage.attribution.items.*.content[]
+         MISSING .messages[].extra.response.usage.attribution.items.*.content[].cache_write_tokens
+         MISSING .messages[].extra.response.usage.attribution.items.*.content[].cached_tokens
+         MISSING .messages[].extra.response.usage.attribution.items.*.content[].input_tokens
+         MISSING .messages[].extra.response.usage.attribution.items.*.content[].output_tokens
+         MISSING .messages[].extra.response.usage.attribution.items.*.input_tokens
+         MISSING .messages[].extra.response.usage.attribution.items.*.output_tokens
+         MISSING .messages[].extra.response.usage.attribution.request_fields
+         MISSING .messages[].extra.response.usage.attribution.request_fields.instructions
+         MISSING .messages[].extra.response.usage.attribution.request_fields.instructions.cache_write_tokens
+         MISSING .messages[].extra.response.usage.attribution.request_fields.instructions.cached_tokens
+         MISSING .messages[].extra.response.usage.attribution.request_fields.instructions.input_tokens
+         MISSING .messages[].extra.response.usage.attribution.request_fields.instructions.output_tokens
+         MISSING .messages[].extra.response.usage.attribution.request_fields.tools
+         MISSING .messages[].extra.response.usage.attribution.request_fields.tools.cache_write_tokens
+         MISSING .messages[].extra.response.usage.attribution.request_fields.tools.cached_tokens
+         MISSING .messages[].extra.response.usage.attribution.request_fields.tools.input_tokens
+         MISSING .messages[].extra.response.usage.attribution.request_fields.tools.output_tokens
+         NEW     .messages[].extra.rate_limit_headers.x-ratelimit-limit-requests (str)
+         NEW     .messages[].extra.rate_limit_headers.x-ratelimit-limit-tokens (str)
+         NEW     .messages[].extra.rate_limit_headers.x-ratelimit-remaining-requests (str)
+         NEW     .messages[].extra.rate_limit_headers.x-ratelimit-remaining-tokens (str)
+         NEW     .messages[].extra.rate_limit_headers.x-ratelimit-reset-requests (str)
+         NEW     .messages[].extra.rate_limit_headers.x-ratelimit-reset-tokens (str)
+         NEW     .messages[].extra.response.billing (dict)
+         NEW     .messages[].extra.response.billing.payer (str)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields (dict)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.openai_responses_replay (dict)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.openai_responses_replay.checksum (str)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items (list)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[] (dict)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[].index (number)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[].parts (list)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[].parts[] (number)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[].phase (str)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.openai_responses_replay.items[].type (str)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.openai_responses_replay.version (number)
+         NEW     .messages[].extra.response.choices[].message.provider_specific_fields.phase (str)
+         NEW     .messages[].provider_specific_fields.openai_responses_replay (dict)
+         NEW     .messages[].provider_specific_fields.openai_responses_replay.checksum (str)
+         NEW     .messages[].provider_specific_fields.openai_responses_replay.items (list)
+         NEW     .messages[].provider_specific_fields.openai_responses_replay.items[] (dict)
+         NEW     .messages[].provider_specific_fields.openai_responses_replay.items[].index (number)
+         NEW     .messages[].provider_specific_fields.openai_responses_replay.items[].parts (list)
+         NEW     .messages[].provider_specific_fields.openai_responses_replay.items[].parts[] (number)
+         NEW     .messages[].provider_specific_fields.openai_responses_replay.items[].phase (str)
+         NEW     .messages[].provider_specific_fields.openai_responses_replay.items[].type (str)
+         NEW     .messages[].provider_specific_fields.openai_responses_replay.version (number)
+         NEW     .messages[].provider_specific_fields.phase (str)
+         TYPE    .messages[].provider_specific_fields: dict, recorded null
+  files: 15 in both; only recorded: none; only here: ['backend', 'network', 'no_cheat', 'provenance/openai_api_route.py', 'slice']
+runs/api25-dabstep against 25tasks-5.6-luna-high/dabstep
+  same answers.jsonl line: 25 here, 25 recorded, 3 of 3 known fields used
+  same config.yaml: 1 here, 1 recorded, 15 of 15 known fields used
+  DIFF trace llm_call: 215 here, 189 recorded, 81 of 95 known fields used (14 rare)
+         MISSING .rate_limit_headers.x-codex-active-limit
+         MISSING .rate_limit_headers.x-codex-credits-balance
+         MISSING .rate_limit_headers.x-codex-credits-has-credits
+         MISSING .rate_limit_headers.x-codex-credits-unlimited
+         MISSING .rate_limit_headers.x-codex-plan-type
+         MISSING .rate_limit_headers.x-codex-primary-over-secondary-limit-percent
+         MISSING .rate_limit_headers.x-codex-primary-reset-after-seconds
+         MISSING .rate_limit_headers.x-codex-primary-reset-at
+         MISSING .rate_limit_headers.x-codex-primary-used-percent
+         MISSING .rate_limit_headers.x-codex-primary-window-minutes
+         MISSING .rate_limit_headers.x-codex-secondary-reset-after-seconds
+         MISSING .rate_limit_headers.x-codex-secondary-reset-at
+         MISSING .rate_limit_headers.x-codex-secondary-used-percent
+         MISSING .rate_limit_headers.x-codex-secondary-window-minutes
+         NEW     .rate_limit_headers.x-ratelimit-limit-requests (str)
+         NEW     .rate_limit_headers.x-ratelimit-limit-tokens (str)
+         NEW     .rate_limit_headers.x-ratelimit-remaining-requests (str)
+         NEW     .rate_limit_headers.x-ratelimit-remaining-tokens (str)
+         NEW     .rate_limit_headers.x-ratelimit-reset-requests (str)
+         NEW     .rate_limit_headers.x-ratelimit-reset-tokens (str)
+         NEW     .response.choices[].message.provider_specific_fields (dict)
+         NEW     .response.choices[].message.provider_specific_fields.openai_responses_replay (dict)
+         NEW     .response.choices[].message.provider_specific_fields.openai_responses_replay.checksum (str)
+         NEW     .response.choices[].message.provider_specific_fields.openai_responses_replay.items (list)
+         NEW     .response.choices[].message.provider_specific_fields.openai_responses_replay.items[] (dict)
+         NEW     .response.choices[].message.provider_specific_fields.openai_responses_replay.items[].index (number)
+         NEW     .response.choices[].message.provider_specific_fields.openai_responses_replay.items[].parts (list)
+         NEW     .response.choices[].message.provider_specific_fields.openai_responses_replay.items[].parts[] (number)
+         NEW     .response.choices[].message.provider_specific_fields.openai_responses_replay.items[].phase (str)
+         NEW     .response.choices[].message.provider_specific_fields.openai_responses_replay.items[].type (str)
+         NEW     .response.choices[].message.provider_specific_fields.openai_responses_replay.version (number)
+         NEW     .response.choices[].message.provider_specific_fields.phase (str)
+         NEW     .response.usage.cost (number)
+  NEW  trace llm_call with error: 1, not in the recorded run
+  same trace message (assistant): 190 here, 164 recorded, 7 of 7 known fields used
+  same trace message (system): 25 here, 25 recorded, 7 of 7 known fields used
+  same trace message (user): 209 here, 188 recorded, 7 of 7 known fields used
+  same trace run_end: 25 here, 25 recorded, 16 of 16 known fields used
+  same trace run_start: 25 here, 25 recorded, 27 of 27 known fields used
+  same trace task: 25 here, 25 recorded, 11 of 11 known fields used
+  same trace tool_call: 159 here, 150 recorded, 14 of 14 known fields used
+  same trace tool_call with error: 50 here, 38 recorded, 13 of 13 known fields used
+  files: 27 in both; only recorded: none; only here: ['backend', 'provenance/misplaced_jumps.patch', 'provenance/openai_api_route.py', 'slice']
+174 differences

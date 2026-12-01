@@ -1,0 +1,18 @@
+-i https://pypi.org/simple
+# Agent process for chatgpt/ (OAuth) models. Same as requirements.txt except:
+# - litellm 1.110.3: 1.58.2 has no chatgpt/ provider
+# - huggingface-hub >=0.34: needed by that litellm; the baseline only uses it to download the data
+# - arize-phoenix (the trace collector server) runs from its official image arizephoenix/phoenix:version-7.8.1-nonroot:
+#   7.8.1 needs pydantic<2.11 and litellm 1.110.3 needs >=2.11, and its gRPC port cannot be bound to localhost
+# smolagents is installed from github.com/huggingface/smolagents, tag v1.3.0.
+datasets==3.2.0
+huggingface-hub>=0.34,<1.0
+smolagents==1.3.0
+litellm==1.110.3
+tenacity==9.0.0
+openinference-instrumentation-smolagents==0.1.0
+# imported by baseline/run.py; previously installed via arize-phoenix
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+# openinference-instrumentation-smolagents 0.1.0 calls wrap_function_wrapper(module=...), renamed in wrapt 2
+wrapt<2

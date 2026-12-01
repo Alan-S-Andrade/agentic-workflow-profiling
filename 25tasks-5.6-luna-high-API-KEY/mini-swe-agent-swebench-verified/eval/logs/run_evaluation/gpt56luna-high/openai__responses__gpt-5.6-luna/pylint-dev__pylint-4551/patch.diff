@@ -1,0 +1,78 @@
+diff --git a/pylint/pyreverse/inspector.py b/pylint/pyreverse/inspector.py
+index 8fa12202..69da96a8 100644
+--- a/pylint/pyreverse/inspector.py
++++ b/pylint/pyreverse/inspector.py
+@@ -224,13 +224,70 @@ class Linker(IdGeneratorMixIn, utils.LocalsVisitor):
+             pass
+ 
+     @staticmethod
+-    def handle_assignattr_type(node, parent):
++    def _get_assignattr_annotation(node):
++        """Return the annotation applicable to an instance attribute.
++
++        An ``AssignAttr`` does not carry the annotation of the value being
++        assigned to it.  For example, in ``self.value = value`` the
++        annotation is stored on the enclosing function's arguments.  An
++        annotation can also be attached directly to an ``AnnAssign`` node,
++        as in ``self.value: str = value``.
++        """
++        assignment = node.parent
++        annotation = getattr(assignment, "annotation", None)
++        if annotation is not None:
++            return annotation
++
++        value = getattr(assignment, "value", None)
++        if not isinstance(value, astroid.Name):
++            return None
++
++        function = node.frame()
++        if not isinstance(function, astroid.FunctionDef):
++            return None
++        arguments = function.args
++
++        positional_arguments = list(getattr(arguments, "posonlyargs", ()))
++        positional_annotations = list(
++            getattr(arguments, "posonlyargs_annotations", ())
++        )
++        positional_arguments.extend(arguments.args)
++        positional_annotations.extend(arguments.annotations)
++        for argument, argument_annotation in zip(
++            positional_arguments, positional_annotations
++        ):
++            if argument.name == value.name:
++                return argument_annotation
++
++        for argument, argument_annotation in zip(
++            arguments.kwonlyargs, arguments.kwonlyargs_annotations
++        ):
++            if argument.name == value.name:
++                return argument_annotation
++
++        if arguments.vararg == value.name:
++            return arguments.varargannotation
++        if arguments.kwarg == value.name:
++            return arguments.kwargannotation
++        return None
++
++    @classmethod
++    def handle_assignattr_type(cls, node, parent):
+         """handle an astroid.assignattr node
+ 
+-        handle instance_attrs_type
++        handle instance_attrs_type, using a type annotation when available
+         """
++        annotation = cls._get_assignattr_annotation(node)
+         try:
+-            values = set(node.infer())
++            if annotation is None:
++                values = set(node.infer())
++            else:
++                try:
++                    values = set(annotation.infer())
++                except astroid.InferenceError:
++                    values = set()
++                if not values or all(value is astroid.Uninferable for value in values):
++                    values = set(node.infer())
+             current = set(parent.instance_attrs_type[node.attrname])
+             parent.instance_attrs_type[node.attrname] = list(current | values)
+         except astroid.InferenceError:

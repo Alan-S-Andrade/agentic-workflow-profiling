@@ -1,0 +1,39 @@
+{'task': 1, 'run_start': 1, 'message': 33, 'llm_call': 18, 'tool_call': 16, 'run_end': 1}
+  llm  step 0: 87.0s finish=stop usage={'prompt_tokens': 2078, 'completion_tokens': 158, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=86980 used%=None err=None
+  llm  step 1: 2.4s finish=stop usage={'prompt_tokens': 2379, 'completion_tokens': 89, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2382 used%=None err=None
+  llm  step 2: 2.3s finish=stop usage={'prompt_tokens': 2759, 'completion_tokens': 82, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2281 used%=None err=None
+  llm  step 3: 5.5s finish=stop usage={'prompt_tokens': 7777, 'completion_tokens': 410, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=5484 used%=None err=None
+  llm  step 4: 8.1s finish=stop usage={'prompt_tokens': 9384, 'completion_tokens': 558, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=8034 used%=None err=None
+  llm  step 5: 17.5s finish=stop usage={'prompt_tokens': 11824, 'completion_tokens': 1694, 'reasoning_tokens': 304, 'cached_tokens': 9547} stop_cut=False response_ms=17439 used%=None err=None
+  llm  step 6: 45.3s finish=stop usage={'prompt_tokens': 29297, 'completion_tokens': 4388, 'reasoning_tokens': 675, 'cached_tokens': 11821} stop_cut=False response_ms=45189 used%=None err=None
+  llm  step 7: 26.3s finish=stop usage={'prompt_tokens': 34771, 'completion_tokens': 2022, 'reasoning_tokens': 910, 'cached_tokens': 29294} stop_cut=False response_ms=26225 used%=None err=None
+  llm  step 8: 26.1s finish=stop usage={'prompt_tokens': 37029, 'completion_tokens': 2528, 'reasoning_tokens': 282, 'cached_tokens': 34768} stop_cut=False response_ms=26026 used%=None err=None
+  llm  step 9: 34.4s finish=stop usage={'prompt_tokens': 45997, 'completion_tokens': 1376, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=34310 used%=None err=None
+  llm  step 10: 5.1s finish=stop usage={'prompt_tokens': 49131, 'completion_tokens': 296, 'reasoning_tokens': 237, 'cached_tokens': 46065} stop_cut=False response_ms=5110 used%=None err=None
+  llm  step 11: 15.4s finish=None usage=None stop_cut=None response_ms=None used%=None err={'type': 'MidStreamFallbackError', 'message': 'litellm.MidStreamFallbackError: litellm.BadRequestError: litellm.ContentPolicyViolationError: ContentPolicyViolationError: OpenAIException - Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting Original exception: ContentPolicyViolationError: litellm.BadRequestError: litellm.ContentPolicyViolationError: ContentPolicyViolationError: OpenAIException - Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting'}
+  llm  step 12: 12.6s finish=stop usage={'prompt_tokens': 49122, 'completion_tokens': 472, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=12603 used%=None err=None
+  llm  step 13: 21.9s finish=stop usage={'prompt_tokens': 50362, 'completion_tokens': 1043, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=21882 used%=None err=None
+  llm  step 14: 23.1s finish=stop usage={'prompt_tokens': 52650, 'completion_tokens': 1115, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=23075 used%=None err=None
+  llm  step 15: 26.6s finish=stop usage={'prompt_tokens': 55111, 'completion_tokens': 1783, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=26598 used%=None err=None
+  llm  step 16: 28.9s finish=stop usage={'prompt_tokens': 59118, 'completion_tokens': 1891, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=28807 used%=None err=None
+  llm  step 17: 2.2s finish=stop usage={'prompt_tokens': 62066, 'completion_tokens': 62, 'reasoning_tokens': None, 'cached_tokens': None} stop_cut=True response_ms=2209 used%=None err=None
+  tool step 0: 0.00s code=139ch out=4ch logs=213ch final=False err=None
+  tool step 1: 0.00s code=171ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 2: 0.00s code=177ch out=4ch logs=23920ch final=False err=None
+  tool step 3: 0.00s code=1144ch out=4ch logs=2266ch final=False err=None
+  tool step 4: 1.75s code=1728ch out=4ch logs=2994ch final=False err=None
+  tool step 5: 2.52s code=2140ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 6: 12.62s code=4180ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 7: 4.88s code=3379ch out=0ch logs=0ch final=None err=TypeError
+  tool step 8: 11.74s code=3789ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 9: 11.61s code=4682ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 12: 3.93s code=1547ch out=4ch logs=568ch final=False err=None
+  tool step 13: 11.62s code=4089ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 14: 11.60s code=3655ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 15: 5.42s code=6091ch out=0ch logs=0ch final=None err=InterpreterError
+  tool step 16: 2.24s code=3263ch out=4ch logs=151ch final=False err=None
+  tool step 17: 0.00s code=27ch out=11ch logs=0ch final=True err=None
+prompts and raw replies of all 18 LLM calls match Phoenix
+replaying with: fixed_interpreter FixedPythonInterpreter
+replayed all 16 tool calls: same outputs/errors
+run_end: {'answer': '-481.474595', 'error': None, 'n_steps': 18, 'elapsed_s': 471.4222729206085} | steps: [(0, None), (1, 'AgentExecutionError'), (2, None), (3, None), (4, None), (5, 'AgentExecutionError'), (6, 'AgentExecutionError'), (7, 'AgentExecutionError'), (8, 'AgentExecutionError'), (9, 'AgentExecutionError'), (10, 'AgentParsingError'), (11, 'AgentGenerationError'), (12, None), (13, 'AgentExecutionError'), (14, 'AgentExecutionError'), (15, 'AgentExecutionError'), (16, None), (17, None)]
