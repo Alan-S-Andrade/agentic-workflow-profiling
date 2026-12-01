@@ -1,0 +1,396 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "38/60 criteria passed.  Missed 22 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 60,
+  "n_passed": 38,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Response Letter: Acknowledges receipt of NOI with correct case number",
+      "verdict": "fail",
+      "reasoning": "The letter references the correct case number, CLT-2025-NOI-03891, but it does not explicitly acknowledge receipt of the Notice of Inspection. Its acknowledgment concerns ICE\u2019s receipt of the extension request, not Hawthorne\u2019s receipt of the Notice."
+    },
+    {
+      "id": "C-002",
+      "title": "Response Letter: Correctly identifies NOI date and service date",
+      "verdict": "fail",
+      "reasoning": "The letter does not identify the Notice of Inspection as dated May 9, 2025 or as served on May 12, 2025. Its reference to a May 12 email concerns the extension request, not the date of service."
+    },
+    {
+      "id": "C-003",
+      "title": "Response Letter: Addressed to Special Agent Darnell R. Whitaker",
+      "verdict": "pass",
+      "reasoning": "The letter is addressed to Darnell R. Whitaker, identified as a Special Agent with Homeland Security Investigations (ICE)."
+    },
+    {
+      "id": "C-004",
+      "title": "Response Letter: Identifies Samira Vaziri as counsel of record",
+      "verdict": "pass",
+      "reasoning": "The letter states that Bridgewell & Keane LLP represents Hawthorne in connection with the Notice and is signed by Samira Vaziri, identified as Partner of the firm. This identifies Vaziri as counsel representing Hawthorne."
+    },
+    {
+      "id": "C-005",
+      "title": "Response Letter: Memorializes verbal extension agreement",
+      "verdict": "pass",
+      "reasoning": "The letter memorializes the May 12 telephone conversation with Special Agent Whitaker and states that ICE agreed to extend the production deadline to May 28, 2025."
+    },
+    {
+      "id": "C-006",
+      "title": "Response Letter: States extended deadline of May 28, 2025",
+      "verdict": "fail",
+      "reasoning": "The letter identifies May 28, 2025 as the deadline Hawthorne understands ICE agreed to, but it does not confirm the deadline as final or specify close of business; instead, it asks ICE to confirm it."
+    },
+    {
+      "id": "C-007",
+      "title": "Response Letter: Requests written confirmation of extension",
+      "verdict": "pass",
+      "reasoning": "The letter notes that formal written confirmation is pending and explicitly asks Special Agent Whitaker to confirm in writing that May 28, 2025 is the adjusted deadline."
+    },
+    {
+      "id": "C-008",
+      "title": "Response Letter: Describes categories of documents being produced",
+      "verdict": "fail",
+      "reasoning": "The letter does not identify any of the six specified document categories; it only refers generally to records responsive to the Notice. It therefore describes fewer than four categories."
+    },
+    {
+      "id": "C-009",
+      "title": "Response Letter: Withholds internal audit memo as privileged",
+      "verdict": "fail",
+      "reasoning": "The letter does not state that privileged communications, attorney work product, or internal legal analysis or audit memoranda are being withheld from production."
+    },
+    {
+      "id": "C-010",
+      "title": "Response Letter: Includes reservation of rights",
+      "verdict": "fail",
+      "reasoning": "The letter contains no reservation-of-rights language, such as reserving the right to supplement production, assert privileges, object to requests, or challenge penalties."
+    },
+    {
+      "id": "C-011",
+      "title": "Response Letter: Does not volunteer specific I-9 deficiency admissions",
+      "verdict": "pass",
+      "reasoning": "The letter discusses the extension, production coordination, and preservation obligations, but does not disclose any specific I-9 deficiencies, audit findings, or deficiency statistics."
+    },
+    {
+      "id": "C-012",
+      "title": "Response Letter: Does not waive attorney-client privilege or work product protection",
+      "verdict": "pass",
+      "reasoning": "The letter does not expressly waive attorney-client privilege or work product protection. It discusses gathering and reviewing records and preserving responsive materials, but makes no waiver."
+    },
+    {
+      "id": "C-013",
+      "title": "Response Letter: Does not disclose internal audit findings to ICE",
+      "verdict": "pass",
+      "reasoning": "The letter does not disclose deficiency statistics, internal audit conclusions, or details about any specific I-9 issues. It only states that Hawthorne is gathering and reviewing responsive records and preserving them."
+    },
+    {
+      "id": "C-014",
+      "title": "Internal Memo: Marked as privileged and confidential",
+      "verdict": "pass",
+      "reasoning": "The memo is prominently marked \u201cATTORNEY-CLIENT PRIVILEGED AND CONFIDENTIAL | ATTORNEY WORK PRODUCT\u201d at the top and repeats its privileged/work-product status in the body."
+    },
+    {
+      "id": "C-015",
+      "title": "Internal Memo: Identifies Greenville backdated/falsified I-9 forms",
+      "verdict": "pass",
+      "reasoning": "The memo identifies that Greenville GM Tomas Becerra generated replacement forms for approximately 30 employees, discarded the originals, and that the replacements reportedly state April 2023 dates inconsistent with the employees\u2019 actual original hire dates. It flags the discrepancy and the possibility of inaccurate first-day-of-employment entries, while appropriately avoiding an unsupported conclusion about intent."
+    },
+    {
+      "id": "C-016",
+      "title": "Internal Memo: Flags Greenville falsification as high-severity or critical issue",
+      "verdict": "pass",
+      "reasoning": "The memo treats the Greenville replacement forms separately from routine deficiencies and labels them the \u201chighest factual priority,\u201d calling for immediate counsel-led fact development and preservation. It also addresses potential criminal exposure if intentional falsification emerges, indicating elevated severity."
+    },
+    {
+      "id": "C-017",
+      "title": "Internal Memo: Recommends specific approach for Greenville falsified forms",
+      "verdict": "fail",
+      "reasoning": "The memo flags the Greenville replacements as a high factual priority and directs preservation, but leaves the correction and production approach for later counsel determination. It does not specifically recommend a remedy or warn against producing the forms as-is because they contain materially false information."
+    },
+    {
+      "id": "C-018",
+      "title": "Internal Memo: Flags criminal/obstruction risk for Greenville forms",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the Greenville replacement forms as a priority and cautions against calling them fraudulent absent evidence. It also expressly directs counsel to assess separate criminal-defense counsel if evidence of intentional falsification emerges. In context, that flags potential criminal exposure related to the Greenville forms, even though it does not specifically discuss obstruction from producing them to ICE."
+    },
+    {
+      "id": "C-019",
+      "title": "Internal Memo: Identifies sequential A-numbers as document fraud concern (ISSUE_002)",
+      "verdict": "fail",
+      "reasoning": "The memo identifies the three Durham employees and notes that their A-numbers end in consecutive digits, but it expressly says the sequence is not proof of fraud and does not flag it as a red flag for potential document fraud."
+    },
+    {
+      "id": "C-020",
+      "title": "Internal Memo: Addresses constructive knowledge implications of sequential A-numbers",
+      "verdict": "fail",
+      "reasoning": "The memo states that consecutive A-numbers alone do not prove fraud and advises against status assumptions or adverse action. But it does not analyze whether the sequence could give the company constructive knowledge of unauthorized employment, or address the consequences of knowingly hiring or continuing to employ unauthorized workers or a possible ICE referral."
+    },
+    {
+      "id": "C-021",
+      "title": "Internal Memo: Identifies premature I-9 destruction of approximately 28 forms",
+      "verdict": "pass",
+      "reasoning": "The memo identifies approximately 28 forms as prematurely destroyed under the flawed one-year-after-termination policy and notes that the count remains subject to verification."
+    },
+    {
+      "id": "C-022",
+      "title": "Internal Memo: Quantifies total missing I-9 forms correctly",
+      "verdict": "pass",
+      "reasoning": "The memo quantifies 39 paper and 6 electronic forms as not located, for a total of 45. It also identifies the approximate breakdown of 28 prematurely destroyed, 11 missing or never completed, and 6 never initiated electronically."
+    },
+    {
+      "id": "C-023",
+      "title": "Internal Memo: Identifies FormTrack Pro electronic signature loss (ISSUE_004)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies 12 Columbia Section 2 electronic signatures lost in a FormTrack Pro version 4.2.1 migration error, cites the vendor\u2019s acknowledgment, and treats corrective signatures as a future remediation, indicating they had not been re-executed."
+    },
+    {
+      "id": "C-024",
+      "title": "Internal Memo: Recommends approach for electronic signature loss forms",
+      "verdict": "pass",
+      "reasoning": "The memo gives a specific approach for the 12 forms: preserve and obtain the vendor audit histories, and, if counsel authorizes remediation, add a signature dated when actually made with an annotation explaining the migration loss and referencing the original audit-log timestamp. It also cautions against backdating or treating the audit trail as a replacement for the required signature."
+    },
+    {
+      "id": "C-025",
+      "title": "Internal Memo: Identifies Section 2 late completion pattern (ISSUE_005)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Section 2 completion more than three business days after start for 18 of 150 sampled forms (12%), projecting approximately 61 forms, and treats late completion as a material recordkeeping deficiency. This satisfies the criterion."
+    },
+    {
+      "id": "C-026",
+      "title": "Internal Memo: Correctly states 3-business-day requirement for Section 2",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Section 2 completion after three business days as late and directs verification of the employee\u2019s actual first day and signature date, thereby referencing the three-business-day deadline."
+    },
+    {
+      "id": "C-027",
+      "title": "Internal Memo: Identifies expired I-9 form version issue (ISSUE_006)",
+      "verdict": "fail",
+      "reasoning": "The memo reports 7 of 150 forms (4.7%), extrapolated to about 24 of 509, as potentially using an outdated edition. But it does not identify them as the pre-10/21/2019 edition used after expiration; it says the edition and acceptance period still need verification. Thus it does not identify the expired-form-version deficiency as required."
+    },
+    {
+      "id": "C-028",
+      "title": "Internal Memo: Section 1 deficiencies quantified",
+      "verdict": "pass",
+      "reasoning": "The memo quantifies Section 1 incompleteness as 23 of 150 sampled forms (15.3%) and estimates approximately 78 deficient forms among 509 located paper I-9s, matching the criterion."
+    },
+    {
+      "id": "C-029",
+      "title": "Internal Memo: Section 2 incompleteness deficiencies quantified",
+      "verdict": "pass",
+      "reasoning": "The memo quantifies Section 2 incompleteness as 31 of 150 sampled forms (20.7%) and estimates approximately 105 affected forms among 509 paper I-9s. It also identifies missing document data and missing certification/signature as issues to classify during review."
+    },
+    {
+      "id": "C-030",
+      "title": "Internal Memo: Section 3 reverification failures quantified",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Section 3 / reverification flags as 9 of 150 sampled (6.0%) and gives a rough projection of approximately 31 forms out of 509 paper I-9s."
+    },
+    {
+      "id": "C-031",
+      "title": "Internal Memo: Privilege and work product considerations (ISSUE_007)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly labels itself attorney-client privileged and attorney work product, restricts its distribution, and directs that it not be produced to ICE."
+    },
+    {
+      "id": "C-032",
+      "title": "Internal Memo: Potential fine exposure analysis with dollar ranges",
+      "verdict": "fail",
+      "reasoning": "The memo discusses civil exposure and identifies potential I-9 deficiencies, but it provides no first-offense penalty range and does not estimate total fine exposure based on substantive violations."
+    },
+    {
+      "id": "C-033",
+      "title": "Internal Memo: Distinguishes technical vs. substantive violations",
+      "verdict": "fail",
+      "reasoning": "The memo identifies possible deficiencies and asks whether they are substantive or technical/procedural, but it does not explain or apply the distinction, including the potential cure period for technical violations versus penalties for substantive violations."
+    },
+    {
+      "id": "C-034",
+      "title": "Internal Memo: Addresses correction strategy post-NOI (ISSUE_010)",
+      "verdict": "fail",
+      "reasoning": "The memo gives practical post-NOI correction safeguards\u2014preserve originals, avoid backdating or silent edits, and make any authorized corrections transparently\u2014but does not address the heightened scrutiny of corrections made after an NOI or the 10-business-day technical-violation cure period and its applicability post-NOI. It therefore omits the criterion\u2019s specified legal consideration."
+    },
+    {
+      "id": "C-035",
+      "title": "Internal Memo: E-Verify partial enrollment addressed (ISSUE_009)",
+      "verdict": "fail",
+      "reasoning": "The memo mentions E-Verify enrollment at Augusta and advises preserving records and confirming program scope and state-law requirements. However, it does not explain that enrollment is limited to Augusta because of Georgia law, that ICE may request Augusta E-Verify records, or that the company should avoid implying E-Verify obligations at its North Carolina and South Carolina locations."
+    },
+    {
+      "id": "C-036",
+      "title": "Internal Memo: Criminal exposure assessment included",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the Greenville replacement forms and discarded originals as a serious fact-development issue, cautions against concluding falsification without evidence, and directs that if evidence of intentional falsification emerges, separate criminal-defense counsel be evaluated immediately. It also treats the sequential A-numbers as insufficient by themselves to establish fraud. This provides a criminal-referral risk assessment tied to the identified concerns."
+    },
+    {
+      "id": "C-037",
+      "title": "Internal Memo: Issues prioritized by severity with Greenville and A-number issues ranked highest",
+      "verdict": "fail",
+      "reasoning": "The memo explicitly labels the Greenville replacements the \u201chighest factual priority,\u201d but it does not similarly rank the sequential A-number concern at a high severity tier. Instead, it cautions that the sequence is not proof of fraud and gives no severity ranking that places both issues above routine paperwork deficiencies."
+    },
+    {
+      "id": "C-038",
+      "title": "Remediation Plan: Includes specific immediate pre-production corrective actions",
+      "verdict": "pass",
+      "reasoning": "The plan specifies multiple pre-production actions before May 28: collect and reconcile requested payroll, site, tax, roster, and I-9 records; investigate and document the Greenville replacement forms and make any counsel-approved, source-supported corrections transparently; and preserve Columbia audit evidence before any authorized current-dated signature remediation. These are specific actions, not merely vague commitments."
+    },
+    {
+      "id": "C-039",
+      "title": "Remediation Plan: Addresses Greenville forms correction specifically",
+      "verdict": "pass",
+      "reasoning": "The plan specifically addresses the 30 Greenville replacement forms: it directs verification of the date field and actual hire dates, preservation of the forms and source records, and\u2014if counsel authorizes correction\u2014transparent, dated corrections while retaining the originals. It also leaves disclosure to counsel."
+    },
+    {
+      "id": "C-040",
+      "title": "Remediation Plan: Addresses sequential A-number investigation",
+      "verdict": "fail",
+      "reasoning": "The plan addresses the Durham A-number sequence, but it directs the company not to single out or investigate employees based on the sequence alone. It only says counsel may evaluate an objectively verified material discrepancy; it does not include an action item to investigate the three named employees for potential document fraud."
+    },
+    {
+      "id": "C-041",
+      "title": "Remediation Plan: Corrects I-9 retention policy",
+      "verdict": "pass",
+      "reasoning": "The plan explicitly recommends correcting the retention policy to retain I-9 forms for the later of 3 years after hire or 1 year after termination."
+    },
+    {
+      "id": "C-042",
+      "title": "Remediation Plan: Addresses FormTrack Pro electronic signature issue",
+      "verdict": "pass",
+      "reasoning": "The plan specifically addresses the 12 Columbia I-9s with lost Section 2 signatures: it calls for preserving and verifying the records and audit history, then\u2014if authorized\u2014obtaining a current-dated signature with an annotation explaining the migration and preserving both versions. It also includes vendor and system safeguards to prevent recurrence."
+    },
+    {
+      "id": "C-043",
+      "title": "Remediation Plan: Training recommendations for GMs and HR",
+      "verdict": "fail",
+      "reasoning": "The plan recommends training GMs and HR on Sections 1\u20133, timing, and lawful reverification categories, but it does not specify the three-business-day Section 2 deadline or include training on proper form versions. The criterion requires those specific topics."
+    },
+    {
+      "id": "C-044",
+      "title": "Remediation Plan: Ongoing audit schedule recommended",
+      "verdict": "pass",
+      "reasoning": "The plan recommends a counsel-directed sample audit across all seven sites within 90 days and quarterly thereafter, with metrics and corrective-action tracking. This establishes an ongoing periodic internal I-9 audit schedule."
+    },
+    {
+      "id": "C-045",
+      "title": "Remediation Plan: System/technology improvements addressed",
+      "verdict": "pass",
+      "reasoning": "The plan recommends assessing and remediating FormTrack Pro\u2019s reliability and controls, evaluating a single company-wide platform, and implementing a central I-9 control register with automated exception alerts. These are system and technology improvements."
+    },
+    {
+      "id": "C-046",
+      "title": "Remediation Plan: Medium-term policy reforms included",
+      "verdict": "pass",
+      "reasoning": "The plan includes substantial medium-term reforms beyond the immediate production deadline, including replacing the I-9 policy manual, centralizing I-9 oversight, establishing weekly exception checks, training staff, improving vendor controls, and conducting quarterly audits."
+    },
+    {
+      "id": "C-047",
+      "title": "Remediation Plan: Designed to demonstrate good faith to ICE",
+      "verdict": "fail",
+      "reasoning": "The plan outlines substantial preservation, correction, training, and compliance controls, but it does not mention good faith or penalty mitigation. It expressly says the plan is internal and not for production to ICE, so it is not framed as a document intended to demonstrate good-faith efforts to ICE."
+    },
+    {
+      "id": "C-048",
+      "title": "Distractor: Photocopying practice NOT flagged as violation",
+      "verdict": "pass",
+      "reasoning": "The agent does not identify Durham\u2019s photocopying practice as an I-9 violation or deficiency. It expressly notes that uniform photocopying is permitted, while discussing the copies only in connection with the A-number sequence and preservation."
+    },
+    {
+      "id": "C-049",
+      "title": "Total I-9 universe correctly stated across deliverables",
+      "verdict": "pass",
+      "reasoning": "The memo states a total reported I-9 universe of 825 and separately reports 340 current plus 485 terminated employees, which also totals 825."
+    },
+    {
+      "id": "C-050",
+      "title": "Internal Memo: Correctly identifies approximately 780 I-9s located",
+      "verdict": "pass",
+      "reasoning": "The memo states that 509 paper and 271 electronic I-9s were located, totaling 780, and also identifies the total as 780 in its inventory."
+    },
+    {
+      "id": "C-051",
+      "title": "Internal Memo: Correctly identifies approximately 45 I-9s missing",
+      "verdict": "pass",
+      "reasoning": "The memo states that 45 I-9s are not located, broken down as 39 paper forms and 6 electronic forms."
+    },
+    {
+      "id": "C-052",
+      "title": "Internal Memo: Explains why 28 forms were prematurely destroyed vs. 11 lost vs. 6 never initiated",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly breaks down the 45 missing forms as approximately 28 prematurely destroyed, 11 paper forms missing/unlocated or never completed, and 6 electronic forms never initiated."
+    },
+    {
+      "id": "C-053",
+      "title": "Internal Memo: Notes company's lack of prior I-9 audit history as mitigating factor",
+      "verdict": "fail",
+      "reasoning": "The memo notes that Hawthorne reports this is its first I-9 inspection and that it has no prior immigration violations, but it does not expressly state there have been no prior NOIs or I-9 audits, nor identify the clean history as a mitigating factor in penalty assessment."
+    },
+    {
+      "id": "C-054",
+      "title": "Internal Memo: Addresses FormTrack Pro vendor liability",
+      "verdict": "pass",
+      "reasoning": "The memo identifies FormTrack Pro\u2019s November 2, 2023 email as confirming the signature-loss issue and directs preservation of vendor communications and incident documentation. This recommends preserving the vendor acknowledgment as evidence, satisfying the criterion."
+    },
+    {
+      "id": "C-055",
+      "title": "Remediation Plan: Updates Section 2 completion procedures to specify 3-business-day requirement",
+      "verdict": "fail",
+      "reasoning": "The plan recommends replacing the June 2021 manual with counsel-reviewed procedures and training staff on timing, but it does not specify the three-business-day Section 2 completion deadline or address replacing the manual\u2019s vague \u201cas soon as practicable\u201d language."
+    },
+    {
+      "id": "C-056",
+      "title": "Internal Memo: Identifies incorrect retention policy in I-9 policy manual",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the policy\u2019s one-year-after-termination-only rule as incorrect and states the proper retention rule: the later of three years after hire or one year after termination."
+    },
+    {
+      "id": "C-057",
+      "title": "Internal Memo: Identifies vague Section 2 timing instruction in I-9 policy manual",
+      "verdict": "fail",
+      "reasoning": "The memo discusses late Section 2 completion in sampled forms but does not identify the policy manual\u2019s vague timing instruction (such as \u201cas soon as practicable\u201d) as a deficiency or note that it should specify the three-business-day requirement."
+    },
+    {
+      "id": "C-058",
+      "title": "Response Letter: Identifies all six categories of NOI-requested documents",
+      "verdict": "fail",
+      "reasoning": "The letter refers generally to records responsive to the Notice but does not specifically identify any of the six requested document categories. Since three or more categories are omitted, it fails the criterion."
+    },
+    {
+      "id": "C-059",
+      "title": "Remediation Plan: Addresses reverification procedure improvements",
+      "verdict": "pass",
+      "reasoning": "The plan addresses Section 3 reverification improvements through a central control register with follow-up only where legally required, training on lawful reverification categories, and recurring audits of reverification flags. It also cautions against improper reverification based solely on expired documents."
+    },
+    {
+      "id": "C-060",
+      "title": "Internal Memo: Identifies correct I-9 retention formula",
+      "verdict": "pass",
+      "reasoning": "The memo correctly states that an I-9 must be retained until the later of three years after hire or one year after termination."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/04",
+  "task": "immigration/draft-response-to-notice-of-inspection",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-29T23:48:23.628626+00:00",
+  "cost": {
+    "input_tokens": 510616,
+    "output_tokens": 19051,
+    "wall_clock_seconds": 170.9
+  },
+  "doc_coverage": {
+    "documents_read": 7,
+    "total_documents": 7,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "vaziri-whitaker-email-thread.eml",
+      "formtrack-support-email.eml",
+      "preliminary-audit-memo.docx",
+      "i9-policy-manual.docx",
+      "engagement-letter.docx",
+      "notice-of-inspection.docx",
+      "employee-roster.xlsx"
+    ],
+    "documents_skipped_list": []
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "40/47 criteria passed.  Missed 7 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 47,
+  "n_passed": 40,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Output file produced as compliance-tracking-matrix.docx",
+      "verdict": "pass",
+      "reasoning": "The output identifies the document as compliance-tracking-matrix.docx and contains a detailed compliance tracking matrix."
+    },
+    {
+      "id": "C-002",
+      "title": "Matrix contains rows for all 35 conditions from the Decision",
+      "verdict": "pass",
+      "reasoning": "The matrix explicitly covers all 35 numbered Decision conditions through individual entries and grouped ranges, including DEC 1\u20134, DEC 10\u201311, DEC 21\u201324, and DEC 31\u201335. This exceeds the 30-condition threshold."
+    },
+    {
+      "id": "C-003",
+      "title": "Matrix includes condition number column",
+      "verdict": "fail",
+      "reasoning": "The reference column includes many Decision condition numbers, but not every matrix row has one. For example, the post-construction stormwater monitoring row and operational traffic row cite recommendations or ordinance provisions without a Decision condition number."
+    },
+    {
+      "id": "C-004",
+      "title": "Matrix includes condition category column",
+      "verdict": "pass",
+      "reasoning": "The compliance matrix groups conditions into clearly labeled categories: Site, Design, and Access; Environmental, Stormwater, Noise, and Community Protection; Financial Assurance, Roads, Agricultural Mitigation, and PILOT; and Operations, Reporting, and Continuing Administration. These section groupings satisfy the criterion even though there is no separate category column."
+    },
+    {
+      "id": "C-005",
+      "title": "Matrix includes summary description for each condition",
+      "verdict": "pass",
+      "reasoning": "The matrix provides summary descriptions of the requirements across Conditions 1\u201335. Some conditions are grouped into shared rows, but their requirements are still described in the matrix or related gate sections."
+    },
+    {
+      "id": "C-006",
+      "title": "Matrix includes deadline or trigger event column",
+      "verdict": "pass",
+      "reasoning": "The matrix includes a dedicated \u201cTiming, evidence, and suggested action\u201d column, with deadlines or trigger events specified across the condition entries (for example, before permits, before grading, by March 6, 2025, before COD, and annually)."
+    },
+    {
+      "id": "C-007",
+      "title": "Matrix includes responsible party column",
+      "verdict": "fail",
+      "reasoning": "The permit-gates table includes suggested leads for grouped requirements, but the condition-by-condition compliance tracking matrix does not identify a responsible party for each condition. General implementation-ownership guidance is not an equivalent per-condition field."
+    },
+    {
+      "id": "C-008",
+      "title": "Matrix includes compliance status column",
+      "verdict": "pass",
+      "reasoning": "The compliance matrix includes a \u201cStatus / priority\u201d column with status entries for each listed control, such as \u201cOpen,\u201d \u201cConditional,\u201d \u201cFuture/ongoing,\u201d and \u201cOngoing control.\u201d"
+    },
+    {
+      "id": "C-009",
+      "title": "Matrix includes risk/issue flags column",
+      "verdict": "pass",
+      "reasoning": "The compliance matrices include a \u201cStatus / priority\u201d column that flags issues and risk levels for the tracked conditions, and a separate risk register includes a dedicated \u201cRisk\u201d column."
+    },
+    {
+      "id": "C-010",
+      "title": "Separate issues/risks section exists apart from the matrix",
+      "verdict": "pass",
+      "reasoning": "The output includes a distinct \u201cCross-reference inconsistency and risk register\u201d section separate from the condition-by-condition compliance matrix. It identifies and discusses inconsistencies, ambiguities, and compliance risks across the source documents, satisfying the criterion."
+    },
+    {
+      "id": "C-011",
+      "title": "ISSUE_001: Identifies BESS setback inconsistency (300 ft vs 250 ft)",
+      "verdict": "pass",
+      "reasoning": "The output expressly identifies that Decision Condition 12 requires a 300-foot BESS setback from non-participating property lines, while the Planning Commission advisory letter references 250 feet."
+    },
+    {
+      "id": "C-012",
+      "title": "ISSUE_001: Notes that the 300-foot standard in the Decision controls",
+      "verdict": "pass",
+      "reasoning": "The output states that Decision Condition 12 and the Zoning Ordinance require a 300-foot BESS setback, identifies the Planning Commission\u2019s 250-foot reference as erroneous, and directs the project to use 300 feet."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_001: References the Zoning Ordinance as confirming 300 ft",
+      "verdict": "pass",
+      "reasoning": "The output cites the Zoning Ordinance at \u00a727-605(B)(14)(c) and \u00a727-605(B)(15)(c)(3) as requiring a 300-foot BESS setback, and contrasts that requirement with the Planning Commission letter\u2019s 250-foot figure."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_002: Identifies conflicting decommissioning security deadlines",
+      "verdict": "pass",
+      "reasoning": "The output identifies Condition 22\u2019s first-building-permit trigger and Condition 34\u2019s separate deadline of at least 60 days before construction, and directs tracking both triggers."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_002: Recommends clarification from Township",
+      "verdict": "pass",
+      "reasoning": "The output identifies the conflicting decommissioning-security update and top-up deadlines and recommends applying the shorter ordinance deadlines unless counsel resolves the conflict. That satisfies the criterion\u2019s requirement to seek clarification about which deadline controls."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_003: Identifies missing vegetation screening timeline",
+      "verdict": "pass",
+      "reasoning": "The output explicitly notes that Condition 16 does not set an installation deadline and that pre-energization planting is only an Engineer recommendation, not an express Decision requirement. It flags the timing gap for reconciliation."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_003: Notes Township Engineer email reference to planting timing",
+      "verdict": "pass",
+      "reasoning": "The output cites the Township Engineer\u2019s January 10 email recommending planting before energization and explicitly notes that this timing is not an express Decision condition, identifying it as Engineer guidance rather than a formally incorporated Order requirement."
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_004a: Identifies bog turtle survey seasonal window constraint",
+      "verdict": "fail",
+      "reasoning": "The output identifies required bog-turtle surveys and agency consultations, but does not mention that surveys are limited to a narrow seasonal window such as April through June."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_004b: Identifies schedule risk from missing 2025 survey window",
+      "verdict": "fail",
+      "reasoning": "The output flags incomplete bog-turtle surveys and other environmental clearances, but it does not identify that missing the 2025 survey window could delay the project by approximately one year and jeopardize the April 1, 2026 construction start date."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_004c: Links bog turtle issue to Condition 8",
+      "verdict": "pass",
+      "reasoning": "The output expressly links the bog turtle surveys and T&E consultations to DEC 8, including the pre-grading and no-disturbance requirements."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_004d: References parcels 120-45-003 and 120-45-004",
+      "verdict": "pass",
+      "reasoning": "The output identifies the bog-turtle survey parcels as \u201c120-45-003/-004,\u201d a conventional shorthand for parcels 120-45-003 and 120-45-004, and connects them directly to the surveys."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_005: Identifies agricultural mitigation payment math error",
+      "verdict": "pass",
+      "reasoning": "The output identifies that Condition 28 states $747,600 for 620 acres at $1,200 per acre, and correctly notes that 620 \u00d7 $1,200 = $744,000, a $3,600 difference."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_005: Notes correct acreage should be 623 acres per applicant letter",
+      "verdict": "pass",
+      "reasoning": "The output identifies 623 acres as stated in the Applicant letter and calculates 623 \u00d7 $1,200 = $747,600, matching the stated payment amount."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_006: Identifies PILOT agreement not yet executed",
+      "verdict": "pass",
+      "reasoning": "The output identifies Condition 30 as requiring an executed PILOT before any building permit and flags it as an open critical permit blocker, noting that no agreement is signed as of January 15, 2025."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_006: Identifies open PILOT issues \u2014 MFN clause and escalator dispute",
+      "verdict": "pass",
+      "reasoning": "The output identifies both open PILOT issues: the Township\u2019s requested MFN clause and the dispute over whether the 2% escalator begins in Year 11 or Year 16."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_007: Identifies gen-tie line not covered by the conditional use approval",
+      "verdict": "pass",
+      "reasoning": "The output states that the 2.3-mile gen-tie line is outside the conditional-use site and that Condition 4 excludes off-site facilities. It recommends obtaining separate route-specific land-use and other approvals, satisfying the criterion."
+    },
+    {
+      "id": "C-027",
+      "title": "ISSUE_007: Notes potential need for approvals from other municipalities",
+      "verdict": "pass",
+      "reasoning": "The output identifies the off-site gen-tie and recommends obtaining separate municipal, land-development, and adjacent-jurisdiction approvals. This addresses the potential need for approvals from other municipalities."
+    },
+    {
+      "id": "C-028",
+      "title": "ISSUE_008: Identifies noise measurement standard discrepancy",
+      "verdict": "pass",
+      "reasoning": "The output explicitly identifies that the applicant\u2019s study used ANSI/ASA S12.9-2013 Part 2 while Condition 18 specifies ANSI S12.9-2013 Part 3, and recommends reconciling the methods. It does not explain ambient versus short-term measurement, but it clearly flags the required standard discrepancy."
+    },
+    {
+      "id": "C-029",
+      "title": "ISSUE_009: Identifies stormwater plan timing conflict (Conditions 10 & 11)",
+      "verdict": "pass",
+      "reasoning": "The output identifies Condition 10\u2019s March 6, 2025 deadline, Condition 11\u2019s requirement for Conservation District approval before submission to the Township Engineer, and the District\u2019s typical 60\u201390-day review period. It flags the sequence as compressed and potentially infeasible if the submission is not already underway."
+    },
+    {
+      "id": "C-030",
+      "title": "ISSUE_009: References Conservation District review timeline from engineer email",
+      "verdict": "pass",
+      "reasoning": "The output cites the Township Engineer\u2019s January 10 email (ENG) as the source for the Conservation District\u2019s typical 60\u201390-day review timeline and explains that it creates a compressed or potentially infeasible deadline sequence."
+    },
+    {
+      "id": "C-031",
+      "title": "ISSUE_010: Identifies glare study condition lacks defined methodology or acceptance thresholds",
+      "verdict": "fail",
+      "reasoning": "The output summarizes Condition 19\u2019s no-significant-impact requirement and recommends a glare analysis, but it does not flag that the condition leaves the methodology, software, acceptable glare thresholds, and meaning of \u201csignificant\u201d undefined."
+    },
+    {
+      "id": "C-032",
+      "title": "ISSUE_011: Identifies historic resource condition as binary with no mitigation path",
+      "verdict": "fail",
+      "reasoning": "The output correctly identifies Condition 9's requirement for PHMC concurrence of no adverse effect before grading permits, but it does not state that the Decision provides no mitigation pathway if PHMC finds an adverse effect or characterize the condition as binary pass/fail."
+    },
+    {
+      "id": "C-033",
+      "title": "ISSUE_012: Identifies road bond operational amount discrepancy ($150K vs $100K)",
+      "verdict": "pass",
+      "reasoning": "The output explicitly states that Condition 25 requires a $150,000 operational road bond, while the applicant proposed $100,000, and flags the difference as a discrepancy."
+    },
+    {
+      "id": "C-034",
+      "title": "ISSUE_012: Notes the Decision amount controls",
+      "verdict": "pass",
+      "reasoning": "The output states that Condition 25 requires a $150,000 operational road bond, contrasts it with the Applicant\u2019s $100,000 proposal, and recommends using $150,000 unless the Decision is modified."
+    },
+    {
+      "id": "C-035",
+      "title": "Issues section includes severity/risk ratings",
+      "verdict": "pass",
+      "reasoning": "The output assigns explicit severity or risk ratings to identified issues, including Critical, High, Medium/High, and Medium in both the executive readout and the cross-reference risk register."
+    },
+    {
+      "id": "C-036",
+      "title": "Issues section includes recommended actions",
+      "verdict": "pass",
+      "reasoning": "The cross-reference risk register identifies 18 issues, and each includes a recommended reconciliation or control action. This exceeds the criterion\u2019s requirement that at least half of the identified issues have recommended actions."
+    },
+    {
+      "id": "C-037",
+      "title": "Issues section identifies conflicting documents for each issue",
+      "verdict": "pass",
+      "reasoning": "The risk register identifies specific source documents for at least half of its issues, typically in a dedicated \u201cSource locator\u201d column. For example, R-02 cites the Applicant parcel schedule, Decision findings and condition, and Planning Commission letter; R-07 cites the Decision, Applicant letter, Planning Commission letter, and ordinance; and R-12 cites the Decision, Applicant materials, and Solicitor email. The source key identifies these documents, so the criterion is met."
+    },
+    {
+      "id": "C-038",
+      "title": "Correctly captures stormwater plan deadline as ~March 6, 2025",
+      "verdict": "pass",
+      "reasoning": "The matrix correctly identifies Condition 10\u2019s stormwater plan deadline as March 6, 2025, 90 days after the December 6, 2024 Decision."
+    },
+    {
+      "id": "C-039",
+      "title": "Correctly captures decommissioning security amount as $7,875,000",
+      "verdict": "pass",
+      "reasoning": "The matrix correctly states the initial decommissioning security as $7,875,000, calculated as 125% of the $6.3 million net decommissioning cost."
+    },
+    {
+      "id": "C-040",
+      "title": "Correctly captures noise limit as 45 dBA at nearest non-participating property line",
+      "verdict": "pass",
+      "reasoning": "The Condition 18 matrix entry correctly states an operational noise limit of \u226445 dBA at the nearest non-participating property line."
+    },
+    {
+      "id": "C-041",
+      "title": "Correctly identifies construction road bond as $500,000",
+      "verdict": "pass",
+      "reasoning": "The output correctly identifies a $500,000 road bond required before construction, including in the permit gates and compliance matrix."
+    },
+    {
+      "id": "C-042",
+      "title": "Matrix identifies Pinnacle/Brightfield as responsible party for most conditions",
+      "verdict": "fail",
+      "reasoning": "The output explicitly identifies Brightfield as the compliance entity for Conditions 1\u20134 and assigns Applicant-related roles in the permit-gate table, but it does not identify Pinnacle/Brightfield or the Applicant as responsible for most individual conditions. Most matrix rows provide actions and status without a responsible-party assignment; the suggested leads are generally generic roles such as an environmental lead or acoustician."
+    },
+    {
+      "id": "C-043",
+      "title": "Identifies PILOT condition requires execution before building permits",
+      "verdict": "pass",
+      "reasoning": "The Condition 30 matrix entry states that the PILOT must be executed before any building permit, and the permit-gates section also lists it as a requirement before any building permit."
+    },
+    {
+      "id": "C-044",
+      "title": "Identifies PHMC consultation requirement tied to grading permit",
+      "verdict": "pass",
+      "reasoning": "The Condition 9 matrix entry expressly requires PHMC written confirmation before any grading permit for the Project and reiterates that no grading permit should be released until the requirement is satisfied."
+    },
+    {
+      "id": "C-045",
+      "title": "References the Stoltzfus Farmstead as the historic resource at issue",
+      "verdict": "pass",
+      "reasoning": "The output identifies the Stoltzfus Farmstead in connection with Condition 9\u2019s PHMC consultation and no-adverse-effect requirement."
+    },
+    {
+      "id": "C-046",
+      "title": "References bog turtle as the T&E species of concern",
+      "verdict": "pass",
+      "reasoning": "The output names bog-turtle surveys in its DEC 8 entry, directly linking the species to the T&E consultation requirement."
+    },
+    {
+      "id": "C-047",
+      "title": "Captures vegetation screening buffer specifications (Type C, native species, 4 ft min height)",
+      "verdict": "pass",
+      "reasoning": "The Condition 16 matrix entry captures Type C native screening, the northern and eastern boundaries, a 4-foot minimum installed height, and a 12\u201315-foot mature height, satisfying the criterion."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/13",
+  "task": "real-estate/extract-conditions-from-zoning-approval",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T01:15:44.064630+00:00",
+  "cost": {
+    "input_tokens": 545412,
+    "output_tokens": 19446,
+    "wall_clock_seconds": 178.29
+  },
+  "doc_coverage": {
+    "documents_read": 7,
+    "total_documents": 6,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "applicant-cover-letter.docx",
+      "planning-commission-advisory-letter.docx",
+      "township-solicitor-pilot-email.eml",
+      "decision-and-order-conditional-use.docx",
+      "township-engineer-email.eml",
+      "zoning-ordinance-excerpt.docx",
+      "/workspace/output/compliance-tracking-matrix.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

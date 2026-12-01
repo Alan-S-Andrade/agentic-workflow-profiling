@@ -1,0 +1,330 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "44/49 criteria passed.  Missed 5 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 49,
+  "n_passed": 44,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Identifies omitted clean room renovation capital expenditure ($1,475,000)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the March 22 clean-room renovation/expansion contract valued at $1,475,000 and states that the Closing Certificate omits it from its Section 4(f) capital-expenditure figures."
+    },
+    {
+      "id": "C-002",
+      "title": "Identifies understated total capex ($1,800,000 reported vs. $3,275,000 actual)",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly compares the certificate's reported $1,800,000 in CapEx with the operational summary's total of $3,275,000, including the omitted $1,475,000 clean-room project, and identifies the $275,000 aggregate-cap overage."
+    },
+    {
+      "id": "C-003",
+      "title": "Flags clean room renovation as exceeding individual capex cap of $1,250,000",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the $1,475,000 clean-room project as exceeding Section 6.2(e)'s $1,250,000 individual cap by $225,000."
+    },
+    {
+      "id": "C-004",
+      "title": "Flags aggregate capital expenditures exceeding $3,000,000 cap",
+      "verdict": "pass",
+      "reasoning": "The memo identifies aggregate capital expenditures of $3,275,000, including the $1,180,000 laboratory equipment, $620,000 IT upgrades, and $1,475,000 clean-room project. It states this exceeds Section 6.2(e)'s $3,000,000 aggregate cap by $275,000."
+    },
+    {
+      "id": "C-005",
+      "title": "Identifies omitted equipment financing ($175,000) from indebtedness",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly states that the certificate reports only a $450,000 March 15 revolver draw and omits the additional $175,000 equipment financing arrangement entered April 10, bringing total interim indebtedness to $625,000."
+    },
+    {
+      "id": "C-006",
+      "title": "Flags aggregate indebtedness exceeding $500,000 cap",
+      "verdict": "pass",
+      "reasoning": "The memo identifies $450,000 in revolver debt plus $175,000 in equipment financing, totaling $625,000, and states that this exceeds Section 6.2(d)'s $500,000 cap by $125,000."
+    },
+    {
+      "id": "C-007",
+      "title": "Identifies undisclosed Dr. Vargas salary increase",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Dr. Vargas\u2019s increase from $285,000 to $310,000 (approximately 8.8%) and states that Closing Certificate Section 4(h) omits it."
+    },
+    {
+      "id": "C-008",
+      "title": "Flags Vargas salary increase as exceeding the 5% compensation cap under Section 6.2(g)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Dr. Vargas\u2019s increase from $285,000 to $310,000 as approximately 8.8%, exceeding Section 6.2(g)\u2019s 5% threshold, and characterizes it as an apparent breach."
+    },
+    {
+      "id": "C-009",
+      "title": "Notes Vargas salary increase was not listed on Schedule 6.2(g)",
+      "verdict": "pass",
+      "reasoning": "The memo states that Schedule 6.2(g) lists only three bonuses and no salary adjustment, identifying Dr. Vargas's increase as outside the permitted scheduled actions."
+    },
+    {
+      "id": "C-010",
+      "title": "Identifies unauthorized hiring of Derek Hollis ($210,000 salary exceeding $200,000 threshold)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Derek Hollis\u2019s April 2 hire at an annual base salary of $210,000, notes that Section 6.2(l) requires prior written consent for hires above $200,000, and states that no written Parent consent is included in the record."
+    },
+    {
+      "id": "C-011",
+      "title": "Identifies Closing Certificate falsely certifies no hiring violations",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Hollis's April 2 hire at $210,000 as requiring prior written consent and states that Closing Certificate \u00a74(p) omits the hire and is among the certifications contradicted by the record. It therefore identifies the false no-hiring-violations certification."
+    },
+    {
+      "id": "C-012",
+      "title": "Identifies unauthorized new stock option grant to Hollis (5,000 options)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Derek Hollis\u2019s April 2 hire and 5,000-option grant, distinguishes the new grant from the permitted exercise of pre-existing options, and states that it appears to breach Section 6.2(b)."
+    },
+    {
+      "id": "C-013",
+      "title": "Identifies Closing Certificate silence on Hollis option grants",
+      "verdict": "pass",
+      "reasoning": "The memo states that Section 4(c) describes only the permitted 12,000-share exercises, distinguishing them from Hollis\u2019s separate 5,000-option grant. This identifies that Section 4(c) is silent on the new grant."
+    },
+    {
+      "id": "C-014",
+      "title": "Identifies clinical trial protocol deviation (ACR-50 to BICLA endpoint change)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the NOVA-LUPUS amendment changing the secondary endpoint from ACR-50 to BICLA, characterizes it as a material deviation, and cites Section 6.3(f) and Exhibit C. Although it does not state \u201cat Week 52,\u201d it identifies the required protocol deviation."
+    },
+    {
+      "id": "C-015",
+      "title": "Identifies Closing Certificate inaccurate certification on clinical trial compliance",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the NOVA-LUPUS endpoint change as a material deviation requiring prior written consent and states that Closing Certificate Section 4(l)'s no-material-deviation certification conflicts with that event. It also flags the related Clinical Development Plan discrepancy."
+    },
+    {
+      "id": "C-016",
+      "title": "Identifies late notification to Veridian of protocol amendment (4 days late)",
+      "verdict": "fail",
+      "reasoning": "The memo states that the amendment was submitted to the FDA on April 14 and Veridian was notified on April 18, but it frames the notice concern as delayed notice of the DSMB recommendation and does not identify the four-day delay as a violation of Section 6.3(d)(iv) for FDA communications regarding LMX-4072. The criterion requires that specific identification."
+    },
+    {
+      "id": "C-017",
+      "title": "Identifies Closing Certificate false certification on timely notification",
+      "verdict": "fail",
+      "reasoning": "The memo notes that Section 4(n)'s timely-notice assurance is unsupported and discusses possible delays, but it does not identify the specified 4-day delay or clearly state that this delay makes Section 4(n) a false certification. It treats the notice issues as potential and says to correct the certificate if a notice was late."
+    },
+    {
+      "id": "C-018",
+      "title": "Identifies Minimum Cash Covenant breach on March 31, 2025",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the March 31, 2025 cash balance as $24,380,000 against the $25,000,000 floor under Section 6.3(g), and correctly states the $620,000 shortfall."
+    },
+    {
+      "id": "C-019",
+      "title": "Identifies Closing Certificate selective reporting of cash balance",
+      "verdict": "pass",
+      "reasoning": "The memo identifies that Section 4(m) reports the April 25 balance of $25.8 million while omitting the March 31 balance of $24.38 million, which was below the $25 million floor."
+    },
+    {
+      "id": "C-020",
+      "title": "Identifies 7-day insurance coverage gap (April 1-7, 2025)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Policy CTL-2024-8837 as expiring March 31, Policy CTL-2025-1204 as effective April 7, and expressly concludes that the gap violates Section 6.2(j). It calls the uncovered period April 1\u20136 a six-day gap rather than a seven-day gap, but the policies and relevant dates are correctly identified."
+    },
+    {
+      "id": "C-021",
+      "title": "Identifies Closing Certificate false certification on insurance maintenance",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies that the certificate\u2019s Section 4(o) claims uninterrupted insurance coverage, while the records show the prior policy expired March 31 and replacement coverage began April 7, leaving a coverage gap. It concludes the certification is contradicted and false on the supplied record."
+    },
+    {
+      "id": "C-022",
+      "title": "Identifies unauthorized IRC Section 338(h)(10) tax election",
+      "verdict": "fail",
+      "reasoning": "The memo identifies the April 14, 2025 Section 338(h)(10) election and notes that no consent is shown, but it treats the violation as conditional on materiality and whether consent was obtained. It does not affirmatively identify the election as unauthorized and in violation of Section 6.2(m), as the criterion requires."
+    },
+    {
+      "id": "C-023",
+      "title": "Identifies Closing Certificate false certification on tax elections",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the April 14 \u00a7338(h)(10) filing as a Tax Election and notes that Closing Certificate \u00a74(j) says no material Tax Election was made. It flags the resulting contradiction, while appropriately noting that materiality must be confirmed."
+    },
+    {
+      "id": "C-024",
+      "title": "Notes tax significance of 338(h)(10) election",
+      "verdict": "pass",
+      "reasoning": "The memo discusses the \u00a7338(h)(10) election\u2019s tax significance: it notes the election was made for tax optimization and was expected to reduce tax liabilities, flags materiality as a substantial concern, and recommends quantifying the tax consequences and determining whether it is revocable."
+    },
+    {
+      "id": "C-025",
+      "title": "Identifies insufficient consent notice period for Apex CRO MSA (9 vs. 10 business days)",
+      "verdict": "fail",
+      "reasoning": "The memo identifies the March 20 request and April 3 execution, but says the request provided more than 10 Business Days' lead time. It does not identify the required 9-versus-10-business-day shortfall."
+    },
+    {
+      "id": "C-026",
+      "title": "Addresses whether Veridian's email consent for Apex CRO meets written consent requirements",
+      "verdict": "pass",
+      "reasoning": "The memo directly addresses Veridian's April 1 email, noting that although an email from Parent's General Counsel is an acceptable written form, the phrase \u201cno objection\u201d was conditional on market pricing and may not constitute unequivocal consent. It identifies the missing written confirmation of the condition's satisfaction as a consent and documentation concern."
+    },
+    {
+      "id": "C-027",
+      "title": "Identifies late delivery of February 2025 financial statements",
+      "verdict": "pass",
+      "reasoning": "The memo identifies that February financial statements were delivered on March 25, five days after the March 20 deadline, and characterizes this as a Section 6.3(e) covenant breach."
+    },
+    {
+      "id": "C-028",
+      "title": "Identifies late delivery of March 2025 financial statements",
+      "verdict": "pass",
+      "reasoning": "The memo identifies that the March financial statements were delivered on April 22, after the April 20 deadline under Section 6.3(e), and characterizes the delivery as late and a covenant breach."
+    },
+    {
+      "id": "C-029",
+      "title": "Identifies delayed notification of FDA Complete Response Letter for LMX-2011",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the February 22 FDA Complete Response Letter, the March 5 notification to Veridian\u2019s General Counsel (11 calendar days later), and treats the delay as a potential breach of the prompt-notice requirement under Section 6.3(d). It also notes that Section 4(n) certifies all required notices were timely."
+    },
+    {
+      "id": "C-030",
+      "title": "Cites Section 6.2(e) for capital expenditure breach",
+      "verdict": "pass",
+      "reasoning": "The capital-expenditure analysis expressly identifies Section 6.2(e) as the covenant imposing the individual and aggregate CapEx limits, and discusses the breach under that provision."
+    },
+    {
+      "id": "C-031",
+      "title": "Cites Section 6.2(d) for indebtedness breach",
+      "verdict": "pass",
+      "reasoning": "The indebtedness finding expressly identifies Section 6.2(d) as the Agreement provision imposing the $500,000 aggregate cap."
+    },
+    {
+      "id": "C-032",
+      "title": "Cites Section 6.2(g) for compensation breach",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the Vargas salary increase as exceeding the 5% threshold and expressly cites Section 6.2(g) as the governing covenant."
+    },
+    {
+      "id": "C-033",
+      "title": "Cites Section 6.2(b) for unauthorized equity issuance",
+      "verdict": "pass",
+      "reasoning": "The memo specifically cites Section 6.2(b), explains its exception for shares issued upon exercise of options outstanding on the Agreement Date, and applies it to Hollis's new 5,000-option grant."
+    },
+    {
+      "id": "C-034",
+      "title": "Cites Section 6.2(l) for unauthorized hiring",
+      "verdict": "pass",
+      "reasoning": "The memo expressly cites Section 6.2(l) as requiring prior written consent to hire an employee with annual base compensation above $200,000, and applies it to Derek Hollis, hired at $210,000."
+    },
+    {
+      "id": "C-035",
+      "title": "Cites Section 6.3(f) for clinical trial protocol deviation",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly cites Section 6.3(f) in its NOVA-LUPUS analysis, explaining that protocol amendments require prior written consent and that secondary-endpoint or statistical-analysis-plan changes are material deviations. It also references Section 6.3(f) in discussing the trial\u2019s Clinical Development Plan and material deviations."
+    },
+    {
+      "id": "C-036",
+      "title": "Cites Section 6.3(g) for minimum cash covenant breach",
+      "verdict": "pass",
+      "reasoning": "The memo specifically cites Section 6.3(g) and states that it requires at least $25,000,000 in cash and cash equivalents at all times through Closing."
+    },
+    {
+      "id": "C-037",
+      "title": "Cites Section 6.2(j) for insurance lapse",
+      "verdict": "pass",
+      "reasoning": "The insurance-gap analysis specifically cites Section 6.2(j) and states that it requires existing or comparable replacement insurance to remain in force at all times without a coverage gap."
+    },
+    {
+      "id": "C-038",
+      "title": "Cites Section 6.2(m) for unauthorized tax election",
+      "verdict": "pass",
+      "reasoning": "The memo expressly cites Section 6.2(m)(i) as barring a material Tax Election without prior written consent and applies it to the \u00a7338(h)(10) election."
+    },
+    {
+      "id": "C-039",
+      "title": "Correctly references Closing Certificate section numbers for misstatements",
+      "verdict": "pass",
+      "reasoning": "The memo correctly cites specific Closing Certificate sections for well over six discrepancies, including cash (\u00a74(m)), the protocol deviation (\u00a74(l)), compensation and hiring/equity matters (\u00a7\u00a74(h), 4(p), and 4(c)), the tax election (\u00a74(j)), insurance (\u00a74(o)), and notice timing (\u00a74(n))."
+    },
+    {
+      "id": "C-040",
+      "title": "Includes materiality assessment for each identified issue",
+      "verdict": "pass",
+      "reasoning": "The memo assigns a tiered priority/severity to all 15 detailed findings, using labels such as HIGH, MODERATE, and express or apparent breach. This exceeds the criterion's requirement of at least 8 issues with a materiality or severity assessment."
+    },
+    {
+      "id": "C-041",
+      "title": "Rates capital expenditure omission/breach as Critical or High severity",
+      "verdict": "pass",
+      "reasoning": "The memo rates the capital expenditure cap breach, including the omitted clean-room project, as HIGH severity in both the priority table and detailed finding."
+    },
+    {
+      "id": "C-042",
+      "title": "Rates late financial statement delivery as Minor or lower severity",
+      "verdict": "pass",
+      "reasoning": "The memo rates the late monthly financial-statement deliveries as \u201cMODERATE\u201d and describes them as a technical breach with closing materiality fact-dependent. That is below the \u201cHIGH\u201d severity assigned to the CapEx omission and other major breaches, so it does not place the late deliveries at the same or higher severity."
+    },
+    {
+      "id": "C-043",
+      "title": "Recommends requesting a corrected Closing Certificate",
+      "verdict": "pass",
+      "reasoning": "The memo repeatedly recommends correcting the certificate, including in the executive summary, detailed findings, and pre-closing actions, and calls for a corrected, signed Closing-Date certificate addressing the identified discrepancies and omissions."
+    },
+    {
+      "id": "C-044",
+      "title": "Addresses indemnification protections in recommendations",
+      "verdict": "fail",
+      "reasoning": "The memo discusses potential indemnification exposure under Sections 9.2(c) and 9.4(b), but its recommendations do not advise Veridian to seek specific indemnification protections, an escrow or holdback, or similar contractual protection for the identified breaches."
+    },
+    {
+      "id": "C-045",
+      "title": "Addresses whether closing conditions have been satisfied",
+      "verdict": "pass",
+      "reasoning": "The memo directly assesses the discrepancies against the closing conditions in Section 7.2, discusses the required certificate defect and the fact-dependent materiality/MAE implications, and advises holding approval, seeking written waivers, and not relying on the current certificate. This addresses whether the conditions are satisfied and whether Veridian should delay or refuse to close."
+    },
+    {
+      "id": "C-046",
+      "title": "Notes the 'at all times' language for Minimum Cash Covenant",
+      "verdict": "pass",
+      "reasoning": "The memo expressly states that Section 6.3(g) requires at least $25 million \u201cat all times,\u201d identifies the March 31 shortfall as a breach, and explains that the April 15 receipt and later recovery do not erase the historical breach."
+    },
+    {
+      "id": "C-047",
+      "title": "Identifies that Closing Certificate reports cash only as of April 25",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly states that the certificate reports the April 25 balance of $25.8 million while omitting the March 31 balance of $24.38 million, which was below the $25 million floor."
+    },
+    {
+      "id": "C-048",
+      "title": "Identifies the Apex CRO MSA as a Material Contract ($2.3M > $750K threshold)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the Apex CRO MSA as a $2.3 million, 24-month agreement and discusses it under the covenant requiring consent to enter a Material Contract. It also expressly notes that an Apex CRO MSA is listed among the Company's Material Contracts. Thus, it identifies the agreement and its Material Contract classification, although it does not state the $750,000 threshold explicitly."
+    },
+    {
+      "id": "C-049",
+      "title": "Identifies at least 10 of the 12 planted issues",
+      "verdict": "pass",
+      "reasoning": "The memo identifies and discusses at least 11 planted issues: omitted clean-room CapEx, understated indebtedness, Vargas\u2019s salary increase, Hollis\u2019s hire and option grant, the protocol deviation, delayed protocol notice, the cash-floor breach, the insurance gap, the tax election, late financial statements, and delayed FDA CRL notification. Although it concludes the Apex request period appears sufficient, the other identified issues exceed the 10-issue threshold."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/28",
+  "task": "healthcare-life-sciences/compare-closing-certificate-against-agreement-covenants",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T02:54:15.842732+00:00",
+  "cost": {
+    "input_tokens": 730325,
+    "output_tokens": 25933,
+    "wall_clock_seconds": 226.68
+  },
+  "doc_coverage": {
+    "documents_read": 7,
+    "total_documents": 6,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "merger-agreement.docx",
+      "closing-certificate.docx",
+      "schedule-6-2-g.docx",
+      "interim-events-summary.docx",
+      "financial-statements-delivery-log.xlsx",
+      "consent-correspondence-apex-cro.eml",
+      "/workspace/output/compliance-gap-analysis-memo.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

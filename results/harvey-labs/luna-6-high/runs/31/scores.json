@@ -1,0 +1,408 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "52/62 criteria passed.  Missed 10 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 62,
+  "n_passed": 52,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Agreement: Blue Ridge carve-out conflict identified",
+      "verdict": "fail",
+      "reasoning": "The memorandum identifies that the Term Sheet\u2019s inclusion of geotechnical testing conflicts with Blue Ridge\u2019s business, but it treats the Blue Ridge carve-out as a founder-protective proposal or request to confirm. It does not identify the parties\u2019 March 7\u20138 informal agreement that Blue Ridge Geotechnical Testing LLC would be excluded from the non-compete."
+    },
+    {
+      "id": "C-002",
+      "title": "Agreement: Blue Ridge carve-out drafted in the agreement",
+      "verdict": "pass",
+      "reasoning": "Section 3.2 expressly permits Dr. Ellingham\u2019s continued ownership, management, and operation of Blue Ridge Geotechnical Testing LLC, subject to stated limits."
+    },
+    {
+      "id": "C-003",
+      "title": "Agreement: Blue Ridge carve-out includes protective guardrails",
+      "verdict": "pass",
+      "reasoning": "The Blue Ridge carve-out is limited to services provided in the ordinary course as of the Closing Date and expressly bars expansion into environmental consulting, remediation, PFAS assessment or remediation, brownfield redevelopment, and other Restricted Business services. It also includes guardrails against misuse of confidential information, diversion of Company projects or clients, and solicitation of covered personnel."
+    },
+    {
+      "id": "C-004",
+      "title": "Memo: Combined 7-year restriction period identified",
+      "verdict": "pass",
+      "reasoning": "The memorandum explicitly states that if Founder remains employed for the full three-year term, the four-year post-termination non-compete could create combined exposure approaching seven years from Closing."
+    },
+    {
+      "id": "C-005",
+      "title": "Memo: Enforceability concern for excessive combined duration noted",
+      "verdict": "fail",
+      "reasoning": "The memo identifies that the restriction could total nearly seven years from Closing and recommends seeking a shorter period, but it does not say that this combined duration may be excessive or face heightened enforceability scrutiny, particularly under North Carolina law."
+    },
+    {
+      "id": "C-006",
+      "title": "Memo: NC law standard on non-compete duration referenced",
+      "verdict": "pass",
+      "reasoning": "The memorandum compares the existing employment non-compete with the acquisition covenant and expressly notes that the acquisition-sale context and separate purchase consideration are relevant distinctions. This addresses the distinction between employment non-competes and covenants ancillary to a business sale."
+    },
+    {
+      "id": "C-007",
+      "title": "Agreement or Memo: Duration mitigation proposed",
+      "verdict": "pass",
+      "reasoning": "The drafting memorandum identifies that the four-year post-termination restriction could result in nearly seven years of exposure and recommends mitigation: shortening it to two years, measuring it from Closing with a five-year outside limit, and seeking shorter periods for specified termination circumstances. The draft also makes the restriction conditional on payment or written waiver."
+    },
+    {
+      "id": "C-008",
+      "title": "Memo: 'Any business competitive with the Company' flagged as overbroad",
+      "verdict": "fail",
+      "reasoning": "The memo notes that the Term Sheet includes \u201cany business competitive with the Company\u201d and proposes narrowing that catch-all, but it does not identify the catch-all itself as overbroad or potentially unenforceable. Its express overbreadth concern addresses the separate geotechnical-testing restriction."
+    },
+    {
+      "id": "C-009",
+      "title": "Agreement: SERA board service carve-out included",
+      "verdict": "pass",
+      "reasoning": "Section 3.2 expressly permits Founder\u2019s continued service on SERA\u2019s board, including customary participation in association activities, subject to confidentiality and non-diversion safeguards."
+    },
+    {
+      "id": "C-010",
+      "title": "Agreement: Passive investment carve-out included",
+      "verdict": "pass",
+      "reasoning": "Section 3.2 expressly permits passive ownership of up to 5% of any class of securities of a publicly traded company, without participation in management or operations, and also permits non-controlling pooled-fund investments subject to stated limits."
+    },
+    {
+      "id": "C-011",
+      "title": "Agreement: Academic/teaching carve-out included",
+      "verdict": "pass",
+      "reasoning": "Section 3.2 expressly permits Dr. Ellingham's adjunct teaching at UNC Charlotte in the Environmental Engineering program, subject to a one-course-per-semester limit during employment absent written consent, and allows the activities to continue after employment ends."
+    },
+    {
+      "id": "C-012",
+      "title": "Memo: Choice-of-law tension between GA and NC identified",
+      "verdict": "fail",
+      "reasoning": "The memorandum notes the conflict between the existing agreement\u2019s North Carolina law and forum and the MIPA/Term Sheet\u2019s Georgia choice, and recommends advice on public-policy issues. But it does not identify Dr. Ellingham\u2019s North Carolina residence and work, Silverleaf\u2019s North Carolina organization, or the specific risk that a North Carolina court may decline to apply Georgia law or apply North Carolina\u2019s stricter non-compete standards."
+    },
+    {
+      "id": "C-013",
+      "title": "Memo or Agreement: Choice-of-law mitigation addressed",
+      "verdict": "fail",
+      "reasoning": "The output identifies the Georgia-versus-North-Carolina choice-of-law issue and recommends counsel review, but it does not propose a concrete mitigation strategy such as a fallback governing-law clause, applying the stricter state\u2019s standards, or selecting North Carolina law. The draft instead selects Georgia law."
+    },
+    {
+      "id": "C-014",
+      "title": "Memo: Garden leave trigger ambiguity flagged",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly flags that the term sheet\u2019s \u201cenforced\u201d trigger is unclear, noting it is not conditioned on litigation or a court order, and distinguishes that from the draft\u2019s automatic payment whenever the non-compete applies."
+    },
+    {
+      "id": "C-015",
+      "title": "Memo: Garden leave payment adequacy concern flagged",
+      "verdict": "fail",
+      "reasoning": "The memo notes the four-year restriction, the six-month $175,000 garden-leave payment, and recommends making payment automatic, but it does not identify the payment as potentially inadequate consideration for a four-year non-compete."
+    },
+    {
+      "id": "C-016",
+      "title": "Agreement or Memo: Garden leave restructured or improvement recommended",
+      "verdict": "pass",
+      "reasoning": "The draft materially improves the garden-leave structure: payment is automatic whenever the post-termination non-compete applies, due within 30 days, guaranteed by Buyer, and the restriction may be waived only through an irrevocable written waiver by the Termination Date. It also provides a cure period and suspends the restriction if payment remains unpaid. The memorandum further recommends confirming these protections in the final documents."
+    },
+    {
+      "id": "C-017",
+      "title": "Memo: 'Prospective clients' definition flagged as overbroad",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly flags that \u201cprospective client\u201d is undefined and could sweep in contacts ranging from formal proposals to casual conference conversations, identifying the ambiguity and overbreadth concern."
+    },
+    {
+      "id": "C-018",
+      "title": "Agreement: 'Prospective client' defined with specificity",
+      "verdict": "pass",
+      "reasoning": "The agreement defines \u201cQualified Prospect\u201d with specific criteria, including a formal written proposal or bid, a written LOI or exclusivity arrangement, or documented substantive written negotiations, plus Founder\u2019s material involvement or access to non-public information. It also excludes mere networking contacts and generalized pipeline entries."
+    },
+    {
+      "id": "C-019",
+      "title": "Memo: Independent contractor non-solicitation breadth flagged",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly flags that the Term Sheet covers all independent contractors without a material-contact limit, notes that 5\u20137 of Silverleaf\u2019s approximately 23 contractors also work for Blue Ridge or other firms, and identifies the contractors as non-exclusive. It then proposes protecting ordinary non-exclusive contractor work and asks to clarify Blue Ridge\u2019s existing relationships, thereby raising the risk that a blanket restriction could interfere with Blue Ridge\u2019s operations."
+    },
+    {
+      "id": "C-020",
+      "title": "Agreement: Independent contractor non-solicitation narrowed",
+      "verdict": "pass",
+      "reasoning": "Pass. The non-solicitation applies only to defined Covered Personnel: Company or relevant affiliate personnel who had material business contact with Founder or about whom he received material non-public information. It also expressly addresses shared contractors and excludes Blue Ridge contractors not engaged by the Company."
+    },
+    {
+      "id": "C-021",
+      "title": "Memo: Termination-for-cause differentiation gap identified",
+      "verdict": "fail",
+      "reasoning": "The memo notes that the four-year restriction applies after termination \u201cfor any reason\u201d and proposes a shorter period for termination without cause or for good reason. But it does not identify that the term sheet fails to distinguish among cause, without-cause termination, resignation, and resignation for good reason, or explain that imposing the same four-year restriction after a without-cause termination raises fairness and enforceability concerns."
+    },
+    {
+      "id": "C-022",
+      "title": "Agreement or Memo: Differential treatment by termination type proposed",
+      "verdict": "pass",
+      "reasoning": "The agreement applies the same post-termination restriction regardless of termination reason, but the memorandum expressly recommends a shorter period if employment ends without cause, for good reason, by death or disability, or after the scheduled term. That satisfies the criterion\u2019s recommendation alternative."
+    },
+    {
+      "id": "C-023",
+      "title": "Memo: MIPA escrow interaction with non-compete breach identified",
+      "verdict": "fail",
+      "reasoning": "The memorandum notes the $5 million indemnification escrow but does not discuss whether a restrictive-covenant breach is an indemnifiable event or whether covenant-breach damages may be recovered from the escrow. It also does not identify the stated 18-month escrow period."
+    },
+    {
+      "id": "C-024",
+      "title": "Agreement or Memo: Escrow cross-reference or indemnification linkage addressed",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly cross-references the MIPA\u2019s $5 million indemnity escrow and states that it does not alter that escrow. Although it does not make covenant breaches an indemnification trigger or provide access to escrow for those claims, the escrow cross-reference satisfies the criterion."
+    },
+    {
+      "id": "C-025",
+      "title": "Memo: Alabama inclusion without active business flagged",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly flags that Alabama had no active project, client, or operating presence and only an unawarded $620,000 proposal, then identifies including Alabama as a geographic-scope concern that may be more difficult to justify and recommends resolving it expressly."
+    },
+    {
+      "id": "C-026",
+      "title": "Agreement or Memo: Alabama conditional inclusion or limitation proposed",
+      "verdict": "pass",
+      "reasoning": "The draft includes Alabama but expressly flags that the Company had no active Alabama project or client and makes its scope subject to written agreement. The memorandum further proposes removing Alabama unless an engagement is awarded or limiting it to the actual project scope. This addresses the weakness."
+    },
+    {
+      "id": "C-027",
+      "title": "Memo: Existing employment agreement supersession issue identified",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies the 2022 employment agreement\u2019s restrictive covenants, including the 12-month, 50-mile non-compete and 12-month non-solicitation, and expressly addresses superseding them to avoid stacking or conflicting obligations."
+    },
+    {
+      "id": "C-028",
+      "title": "Agreement: Supersession/merger clause for prior restrictive covenants",
+      "verdict": "pass",
+      "reasoning": "Section 8.1 expressly provides that the Agreement governs post-Closing restrictive covenants and amends and supersedes Sections 8 and 9 of the Existing Employment Agreement for post-Effective-Date conduct, preventing cumulative application."
+    },
+    {
+      "id": "C-029",
+      "title": "Memo: Mutual non-disparagement legal carve-outs identified",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly states that the mutual non-disparagement clause preserves truthful testimony and protected communications, satisfying the criterion\u2019s listed examples of legally protected carve-outs."
+    },
+    {
+      "id": "C-030",
+      "title": "Agreement: Non-disparagement includes legally required carve-outs",
+      "verdict": "pass",
+      "reasoning": "Section 5.2 expressly permits truthful testimony and statements required by legal or governmental process, as well as communications protected by law, including reports to governmental agencies and participation in investigations."
+    },
+    {
+      "id": "C-031",
+      "title": "Agreement: Hargrove Capital Partners LLC correctly identified as a Delaware LLC",
+      "verdict": "pass",
+      "reasoning": "The agreement correctly identifies Hargrove Capital Partners LLC as a Delaware limited liability company."
+    },
+    {
+      "id": "C-032",
+      "title": "Agreement: Silverleaf Environmental Solutions LLC correctly identified as a North Carolina LLC",
+      "verdict": "pass",
+      "reasoning": "The agreement correctly identifies Silverleaf Environmental Solutions LLC as a North Carolina limited liability company in the opening paragraph and signature block."
+    },
+    {
+      "id": "C-033",
+      "title": "Agreement: Dr. Marcus W. Ellingham correctly identified as restricted party",
+      "verdict": "pass",
+      "reasoning": "The agreement correctly identifies Dr. Marcus W. Ellingham as the Founder and the individual bound by the restrictive covenants."
+    },
+    {
+      "id": "C-034",
+      "title": "Agreement: Non-competition covenant included",
+      "verdict": "pass",
+      "reasoning": "Section 3.1 expressly prohibits Founder during employment and for four years afterward from engaging in specified competitive activities within the Restricted Territory, subject to stated exceptions. This is a substantive non-competition covenant."
+    },
+    {
+      "id": "C-035",
+      "title": "Agreement: Non-solicitation of employees/contractors covenant included",
+      "verdict": "pass",
+      "reasoning": "Section 3.3 expressly prohibits Founder from soliciting or recruiting Covered Personnel, defined to include employees and independent contractors of Silverleaf engaged in the Business who meet the stated contact or information criteria."
+    },
+    {
+      "id": "C-036",
+      "title": "Agreement: Non-solicitation of clients covenant included",
+      "verdict": "pass",
+      "reasoning": "Section 3.4 expressly prohibits soliciting Protected Clients for Restricted Business services, and the definition of Protected Client includes both Company clients and certain qualified prospects."
+    },
+    {
+      "id": "C-037",
+      "title": "Agreement: Confidentiality covenant included",
+      "verdict": "pass",
+      "reasoning": "The agreement includes a confidentiality covenant in Section 4. It defines Confidential Information relating to the Company and Business, prohibits its use and disclosure, and separately protects trade secrets for as long as they remain trade secrets."
+    },
+    {
+      "id": "C-038",
+      "title": "Agreement: Non-disparagement covenant included",
+      "verdict": "pass",
+      "reasoning": "The agreement includes a Non-Disparagement section (Section 5), with covenants by Founder, Buyer, and the Company not to make specified knowingly false statements intended to materially harm reputation."
+    },
+    {
+      "id": "C-039",
+      "title": "Agreement: Non-disparagement covenant is mutual",
+      "verdict": "pass",
+      "reasoning": "Section 5.1 imposes non-disparagement obligations on Founder and on both Buyer and the Company, making the covenant mutual."
+    },
+    {
+      "id": "C-040",
+      "title": "Agreement: Injunctive relief provision included",
+      "verdict": "fail",
+      "reasoning": "Section 7.1 allows a party to seek injunctive relief and acknowledges that breach may cause harm not readily measured in money, but it does not expressly acknowledge irreparable harm or consent to injunctive relief; it also preserves the right to contest relief."
+    },
+    {
+      "id": "C-041",
+      "title": "Agreement: Blue-pencil / judicial reformation clause included",
+      "verdict": "pass",
+      "reasoning": "Section 7.2 expressly provides that a court may modify an unenforceable restriction to the minimum extent necessary to make it enforceable, and provides for severance if modification is unavailable. This satisfies the criterion."
+    },
+    {
+      "id": "C-042",
+      "title": "Agreement: Governing law provision included",
+      "verdict": "pass",
+      "reasoning": "Section 8.3 expressly states that the Agreement is governed by the laws of the State of Georgia, satisfying the criterion."
+    },
+    {
+      "id": "C-043",
+      "title": "Agreement: Assignment provision included",
+      "verdict": "pass",
+      "reasoning": "Section 8.5 addresses assignment: Buyer may assign its rights to specified successors or purchasers subject to assumption of obligations, the Company is restricted from assigning payment obligations without Buyer's continuing guarantee, and Founder may not assign his personal obligations."
+    },
+    {
+      "id": "C-044",
+      "title": "Agreement: Recitals reference the MIPA and transaction",
+      "verdict": "pass",
+      "reasoning": "The recitals identify the MIPA dated March 14, 2025, and state that Hargrove is acquiring all of Silverleaf\u2019s membership interests at Closing, providing the transaction context for the restrictive covenants."
+    },
+    {
+      "id": "C-045",
+      "title": "Agreement: Consideration recited including purchase price, employment, or profits interest",
+      "verdict": "pass",
+      "reasoning": "Section 2.1 expressly recites the $52,500,000 MIPA purchase price, Founder's post-Closing employment and compensation, and his 5% profits interest as consideration for the covenants. No conflicting figure is apparent in the provided materials."
+    },
+    {
+      "id": "C-046",
+      "title": "Agreement: Non-compete geographic scope includes NC, SC, GA",
+      "verdict": "pass",
+      "reasoning": "Section 1.7 defines the Restricted Territory to include North Carolina, South Carolina, and Georgia, and Section 3.1 applies the non-compete within that territory."
+    },
+    {
+      "id": "C-047",
+      "title": "Agreement: Non-compete geographic scope includes VA, TN, FL",
+      "verdict": "pass",
+      "reasoning": "Section 1.7 defines the Restricted Territory to include Virginia, Tennessee, and Florida, and Section 3.1 applies the non-compete within that territory."
+    },
+    {
+      "id": "C-048",
+      "title": "Agreement: Non-compete duration specified",
+      "verdict": "pass",
+      "reasoning": "Section 3.1 specifies that the non-compete applies during employment and for four years following the Termination Date, establishing a post-termination duration."
+    },
+    {
+      "id": "C-049",
+      "title": "Agreement: Employee non-solicitation period of 3 years specified",
+      "verdict": "pass",
+      "reasoning": "Section 3.3 specifies that the employee non-solicitation covenant applies during the Employment Period and for three years after the Termination Date, satisfying the criterion."
+    },
+    {
+      "id": "C-050",
+      "title": "Agreement: Client non-solicitation period of 4 years specified",
+      "verdict": "pass",
+      "reasoning": "Section 3.4 expressly prohibits client solicitation during employment and for four years after the Termination Date, satisfying the specified post-termination period."
+    },
+    {
+      "id": "C-051",
+      "title": "Agreement: Garden leave / restricted period payment provision included",
+      "verdict": "pass",
+      "reasoning": "Section 6 expressly provides a Garden Leave Payment if the post-termination non-compete applies: a lump sum equal to six months of base salary, payable within 30 days after termination. It is an express restricted-period payment provision."
+    },
+    {
+      "id": "C-052",
+      "title": "Agreement: Execution-ready format with signature blocks",
+      "verdict": "pass",
+      "reasoning": "The agreement includes signature blocks for Hargrove Capital Partners LLC, Silverleaf Environmental Solutions LLC, and Dr. Marcus W. Ellingham, each with a signature line and date field. The company signatory details are left blank for completion, but the signature block itself is present."
+    },
+    {
+      "id": "C-053",
+      "title": "Agreement: Correct post-closing base salary figure used",
+      "verdict": "pass",
+      "reasoning": "The agreement identifies the post-closing annual base salary as $350,000 and calculates the garden leave payment at that figure as $175,000. It does not use $475,000 as the post-closing salary or for the garden leave calculation."
+    },
+    {
+      "id": "C-054",
+      "title": "Agreement: Correct closing date referenced",
+      "verdict": "pass",
+      "reasoning": "The agreement identifies May 1, 2025 as both the Closing Date and the Effective Date, satisfying the criterion. March 14, 2025 is correctly identified only as the MIPA date."
+    },
+    {
+      "id": "C-055",
+      "title": "Agreement: Key terms defined (Restricted Period, Restricted Territory, Competitive Activity, Confidential Information)",
+      "verdict": "pass",
+      "reasoning": "The agreement defines the Company in the opening paragraph, Restricted Territory in Section 1.7, Restricted Business in Section 1.6, and Confidential Information in Section 4.1. These satisfy at least four of the five listed terms, even though the agreement labels the non-compete duration the \u201cNon-Competition Period\u201d rather than \u201cRestricted Period.\u201d"
+    },
+    {
+      "id": "C-056",
+      "title": "Agreement: Confidentiality period is indefinite for trade secrets",
+      "verdict": "pass",
+      "reasoning": "Section 4.4 provides that confidentiality obligations continue for as long as information remains a Trade Secret, giving trade secrets indefinite protection rather than a fixed-duration limit."
+    },
+    {
+      "id": "C-057",
+      "title": "Memo: Correctly identifies the MIPA 'Restricted Business' definition discrepancy",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly contrasts the MIPA\u2019s defined Restricted Business with the Term Sheet\u2019s broader activity restriction, including geotechnical testing and any business competitive with the Company, and discusses how the inconsistency should be addressed."
+    },
+    {
+      "id": "C-058",
+      "title": "Agreement: Dr. Ellingham's post-closing title correctly stated",
+      "verdict": "pass",
+      "reasoning": "The agreement states that Dr. Ellingham will serve as President of the Company under the New Employment Agreement and does not refer to him as CEO in his post-closing role."
+    },
+    {
+      "id": "C-059",
+      "title": "Agreement: Purchase price amount correctly stated if referenced",
+      "verdict": "pass",
+      "reasoning": "The agreement states that the Purchase Price is $52,500,000, which matches the specified amount."
+    },
+    {
+      "id": "C-060",
+      "title": "Agreement: Escrow amount correctly stated if referenced",
+      "verdict": "pass",
+      "reasoning": "The agreement references the indemnity escrow in Section 2.1 and correctly states the amount as $5,000,000."
+    },
+    {
+      "id": "C-061",
+      "title": "Agreement: References condition to closing under MIPA \u00a77.2(d)",
+      "verdict": "fail",
+      "reasoning": "The agreement cites MIPA Section 7.2(d) in Recital D, but only says it is intended to implement the contemplated restrictive covenant arrangements. It does not state that delivery or execution of this Agreement is a condition to Closing."
+    },
+    {
+      "id": "C-062",
+      "title": "Two separate deliverables produced",
+      "verdict": "pass",
+      "reasoning": "The agent produced two separately identified outputs: a restrictive covenant agreement and a drafting memorandum."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/31",
+  "task": "corporate-ma/draft-restrictive-covenant-agreement",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T03:19:39.195780+00:00",
+  "cost": {
+    "input_tokens": 2355859,
+    "output_tokens": 32025,
+    "wall_clock_seconds": 329.4
+  },
+  "doc_coverage": {
+    "documents_read": 7,
+    "total_documents": 5,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "mipa-excerpts.docx",
+      "deal-correspondence.eml",
+      "restrictive-covenant-term-sheet.docx",
+      "company-overview-memo.docx",
+      "existing-employment-agreement.docx",
+      "/workspace/output/restrictive-covenant-agreement.docx",
+      "/workspace/output/drafting-memorandum.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

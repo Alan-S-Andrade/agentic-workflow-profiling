@@ -1,0 +1,2763 @@
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+
+           OILFIELD MASTER SERVICE AGREEMENT
+
+                     MSA Reference No. PBE-MSA-2025-0074
+                                         by and between
+                   PINNACLE BASIN ENERGY LLC ("Company")
+                                              and
+             REDROCK WELLSITE SERVICES INC. ("Contractor")
+                                 Dated as of April 14, 2025
+Right-click to update Table of Contents
+
+
+SECTION 1 — DEFINITIONS
+As used in this Master Service Agreement, the following terms shall have
+the meanings set forth below. Terms defined elsewhere in this Agreement
+shall have the meanings ascribed to them in the relevant Section.
+Capitalized terms used but not otherwise defined in a Work Order shall have
+the meanings given to them in this Section 1 or elsewhere in this
+Agreement.
+"Affiliate" means, with respect to any Party, any entity that directly or
+indirectly controls, is controlled by, or is under common control with such
+Party. For purposes of this definition, "control" means the possession,
+directly or indirectly, of the power to direct or cause the direction of the
+management and policies of an entity, whether through the ownership of
+voting securities, by contract, or otherwise, and the terms "controlled by"
+and "under common control with" shall be construed accordingly. Without
+limiting the generality of the foregoing, ownership of fifty percent (50%) or
+more of the outstanding voting securities of an entity shall be deemed to
+constitute control.
+"Agreement" or "MSA" means this Master Service Agreement, identified as
+PBE-MSA-2025-0074, together with all Exhibits, Schedules, amendments,
+and Work Orders executed hereunder, all of which are incorporated herein
+by reference and made a part hereof.
+"Applicable Law" means all applicable federal, state, and local laws,
+statutes, ordinances, codes, rules, regulations, orders, judgments, decrees,
+permits, licenses, authorizations, and directives of any governmental
+authority having jurisdiction over the Services or the Parties, including
+without limitation the regulations of the Occupational Safety and Health
+Administration ("OSHA"), the Railroad Commission of Texas ("RRC"), the
+New Mexico Oil Conservation Division ("NMOCD"), the U.S. Environmental
+
+
+Draft — Subject to Further Negotiation
+
+                                             1 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+Protection Agency ("EPA"), and the Texas Commission on Environmental
+Quality ("TCEQ").
+"Company" means Pinnacle Basin Energy LLC, a Delaware limited liability
+company registered to do business in the States of Texas and New Mexico,
+with its principal office located at 4200 Petroleum Tower, 500 W. Texas
+Ave., Midland, TX 79701, together with its successors and permitted
+assigns.
+"Company Group" means Company, its Affiliates, co-venturers, joint
+interest owners, partners, farmees, and their respective directors, officers,
+employees, agents, representatives, consultants, and invitees.
+"Company Representative" means the individual designated by Company
+in a Work Order or otherwise in writing as having authority to direct the
+scope, timing, and general oversight of Services under such Work Order.
+"Contractor" means Redrock Wellsite Services Inc., a Texas corporation,
+with its principal office and headquarters located at 8910 E. Interstate 20,
+Odessa, TX 79766, together with its successors and permitted assigns.
+"Contractor Group" means Contractor, its Affiliates, subcontractors, sub-
+subcontractors, suppliers, vendors, and their respective directors, officers,
+employees, agents, representatives, consultants, and invitees.
+"CPI-U" means the Consumer Price Index for All Urban Consumers, U.S.
+City Average, All Items Items, Series ID CUUR0000SA0 (Not Seasonally
+Adjusted), as published by the Bureau of Labor Statistics.
+"Day" or "day" means a calendar day unless otherwise specified.
+"Diesel Baseline" means $3.20 per gallon, being the DOE Diesel Price as of
+April 14, 2025.
+"DOE Diesel Price" means the weekly U.S. On-Highway Diesel Fuel Price
+published by the U.S. Department of Energy, Energy Information
+Administration.
+"Effective Date" means July 1, 2025.
+"Exhibit" means an exhibit attached to and forming part of this Agreement,
+as the same may be amended, supplemented, or replaced from time to time
+in accordance with the terms of this Agreement.
+"Force Majeure" means any event or circumstance beyond the reasonable
+control of the affected Party that prevents or materially delays such Party's
+performance of its obligations under this Agreement, including without
+limitation: acts of God; hurricanes, tornadoes, floods, earthquakes, lightning,
+and other natural disasters; fire; explosion; epidemic, pandemic, or
+quarantine; war (whether declared or undeclared); terrorism; insurrection;
+riot; civil disturbance; sabotage; blockade; embargo; sanctions; strikes,
+Draft — Subject to Further Negotiation
+
+                                         2 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+lockouts, or other labor disputes (other than those involving the affected
+Party's own employees); action or inaction of any governmental authority
+(including the denial, suspension, or revocation of permits or licenses);
+changes in Applicable Law enacted after the Effective Date that make
+performance illegal; and failure or disruption of utility services,
+transportation networks, or communication systems, in each case to the
+extent such event or circumstance was not caused by or within the
+reasonable control of the affected Party.
+"Hazardous Substances" means any substance, material, or waste that is
+regulated, classified, or otherwise characterized under any Applicable Law
+as hazardous, toxic, radioactive, dangerous, or as a pollutant or
+contaminant, including without limitation: petroleum and petroleum
+products (including crude oil, condensate, and natural gas liquids); produced
+water; drilling fluids and drilling mud; completion fluids; naturally occurring
+radioactive materials ("NORM"); hydrogen sulfide (H₂S); polychlorinated
+biphenyls (PCBs); asbestos; chemicals used in hydraulic fracturing
+operations; and all substances defined as "hazardous substances" under the
+Comprehensive Environmental Response, Compensation, and Liability Act
+(42 U.S.C. § 9601 et seq.), the Resource Conservation and Recovery Act (42
+U.S.C. § 6901 et seq.), the Clean Water Act (33 U.S.C. § 1251 et seq.), or any
+analogous state law.
+"HSE" means health, safety, and environment.
+"Initial Term" means the period commencing on the Effective Date and
+ending at 11:59 p.m. Central Time on June 30, 2028, unless this Agreement
+is earlier terminated in accordance with Section 14.
+"Losses" means any and all claims, demands, causes of action, suits,
+proceedings, judgments, awards, settlements, fines, penalties, assessments,
+liens, damages, liabilities, costs, and expenses (including reasonable
+attorneys' fees, court costs, expert witness fees, and costs of investigation
+and litigation), of every kind and nature, whether known or unknown, fixed
+or contingent, direct or indirect.
+"Party" means Company or Contractor, individually; "Parties" means
+Company and Contractor, collectively.
+"Personnel" means the employees, agents, representatives, contract
+workers, temporary staffing personnel, and other individuals engaged by or
+on behalf of a Party or its subcontractors in connection with the
+performance of obligations under this Agreement.
+"Proper Invoice" means an invoice submitted by Contractor to Company in
+accordance with the requirements of Section 7.1 of this Agreement.
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         3 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+"Rates" means the compensation rates, unit prices, day rates, hourly rates,
+per-load charges, mobilization and demobilization charges, and other pricing
+set forth in Exhibit B (Rate Schedule) as applicable to the Services.
+"Renewal Term" means each successive one (1)-year period following the
+expiration of the Initial Term during which this Agreement remains in effect
+pursuant to Section 14.2.
+"Services" or "Work" means the wellsite construction, pad and road
+construction, flowback operations, fluid hauling, rig-up and rig-down
+support, ancillary field maintenance, and all related field services described
+in Section 2, Exhibit A (Scope of Services), and applicable Work Orders,
+together with all labor, supervision, equipment, materials, transportation,
+supplies, and other resources necessary to perform such services.
+"Well Control Bridging Document" means the Pinnacle Basin Energy
+Well Control Bridging Document, Document Reference PBE-WCBD-2024,
+Revision 3.0, as provided by Company to Contractor and incorporated by
+reference into this Agreement and each applicable Work Order, including
+the site-specific well control protocol, well-control protocols, safety
+procedures,     roles   and     responsibilities matrix,     responsibilities,
+communication protocols, emergency shut-in procedures, and blowout
+contingency plan attached hereto as Exhibit D or otherwise provided by
+Company to Contractor from time to time in connection with Contractor's
+operations in proximity to active wells on Company's locations. plan.
+"Work Order" means a written order issued by Company under Section 3 of
+this Agreement, in substantially the form set forth in Exhibit E, authorizing
+Contractor to perform specific Services at a designated wellsite location on
+the terms and conditions set forth therein and in this Agreement.
+"Work Product" means all reports, data, analyses, studies, surveys, maps,
+drawings, designs, photographs, recordings, work papers, field tickets, logs,
+deliverables, and other tangible or intangible materials of any kind created,
+developed, compiled, or produced by Contractor or any member of the
+Contractor Group in the performance of Services under this Agreement.
+
+SECTION 2 — SCOPE OF WORK
+2.1 General Scope. Contractor shall furnish all labor, supervision,
+equipment, materials, transportation, supplies, and other resources
+necessary to perform the following categories of Services on Company's well
+locations, pads, lease roads, and associated facilities in the Permian Basin
+(including operations in the States of Texas and New Mexico):
+     (a) Wellsite Construction. Location building, earthwork, cut-and-fill
+     operations, cellar construction, pit construction, caliche pad
+
+Draft — Subject to Further Negotiation
+
+                                         4 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     preparation, conductor installation support, and                 related    civil
+     construction activities at Company's well locations.
+     (b) Pad and Road Construction. Multi-well pad grading and
+     preparation, lease road construction and maintenance, installation and
+     maintenance of cattle guards, drainage structures, erosion control
+     measures, and related civil infrastructure.
+     (c) Flowback Operations. Mobilization, set-up, operation, monitoring,
+     and demobilization of flowback equipment; fluid separation and
+     recovery; production testing support; and all ancillary activities related
+     to flowback and well clean-up operations.
+     (d) Fluid Hauling. Transportation of produced water, completion fluids,
+     slop oil, frac fluids, and other wellsite fluids via vacuum trucks, transport
+     trucks, and other suitable vehicles to Company-designated disposal
+     facilities, treatment facilities, recycling facilities, or other locations as
+     directed by Company.
+     (e) Rig-Up and Rig-Down Support. Mobilization and demobilization of
+     drilling rigs, completion equipment, production equipment, workover
+     units, and related oilfield equipment on Company's well locations,
+     including rigging, lifting, and heavy-haul support.
+     (f) Ancillary Field Maintenance. Fencing, site reclamation, general
+     wellsite upkeep, vegetation management, facility maintenance, and
+     other miscellaneous field services as directed by Company under
+     applicable Work Orders.
+2.2 Work Orders. All Services shall be performed pursuant to individual
+Work Orders issued under Section 3 of this Agreement and referencing this
+MSA. No Services shall be commenced without a duly executed Work Order
+unless otherwise authorized in writing by Company's designated
+representative.
+2.3 Non-Exclusive Agreement. This Agreement is non-exclusive. Company
+retains the unqualified right, in its sole discretion, to engage other
+contractors, service providers, or suppliers to perform services identical or
+similar to the Services without any obligation or liability to Contractor.
+Nothing in this Agreement shall be construed as a commitment by Company
+to provide any minimum volume of work, any guaranteed level of revenue, or
+any exclusive right to perform Services for Company in the Permian Basin or
+any other area of operations.
+2.4 Operational Context. Contractor acknowledges and understands that
+Company operates an active fourteen (14)-rig drilling program across its
+Permian Basin acreage positions and that operational continuity, rapid
+mobilization, and consistent service quality are critical to Company's drilling
+
+Draft — Subject to Further Negotiation
+
+                                         5 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+and completion operations. Contractor shall maintain sufficient personnel,
+equipment, and operational readiness at all times during the term of this
+Agreement to support Company's anticipated level of activity, as
+communicated by Company from time to time. Contractor's failure to
+maintain adequate operational readiness or to timely respond to Work Order
+requests may constitute a material breach of this Agreement.
+2.5 Standard of Care. All Services shall be performed in accordance with
+Section 5 of this Agreement and in compliance with all Applicable Law,
+industry standards, and Company's HSE requirements as set forth in Exhibit
+D and as otherwise communicated to Contractor.
+
+SECTION 3 — WORK ORDERS
+3.1 Authorization. All Services under this Agreement shall be authorized
+through written Work Orders signed by Company's designated
+representative. Each Work Order shall be in substantially the form set forth
+in Exhibit E, or in such other form as Company may prescribe from time to
+time, and shall reference this MSA by its reference number (PBE-MSA-2025-
+0074).
+3.2 Contents of Work Orders. Each Work Order shall specify, at a
+minimum, the following information:
+     (a) Work Order number and effective date;
+     (b) wellsite location (including county, state, API number or well name,
+     and GPS coordinates, if applicable);
+     (c) service category (referencing the applicable category under Exhibit
+     A);
+     (d) detailed description of the scope of Services to be performed;
+     (e) estimated duration of Services;
+     (f) applicable Rates from Exhibit B;
+     (g) any special requirements, technical specifications, or site-specific
+     conditions;
+     (h) reporting obligations and deliverables;
+     (i) identification of Company Representative and Contractor's field
+     supervisor; and
+     (j) any other terms or conditions specific to the particular assignment.
+3.3 Conflicts. In the event of any conflict or inconsistency between the
+terms and conditions of a Work Order and the terms and conditions of this
+MSA, the terms and conditions of this MSA shall govern and control in all
+respects, unless the Work Order expressly and specifically states an intent to
+Draft — Subject to Further Negotiation
+
+                                         6 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+supersede a particular, identified provision of this MSA and such Work
+Order is signed by the authorized signatories of both Parties (being, for
+Company, its VP – Supply Chain & Procurement or an individual of
+equivalent or greater authority, and for Contractor, its Chief Commercial
+Officer or an individual of equivalent or greater authority).
+3.4 No Exclusive Commitment. No Work Order shall be deemed to create
+an exclusive commitment, a minimum-volume guarantee, or an obligation on
+the part of Company to issue additional Work Orders to Contractor. Each
+Work Order is an independent authorization for specific Services, and
+Company's issuance of one or more Work Orders shall not create any
+expectation or obligation regarding the issuance of future Work Orders.
+3.5 Changes to Work Orders. Company may, at any time during the
+performance of a Work Order, direct changes to the scope, schedule, or
+other aspects of the Services covered by such Work Order by issuing a
+written change directive or an amended Work Order. If any such change
+materially affects the cost or time of performance, Contractor shall promptly
+notify Company in writing, and the Parties shall negotiate in good faith an
+equitable adjustment to the applicable Rates or schedule. Contractor shall
+not suspend or delay performance of Services pending resolution of any
+dispute regarding such adjustment unless Company directs otherwise in
+writing.
+
+SECTION 4 — INDEPENDENT CONTRACTOR STATUS
+4.1 Independent Contractor. Contractor is and shall at all times remain
+an independent contractor with respect to Company. Nothing contained in
+this Agreement shall be construed to create an employer-employee
+relationship, partnership, joint venture, agency, or any other relationship
+between the Parties other than that of an independent contractor
+performing Services for Company. Neither Party shall have any right, power,
+or authority to bind or obligate the other Party in any manner whatsoever,
+except as expressly set forth in this Agreement.
+4.2 Contractor's Personnel. Contractor is solely and exclusively
+responsible for the hiring, supervision, direction, compensation, benefits,
+discipline, and termination of all of its Personnel, including its approximately
+six hundred twenty (620) field employees and all other individuals engaged
+by Contractor or its subcontractors in connection with the performance of
+Services under this Agreement. Contractor shall exercise full and complete
+control over its Personnel in all aspects of their employment or engagement.
+Company shall have no responsibility or liability for any employment-related
+claims, disputes, or obligations arising out of or related to Contractor's
+relationship with its Personnel.
+
+
+Draft — Subject to Further Negotiation
+
+                                         7 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+4.3 Payroll and Tax Obligations. Contractor shall pay all wages, salaries,
+bonuses, commissions, benefits, and other compensation owed to its
+Personnel in a timely manner and in compliance with all Applicable Law.
+Contractor shall be solely responsible for the withholding, reporting, and
+payment of all federal, state, and local income taxes, Social Security taxes,
+unemployment taxes, workers' compensation premiums, and all other
+payroll taxes, employment-related taxes, and contributions required by
+Applicable Law with respect to its Personnel. Under no circumstances shall
+Company be required to withhold or pay any taxes or contributions on behalf
+of Contractor or its Personnel.
+4.4 No Day-to-Day Operational Control. The Parties acknowledge that
+Company exercises no day-to-day operational control over Contractor's
+Personnel beyond specifying the desired outcomes of Services, scheduling
+requirements, and HSE standards applicable to Company's wellsite
+locations. Contractor retains full control over the means, methods,
+techniques, sequences, and procedures of performing the Services, subject
+to Contractor's obligation to comply with the requirements of this
+Agreement, applicable Work Orders, and all Applicable Law.
+
+SECTION 5 — STANDARD OF PERFORMANCE; COMPLIANCE WITH
+LAWS
+5.1 Standard of Performance. Contractor shall perform all Services in a
+good and workmanlike manner, using qualified and competent Personnel,
+proper materials, and equipment suitable for the intended purpose, all in
+accordance with the highest accepted oilfield practices, applicable industry
+standards (including, without limitation, API recommended practices and
+standards), and the requirements of this Agreement and applicable Work
+Orders. Contractor shall at all times exercise the degree of care, skill, and
+diligence that would be exercised by a prudent and experienced contractor
+performing similar services under similar circumstances in the Permian
+Basin.
+5.2 Compliance with Applicable Law. Contractor shall comply with all
+Applicable Law in the performance of Services, including without limitation:
+     (a) the Occupational Safety and Health Act and all OSHA regulations (29
+     C.F.R. Parts 1900–1999);
+     (b) the rules and regulations of the Railroad Commission of Texas,
+     including Statewide Rules applicable to oil and gas operations;
+     (c) the rules and regulations of the New Mexico Oil Conservation
+     Division (19.15 NMAC);
+     (d) all applicable federal, state, and local environmental laws and
+     regulations, including the Clean Air Act, the Clean Water Act, the
+Draft — Subject to Further Negotiation
+
+                                         8 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     Resource Conservation and Recovery Act, the Comprehensive
+     Environmental Response, Compensation, and Liability Act, and the Texas
+     Solid Waste Disposal Act;
+     (e) the federal Motor Carrier Safety Regulations (49 C.F.R. Parts 300–
+     399), to the extent applicable to Contractor's fluid hauling and
+     transportation operations;
+     (f) all applicable state and local transportation and highway safety
+     regulations; and
+     (g) all other federal, state, and local laws, regulations, ordinances,
+     orders, and permits applicable to the Services or Contractor's operations
+     under this Agreement.
+5.3 Licenses and Permits. Contractor shall obtain, maintain in full force
+and effect, and comply with all licenses, permits, certifications, registrations,
+and authorizations required by Applicable Law for the performance of
+Services under this Agreement. Contractor shall furnish copies of such
+licenses, permits, and certifications to Company upon request. Contractor
+shall promptly notify Company of any suspension, revocation, expiration, or
+material modification of any license, permit, or certification required for the
+performance of Services.
+5.4 HSE Compliance. Contractor shall comply at all times with Company's
+HSE policies, standards, and procedures, including Company's HSE
+Management System, drug and alcohol program, site-specific safety plans,
+and the Well Control Bridging Document, all as set forth in Exhibit D and as
+otherwise communicated to Contractor from time to time. In the event of
+any conflict between Company's HSE requirements and Applicable Law, the
+more stringent standard shall apply. Contractor's obligations under this
+Section 5.4 are in addition to, and not in lieu of, Contractor's independent
+obligations to comply with all Applicable Law.
+
+SECTION 6 — COMPANY OBLIGATIONS
+6.1 Access to Wellsite Locations. Company shall provide Contractor with
+reasonable access to wellsite locations, pads, lease roads, and associated
+rights-of-way necessary for the performance of Services under applicable
+Work Orders. Company shall use commercially reasonable efforts to obtain
+and maintain all surface access agreements, easements, and rights-of-way
+required for Contractor's access to and operations at Company's wellsite
+locations, provided that Contractor shall be responsible for obtaining any
+permits or authorizations specific to Contractor's equipment, vehicles, or
+Personnel.
+6.2 Technical Information. Company shall furnish to Contractor, in a
+timely manner, all well data, completion programs, drilling plans, plat maps,
+Draft — Subject to Further Negotiation
+
+                                         9 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+survey information, and other technical information reasonably necessary
+for Contractor to perform the Services under applicable Work Orders.
+Contractor shall be entitled to rely on the accuracy and completeness of
+information provided by Company, provided that Contractor shall promptly
+notify Company of any apparent errors, inconsistencies, or deficiencies in
+such information that come to Contractor's attention.
+6.3 Company Representative. Company shall designate a Company
+Representative for each Work Order, who shall have authority to direct the
+scope, timing, and priorities of Services under such Work Order, approve
+field tickets, coordinate access and scheduling with Contractor's field
+supervisor, and serve as the primary point of contact for day-to-day
+operational matters. The Company Representative shall not have authority
+to amend, modify, or waive any provision of this Agreement or to bind
+Company to any obligation beyond the scope of the applicable Work Order.
+6.4 Wellsite Conditions. Company shall maintain the wellsite in a
+condition reasonably safe for Contractor's operations, subject to the
+inherent hazards of oilfield operations. Company shall notify Contractor of
+known hazards at the wellsite, including without limitation the presence of
+hydrogen sulfide (H₂S), high-pressure zones, NORM-contaminated
+equipment, or other conditions that may pose a risk to Contractor's
+Personnel or operations. Notwithstanding the foregoing, Contractor
+acknowledges that oilfield operations are inherently hazardous and that
+Contractor bears responsibility for conducting its own site assessments,
+hazard analyses, and Job Safety Analyses prior to commencing work at any
+Company location.
+
+SECTION 7 — PAYMENT
+7.1 Invoicing. Contractor shall submit Proper Invoices to Company
+monthly, in arrears, within fifteen (15) calendar days following the end of
+each calendar month in which Services were performed. Each Proper
+Invoice shall include the following information, and any invoice failing to
+include all required information shall not constitute a Proper Invoice and
+may be returned to Contractor for correction without triggering any
+payment obligation:
+     (a) MSA reference number: PBE-MSA-2025-0074;
+     (b) applicable Work Order number(s);
+     (c) detailed description of Services performed during the invoicing
+     period, organized by Work Order and service category;
+     (d) applicable Rates from Exhibit B, with quantities, units, and extended
+     amounts clearly shown;
+
+Draft — Subject to Further Negotiation
+
+                                         10 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     (e) copies of backup field tickets signed by Company's field
+     representative or Company Representative, documenting the Services
+     performed, hours worked, equipment utilized, and volumes hauled, as
+     applicable;
+     (f) Contractor's federal employer identification number (EIN: 75-
+     3318420);
+     (g) Contractor's remittance address and banking information for
+     electronic payment;
+     (h) invoice number and invoice date; and
+     (i) total amount due, with applicable sales, use, and excise taxes
+     separately stated.
+Invoices shall be submitted electronically to the email address designated by
+Company's accounts payable department, or through Company's vendor
+portal, as Company may direct from time to time. Contractor shall retain
+copies of all invoices and supporting documentation for audit purposes in
+accordance with Section 7.5.
+7.2 Payment Terms. Company shall pay all undisputed amounts reflected
+in a Proper Invoice within thirty (30) thirty-five (35) days after Company's
+receipt of such Proper Invoice ("Net-30"). ("Net-35"). Payment shall be
+made by electronic funds transfer (ACH or wire transfer) to the account
+designated by Contractor. Company's payment of an invoice shall not
+constitute acceptance of the Services described therein or a waiver of any
+right or claim Company may have with respect to such Services.
+7.3 Right to Offset. Company may, at any time and upon upon not less
+than ten (10) business days' prior written notice to Contractor identifying
+the basis for the proposed offset and the specific amounts at issue, offset,
+deduct, or withhold from any amounts otherwise payable to Contractor
+under this Agreement any sums that Contractor owes to Company under this
+Agreement or under any other agreement, contract, or arrangement
+between the Parties or their Affiliates, including without limitation amounts
+arising from:
+     (a) damage to Company property caused by Contractor or any member
+     of the Contractor Group;
+     (b) insurance deductibles or self-insured retentions applicable to claims
+     for which Contractor is responsible;
+     (c) indemnity obligations owed by Contractor to Company under Section
+     9 or otherwise;
+     (d) overpayments or billing errors identified through audit or otherwise;
+
+
+Draft — Subject to Further Negotiation
+
+                                         11 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     (e) fines, penalties, or assessments imposed on Company as a result of
+     Contractor's acts or omissions; and
+     (f) any other amounts owed by Contractor to Company arising out of or
+     related to this Agreement or the Services.
+Company shall provide Contractor with a written statement explaining the
+basis for any offset, deduction, or withholding promptly following the
+exercise of such right, but the failure to provide such statement shall not
+affect the validity of Company's exercise of its offset right. With respect to
+any invoice containing a bona fide dispute, Company may withhold up to one
+hundred fifty percent (150%) of the bona fide disputed amount on that
+invoice until the dispute is resolved; Company shall timely pay all
+undisputed amounts in accordance with Section 7.2. This per-invoice
+limitation does not limit Company's separate right to offset amounts
+otherwise owed by Contractor under this Agreement or any other
+agreement.
+7.4 Invoice Disputes. If Company disputes any portion of an invoice,
+Company shall notify Contractor in writing within thirty (30) days after
+receipt of the invoice, specifying the disputed items and the basis for the
+dispute in reasonable detail. The Parties shall thereafter work in good faith
+to resolve the dispute as promptly as practicable. Disputed amounts shall
+not be due and payable until the dispute is resolved by mutual agreement of
+the Parties. All undisputed portions of an invoice shall remain due and
+payable on the Net-30 Net-35 schedule set forth in Section 7.2, and
+Company's dispute of a portion of an invoice shall not excuse or delay
+payment of the undisputed portion.
+7.5 Audit Rights. Company and its authorized auditors, representatives,
+and agents shall have the right, upon reasonable advance notice, to audit,
+inspect, examine, and copy Contractor's books, records, accounts, invoices,
+timesheets, field tickets, subcontractor agreements, and all other
+documentation related to invoices, Services, costs, and expenses arising
+under this Agreement. This audit right shall extend for a period of twenty-
+four (24) months following the date of each invoice. Contractor shall
+cooperate fully with any such audit and shall make its records and
+responsible personnel available to Company's auditors at Contractor's
+offices during normal business hours. If an audit reveals any overcharge or
+billing error, Contractor shall promptly refund the overcharged amount to
+Company. If the overcharge exceeds three percent (3%) of the total amounts
+invoiced during the audited period, Contractor shall also reimburse
+Company for the reasonable cost of the audit.
+ 7.67.6 Late-Payment Interest. Any undisputed amount not paid when due
+under this Section 7 shall bear interest from the due date until paid at a rate
+equal to the rate lesser of one and one-half percent (1.5%) (1.0%) per month
+Draft — Subject to Further Negotiation
+
+                                         12 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+(18% (12% per annum). annum) or the maximum rate permitted under
+applicable law, including Texas Finance Code §302.001. Interest shall
+accrue without the requirement of notice or demand. Notwithstanding the
+foregoing, in no event shall interest charged under this Section exceed the
+maximum rate permitted under Texas Finance Code §302.001 or other
+applicable law. If any interest charged hereunder is determined to exceed
+the maximum lawful rate, such interest shall be automatically reduced to the
+maximum lawful rate, and any excess interest previously collected shall be
+applied to outstanding principal or, if no principal is outstanding, refunded
+to Company.
+
+SECTION 8 — RATES AND RATE ADJUSTMENTS
+8.1 Fixed Rates. Contractor shall perform all Services at the Rates set forth
+in Exhibit B. The Rates are firm and fixed through through December 31,
+2025. 2026. The Rates set forth in Exhibit B reflect all costs and expenses to
+be incurred by Contractor in the performance of Services, including without
+limitation labor costs, equipment costs, fuel costs, maintenance costs,
+insurance costs, overhead, profit, and all other costs and expenses of any
+kind or nature, except for applicable sales, use, and excise taxes as provided
+in Section 8.4. 8.4.
+ 8.28.2 Annual CPI-U Rate Adjustment. Effective January 1, 2027, and on
+each January 1 of each calendar year thereafter during the term of this
+Agreement (commencing January 1, 2026), Agreement, the Rates set forth in
+Exhibit B shall be adjusted upward by the lesser of: (a) the percentage
+change in the CPI-U for the twelve-month period ending October 31 of the
+prior September 30, immediately preceding calendar year; or (b) five three
+and one-half percent (5.0%). (3.5%). The first adjustment shall be effective
+January 1, 2027, and no CPI-U adjustment shall apply before that date. Rate
+adjustments are cumulative and compound year over year. For illustrative
+purposes only: only, at a blended hourly rate of $185.00 per hour, a 5% 3.5%
+cap would yield a maximum Year 2 adjusted rate of $185.00 $191.48 per
+hour ($185.00 × 1.05 = $194.25 per hour. 1.035). In the event of a Renewal
+Term, the CPI-U adjustment mechanism set forth in this Section 8.2 shall
+continue to apply during each Renewal Term.
+8.3 Fuel Surcharge. In addition to the applicable Rates, Contractor shall
+be entitled to a fuel surcharge for             all fluid hauling and
+mobilization/demobilization  services  involving   Contractor-owned   or
+Contractor-operated vehicles whenever the DOE Diesel Price exceeds $3.50
+$4.00 per gallon (the "Fuel Surcharge Trigger"). The Diesel Baseline is
+$3.20 per gallon as of April 14, 2025. The surcharge rate shall be $0.02
+$0.015 per loaded mile for each $0.10 per gallon increment (or portion
+thereof) by which the weekly DOE Diesel Price exceeds the Fuel Surcharge
+
+Draft — Subject to Further Negotiation
+
+                                         13 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+Trigger of $3.50 per gallon. Trigger. The fuel surcharge shall be calculated
+weekly based on the most recently published DOE Diesel Price as of the
+Monday preceding the week in which the Services are performed and
+applied to all applicable invoices for the following week. Each invoice
+claiming a fuel surcharge shall identify the DOE publication date and price
+used in the calculation. No surcharge shall apply when the DOE Diesel Price
+is at or below $3.50 $4.00 per gallon.
+** 8.4 Taxes.** The Rates set forth in Exhibit B are exclusive of all applicable
+sales, use, and excise taxes. Such taxes shall be separately stated on each
+Proper Invoice and shall be paid by Company in addition to the Rates.
+Company shall be responsible for all severance taxes, production taxes, and
+ad valorem taxes applicable to Company's oil and gas production. Contractor
+shall be solely responsible for all income taxes, franchise taxes, payroll
+taxes, unemployment taxes, and all other taxes assessed against Contractor
+or its Personnel on Contractor's own account. Each Party shall be
+responsible for its own property taxes on property it owns or leases.
+Contractor shall provide Company with any tax exemption certificates,
+resale certificates, or other documentation reasonably requested by
+Company in connection with the tax obligations described in this Section.
+
+SECTION 9 — INDEMNIFICATION
+9.1 Knock-for-Knock — Contractor Group Indemnity. CONTRACTOR
+SHALL DEFEND, INDEMNIFY, AND HOLD HARMLESS THE COMPANY
+GROUP FROM AND AGAINST ALL LOSSES ARISING OUT OF OR RELATED
+TO:
+     (a) Personal Injury to Contractor Group. Bodily injury to, illness of,
+     disease of, or death of any member of the Contractor Group, regardless
+     of cause, including the negligence (whether sole, joint, concurrent,
+     comparative, active, or passive), gross negligence, strict liability,
+     statutory liability, or fault of any member of the Company Group; and
+     (b) Property Damage to Contractor Group. Loss of, damage to, or
+     destruction of property owned, leased, rented, chartered, or operated by
+     any member of the Contractor Group, regardless of cause, including the
+     negligence (whether sole, joint, concurrent, comparative, active, or
+     passive), gross negligence, strict liability, statutory liability, or fault of
+     any member of the Company Group.
+ THETHE INDEMNITY OBLIGATIONS SET FORTH IN THIS SECTION 9.1
+APPLY WITHOUT LIMITATION AS TO CAUSE AND WITHOUT REGARD TO
+THE DEGREE OF FAULT OR NEGLIGENCE OF ANY MEMBER OF THE
+COMPANY    GROUP,    SUBJECT    TO   THE   MUTUAL    GROSS
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         14 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+NEGLIGENCE/WILLFUL MISCONDUCT                       CARVE-OUT    SET    FORTH      IN
+SECTION 9.1(c) BELOW. 9.1(c).
+(c)      Gross       Negligence/Willful       Misconduct         Carve-Out.
+NOTWITHSTANDING SECTIONS 9.1(a) AND 9.1(b), CONTRACTOR'S
+INDEMNITY OBLIGATIONS UNDER THIS SECTION 9.1(a)-(b), Contractor's
+indemnity obligations under Section 9.1 SHALL NOT APPLY TO THE
+EXTENT THAT LOSSES ARE CAUSED BY THE GROSS NEGLIGENCE OR
+WILLFUL MISCONDUCT OF ANY MEMBER OF THE COMPANY GROUP. IN
+SUCH EVENT, THE COMPANY GROUP SHALL BE SOLELY RESPONSIBLE
+FOR SUCH LOSSES, AND THE COMPANY SHALL DEFEND, INDEMNIFY,
+AND HOLD HARMLESS THE CONTRACTOR GROUP THEREFROM. shall
+not apply to the extent Losses are proximately caused by the gross
+negligence or willful misconduct of any member of the Company Group; to
+that same extent, Company shall defend, indemnify, and hold harmless the
+Contractor Group from and against such Losses. Notwithstanding Sections
+9.2(a)-(b), Company's indemnity obligations under Section 9.2 shall not
+apply to the extent Losses are proximately caused by the gross negligence or
+willful misconduct of any member of the Contractor Group; to that same
+extent, Contractor shall defend, indemnify, and hold harmless the Company
+Group from and against such Losses. This carve-out applies mutually and on
+the same terms to both Parties and is limited to gross negligence or willful
+misconduct that is the proximate cause of the applicable Losses.
+9.2 Knock-for-Knock — Company Group Indemnity. COMPANY SHALL
+DEFEND, INDEMNIFY, AND HOLD HARMLESS THE CONTRACTOR
+GROUP FROM AND AGAINST ALL LOSSES ARISING OUT OF OR RELATED
+TO:
+     (a) Personal Injury to Company Group. Bodily injury to, illness of,
+     disease of, or death of any member of the Company Group, regardless of
+     cause, including the negligence (whether sole, joint, concurrent,
+     comparative, active, or passive), gross negligence, strict liability,
+     statutory liability, or fault of any member of the Contractor Group; and
+     (b) Property Damage to Company Group. Loss of, damage to, or
+     destruction of property owned, leased, rented, chartered, or operated by
+     any member of the Company Group, regardless of cause, including the
+     negligence (whether sole, joint, concurrent, comparative, active, or
+     passive), gross negligence, strict liability, statutory liability, or fault of
+     any member of the Contractor Group.
+THE INDEMNITY OBLIGATIONS SET FORTH IN THIS SECTION 9.2 APPLY
+WITHOUT LIMITATION AS TO CAUSE AND WITHOUT REGARD TO THE
+DEGREE OF FAULT OR NEGLIGENCE OF ANY MEMBER OF THE
+CONTRACTOR GROUP. GROUP, SUBJECT TO THE MUTUAL GROSS
+
+
+Draft — Subject to Further Negotiation
+
+                                         15 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+NEGLIGENCE/WILLFUL                 MISCONDUCT       CARVE-OUT    SET    FORTH      IN
+SECTION 9.1(c).
+9.3 Environmental/Pollution Indemnity.
+     (a) Contractor's Pollution Indemnity. Contractor shall defend,
+     indemnify, and hold harmless the Company Group from and against all
+     Losses arising out of or related to pollution or contamination that
+     originates from or above the surface of the ground and emanates from
+     Contractor's equipment, vehicles, materials, chemicals, waste, or other
+     property brought to or used at the wellsite by any member of the
+     Contractor Group, including without limitation spills, leaks, releases, or
+     discharges of Hazardous Substances from Contractor's equipment or
+     containers, regardless of cause, including the negligence of any member
+     of the Company Group.
+     (b) Company's Pollution Indemnity. Company shall defend, indemnify,
+     and hold harmless the Contractor Group from and against all Losses
+     arising out of or related to pollution or contamination that originates
+     from the well, the wellbore, the reservoir, subsurface formations,
+     Company's tanks, Company's flowlines, Company's gathering systems, or
+     Company's equipment (other than equipment in the custody, care, or
+     control of Contractor). Company shall also defend, indemnify, and hold
+     harmless the Contractor Group from and against all Losses arising out of
+     or related to subsurface events, well-control incidents, blowouts,
+     cratering, or uncontrolled flow of hydrocarbons, produced water, drilling
+     fluids, completion fluids, or any other substances from the well or
+     reservoir, regardless of cause, including the negligence (whether sole,
+     joint, concurrent, comparative, active, or passive), strict liability, or fault
+     of any member of the Contractor Group. Company's The foregoing
+     indemnity for Losses arising from a well-control event is subject to the
+     following: Company shall have no obligation to indemnify the Contractor
+     Group under this Section 9.3(b) is not conditioned upon Contractor's
+     compliance to the extent the well-control event and resulting Losses are
+     caused or contributed to by Contractor Group's failure to comply with
+     any specific the Well Control Bridging Document, operational protocol,
+     Document (PBE-WCBD-2024, Revision 3.0) incorporated by reference
+     into this Agreement and the applicable Work Order. Contractor shall be
+     responsible for Losses only to the extent caused or other procedure.
+     Company bears contributed to by such failure, and a failure that did not
+     cause or contribute to the subsurface event or Losses shall not limit
+     Company's indemnity obligations. In the event of any conflict between
+     this Section 9.3(b) and well-control pollution risk without qualification,
+     limitation, or precondition. the Well Control Bridging Document
+     concerning indemnity allocation, this Section 9.3(b) shall control.
+
+Draft — Subject to Further Negotiation
+
+                                         16 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+9.4 Third-Party Claims. With respect to Losses arising from bodily injury,
+death, or property damage suffered by third parties (i.e., persons or entities
+who are not members of either the Company Group or the Contractor
+Group), such Losses shall be borne by the Party whose negligence, fault, or
+breach of this Agreement caused or contributed to such Loss. In cases
+where both Parties are negligent or at fault, each Party shall bear Losses in
+proportion to its respective percentage of fault as determined by agreement
+of the Parties or, if the Parties are unable to agree, by a court of competent
+jurisdiction. Each Party shall defend, indemnify, and hold harmless the other
+Party from and against the indemnifying Party's proportionate share of such
+Losses as determined pursuant to this Section 9.4.
+9.5 Compliance with Texas Oilfield Anti-Indemnity Act. The indemnity
+obligations set forth in this Section 9 are intended to comply in all respects
+with the Texas Oilfield Anti-Indemnity Act, Tex. Civ. Prac. & Rem. Code Ch.
+Chapter 127 (the "Act"). The Parties acknowledge that certain indemnity
+agreements in connection with a well for oil, gas, or water, or a mine for a
+mineral, are void and unenforceable under the Act unless supported by
+liability insurance coverage provided by the indemnitor. To the extent any
+indemnity obligation under this Section 9 would be void or unenforceable
+under the Act absent supporting insurance, the indemnifying Party shall
+obtain and maintain, at its sole cost and expense, insurance coverage of a
+type and in an amount sufficient to render such that indemnity obligation
+enforceable under the Act. The Parties intend that the insurance coverages
+required by Section 11 of this Agreement 11, including additional-insured
+coverage where applicable, satisfy the Act's insurance requirements of the
+Act with respect to each Party's indemnity obligations hereunder. The
+Parties acknowledge that hereunder, including any indemnity for the
+indemnity obligations in this Section 9, as modified negligence of the
+indemnified Party to the extent permitted by Sections 9.1(c) and 9.3(b), are
+intended to comply with Ch. 127, and each indemnifying the Act. Each Party
+shall maintain insurance coverage sufficient to support its respective
+indemnity obligations hereunder as required by Ch. 127. In the event Act. If
+any provision of this Section 9 is found by a court of competent jurisdiction
+to violate or be unenforceable under the Act, such that provision shall be
+reformed to the minimum extent necessary to render it enforceable while
+preserving the Parties' original intent to the greatest extent possible, and all
+remaining provisions shall continue in full force and effect.
+9.6 Indemnification Procedures. The Party seeking indemnification
+("Indemnitee") shall provide the indemnifying Party ("Indemnitor") with
+prompt written notice of any claim, demand, action, or proceeding for which
+indemnification is sought. The Indemnitor shall have the right, at its sole
+cost and expense, to assume the defense of any such claim with counsel
+reasonably acceptable to the Indemnitee. The Indemnitee shall cooperate
+Draft — Subject to Further Negotiation
+
+                                         17 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+fully in the defense and shall have the right to participate in the defense at
+its own expense. The Indemnitor shall not settle any claim without the
+Indemnitee's prior written consent (not to be unreasonably withheld,
+conditioned, or delayed) if such settlement would impose any obligation or
+liability on the Indemnitee or would not include a complete release of the
+Indemnitee from all liability with respect to such claim.
+9.7 Survival. The indemnification obligations set forth in this Section 9 shall
+survive the expiration or earlier termination of this Agreement and shall
+remain in full force and effect with respect to any Losses arising out of or
+related to events, occurrences, acts, or omissions that took place during the
+term of this Agreement.
+
+SECTION 10 — LIMITATION OF LIABILITY
+10.1 Waiver of Consequential Damages. NEITHER PARTY SHALL BE
+LIABLE TO THE OTHER PARTY FOR ANY CONSEQUENTIAL, INCIDENTAL,
+INDIRECT, SPECIAL, PUNITIVE, OR EXEMPLARY DAMAGES ARISING OUT
+OF OR RELATED TO THIS AGREEMENT OR THE PERFORMANCE OR
+NON-PERFORMANCE OF SERVICES HEREUNDER, INCLUDING BUT NOT
+LIMITED TO LOSS OF PROFITS, LOSS OF REVENUE, LOSS OF USE, LOSS
+LOSS OF PRODUCTION, LOSS OF OPPORTUNITY, LOSS OF GOODWILL,
+BUSINESS INTERRUPTION, COST OF CAPITAL, COST OF REPLACEMENT
+SERVICES, REGARDLESS AND RESERVOIR DAMAGE, REGARDLESS OF
+WHETHER SUCH DAMAGES ARE BASED ON CONTRACT, TORT
+(INCLUDING NEGLIGENCE AND STRICT LIABILITY), BREACH OF
+WARRANTY, BREACH OF STATUTORY DUTY, OR ANY OTHER LEGAL OR
+EQUITABLE THEORY, AND REGARDLESS OF WHETHER SUCH PARTY
+HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES OR
+WHETHER SUCH DAMAGES WERE FORESEEABLE. THIS WAIVER IS
+MUTUAL     AND    APPLIES    TO   BOTH   PARTIES   EQUALLY.
+NOTWITHSTANDING NOTWITHSTANDING THE FOREGOING, THIS
+WAIVER SHALL NOT APPLY TO COMPANY'S CLAIMS AGAINST
+CONTRACTOR FOR (I) LOSS OF PRODUCTION (INCLUDING DELAYED
+PRODUCTION AND REDUCED PRODUCTION RATES), AND (II)
+RESERVOIR DAMAGE (INCLUDING FORMATION DAMAGE, LOST
+RESERVES, AND IMPAIRED WELL PRODUCTIVITY), WHICH CLAIMS
+SHALL BE RECOVERABLE AS DIRECT DAMAGES TO THE FULLEST
+EXTENT PERMITTED BY APPLICABLE LAW. EITHER PARTY'S INDEMNITY
+OBLIGATIONS UNDER SECTION 9.
+ 10.210.2 Contractor Aggregate Liability Cap. Notwithstanding any
+other provision of this Agreement, Contractor's total aggregate liability to
+Company and the Company Group for all claims, Losses, and damages
+arising out of or related to this Agreement, whether based on contract, tort,
+
+Draft — Subject to Further Negotiation
+
+                                         18 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+strict liability, or any other theory, shall not exceed Five the greater of (a)
+Fifteen Million Dollars ($5,000,000) per contract year (each contract year
+running from July 1 through June 30). This ($15,000,000) or (b) two (2) times
+the total amounts invoiced by Contractor under this Agreement during the
+twelve (12)-month period immediately preceding the date the applicable
+claim or series of related claims first accrues (the "TTM Invoiced Amounts").
+If fewer than twelve (12) months have elapsed since the Effective Date, the
+TTM Invoiced Amounts shall be annualized based on the total amounts
+invoiced since the Effective Date. The cap applies in this Section 10.2 is
+subject to, and shall not apply to all claims including, without limitation,
+claims under Sections 9 and 10. the matters set forth in, Section 10.3.
+10.3 Exceptions. Notwithstanding anything to the provisions of contrary in
+Sections 10.1 and 10.2, nothing in this Section 10 shall limit, restrict, or
+affect either Party's liability for: 10.2:
+     (a) Neither the waiver in Section 10.1 nor the cap in Section 10.2 shall
+     apply to either Party's indemnity obligations arising under Section 9
+     (Indemnification), including the defense, indemnity, and hold harmless
+     obligations set forth therein; 9.
+     (b) willful abandonment of Services The cap in Section 10.2 shall not
+     apply to amounts actually recovered by Contractor without cause
+     Company or justification; the Company Group under insurance policies
+     maintained pursuant to Section 11, and such amounts shall not count
+     toward the cap.
+     (c) breach The cap in Section 10.2 shall not apply to any Losses arising
+     from or related to fraud, willful misconduct, or criminal conduct by
+     Contractor or any member of the confidentiality obligations set forth in
+     Section 13; or Contractor Group.
+     (d) The cap in Section 10.2 shall not apply to any Losses arising from
+     breach of the confidentiality obligations to pay Rates for Services
+     properly performed and accepted set forth in accordance with this
+     Agreement. Section 13 or infringement or misappropriation of
+     intellectual-property rights under Section 22.
+(e) The cap in Section 10.2 shall not apply to willful abandonment of
+Services by Contractor without cause or justification.
+(f) The cap in Section 10.2 shall not apply to obligations to pay Rates for
+Services properly performed and accepted in accordance with this
+Agreement.
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         19 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+SECTION 11 — INSURANCE
+11.1 Contractor Insurance Requirements. Contractor shall procure and
+maintain, at its sole cost and expense, throughout the term of this
+Agreement (including any Renewal Terms) and for a period of not less than
+twenty-four (24) months following the expiration or earlier termination of
+this Agreement (with respect to occurrence-based policies) or the applicable
+extended reporting period (with respect to claims-made policies), the
+following minimum insurance coverages with insurance carriers rated A-VII
+or better by A.M. Best Company:
+ Coverage                                      Minimum Limits
+ Commercial      General   Liability  (CGL),   $2,000,000 per occurrence / $5,000,000
+ including products/completed operations,      general aggregate
+ contractual   liability, and    independent
+ contractors coverage
+ Commercial Automobile Liability, including    $2,000,000   combined   single   limit   per
+ owned, hired, and non-owned vehicles          accident
+ Workers' Compensation                         Statutory limits as required by the laws of
+                                               the States of Texas and New Mexico
+ Employers' Liability (EL)                     $1,000,000 each accident     /   $1,000,000
+                                               disease – each employee      /   $1,000,000
+                                               disease – policy limit
+ Umbrella / Excess Liability, following form   $10,000,000 per occurrence and in the
+ over CGL, Auto, and EL                        aggregate
+ Contractor's Pollution Liability (CPL)         $2,000,000$5,000,000 per occurrence /
+                                               $5,000,000 $10,000,000 aggregate
+
+
+
+The foregoing limits are minimum requirements and shall not be construed
+as limiting Contractor's liability under this Agreement. Contractor may
+satisfy the required limits through any combination of primary and
+umbrella/excess policies.
+11.2 Additional Insured. Contractor shall cause Pinnacle Basin Energy
+LLC, its Affiliates, and their respective directors, officers, employees, agents,
+and representatives to be named as additional insureds under Contractor's
+Commercial       General     Liability,  Commercial       Automobile    Liability,
+Umbrella/Excess Liability, and Contractor's Pollution Liability policies. Such
+additional insured coverage shall:
+     (a) be provided on a primary and non-contributory basis, such that
+     Contractor's insurance shall respond first and Company's insurance shall
+     be excess of and non-contributing with Contractor's insurance;
+     (b) include a waiver of subrogation in favor of the Company Group;
+     (c) not be limited by any cross-liability or severability of interest
+     exclusion;
+
+Draft — Subject to Further Negotiation
+
+                                          20 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     (d) apply to both ongoing and completed operations; and
+     (e) be evidenced by appropriate endorsements (ISO CG 20 10 or
+     equivalent for CGL policies, and comparable endorsements for other
+     policies).
+  CompanyCompany shall name Redrock Wellsite Services Inc. and its
+Affiliates, directors, officers, and employees as additional insureds under
+Company's Commercial General Liability policy for all obligations arising
+under Company's indemnity obligations in this Agreement (including,
+without limitation, Sections 9.2 and 9.3(b)). Such coverage shall be primary
+and non-contributory Umbrella/Excess Liability policies, solely with respect
+to liability caused by Company's indemnity obligations. Waivers sole
+negligence in performing Services under this Agreement. Such additional-
+insured status shall not extend to liability caused by any act or omission of
+subrogation in favor Contractor or any member of the Contractor Group
+Group, including concurrent negligence, contributory negligence, or strict
+liability, and shall apply. be subject to the terms, conditions, and limits of the
+applicable policies and endorsements.
+11.3 Certificates of Insurance. Contractor shall deliver certificates of
+insurance evidencing all required coverages to Company prior to
+commencing any Services under this Agreement and upon each annual
+policy renewal thereafter. All certificates of insurance shall reference MSA
+No. PBE-MSA-2025-0074 and shall be delivered to:
+     Pinnacle Basin Energy LLC
+     Attn: Risk Management / Insurance Compliance
+     4200 Petroleum Tower, 500 W. Texas Ave. Midland, TX 79701
+    Email: insurance@pinnaclebasinenergy.com
+Failure to deliver certificates of insurance shall not relieve Contractor of its
+insurance obligations under this Section 11, but Company shall have the
+right to withhold payment and/or suspend all Work Orders until compliant
+certificates are received.
+11.4 Notice of Cancellation. Contractor shall require its insurers to
+provide Company with not less than thirty (30) days' prior written notice of
+cancellation, non-renewal, or material reduction in coverage of any
+insurance policy required under this Section 11. Contractor shall also
+provide Company with prompt written notice of any cancellation, non-
+renewal, or material change in coverage immediately upon becoming aware
+of the same.
+11.5 Deductibles and Self-Insured Retentions. All deductibles and self-
+insured retentions applicable to Contractor's insurance policies are the sole
+responsibility of Contractor. Contractor shall not seek reimbursement from
+Company for any deductible or self-insured retention paid by Contractor in
+Draft — Subject to Further Negotiation
+
+                                         21 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+connection with any claim under Contractor's insurance policies. Company
+may require Contractor to disclose the amounts of all deductibles and self-
+insured retentions upon request.
+11.6 No Limitation on Liability. The procurement and maintenance of
+insurance coverage as required by this Section 11 shall not relieve
+Contractor of any liability or obligation under this Agreement, whether
+arising under the indemnification provisions of Section 9 or otherwise. The
+limits of insurance required by this Section 11 shall not be construed as a
+cap, ceiling, or limitation on Contractor's liability under this Agreement. In
+the event Contractor's liability exceeds the limits of its insurance coverage,
+Contractor shall remain fully liable for the excess amount.
+
+SECTION 12 — HEALTH, SAFETY & ENVIRONMENT (HSE)
+12.1 General HSE Obligations. Contractor shall comply with Company's
+HSE Management System, site-specific safety plans, and all applicable
+regulations promulgated by OSHA, EPA, RRC, NMOCD, TCEQ, and all other
+governmental authorities having jurisdiction over the Services, as further
+described in Exhibit D. Contractor shall incorporate HSE considerations into
+all aspects of its operations and shall promote a culture of safety among its
+Personnel at all times.
+12.2 Job Safety Analyses. Contractor shall conduct pre-job safety meetings
+and prepare written Job Safety Analyses ("JSAs") before commencing any
+task, work activity, or operation under this Agreement. JSAs shall identify
+potential hazards associated with the planned work, assess the severity and
+likelihood of each hazard, and specify the control measures and mitigation
+steps to be implemented. JSAs shall be reviewed with and signed by all
+Contractor Personnel involved in the task and shall be made available to the
+Company Representative upon request.
+12.3 Incident Reporting. Contractor shall immediately report to Company
+any incident, accident, injury, near-miss, property damage, spill, release,
+discharge, or environmental event occurring in connection with the
+performance of Services, regardless of severity. Contractor shall provide a
+preliminary written incident report to Company within two (2) hours of any
+reportable incident and a detailed written investigation report within
+seventy-two (72) hours. Contractor shall fully cooperate with Company's
+investigation of any incident and shall implement corrective actions as
+directed by Company.
+12.4 Stop Work Authority. Company reserves the right, exercisable by any
+member of Company's management team, the Company Representative, or
+Company's HSE personnel, to issue a stop-work order and immediately halt
+any operation, task, or activity that, in Company's sole judgment, poses an
+
+Draft — Subject to Further Negotiation
+
+                                         22 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+imminent danger to personnel, property, or the environment. Contractor
+shall not resume the stopped operation until Company has authorized
+resumption in writing. No additional compensation shall be payable to
+Contractor for delays resulting from the exercise of stop-work authority.
+12.5 Drug and Alcohol Program. Contractor shall maintain a drug- and
+alcohol-free workplace at all times in compliance with Company's drug and
+alcohol program as set forth in Exhibit D. Contractor shall ensure that all
+Personnel assigned to Company's locations are subject to pre-employment,
+random, post-incident, reasonable-suspicion, and return-to-duty drug and
+alcohol testing in accordance with Company's program. Contractor shall
+immediately remove from Company's locations any Personnel who test
+positive for prohibited substances or who are found to be under the
+influence of drugs or alcohol while on duty.
+12.6 HSE Performance Metrics. Contractor shall maintain and report to
+Company its HSE performance data, including Total Recordable Incident
+Rate ("TRIR"), Lost Time Incident Rate ("LTIR"), vehicle accident frequency,
+and environmental incident frequency, on a monthly basis and in such
+format as Company may reasonably request. Company reserves the right to
+audit Contractor's HSE performance data and programs.
+
+SECTION 13 — CONFIDENTIALITY
+13.1 Confidential Information. Each Party (the "Receiving Party")
+acknowledges that, in the course of performing its obligations under this
+Agreement, it may receive or have access to proprietary, technical, financial,
+operational, and business information of the other Party (the "Disclosing
+Party") that is confidential in nature ("Confidential Information").
+Confidential Information includes, without limitation, well data, drilling and
+completion programs, production data, geological and geophysical data,
+reservoir models, financial projections, business plans, pricing information,
+customer and vendor lists, operational strategies, proprietary technology,
+trade secrets, and all other information disclosed by the Disclosing Party
+that is designated as confidential or that the Receiving Party knows or
+reasonably should know is confidential.
+13.2 Obligations. The Receiving Party shall: (a) hold all Confidential
+Information of the Disclosing Party in strict confidence and protect it with
+the same degree of care it uses to protect its own confidential information,
+but in no event less than a reasonable degree of care; (b) not disclose
+Confidential Information to any third party without the Disclosing Party's
+prior written consent, except as expressly permitted in this Section 13; and
+(c) not use Confidential Information for any purpose other than the
+performance of obligations under this Agreement. The Receiving Party may
+disclose Confidential Information to those of its Personnel, Affiliates, and
+Draft — Subject to Further Negotiation
+
+                                         23 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+professional advisors who have a legitimate need to know such information
+for the purposes of this Agreement and who are bound by obligations of
+confidentiality no less restrictive than those set forth in this Section 13.
+13.3 Exceptions. The obligations set forth in Section 13.2 shall not apply to
+information that: (a) is or becomes publicly available through no fault or
+breach of the Receiving Party; (b) was already known to the Receiving Party
+at the time of disclosure, as evidenced by written records; (c) is
+independently developed by the Receiving Party without reference to or use
+of the Disclosing Party's Confidential Information; (d) is rightfully obtained
+by the Receiving Party from a third party without restriction on disclosure;
+or (e) is required to be disclosed by Applicable Law, governmental
+regulation, judicial order, or administrative process, provided that the
+Receiving Party shall, to the extent legally permissible, provide the
+Disclosing Party with prompt written notice of such required disclosure and
+shall cooperate with the Disclosing Party's reasonable efforts to obtain a
+protective order or other appropriate remedy.
+13.4 Return of Confidential Information. Upon expiration or termination
+of this Agreement, or upon the Disclosing Party's written request, the
+Receiving Party shall promptly return or destroy (at the Disclosing Party's
+election) all Confidential Information in its possession or control, including
+all copies, extracts, and summaries thereof, and shall certify in writing that
+it has done so. Notwithstanding the foregoing, the Receiving Party may
+retain one (1) archival copy of Confidential Information solely for legal
+compliance and audit purposes, subject to the continuing confidentiality
+obligations of this Section 13.
+13.5 Survival. The confidentiality obligations set forth in this Section 13
+shall survive the expiration or earlier termination of this Agreement for a
+period of three (3) years from the date of such expiration or termination.
+
+SECTION 14 — TERM AND TERMINATION
+14.1 Initial Term. This Agreement shall become effective as of the
+Effective Date (July 1, 2025) and shall remain in full force and effect for an
+initial term of three (3) years, expiring at 11:59 p.m. Central Time on June
+30, 2028, unless earlier terminated in accordance with this Section 14 (the
+"Initial Term").
+14.2 Renewal. Upon expiration of the Initial Term, this Agreement shall
+automatically renew for up to two (2) successive one (1)-year Renewal
+Terms on the same terms and conditions set forth herein (subject to any rate
+adjustments agreed to in writing pursuant to Section 8.2), unless either
+Party provides written notice of non-renewal to the other Party at least
+ninety (90) days prior to the expiration of the then-current term (whether
+
+Draft — Subject to Further Negotiation
+
+                                         24 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+the Initial Term or a Renewal Term). For the avoidance of doubt, the
+maximum term of this Agreement, including the Initial Term and all Renewal
+Terms, shall not exceed five (5) years (July 1, 2025 through June 30, 2030)
+without a new written agreement executed by both Parties.
+14.3 Termination for Convenience by Company. Company may
+terminate this Agreement, in whole or in part, at any time for any reason or
+for no reason, with or without cause, upon ninety (90) sixty (60) days' prior
+written notice to Contractor. Upon the effective date of such termination,
+Contractor shall cease performance of all Services (or such portion of
+Services as specified in Company's termination notice) and shall comply with
+the demobilization and wind-down obligations set forth in Section 14.7.
+Upon termination under this Section 14.3, Company shall pay Contractor for
+all Services satisfactorily performed through the effective date of
+termination, at the applicable Rates, based on Proper Invoices submitted in
+accordance with Section 7. In addition to payment No early-termination fee,
+demobilization payment, wind-down payment, cancellation charge, lost-
+profit payment, or any other form of compensation for all Services
+performed through the effective date of termination, Company lost future
+revenue, anticipated profits, or opportunity costs shall pay be due or payable
+to Contractor an early-termination fee equal to twenty-five percent (25%) of
+the estimated revenue for the remainder of the then-current term of in
+connection with a termination under this Agreement. For purposes of
+calculating the early-termination fee, estimated remaining-term revenue
+shall be determined based on the trailing-twelve-month average of invoiced
+amounts (or the annualized rate of invoiced amounts if fewer than twelve
+months have elapsed), multiplied by the number of months remaining in the
+then-current term. Section 14.3.
+  14.414.4 No Contractor Convenience Termination. Contractor may
+shall have no right to terminate this Agreement for convenience, in whole or
+in part, upon sixty (60) days' prior written notice convenience. Contractor's
+termination rights are limited to Company. Upon such termination,
+Contractor shall complete all Services in progress to a reasonable stopping
+point termination for cause under Section 14.5 and shall cooperate with
+Company to facilitate an orderly transition of Services to a successor
+contractor. No early-termination fee or penalty shall be payable by
+Contractor upon exercise of this right. termination for insolvency under
+Section 14.6.
+14.5 Termination for Cause. Either Party may terminate this Agreement if
+the other Party commits a material breach of any provision of this
+Agreement and fails to cure such breach within fifteen (15) calendar days
+after receipt of written notice from the non-breaching Party specifying the
+breach in reasonable detail and demanding cure. If the breach is of such a
+
+Draft — Subject to Further Negotiation
+
+                                         25 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+nature that it cannot reasonably be cured within fifteen (15) calendar days,
+the breaching Party shall not be in default if it commences cure within such
+fifteen (15)-day period and thereafter diligently pursues cure to completion
+within a period not to exceed forty-five (45) calendar days from receipt of
+the original notice of breach. Notwithstanding the foregoing, no cure period
+shall be available for breaches involving fraud, willful misconduct, or
+repeated violations of Company's HSE requirements or drug and alcohol
+program.
+14.6 Termination for Insolvency. Either Party may terminate this
+Agreement immediately upon written notice if the other Party: (a) files a
+voluntary petition in bankruptcy or is the subject of an involuntary
+bankruptcy petition that is not dismissed within sixty (60) days after filing;
+(b) becomes insolvent or is unable to pay its debts as they become due; (c)
+makes a general assignment for the benefit of creditors; (d) has a receiver,
+trustee, liquidator, or conservator appointed for substantially all of its
+assets; or (e) is dissolved or liquidated (other than in connection with a
+merger, reorganization, or consolidation).
+14.7 Effect of Termination. Upon the expiration or earlier termination of
+this Agreement for any reason:
+     (a) Demobilization. Contractor shall promptly and in an orderly manner
+     demobilize and remove all of Contractor's equipment, materials,
+     vehicles, and other property from Company's well locations, pads, lease
+     roads, and other Company facilities. Contractor shall complete such
+     demobilization within thirty (30) days after the effective date of
+     expiration or termination (or such shorter period as Company may
+     reasonably require). Contractor shall leave all Company locations in a
+     clean and safe condition. Any Contractor property remaining on
+     Company's locations after the expiration of the demobilization period
+     may, at Company's option, be removed by Company at Contractor's
+     expense or be deemed abandoned.
+     (b) Delivery of Work Product. Contractor shall deliver to Company all
+     Work Product, records, data, reports, field tickets, and other materials
+     generated under this Agreement and in Contractor's possession or
+     control.
+     (c) Survival. The following provisions shall survive the expiration or
+     termination of this Agreement and shall remain in full force and effect:
+     Section 1 (Definitions, to the extent necessary to interpret surviving
+     provisions), Section 7 (Payment, with respect to amounts accrued prior
+     to termination), Section 9 (Indemnification), Section 10 (Limitation of
+     Liability), Section 11 (Insurance, for the tail periods specified therein),
+     Section 13 (Confidentiality), Section 14.7 (Effect of Termination),
+     Section 16 (Liens and Encumbrances), Section 21 (Data Protection and
+Draft — Subject to Further Negotiation
+
+                                         26 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     Records), Section 22 (Intellectual Property and Work Product), Section
+     28 (Governing Law), Section 29 (Dispute Resolution; Jurisdiction; Jury
+     Waiver), Section 30 (Entire Agreement), and any other provisions that by
+     their nature or express terms are intended to survive.
+     (d) Outstanding Work Orders. All outstanding Work Orders shall
+     terminate as of the effective date of termination of this Agreement,
+     unless Company elects, in its sole discretion, to require Contractor to
+     complete specific Work Orders in progress, in which case the terms and
+     conditions of this Agreement shall continue to apply to such Work
+     Orders until their completion.
+
+SECTION 15 — FORCE MAJEURE
+15.1 Excuse of Performance. Neither Party shall be liable for any failure
+or delay in the performance of its obligations under this Agreement (other
+than payment obligations for Services already performed) to the extent such
+failure or delay is caused by a Force Majeure event, provided that the
+affected Party complies with the notice and mitigation requirements set
+forth in this Section 15.
+15.2 Notice. The Party whose performance is prevented or delayed by a
+Force Majeure event (the "Affected Party") shall provide written notice to
+the other Party as promptly as practicable (and in any event within forty-
+eight (48) hours) after the occurrence of such Force Majeure event. Such
+notice shall describe the nature of the event, the anticipated duration, the
+obligations affected, and the steps being taken to mitigate the impact.
+15.3 Mitigation. The Affected Party shall use commercially reasonable
+efforts to mitigate the effects of the Force Majeure event and to resume
+performance of its obligations as soon as reasonably practicable. The
+Affected Party shall provide periodic updates to the other Party regarding
+the status of the Force Majeure event and its efforts to resume performance.
+15.4 Extended Force Majeure. If a Force Majeure event continues for
+more than ninety (90) consecutive days, either Party may terminate the
+affected Work Order(s) without liability to the other Party by providing thirty
+(30) days' prior written notice. Such termination shall not affect the Parties'
+rights and obligations under any Work Orders that are not affected by the
+Force Majeure event, and the remaining terms and conditions of this
+Agreement shall continue in full force and effect.
+15.5 No Excuse for Payment. Force Majeure shall not excuse or delay any
+obligation to pay amounts that have become due and payable for Services
+already performed prior to the occurrence of the Force Majeure event.
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         27 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+SECTION 16 — LIENS AND ENCUMBRANCES
+16.1 Lien-Free Work. Contractor shall at all times keep Company's
+property, wellsite locations, equipment, and facilities free and clear of all
+mechanics' liens, materialmen's liens, artisan's liens, construction liens, and
+any other liens, charges, or encumbrances of any kind arising out of or
+related to Contractor's performance of Services under this Agreement or the
+acts or omissions of any member of the Contractor Group.
+16.2 Lien Waivers. Contractor shall provide executed partial lien waivers
+with each Proper Invoice upon request by Company and shall provide a final,
+unconditional lien waiver as a condition to final payment on each Work
+Order. Company may withhold payment of any invoice until Contractor
+delivers the requested lien waiver(s). Contractor shall cause all
+subcontractors, materialmen, and suppliers to execute and deliver lien
+waivers to Company upon request.
+16.3 Bond. If any lien is filed against Company's property in connection
+with Services performed by Contractor or any member of the Contractor
+Group, Contractor shall, within ten (10) business days after written notice
+from Company, cause such lien to be released, discharged, or bonded off at
+Contractor's sole cost and expense. Contractor's failure to do so shall
+constitute a material breach of this Agreement.
+
+SECTION 17 — EQUIPMENT AND MATERIALS
+17.1 Contractor-Furnished Equipment and Materials. Unless a Work
+Order expressly provides otherwise, Contractor shall furnish all equipment,
+tools, machinery, vehicles, materials, supplies, and consumables necessary
+to perform the Services. Contractor shall ensure that all such equipment and
+materials are of suitable quality, properly maintained, regularly inspected,
+certified (where required by Applicable Law or industry standards), and fit
+for their intended use in the performance of Services.
+17.2 Equipment Condition and Maintenance. Contractor warrants that
+all equipment provided by Contractor for use in the performance of Services
+shall be in good working condition, properly maintained in accordance with
+the manufacturer's recommendations and applicable industry standards, and
+free from defects that could affect the safety or quality of the Services.
+Contractor shall maintain detailed maintenance logs and inspection records
+for all equipment and shall make such records available to Company upon
+request.
+17.3 Company-Furnished Equipment. In the event Company furnishes
+any equipment, materials, or supplies to Contractor for use in the
+performance of Services, Contractor shall: (a) use such equipment and
+materials solely for the performance of Services under this Agreement; (b)
+
+Draft — Subject to Further Negotiation
+
+                                         28 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+exercise reasonable care in the use, storage, and handling of such
+equipment and materials; (c) not modify, alter, or make repairs to Company-
+furnished equipment without Company's prior written approval; and (d)
+return all Company-furnished equipment to Company upon completion of the
+applicable Services in the same condition as received, ordinary wear and
+tear excepted. Contractor shall be responsible for any loss of or damage to
+Company-furnished equipment caused by the negligence or willful
+misconduct of any member of the Contractor Group, subject to the
+indemnification provisions of Section 9.
+
+SECTION 18 — PERSONNEL STANDARDS
+18.1 Qualifications. Contractor shall ensure that all Personnel assigned to
+perform Services under this Agreement are properly qualified, trained,
+experienced, and competent to perform the specific Services assigned to
+them. Contractor shall maintain current records of training, certifications,
+and qualifications for all Personnel and shall make such records available to
+Company upon request.
+18.2 Removal of Personnel. Company reserves the right, exercisable in its
+sole discretion, to require the immediate removal of any Contractor
+Personnel from Company's wellsite locations, facilities, or operations for any
+reason, including without limitation safety violations, failure to comply with
+Company's HSE requirements or drug and alcohol program, misconduct,
+insubordination, incompetence, or any other behavior that Company deems
+detrimental to the safety, efficiency, or integrity of its operations. Contractor
+shall promptly comply with any such removal request and shall provide
+qualified replacement Personnel without delay. Removal of Personnel by
+Company shall not relieve Contractor of its obligations to perform Services
+under this Agreement.
+18.3 Background Checks and Screening. Contractor shall conduct
+comprehensive background checks and drug and alcohol screening on all
+Personnel assigned to Company's wellsite locations in compliance with
+Company's programs and applicable privacy laws. Contractor shall not
+assign any individual to Company's locations who has not successfully
+completed the required background check and drug/alcohol screening.
+Contractor shall bear all costs associated with background checks and
+drug/alcohol screening of its Personnel.
+18.4 Training. Contractor shall ensure that all Personnel receive adequate
+safety orientation and training before being assigned to Company's wellsite
+locations, including Contractor's own safety program training and any site-
+specific orientation required by Company. Contractor shall also ensure that
+all Personnel receive ongoing safety and operational training as required by
+Applicable Law and Company's HSE programs.
+Draft — Subject to Further Negotiation
+
+                                         29 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+SECTION 19 — SUBCONTRACTING
+19.1 Consent Required. Contractor shall not subcontract, delegate, or
+assign any portion of the Services to any subcontractor, sub-subcontractor,
+or other third party without the prior written consent of Company, which
+consent may be withheld, conditioned, or revoked in Company's sole
+discretion. Contractor's request for approval of a subcontractor shall include
+the proposed subcontractor's qualifications, experience, insurance
+coverages, safety record, and the scope of work to be subcontracted.
+19.2 Subcontractor Requirements. All approved subcontractors shall
+meet the same insurance, HSE, safety, licensing, permitting, qualification,
+and compliance requirements as Contractor under this Agreement.
+Contractor shall ensure that each subcontractor agreement includes flow-
+down provisions that impose on the subcontractor obligations no less
+stringent than those imposed on Contractor under this Agreement, including
+indemnification, insurance, confidentiality, and compliance with Applicable
+Law.
+19.3 Contractor Responsibility. Approval of a subcontractor by Company
+shall not relieve Contractor of any responsibility, liability, or obligation
+under this Agreement. Contractor shall remain fully responsible for the acts,
+omissions, negligence, and performance of all subcontractors, sub-
+subcontractors, and their respective Personnel as if such acts, omissions,
+negligence, or performance were those of Contractor itself. Contractor shall
+be liable for all Losses arising from the acts or omissions of its
+subcontractors to the same extent as if Contractor had performed the work
+directly.
+
+SECTION 20 — COMPLIANCE WITH ANTI-CORRUPTION LAWS
+20.1 Anti-Corruption Compliance. Each Party shall comply with the
+United States Foreign Corrupt Practices Act (15 U.S.C. §§ 78dd-1 et seq.)
+("FCPA"), all applicable anti-bribery and anti-corruption laws of the United
+States, the States of Texas and New Mexico, and any other jurisdiction in
+which the Parties conduct business, and Company's anti-corruption policy,
+as may be amended and provided to Contractor from time to time.
+20.2 Prohibited Conduct. Neither Party shall, directly or indirectly
+through any agent, representative, subcontractor, or other intermediary,
+offer, promise, authorize, pay, or give any money, gift, entertainment, travel,
+or other thing of value to any government official, political party, political
+candidate, or any other person for the purpose of influencing any act or
+decision, securing any improper advantage, or inducing such person to use
+his or her influence to affect any governmental action in connection with this
+Agreement or the Services.
+
+Draft — Subject to Further Negotiation
+
+                                         30 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+20.3 Representations. Contractor represents and warrants that: (a) no
+payments, benefits, or anything of value have been or will be offered,
+promised, or given to any government official in connection with the
+Services or this Agreement; (b) Contractor has implemented and maintains
+adequate internal controls and compliance procedures to prevent violations
+of applicable anti-corruption laws; and (c) Contractor shall promptly notify
+Company of any potential violation of this Section 20. A breach of this
+Section 20 shall constitute a material breach of this Agreement and shall
+entitle Company to terminate this Agreement immediately without any cure
+period.
+
+SECTION 21 — DATA PROTECTION AND RECORDS
+21.1 Record Keeping. Contractor shall maintain complete, accurate, and
+contemporaneous records of all Services performed, costs and expenses
+incurred, Personnel assigned, equipment utilized, materials consumed,
+volumes hauled, and all other matters relevant to the performance of this
+Agreement. Such records shall be maintained for a minimum of thirty-six
+(36) months following the completion of each Work Order to which such
+records relate, or such longer period as may be required by Applicable Law.
+21.2 Access to Records. Company and its authorized representatives shall
+have access to Contractor's records related to this Agreement during normal
+business hours upon reasonable advance notice. Contractor shall cooperate
+with Company's requests for records and information and shall provide
+copies of such records to Company promptly upon request.
+21.3 Data Security. Contractor shall implement and maintain reasonable
+administrative, technical, and physical safeguards to protect Company's
+Confidential Information and any personal data of Company's employees,
+contractors, or other individuals that may be provided to or accessed by
+Contractor in the course of performing Services. Contractor shall promptly
+notify Company of any breach or suspected breach of data security affecting
+Company's Confidential Information or personal data.
+
+SECTION 22 — INTELLECTUAL PROPERTY AND WORK PRODUCT
+22.1 Ownership of Work Product. All Work Product created, developed,
+compiled, or produced by Contractor or any member of the Contractor
+Group in the performance of Services under this Agreement shall be the sole
+and exclusive property of Company. Contractor hereby assigns, and shall
+cause its employees, agents, and subcontractors to assign, to Company all
+right, title, and interest in and to all Work Product, including all intellectual
+property rights therein. To the extent any Work Product constitutes a "work
+made for hire" under the United States Copyright Act (17 U.S.C. § 101 et
+seq.), such Work Product shall be deemed a work made for hire, with
+Draft — Subject to Further Negotiation
+
+                                         31 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+Company as the author thereof. To the extent any Work Product does not
+qualify as a work made for hire, Contractor hereby irrevocably assigns all
+right, title, and interest therein to Company.
+22.2 Pre-Existing Intellectual Property. Contractor retains ownership of
+all intellectual property, tools, methodologies, software, know-how, and
+proprietary technology developed by Contractor prior to or independently of
+this Agreement ("Contractor Pre-Existing IP"). To the extent any Contractor
+Pre-Existing IP is incorporated in or necessary for the use of any Work
+Product, Contractor hereby grants to Company a perpetual, irrevocable,
+non-exclusive, royalty-free, fully paid-up, worldwide license (with the right to
+sublicense) to use, reproduce, modify, adapt, distribute, and create
+derivative works of such Contractor Pre-Existing IP solely in connection with
+Company's use of the Work Product.
+22.3 Cooperation. Contractor shall cooperate with Company and execute
+all documents and take all actions reasonably requested by Company to
+perfect, protect, and enforce Company's ownership of Work Product and the
+intellectual property rights therein.
+
+SECTION 23 — REPRESENTATIONS AND WARRANTIES
+23.1 Contractor Representations and Warranties. Contractor
+represents and warrants to Company as of the date of this Agreement and
+throughout the term hereof:
+     (a) Organization and Standing. Contractor is a corporation duly
+     organized, validly existing, and in good standing under the laws of the
+     State of Texas, and is duly qualified and authorized to transact business
+     in all jurisdictions where the nature of its business or the Services
+     requires such qualification.
+     (b) Power and Authority. Contractor has all requisite corporate power
+     and authority to enter into this Agreement and to perform its obligations
+     hereunder. The execution, delivery, and performance of this Agreement
+     have been duly authorized by all necessary corporate action on the part
+     of Contractor.
+     (c) No Conflicts. The execution and performance of this Agreement by
+     Contractor do not and will not violate, conflict with, or result in a breach
+     or default under any Applicable Law, any provision of Contractor's
+     articles of incorporation or bylaws, or any other agreement, contract,
+     instrument, obligation, or commitment to which Contractor is a party or
+     by which it is bound.
+     (d) Licenses and Permits. Contractor holds all licenses, permits,
+     certifications, registrations, and authorizations required by Applicable
+     Law for the performance of Services under this Agreement, and all such
+Draft — Subject to Further Negotiation
+
+                                         32 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     licenses, permits, and certifications are in full force and effect and in
+     good standing.
+     (e) Performance Standards. All Services shall be performed in
+     accordance with Applicable Law, accepted oilfield industry standards,
+     and the requirements of this Agreement, free from defects in
+     workmanship and materials.
+     (f) No Debarment. Neither Contractor nor any of its principals, officers,
+     directors, or key employees has been debarred, suspended, proposed for
+     debarment, or declared ineligible for the award of contracts by any
+     federal, state, or local governmental agency.
+23.2 Company Representations and Warranties. Company represents
+and warrants to Contractor as of the date of this Agreement:
+     (a) Organization and Standing. Company is a limited liability company
+     duly organized, validly existing, and in good standing under the laws of
+     the State of Delaware, and is duly registered and authorized to transact
+     business in the States of Texas and New Mexico.
+     (b) Power and Authority. Company has all requisite limited liability
+     company power and authority to enter into this Agreement and to
+     perform its obligations hereunder. The execution, delivery, and
+     performance of this Agreement have been duly authorized by all
+     necessary action on the part of Company.
+
+SECTION 24 — ASSIGNMENT
+24.1 Restriction on Assignment. Neither Party may assign, transfer,
+delegate, or otherwise dispose of this Agreement or any of its rights,
+interests, or obligations hereunder, in whole or in part, without the prior
+written consent of the other Party, which consent shall not be unreasonably
+withheld, conditioned, or delayed; provided, however, that Company may,
+without Contractor's consent, assign this Agreement to:
+     (a) any Affiliate of Company;
+     (b) any successor in interest to Company upon a merger, reorganization,
+     consolidation, or corporate restructuring; or
+     (c) any purchaser or transferee of all or substantially all of the assets of
+     Company or of the business unit or division to which this Agreement
+     relates.
+24.2 Void Assignments. Any purported assignment, transfer, or delegation
+in violation of this Section 24 shall be null, void, and of no force or effect.
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         33 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+24.3 Binding Effect. Subject to the restrictions on assignment set forth in
+this Section 24, this Agreement shall be binding upon and inure to the
+benefit of the Parties and their respective successors and permitted assigns.
+
+SECTION 25 — NOTICES
+25.1 Form of Notice. All notices, demands, requests, consents, approvals,
+and other communications required or permitted under this Agreement shall
+be in writing and shall be delivered to the applicable Party at the address set
+forth below (or at such other address as a Party may designate by written
+notice in accordance with this Section 25):
+If to Company:
+     Pinnacle Basin Energy LLC
+     Attn: VP – Supply Chain & Procurement
+     4200 Petroleum Tower, 500 W. Texas Ave. Midland, TX 79701
+If to Contractor:
+     Redrock Wellsite Services Inc.
+     Attn: Chief Commercial Officer
+     8910 E. Interstate 20 Odessa, TX 79766
+25.2 Methods of Delivery. Notices shall be delivered by: (a) personal hand
+delivery; (b) recognized overnight courier service (e.g., FedEx, UPS); or (c)
+certified mail, return receipt requested, postage prepaid, through the United
+States Postal Service.
+25.3 Effective Date of Notice. Notices shall be deemed effective upon: (a)
+receipt, if delivered by personal hand delivery or recognized overnight
+courier service; or (b) three (3) business days after deposit in the United
+States mail, if sent by certified mail, return receipt requested. Refusal to
+accept delivery shall be deemed receipt for purposes of this Section 25.
+
+SECTION 26 — WAIVER; AMENDMENT
+26.1 No Waiver. No waiver of any provision of this Agreement, and no
+consent to any departure from the terms hereof, shall be effective unless in
+writing and signed by the Party against whom enforcement of the waiver or
+consent is sought. No waiver on any one occasion shall constitute a waiver
+on any subsequent occasion. No single or partial exercise of any right,
+remedy, power, or privilege under this Agreement shall preclude any other
+or further exercise of such right, remedy, power, or privilege.
+26.2 Amendment. No amendment, modification, supplement, or other
+change to this Agreement shall be effective unless set forth in a written
+instrument signed by the authorized representatives of both Parties. No oral
+Draft — Subject to Further Negotiation
+
+                                         34 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+statement, course of dealing, or course of performance shall modify or
+amend any provision of this Agreement.
+26.3 No Waiver by Conduct. The failure of either Party to enforce any
+provision of this Agreement, or to exercise any right or remedy provided
+hereunder, shall not constitute a waiver of such provision, right, or remedy
+for the future and shall not be construed as a consent to any subsequent
+breach or default.
+
+SECTION 27 — SEVERABILITY
+27.1 Severability. If any provision of this Agreement (or any portion
+thereof) is found by a court of competent jurisdiction or other governmental
+authority to be invalid, illegal, void, or unenforceable in any respect, such
+invalidity, illegality, or unenforceability shall not affect the validity, legality,
+or enforceability of any other provision of this Agreement (or the remaining
+portion of such provision), and all other provisions shall remain in full force
+and effect.
+27.2 Reformation. Any provision found to be invalid, illegal, or
+unenforceable shall be reformed and construed to the minimum extent
+necessary to render it valid, legal, and enforceable while preserving the
+Parties' original intent to the greatest extent possible. If such reformation is
+not possible, the invalid provision shall be deemed severed from this
+Agreement, and the remainder of this Agreement shall be interpreted and
+enforced as if such provision had never been included.
+
+SECTION 28 — GOVERNING LAW
+28.1 Texas Law. This Agreement shall be governed by, construed,
+interpreted, and enforced in accordance with the laws of the State of Texas,
+without giving effect to any choice-of-law or conflict-of-laws rules, principles,
+or provisions (whether of the State of Texas or any other jurisdiction) that
+would cause the application of the laws of any jurisdiction other than the
+State of Texas.
+28.2 Texas Oilfield Anti-Indemnity Act. The Parties acknowledge and
+agree that the Texas Oilfield Anti-Indemnity Act (Tex. Civ. Prac. & Rem.
+Code Ch. 127) governs the enforceability of certain indemnity provisions
+contained in this Agreement, and the Parties have structured the indemnity
+provisions of Section 9 and the insurance provisions of Section 11 in
+compliance with the Act. To the extent any provision of this Agreement
+conflicts with or is rendered unenforceable by the Act, such provision shall
+be reformed in accordance with Section 9.5 and Section 27.
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         35 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+SECTION 29 — DISPUTE RESOLUTION; JURISDICTION; JURY
+WAIVER
+29.1 Negotiation. In the event of any dispute, controversy, or claim arising
+out of or relating to this Agreement or the breach, termination, or validity
+thereof (a "Dispute"), the Parties shall first attempt to resolve the Dispute
+through good-faith negotiation between senior representatives of each Party
+who have authority to settle the Dispute. Either Party may initiate the
+negotiation process by delivering written notice to the other Party
+describing the Dispute and proposing a resolution. The senior
+representatives shall meet (in person or by videoconference) within fifteen
+(15) business days after delivery of such notice and shall negotiate in good
+faith for a period of not less than thirty (30) days from the initial meeting.
+  29.229.2 Mandatory Mediation. If the Parties are unable to resolve a
+Dispute through negotiation under Section 29.1 within thirty (30) days,
+either Party may initiate mediation by providing written notice to the other
+Party. Mediation shall be administered by JAMS in accordance with its then-
+current Mediation Rules. The mediation Rules and shall be conducted in
+Dallas, Houston, Texas. The Parties shall participate in good faith in the
+mediation process for a period of not less than sixty (60) forty-five (45) days
+from the date of the mediation notice (or such shorter period as the Parties
+may agree). No Party may commence litigation until the mediation period
+has expired or the mediator has declared an impasse, whichever occurs first.
+first; provided that either Party may seek emergency or injunctive relief at
+any time. The costs of the mediator shall be shared equally by the Parties;
+each Party shall bear its own attorneys' fees and expenses in connection
+with the mediation.
+29.3 Exclusive Jurisdiction. Any action, suit, or proceeding arising out of
+or relating to this Agreement or any Dispute shall be brought exclusively in
+the state courts of Midland County, Texas, or the United States District
+Court for the Western District of Texas, Midland-Odessa Division. Each Party
+hereby irrevocably and unconditionally: (a) submits to the exclusive personal
+jurisdiction and venue of such courts for the purpose of any such action,
+suit, or proceeding; (b) waives any objection it may now or hereafter have to
+the laying of venue of any such action, suit, or proceeding in such courts; (c)
+waives any claim that any such action, suit, or proceeding brought in such
+courts has been brought in an inconvenient forum; and (d) agrees not to
+commence any such action, suit, or proceeding except in such courts. No
+action or proceeding shall be commenced under this Section 29.3 until the
+mediation requirements of Section 29.2 have been satisfied. Service of
+process may be made by any method permitted by Applicable Law.
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         36 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+29.4 JURY TRIAL WAIVER. EACH PARTY HEREBY IRREVOCABLY
+AND UNCONDITIONALLY WAIVES, TO THE FULLEST EXTENT
+PERMITTED BY APPLICABLE LAW, ANY AND ALL RIGHT TO TRIAL
+BY JURY IN ANY ACTION, SUIT, PROCEEDING, COUNTERCLAIM,
+CROSS-CLAIM, OR THIRD-PARTY CLAIM ARISING OUT OF OR
+RELATING   TO   THIS   AGREEMENT,    THE SERVICES,  THE
+TRANSACTIONS CONTEMPLATED HEREBY, OR ANY COURSE OF
+CONDUCT, COURSE OF DEALING, STATEMENTS (WHETHER ORAL
+OR WRITTEN), OR ACTIONS OF THE PARTIES RELATED HERETO.
+EACH PARTY CERTIFIES AND ACKNOWLEDGES THAT: (A) NO
+REPRESENTATIVE OF THE OTHER PARTY HAS REPRESENTED,
+EXPRESSLY OR OTHERWISE, THAT SUCH OTHER PARTY WOULD
+NOT SEEK TO ENFORCE THE FOREGOING WAIVER IN THE EVENT
+OF LITIGATION; (B) EACH PARTY UNDERSTANDS AND HAS
+CONSIDERED THE IMPLICATIONS OF THIS WAIVER; (C) EACH
+PARTY MAKES THIS WAIVER VOLUNTARILY; AND (D) EACH PARTY
+HAS BEEN INDUCED TO ENTER INTO THIS AGREEMENT BY,
+AMONG    OTHER    THINGS,   THE   MUTUAL  WAIVERS   AND
+CERTIFICATIONS IN THIS SECTION 29.4.
+
+SECTION 30 — ENTIRE AGREEMENT
+This Agreement, including all Exhibits, Schedules, amendments, and Work
+Orders executed hereunder, constitutes the entire agreement between the
+Parties with respect to the subject matter hereof and supersedes and
+replaces all prior and contemporaneous negotiations, representations,
+warranties, understandings, commitments, proposals, offers, discussions,
+and agreements, whether written or oral, between the Parties with respect
+to such subject matter. Neither Party has relied upon any representation,
+warranty, or other statement of the other Party that is not expressly set
+forth in this Agreement. Each Party acknowledges that it has had the
+opportunity to consult with legal counsel in connection with the negotiation
+and execution of this Agreement.
+
+SECTION 31 — COUNTERPARTS; ELECTRONIC EXECUTION
+31.1 Counterparts. This Agreement may be executed in one or more
+counterparts, each of which shall be deemed an original and all of which,
+taken together, shall constitute one and the same instrument. It shall not be
+necessary for each Party to sign the same counterpart.
+31.2 Electronic Execution. The Parties agree that this Agreement and any
+Work Order, amendment, or other document executed in connection
+herewith may be executed and delivered by electronic means, including by
+electronic signature (e.g., DocuSign, Adobe Sign, or similar platform),
+
+Draft — Subject to Further Negotiation
+
+                                         37 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+facsimile transmission, or portable document format (PDF) transmitted by
+email. Electronic and facsimile signatures shall be deemed to be original
+signatures and shall have the same legal force and effect as original ink
+signatures for all purposes, including admissibility in any judicial or
+administrative proceeding.
+
+SECTION 32 — NO THIRD-PARTY BENEFICIARIES
+This Agreement is entered into solely for the benefit of the Parties hereto
+and their respective successors and permitted assigns. Nothing in this
+Agreement, express or implied, is intended to or shall confer upon any third
+party (including without limitation any employee, agent, subcontractor, or
+other person or entity that is not a Party to this Agreement) any right,
+benefit, remedy, claim, or cause of action of any kind or nature under or by
+reason of this Agreement.
+
+SECTION 33 — CUMULATIVE REMEDIES
+Except as expressly limited by Section 10 (Limitation of Liability), all rights
+and remedies provided to either Party under this Agreement are cumulative
+and are in addition to, and not in substitution for, any other rights and
+remedies available to such Party at law, in equity, or under any other
+agreement between the Parties. The exercise by a Party of any right or
+remedy under this Agreement shall not preclude the simultaneous or
+subsequent exercise of any other right or remedy.
+
+SECTION 34 — HEADINGS; CONSTRUCTION
+34.1 Headings. The headings of Sections, Subsections, Exhibits, and
+Schedules in this Agreement are inserted for convenience of reference only
+and shall not affect the meaning, interpretation, or construction of this
+Agreement.
+34.2 Construction. In this Agreement, unless the context otherwise
+requires: (a) the word "including" (and with correlative meaning, "include"
+and "includes") means "including but not limited to" and shall not be
+construed to limit any general statement preceding it to the specific or
+similar items or matters immediately following it; (b) words importing the
+singular shall include the plural and vice versa; (c) words importing any
+gender shall include all other genders; (d) references to Sections,
+Subsections, Exhibits, Schedules, and Work Orders are references to
+Sections, Subsections, Exhibits, Schedules, and Work Orders of or to this
+Agreement; (e) the terms "hereof," "herein," "hereby," "hereto," and
+derivative or similar words refer to this Agreement as a whole; and (f)
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         38 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+references to any statute, regulation, or rule shall include any amendments,
+supplements, and successor provisions thereto.
+34.3 No Presumption Against Drafter. This Agreement has been
+negotiated by the Parties and their respective legal counsel, and no
+provision of this Agreement shall be construed against or interpreted to the
+disadvantage of either Party by reason of such Party having or being
+deemed to have drafted, structured, or dictated such provision.
+[Remainder of page intentionally left blank. Signature page follows.]
+
+EXECUTION
+    IN WITNESS WHEREOF, the Parties hereto have caused this Master
+    Service Agreement (PBE-MSA-2025-0074) to be executed by their duly
+         authorized representatives as of the date first written above.
+PINNACLE BASIN ENERGY LLC
+By: ________
+Name: Garrett Hollis
+Title: VP – Supply Chain & Procurement
+Date: ________
+REDROCK WELLSITE SERVICES INC.
+By: ________
+Name: Marcus Delgado
+Title: Chief Commercial Officer
+Date: ________
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         39 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+EXHIBIT A — SCOPE OF SERVICES
+This Exhibit A is attached to and made a part of that certain Master Service
+Agreement No. PBE-MSA-2025-0074 (the "MSA"), dated as of April 14, 2025,
+by and between Pinnacle Basin Energy LLC ("Company") and Redrock
+Wellsite Services Inc. ("Contractor"). Capitalized terms used in this Exhibit A
+and not otherwise defined herein shall have the meanings ascribed to them
+in the MSA.
+
+A-1. Service Categories
+Contractor shall provide the following categories of Services on Company's
+well locations, pads, lease roads, and associated facilities in the Permian
+Basin (Texas and New Mexico):
+Category 1: Wellsite Construction
+Contractor shall perform wellsite construction services, including without
+limitation: location builds (single-well and multi-well pad locations);
+earthwork, including cut-and-fill, grading, leveling, and compaction; cellar
+construction and pit construction; caliche pad preparation and surfacing;
+conductor installation support; reserve pit and containment berm
+construction; installation of temporary drainage and run-off controls; and all
+other civil construction activities necessary to prepare a wellsite for drilling,
+completion, or production operations as directed by Company under
+applicable Work Orders.
+Category 2: Pad and Road Construction
+Contractor shall perform pad and road construction services, including
+without limitation: multi-well pad grading, shaping, and preparation; lease
+road construction, widening, and maintenance; installation and maintenance
+of cattle guards and gates; drainage structures (culverts, water bars, and
+ditches); erosion control measures; caliche sourcing, hauling, and placement
+(as authorized by Company); road base stabilization; and all related civil
+infrastructure work as directed by Company under applicable Work Orders.
+Category 3: Flowback Operations
+Contractor shall perform flowback services, including without limitation:
+mobilization, set-up, and installation of flowback equipment (flowback trees,
+choke manifolds, sand traps, separators, flowback tanks, and related
+equipment); monitoring and operation of flowback equipment during well
+clean-up and flowback operations; fluid separation and recovery (oil, gas,
+and water); production testing support, including measurement, sampling,
+and data collection; well clean-up and initial production optimization
+support; equipment rig-down and demobilization; and all ancillary activities
+related to flowback and well clean-up operations as directed by Company
+under applicable Work Orders.
+
+Draft — Subject to Further Negotiation
+
+                                         40 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+Category 4: Fluid Hauling
+Contractor shall perform fluid hauling services, including without limitation:
+transportation of produced water, flowback water, completion fluids, frac
+fluids, slop oil, and other wellsite fluids via vacuum trucks, transport trucks,
+tanker trucks, and other suitable vehicles; loading and off-loading of fluids at
+well locations, tank batteries, disposal facilities, recycling facilities, and
+other Company-designated locations; fluid manifolding and transfer between
+tanks and equipment on location; maintenance of fluid hauling tickets,
+manifests, and chain-of-custody documentation; compliance with all
+applicable Department of Transportation and state transportation
+regulations; and all related fluid management and transportation activities
+as directed by Company under applicable Work Orders.
+Category 5: Rig-Up / Rig-Down
+Contractor shall perform rig-up and rig-down services, including without
+limitation: mobilization and demobilization of drilling rigs, completion
+equipment, workover units, production equipment, and related oilfield
+equipment on Company's well locations; rigging, lifting, and crane support;
+heavy-haul transportation of oilfield equipment (as authorized by Company);
+anchoring and securing of equipment; skidding and spotting of rigs and
+equipment on multi-well pad locations; and all related activities as directed
+by Company under applicable Work Orders.
+Category 6: Ancillary Field Maintenance
+Contractor shall perform ancillary field maintenance services, including
+without limitation: installation and repair of fencing (barbed wire, pipe, and
+panel fencing); wellsite and pad reclamation (regrading, topsoil
+replacement, reseeding); general wellsite upkeep and housekeeping;
+vegetation management and mowing; minor facility maintenance and repair;
+installation and maintenance of signage; and all other miscellaneous field
+services as directed by Company under applicable Work Orders.
+
+A-2. Operational Readiness
+Contractor acknowledges that Company operates a fourteen (14)-rig drilling
+program across its Permian Basin acreage positions, with continuous
+drilling, completion, and production operations throughout the year.
+Contractor shall maintain at all times during the term of the MSA sufficient
+qualified Personnel, serviceable equipment, and operational capacity to
+support Company's anticipated level of activity. Contractor shall respond to
+Work Order requests and mobilization directives from Company on a priority
+basis, recognizing the critical importance of service continuity and schedule
+adherence to Company's integrated drilling and completion program.
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         41 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+A-3. Performance Standards and Service Levels
+Specific performance standards, response-time requirements, mobilization
+timelines, service-level expectations, key performance indicators (KPIs), and
+reporting obligations shall be established in individual Work Orders. In the
+absence of specific provisions in a Work Order, the following general
+standards shall apply:
+     (a) Mobilization Response. Contractor shall be prepared to mobilize
+     equipment and Personnel to a Company-designated location within
+     twenty-four (24) hours of receiving a mobilization directive from
+     Company for emergency or time-critical operations, and within seventy-
+     two (72) hours for routine operations.
+     (b) Equipment Availability. Contractor shall maintain equipment
+     availability of not less than ninety-five percent (95%) across its fleet of
+     equipment dedicated to Company's operations.
+     (c) Reporting. Contractor shall provide daily progress reports for active
+     Work Orders, in such format and detail as Company may reasonably
+     require.
+
+A-4. Incorporation by Reference
+This Exhibit A is incorporated into and forms an integral part of the MSA. In
+the event of any conflict between this Exhibit A and the body of the MSA, the
+MSA shall control.
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         42 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+EXHIBIT B — RATE SCHEDULE
+This Exhibit B is attached to and made a part of that certain Master Service
+Agreement No. PBE-MSA-2025-0074 (the "MSA"), dated as of April 14, 2025,
+by and between Pinnacle Basin Energy LLC ("Company") and Redrock
+Wellsite Services Inc. ("Contractor"). Capitalized terms used in this Exhibit B
+and not otherwise defined herein shall have the meanings ascribed to them
+in the MSA.
+
+B-1. General. The Rates set forth in this Exhibit B are applicable during
+the Initial Term of the MSA (July 1, 2025, through June 30, 2028). All Rates
+are firm and fixed for the period through December 31, 2025, 2026, and
+thereafter are subject to annual adjustment in accordance with Section 8.2
+of the MSA and, for applicable services, the fuel surcharge mechanism set
+forth in Section 8.3 of the MSA. Adjustments to Rates shall be made only in
+in accordance with the CPI-U adjustment mechanism set forth in Section 8.2
+of the MSA or by mutual written amendment executed by both Parties.
+All Rates are exclusive of applicable sales, use, and excise taxes, which shall
+be separately stated on invoices in accordance with Section 8.4 of the MSA.
+Rates include all labor, supervision, equipment, fuel, maintenance,
+insurance, overhead, profit, and all other costs and expenses of Contractor
+except as otherwise expressly stated.
+
+B-2. Blended Hourly Rates
+The following blended hourly rate serves as the baseline reference rate for
+Services performed on an hourly basis:
+ Service Category                                     Blended Hourly Rate
+ Baseline Reference Rate (all categories)             $185.00 per hour
+
+
+
+Service-category-specific hourly rates and personnel-classification rates are
+set forth below:
+ Personnel Classification                             Hourly Rate
+ General Laborer / Roustabout                         $95.00
+ Equipment     Operator     (Dozer,      Excavator,   $135.00
+ Loader)
+ Heavy     Equipment        Operator       (Crane,    $165.00
+ Pipelayer)
+ Flowback Operator                                    $155.00
+ Flowback Supervisor                                  $195.00
+ Wellsite Construction Foreman                        $185.00
+ Field Superintendent                                 $225.00
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                               43 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+B-3. Equipment Day Rates
+ Equipment Type                                  Day Rate (24-Hour Day)
+ D6 or Equivalent Dozer                          $3,200.00
+ D8 or Equivalent Dozer                          $4,500.00
+ Excavator (200-class)                           $2,800.00
+ Excavator (300-class)                           $3,600.00
+ Front-End Loader (3 CY)                         $1,800.00
+ Motor Grader (14-ft blade)                      $2,600.00
+ Compaction Roller                               $1,200.00
+ Flowback Spread (complete, per well)            $8,500.00
+ Flowback Separator (stand-alone)                $2,200.00
+ Frac Tank (500 BBL)                             $175.00
+ Light Plant / Generator                         $350.00
+
+
+
+B-4. Fluid Hauling Rates
+ Service                                         Rate
+ Vacuum Truck (130 BBL), per load                $425.00
+ Transport Truck (180 BBL), per load             $475.00
+ Mileage (one-way, beyond 25-mile radius of      $4.75 per loaded mile
+ wellsite)
+ Standby Rate (vacuum/transport truck, per       $135.00
+ hour)
+ Water Transfer (pump and hose, per hour)        $275.00
+
+
+
+B-5. Mobilization and Demobilization
+ Item                                            Charge
+ Equipment Mobilization (per unit, within 50-    $750.00 per unit
+ mile radius)
+ Equipment Mobilization (per unit, beyond        $750.00 + $6.50 per mile (one-way)
+ 50-mile radius)
+ Equipment Demobilization                        Same as mobilization
+ Personnel Mobilization / Demobilization         Included in hourly rates
+
+
+
+B-6. Miscellaneous.
+ Item                                            Rate
+ Caliche (sourced and hauled by Contractor,      $18.50
+ per cubic yard)
+ Pipe and Panel Fencing (installed, per linear   $12.75
+ foot)
+ Barbed Wire Fencing (installed, per linear      $6.25
+ foot)
+
+
+Draft — Subject to Further Negotiation
+
+                                           44 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+ Cattle Guard (installed, each)               $4,800.00
+
+
+
+B-7. Rate Term and Adjustment
+All Rates in this Exhibit B are firm and fixed for the period through
+December 31, 2025. 2026. Effective January 1, 2026, 2027, and on each
+January 1 thereafter during the term of the MSA, Rates shall be adjusted in
+accordance with the CPI-U adjustment mechanism set forth in Section 8.2 of
+the MSA. Additional adjustments to any Rate may be made by mutual
+written amendment signed by the authorized representatives of both Parties.
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         45 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+EXHIBIT C — INSURANCE REQUIREMENTS MATRIX
+This Exhibit C is attached to and made a part of that certain Master Service
+Agreement No. PBE-MSA-2025-0074 (the "MSA"), dated as of April 14, 2025,
+by and between Pinnacle Basin Energy LLC ("Company") and Redrock
+Wellsite Services Inc. ("Contractor"). Capitalized terms used in this Exhibit
+C and not otherwise defined herein shall have the meanings ascribed to
+them in the MSA.
+
+C-1. Insurance Requirements Summary
+The following table summarizes the minimum insurance coverages required
+of Contractor under Section 11 of the MSA. Contractor shall procure and
+maintain each coverage with a carrier rated A-VII or better by A.M. Best
+Company.
+ Line                     Coverage Type              Minimum Limits           Key Endorsements
+                                                                              Required
+ 1                        Commercial General         $2,000,000       per     Additional    Insured
+                          Liability (CGL)            occurrence          /    (ISO CG 20 10 or
+                                                     $5,000,000    general    equivalent); Waiver
+                                                     aggregate                of       Subrogation;
+                                                                              Primary     &    Non-
+                                                                              Contributory;
+                                                                              Products/Completed
+                                                                              Operations;
+                                                                              Contractual
+                                                                              Liability; Per-Project
+                                                                              Aggregate           (if
+                                                                              available)
+ 2                        Commercial                 $2,000,000               Additional Insured;
+                          Automobile Liability       combined        single   Waiver              of
+                                                     limit per accident       Subrogation;
+                                                                              Primary     &    Non-
+                                                                              Contributory;
+                                                                              Coverage for owned,
+                                                                              hired,   and     non-
+                                                                              owned        vehicles;
+                                                                              MCS-90
+                                                                              endorsement         (if
+                                                                              applicable)
+ 3                        Workers'                   Statutory limits (TX     Waiver            of
+                          Compensation               & NM)                    Subrogation;
+                                                                              Voluntary
+                                                                              Compensation
+                                                                              endorsement;
+                                                                              Alternate Employer
+                                                                              endorsement      (if
+                                                                              applicable);     All
+                                                                              States endorsement
+ 4                        Employers'     Liability   $1,000,000       each    Waiver              of
+
+
+Draft — Subject to Further Negotiation
+
+                                              46 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+                          (EL)                        accident           /   Subrogation
+                                                      $1,000,000 disease –
+                                                      each     employee  /
+                                                      $1,000,000 disease –
+                                                      policy limit
+ 5                        Umbrella       /   Excess   $10,000,000     per    Following form over
+                          Liability                   occurrence      and    CGL, Auto, and EL;
+                                                      aggregate              Additional Insured;
+                                                                             Waiver           of
+                                                                             Subrogation;
+                                                                             Primary    &   Non-
+                                                                             Contributory
+ 6                        Contractor's                $2,000,000$5,000,      Additional Insured;
+                          Pollution    Liability                             Waiver             of
+                                                      000             per
+                          (CPL)                                              Subrogation;
+                                                      occurrence        /
+                                                                             Primary    &     Non-
+                                                      $5,000,000
+                                                                             Contributory;
+                                                      $10,000,000            Coverage for sudden
+                                                      aggregate              and           gradual
+                                                                             pollution;
+                                                                             Transportation
+                                                                             pollution coverage;
+                                                                             Non-owned disposal
+                                                                             site coverage
+
+
+
+C-2. Service-Category-Specific Requirements
+The following service categories are designated as requiring Contractor's
+Pollution Liability (CPL) coverage at the limits specified in Line 6 above. CPL
+coverage at these limits is non-negotiable per Company's insurance
+compliance matrix:
+     • Wellsite Construction (Exhibit A, Category 1)
+     • Flowback Operations (Exhibit A, Category 3)
+     • Fluid Hauling (Exhibit A, Category 4)
+CPL coverage is also required for all other service categories but may be
+maintained at reduced limits only with the prior written approval of
+Company's Risk Management department. No reduction in CPL limits shall
+be effective without such written approval, and in the absence of approval,
+the limits set forth in Line 6 shall apply to all service categories.
+
+C-3. Required Endorsements — Detail
+All policies shall include the following endorsements, where applicable,
+naming the Company Group as the beneficiary:
+     (a) Additional Insured. All CGL, Auto, Umbrella/Excess, and CPL
+     policies shall include Pinnacle Basin Energy LLC, its Affiliates, and their
+     respective directors, officers, employees, agents, and representatives as
+
+Draft — Subject to Further Negotiation
+
+                                               47 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     additional insureds. For CGL policies, the additional insured
+     endorsement shall be on ISO Form CG 20 10 (or a manuscript
+     endorsement providing coverage at least as broad). For other policies,
+     comparable endorsements shall be provided.
+     (b) Waiver of Subrogation. All policies (including Workers'
+     Compensation and Employers' Liability) shall include a waiver of rights
+     of subrogation in favor of the Company Group.
+     (c) Primary and Non-Contributory. All CGL, Auto, Umbrella/Excess,
+     and CPL policies shall be primary and non-contributory to any insurance
+     maintained by the Company Group. Company's insurance policies shall
+     be excess of and non-contributing with Contractor's coverage.
+     (d) Separation of Insureds / Severability of Interest. All CGL policies
+     shall include a separation of insureds or severability of interest clause.
+     (e) Notice of Cancellation. All policies shall include a provision
+     requiring the insurer to provide Company with not less than thirty (30)
+     days' prior written notice of cancellation, non-renewal, or material
+     reduction in coverage (ten (10) days' notice for non-payment of
+     premium).
+(f) Reciprocal Additional Insured. Company's CGL policyCompany shall
+include name Redrock Wellsite Services Inc. and its Affiliates, directors,
+officers, and employees as additional insureds for all obligations arising
+under Company's indemnity obligations in this Agreement (including,
+without limitation, Sections 9.2 Commercial General Liability and 9.3(b)).
+Such coverage shall be primary and non-contributory Umbrella/Excess
+Liability policies solely with respect to liability caused by Company's
+indemnity obligations. Waivers of subrogation sole negligence in favor of
+performing Services under the MSA. Such status shall not extend to
+Contractor Group shall apply. acts or omissions, concurrent or contributory
+negligence, or strict liability, and is subject to the terms, conditions, and
+limits of applicable policies and endorsements.
+
+C-4. Certificate of Insurance — Submission
+Contractor shall submit certificates of insurance to Company prior to
+commencing any Services and upon each policy renewal. Certificates shall
+be in ACORD 25 format (or equivalent) and shall:
+     (a) identify the MSA by reference number (PBE-MSA-2025-0074);
+     (b) list all required coverages with policy numbers, effective dates,
+     expiration dates, and limits;
+     (c) identify all required endorsements;
+     (d) name the certificate holder as:
+
+Draft — Subject to Further Negotiation
+
+                                         48 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     Pinnacle Basin Energy LLC
+     Attn: Risk Management / Insurance Compliance
+     4200 Petroleum Tower, 500 W. Texas Ave. Midland, TX 79701
+Certificates    may       be      submitted                 electronically         to:
+insurance@pinnaclebasinenergy.com.
+
+C-5. Company Contact for Insurance Submissions
+All insurance-related inquiries, certificate submissions, and compliance
+questions shall be directed to:
+     Pinnacle Basin Energy LLC Risk Management Department 4200
+     Petroleum Tower, 500 W. Texas Ave. Midland, TX 79701
+     Attn: Director of Risk Management
+     Phone: (432) 555-0180
+     Email: insurance@pinnaclebasinenergy.com
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         49 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+EXHIBIT D — HSE REQUIREMENTS AND WELL CONTROL
+BRIDGING DOCUMENT
+This Exhibit D is attached to and made a part of that certain Master Service
+Agreement No. PBE-MSA-2025-0074 (the "MSA"), dated as of April 14, 2025,
+by and between Pinnacle Basin Energy LLC ("Company") and Redrock
+Wellsite Services Inc. ("Contractor"). Capitalized terms used in this Exhibit
+D and not otherwise defined herein shall have the meanings ascribed to
+them in the MSA.
+
+D-1. Company HSE Management System — Overview
+Company maintains a comprehensive HSE Management System ("HSE-MS")
+designed to protect the health and safety of all personnel working on
+Company's locations and to minimize the environmental impact of
+Company's operations. The HSE-MS is based on industry best practices and
+regulatory requirements and includes the following core elements:
+     (a) Leadership and Accountability (b) Risk Assessment and Management
+     (c) Operational Procedures and Practices (d) Training, Competency, and
+     Awareness (e) Incident Investigation and Analysis (f) Management of
+     Change (g) Emergency Preparedness and Response (h) Monitoring,
+     Auditing, and Continuous Improvement
+Contractor shall familiarize itself with Company's HSE-MS and shall ensure
+that all Contractor Personnel assigned to Company's locations comply with
+all applicable elements of the HSE-MS at all times. Company shall provide
+Contractor with access to relevant HSE-MS documentation, policies, and
+procedures. Contractor shall integrate Company's HSE requirements into its
+own operational planning, pre-job planning, and daily work activities.
+
+D-2. Contractor HSE Compliance Obligations
+In addition to Contractor's obligations under Section 12 of the MSA,
+Contractor shall:
+     (a) designate a qualified HSE representative who shall serve as the
+     primary point of contact for all HSE matters and who shall have the
+     authority to stop work for safety reasons;
+     (b) submit to Company, upon request, Contractor's HSE program
+     documentation, safety policies, training records, incident statistics, and
+     experience modification rate (EMR);
+     (c) participate in Company-led safety meetings, orientations, and HSE
+     audits as required;
+     (d) ensure that all Contractor equipment meets or exceeds applicable
+     regulatory and industry safety standards, including guard requirements,
+
+
+Draft — Subject to Further Negotiation
+
+                                         50 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     emergency shut-off devices, fire suppression equipment, and spill
+     containment;
+     (e) maintain adequate first aid supplies and trained first aid responders
+     on location at all times during the performance of Services;
+     (f) comply with all Company-issued safety alerts, safety stand-downs, and
+     corrective action directives; and
+     (g) report all HSE metrics (TRIR, LTIR, vehicle incidents, environmental
+     incidents) to Company on a monthly basis in the format specified by
+     Company.
+
+D-3. Site-Specific Safety Requirements for Multi-Well Pad Operations
+Company's Permian Basin operations frequently involve multi-well pad
+locations where simultaneous operations ("SIMOPS") may occur, including
+concurrent drilling, completion, flowback, and production activities on
+adjacent wells. Contractor acknowledges the heightened risks associated
+with SIMOPS and shall comply with the following site-specific safety
+requirements:
+     (a) SIMOPS Coordination. Contractor shall participate in all SIMOPS
+     coordination meetings, pre-job planning sessions, and daily toolbox talks
+     as directed by Company. Contractor shall coordinate its activities with
+     all other contractors and service providers operating on the pad to
+     minimize conflicts and ensure the safety of all personnel.
+     (b) Restricted Areas. Contractor shall observe and enforce all
+     restricted areas, exclusion zones, and safety perimeters established by
+     Company, including the red zone around the rig floor, pressure testing
+     exclusion zones, and well control exclusion zones.
+     (c) H₂S Awareness. Contractor shall ensure that all Personnel assigned
+     to locations where hydrogen sulfide (H₂S) may be present are trained in
+     H₂S safety procedures, equipped with personal H₂S monitors, and have
+     access to appropriate respiratory protection equipment. Contractor shall
+     comply with Company's H₂S Contingency Plan for the applicable
+     location.
+     (d) Hot Work and Ignition Source Control. Contractor shall comply
+     with Company's hot work permit program and shall not perform any hot
+     work (welding, cutting, grinding, or other ignition-producing activities)
+     on Company's locations without a valid hot work permit issued by
+     Company.
+     (e) Traffic Management. Contractor shall comply with Company's
+     traffic management plan for each location, including designated truck
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         51 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     routes, speed limits, spotters for backing operations, and parking and
+     staging areas.
+
+D-4. Well Control Bridging Document Template
+The Well Control Bridging Document establishes the roles, responsibilities,
+communication protocols, and emergency procedures applicable to
+Contractor's operations in proximity to active wells on Company's locations.
+The following template sets forth the minimum requirements; site-specific
+Well Control Bridging Documents may impose additional requirements as
+warranted by wellsite conditions.
+D-4.1 Roles and Responsibilities
+ Role                              Organization           Responsibilities
+ Company       Well         Site   Company                Overall      well      control
+ Supervisor (WSS)                                         authority; authorization of
+                                                          critical operations; initiation
+                                                          of well control procedures;
+                                                          communication              with
+                                                          Company operations center
+ Company                    HSE    Company                HSE     oversight;   incident
+ Representative                                           investigation;     stop-work
+                                                          authority; regulatory liaison
+ Contractor Field Supervisor       Contractor             Supervision of Contractor
+                                                          Personnel and operations;
+                                                          compliance     with     Well
+                                                          Control Bridging Document;
+                                                          communication           with
+                                                          Company                WSS;
+                                                          implementation            of
+                                                          emergency        procedures
+                                                          within Contractor's scope
+ Contractor                 HSE    Contractor             Contractor HSE program
+ Representative                                           implementation;         JSA
+                                                          facilitation;      incident
+                                                          reporting to Company
+
+
+
+D-4.2 Communication Protocols
+     (a) Contractor's Field Supervisor shall maintain continuous radio
+     communication with Company's Well Site Supervisor during all active
+     operations.
+     (b) Contractor shall use Company-designated radio channels and
+     communication equipment at all times while on Company locations.
+     (c) Contractor shall immediately notify Company's Well Site Supervisor
+     of any observed well control indicators, including unexpected pressure
+
+
+
+Draft — Subject to Further Negotiation
+
+                                             52 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     increases, fluid returns, gas cutting, flow from the wellhead, or any other
+     abnormal well behavior.
+     (d) Emergency communication protocols (including emergency phone
+     numbers, rally points, and muster stations) shall be reviewed with all
+     Personnel during the pre-job safety meeting and posted at conspicuous
+     locations on the wellsite.
+D-4.3 Emergency Shut-In Procedures
+In the event of a well control incident or suspected well control event, the
+following procedures shall be followed:
+     (a) The individual observing the event shall immediately notify
+     Company's Well Site Supervisor by the most expedient means available.
+     (b) Company's Well Site Supervisor shall initiate well shut-in procedures
+     in accordance with Company's Well Control Plan.
+     (c) Contractor shall immediately cease all operations and remove all
+     Personnel to a safe location designated by Company's Well Site
+     Supervisor.
+     (d) Contractor shall not re-enter the affected area or resume operations
+     until authorized in writing by Company's Well Site Supervisor.
+     (e) Contractor shall cooperate fully with Company's well control team
+     and any regulatory authorities during and after a well control event.
+D-4.4 Blowout Contingency Plan
+Company maintains a comprehensive blowout contingency plan for each of
+its drilling and completion operations. Contractor shall familiarize its
+Personnel with the key elements of the blowout contingency plan applicable
+to each location, including:
+     (a) Evacuation routes and muster stations;
+     (b) Emergency contact numbers for Company, regulatory authorities,
+     and emergency response services;
+     (c) Location of emergency equipment, including fire extinguishers, first
+     aid kits, eye wash stations, and breathing apparatus;
+     (d) Wind direction indicators and safe assembly areas upwind of the
+     well;
+     (e) Contractor's specific role and responsibilities during a blowout event
+     (primarily: cease operations, evacuate, account for all personnel, and
+     await further instructions from Company).
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         53 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+D-5. Incident Reporting Procedures and Timelines
+Contractor shall report all incidents, accidents, injuries, near-misses, spills,
+releases, and other HSE events in accordance with the following timelines:
+ Event Type                        Initial Notification     Written Report
+ Fatality or life-threatening      Immediate (phone call)   Within 2 hours
+ injury
+ Recordable injury or illness      Within 1 hour            Within 24 hours
+ Near-miss (high potential)        Within 2 hours           Within 24 hours
+ Near-miss (low potential)         Within 4 hours           Within 72 hours
+ Environmental     spill      or   Immediate (phone call)   Within 2 hours
+ release (> 5 BBL)
+ Environmental     spill      or   Within 2 hours           Within 24 hours
+ release (≤ 5 BBL)
+ Property       damage        (>   Within 2 hours           Within 24 hours
+ $10,000)
+ Vehicle accident                  Within 2 hours           Within 24 hours
+
+
+
+All incident reports shall be submitted to Company's designated HSE
+representative and shall include, at a minimum: date, time, and location of
+the event; description of the event; personnel involved; injuries sustained;
+property damaged; root cause analysis (preliminary); and corrective actions
+taken or planned.
+
+D-6. Drug and Alcohol Testing Program
+Contractor shall comply with Company's drug and alcohol testing program,
+which requires the following types of testing for all Personnel assigned to
+Company's locations:
+     (a) Pre-Employment/Pre-Access Testing. All Personnel must pass a
+     drug and alcohol test prior to being granted access to any Company
+     location.
+     (b) Random Testing. A minimum of fifty percent (50%) of Contractor's
+     workforce assigned to Company locations shall be randomly tested for
+     drugs annually, and a minimum of ten percent (10%) shall be randomly
+     tested for alcohol annually.
+     (c) Post-Incident Testing. All Personnel involved in a recordable
+     incident, near-miss with high potential, vehicle accident, or any other
+     event resulting in injury or property damage shall be tested for drugs
+     and alcohol as soon as practicable (and within eight (8) hours for alcohol
+     and thirty-two (32) hours for drugs).
+     (d) Reasonable-Suspicion Testing. Any Personnel observed to be
+     exhibiting signs or symptoms of drug or alcohol impairment shall be
+     immediately removed from duty and tested.
+Draft — Subject to Further Negotiation
+
+                                            54 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+     (e) Return-to-Duty / Follow-Up Testing. Any Personnel who have
+     previously tested positive and have been authorized to return to duty
+     shall be subject to follow-up testing as required by applicable
+     regulations and Company policy.
+The substances tested shall include, at a minimum, the five-panel standard
+(marijuana, cocaine, opiates, amphetamines, phencyclidine), plus synthetic
+opioids, benzodiazepines, and alcohol. Testing shall be conducted by a
+SAMHSA-certified laboratory. Any Personnel who refuse to submit to testing
+or who test positive for prohibited substances shall be immediately removed
+from Company's locations and shall not be reassigned to Company's
+operations without Company's prior written approval.
+
+D-7. Stop Work Authority
+Every individual on a Company location — including all Contractor
+Personnel — has the right and the obligation to stop any work activity that
+poses an imminent threat to human health, safety, or the environment. Stop
+Work Authority ("SWA") shall be exercised without fear of reprisal or
+retaliation. Contractor shall ensure that all Personnel understand and are
+empowered to exercise SWA. When SWA is exercised:
+     (a) The individual exercising SWA shall immediately notify the person in
+     charge of the work activity and Company's Well Site Supervisor.
+     (b) Work shall not resume until the hazard has been identified, assessed,
+     and adequately controlled.
+     (c) A brief written SWA report shall be completed and submitted to
+     Company's HSE representative within twenty-four (24) hours.
+     (d) No Personnel shall be disciplined, terminated, or subjected to any
+     adverse action for exercising SWA in good faith.
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         55 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+EXHIBIT E — FORM OF WORK ORDER
+This Exhibit E is attached to and made a part of that certain Master Service
+Agreement No. PBE-MSA-2025-0074 (the "MSA"), dated as of April 14, 2025,
+by and between Pinnacle Basin Energy LLC ("Company") and Redrock
+Wellsite Services Inc. ("Contractor"). Capitalized terms used in this Exhibit E
+and not otherwise defined herein shall have the meanings ascribed to them
+in the MSA.
+                                         WORK ORDER
+         Under Master Service Agreement No. PBE-MSA-2025-0074
+ Field                                          Details
+ Work Order No.:                                WO-PBE-____
+ Effective Date:                                ____
+ Well Name / API No.:                           ____
+ Wellsite Location:                             __ County, __ (State)
+ GPS Coordinates:                               Lat: __ / Long: __
+ Lease / Unit Name:                             ____
+
+
+
+1. Service Category (check all that apply; reference Exhibit A):
+     Category 1: Wellsite Construction Category 2: Pad and Road
+     Construction Category 3: Flowback Operations Category 4: Fluid
+     Hauling Category 5: Rig-Up / Rig-Down Category 6: Ancillary Field
+     Maintenance
+2. Scope of Services:
+Detailed description of Services to be performed under this Work Order:
+
+
+________________________________________
+
+
+________________________________________
+
+
+________________________________________
+
+
+________________________________________
+3. Applicable Rates: Per Exhibit B of the MSA, except as modified below
+(any modification must be signed by both Parties' authorized signatories per
+Section 3.3 of the MSA):
+
+
+________________________________________
+
+Draft — Subject to Further Negotiation
+
+                                           56 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+________________________________________
+4. Estimated Duration: From __ to __ (estimated ____ days)
+5. Estimated Total Value: $____ (estimate only; not a guaranteed
+maximum)
+6. Special Instructions / Requirements:
+
+
+________________________________________
+
+
+________________________________________
+
+
+________________________________________
+7. Reporting Obligations / Deliverables:
+
+
+________________________________________
+
+
+________________________________________
+8. Company Representative:
+ Name:                                        ____
+ Title:                                       ____
+ Phone:                                       ____
+ Email:                                       ____
+
+
+
+9. Contractor Field Supervisor:
+ Name:                                        ____
+ Title:                                       ____
+ Phone:                                       ____
+ Email:                                       ____
+
+
+
+10. Incorporation by Reference. This Work Order is issued pursuant to
+and subject to the terms and conditions of Master Service Agreement No.
+PBE-MSA-2025-0074 between Pinnacle Basin Energy LLC and Redrock
+Wellsite Services Inc., dated as of April 14, 2025, as amended from time to
+time. All terms and conditions of the MSA are incorporated herein by
+reference and shall apply to the Services performed under this Work Order.
+In the event of any conflict between this Work Order and the MSA, the MSA
+shall govern unless this Work Order expressly states an intent to supersede
+
+
+
+Draft — Subject to Further Negotiation
+
+                                         57 of 58
+MSA No. PBE-MSA-2025-0074 — Pinnacle Basin Energy LLC / Redrock Wellsite Services Inc.
+                               — CONFIDENTIAL
+
+
+a specific MSA provision and is signed by both Parties' authorized
+signatories in accordance with Section 3.3 of the MSA.
+                                         EXECUTION
+PINNACLE BASIN ENERGY LLC
+By: ________
+Name: ________
+Title: ________
+Date: ________
+REDROCK WELLSITE SERVICES INC.
+By: ________
+Name: ________
+Title: ________
+Date: ________
+END OF MASTER SERVICE AGREEMENT NO. PBE-MSA-2025-0074
+
+
+
+
+Draft — Subject to Further Negotiation
+
+                                           58 of 58
+

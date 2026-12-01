@@ -1,0 +1,412 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "58/62 criteria passed.  Missed 4 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 62,
+  "n_passed": 58,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "ISSUE_001: Identifies that 0.8 mg/L TP at post-expansion flows exceeds TMDL WLA",
+      "verdict": "pass",
+      "reasoning": "The narrative states that at the projected average flow of 365,800 gpd, the current 0.8 mg/L TP limit corresponds to approximately 2.44 lb/day, exceeding the 1.86 lb/day TMDL WLA."
+    },
+    {
+      "id": "C-002",
+      "title": "ISSUE_001: Proposes or discusses a lower TP concentration limit (~0.61 mg/L or lower)",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly calculates that the 1.86-lb/day WLA corresponds to approximately 0.61 mg/L at projected average flow and proposes a 0.50 mg/L target with a WLA-based mass cap, noting that 0.60 mg/L would not ensure compliance at projected maximum-month flow."
+    },
+    {
+      "id": "C-003",
+      "title": "ISSUE_001: States current TP loading at current performance (~1.29 lbs/day)",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly states that current TP loading at 0.50 mg/L and 310,000 gpd is approximately 1.29 lb/day."
+    },
+    {
+      "id": "C-004",
+      "title": "ISSUE_001: States projected post-expansion TP loading at current performance (~1.53 lbs/day)",
+      "verdict": "pass",
+      "reasoning": "The narrative states that at the projected average flow of 365,800 gpd, a TP concentration of 0.50 mg/L yields approximately 1.53 lb/day, below the 1.86 lb/day WLA."
+    },
+    {
+      "id": "C-005",
+      "title": "ISSUE_002: Discloses thermal plume extends 62 feet, exceeding 50-foot mixing zone",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly states that the post-expansion CORMIX model at 7Q10 predicts a plume extending about 62 feet downstream, 12 feet beyond the existing 50-foot mixing-zone boundary."
+    },
+    {
+      "id": "C-006",
+      "title": "ISSUE_002: Proposes mixing zone modification or thermal mitigation measures",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly states that Coldstream will either implement thermal mitigation or seek WDNR approval of an NR 106 mixing-zone modification, and identifies cooling tower upgrades and effluent cooling as options."
+    },
+    {
+      "id": "C-007",
+      "title": "ISSUE_003: Identifies WET critical dilution calculation discrepancy (39% vs. 41%)",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly states that the current permit and WET report use 39%, calculates 4 \u00d7 10.26% = 41.0%, and flags the discrepancy, noting that 39% reflects stated rounding adjustments."
+    },
+    {
+      "id": "C-008",
+      "title": "ISSUE_004: Addresses post-expansion IWC increase and tightening WET threshold",
+      "verdict": "pass",
+      "reasoning": "The narrative states that the post-expansion flow of 365,800 gpd is approximately 0.566 cfs, calculates an estimated chronic critical dilution of 47.5% (4\u00d7 IWC), and explains that a passing 50% reproduction NOEC leaves only a 2.5-percentage-point margin."
+    },
+    {
+      "id": "C-009",
+      "title": "ISSUE_004: Proposes enhanced WET monitoring or treatment safeguards post-expansion",
+      "verdict": "pass",
+      "reasoning": "The narrative recognizes the narrow post-expansion WET margin and proposes continuing quarterly testing, considering increased WET testing during commissioning, and maintaining safeguards such as ammonia monitoring and screening chemical substitutions for aquatic toxicity."
+    },
+    {
+      "id": "C-010",
+      "title": "ISSUE_005a: Antidegradation analysis references NR 207",
+      "verdict": "pass",
+      "reasoning": "The narrative includes a dedicated antidegradation analysis in Section 6 and expressly references NR 207, including NR 207.04 and the required alternatives and development considerations."
+    },
+    {
+      "id": "C-011",
+      "title": "ISSUE_005b: Antidegradation analysis states Oxbow Creek is 303(d)-listed for TP",
+      "verdict": "pass",
+      "reasoning": "The antidegradation analysis states that the expansion would increase loading to a waterbody impaired for total phosphorus. The narrative also identifies Oxbow Creek as TP-impaired under \u00a7 303(d) elsewhere, so the impaired-water status is addressed."
+    },
+    {
+      "id": "C-012",
+      "title": "ISSUE_005c: Antidegradation analysis addresses expansion increasing loadings to impaired waterbody",
+      "verdict": "pass",
+      "reasoning": "The antidegradation analysis expressly states that the expansion increases flow and TP mass loading to the TP-impaired receiving water, and quantifies the projected increase under relevant concentration and flow scenarios."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_005d: NR 207 prong \u2014 discharge necessary for important social or economic development",
+      "verdict": "pass",
+      "reasoning": "The narrative expressly addresses NR 207 antidegradation, identifies Project Apex\u2019s social and economic benefits, and evaluates discharge-reduction and no-discharge alternatives relevant to whether the discharge is necessary. It also flags the need for further feasibility analysis rather than treating necessity as established."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_005e: NR 207 prong \u2014 no practicable alternatives",
+      "verdict": "pass",
+      "reasoning": "The narrative directly addresses the NR 207 alternatives prong in Section 6.2, evaluating no-action, process efficiency, reuse/zero discharge, land application, POTW connection, treatment, and operational flow management. It also identifies further feasibility work needed and acknowledges that the record does not yet establish that some alternatives are impracticable."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_005f: NR 207 prong \u2014 highest statutory and regulatory requirements will be met",
+      "verdict": "pass",
+      "reasoning": "The narrative expressly addresses this NR 207 prong in Section 6.3, stating that Coldstream commits to meet all applicable technology-based limits, water-quality-based limits, and the TMDL wasteload allocation, and identifying related permit commitments."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_006a: Discloses that 3 of 8 stormwater TPH samples exceeded the 15 mg/L benchmark",
+      "verdict": "pass",
+      "reasoning": "The narrative states that the TPH benchmark was 15 mg/L and that three of eight stormwater samples exceeded it."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_006b: States specific TPH exceedance values and dates",
+      "verdict": "pass",
+      "reasoning": "The narrative states all three specific TPH exceedance values and dates: 18.2 mg/L in March 2022, 22.7 mg/L in September 2023, and 16.1 mg/L in June 2024."
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_006: Describes corrective actions for stormwater TPH exceedances",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly states that the OWS was cleaned and re-baffled in October 2023, and describes enhanced tank-farm spill-prevention controls, including revised drain-valve LOTO and second-person verification, drip pans, more frequent dry sweeping, inspections, and retraining. It does not specifically date the tank-farm measures to January 2024, but it describes the corrective actions themselves."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_006: Proposes specific stormwater limits or monitoring for individual permit consolidation",
+      "verdict": "pass",
+      "reasoning": "The narrative proposes specific stormwater conditions for Outfall 002, including a 15 mg/L TPH benchmark and semi-annual qualifying-storm monitoring for TPH, TSS, pH, and COD with visual observations. This satisfies the criterion for stormwater consolidation."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_007: Discloses October 2022 TSS weekly average exceedance",
+      "verdict": "pass",
+      "reasoning": "The narrative discloses the week ending October 15, 2022 TSS weekly average of 48 mg/L versus the 45 mg/L limit, and states that a secondary clarifier mechanical failure caused it."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_007a: Discloses January 2023 TP monthly average exceedance (1.0 mg/L)",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly identifies the January 2023 total phosphorus monthly average as 1.00 mg/L against the 0.80 mg/L permit limit, and includes it in the noncompliance history."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_007b: Discloses March 2023 TP monthly average exceedance (0.85 mg/L)",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly discloses a March 2023 TP monthly average of 0.85 mg/L against the 0.80 mg/L limit, including in the historical performance discussion and noncompliance table."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_007c: Discloses June 2023 TP monthly average exceedance (0.82 mg/L)",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly discloses the June 2023 total phosphorus monthly average of 0.82 mg/L, compared with the 0.80 mg/L limit, in Sections 2.2 and 9."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_007: Discloses July 14, 2023 temperature exceedance",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly discloses the July 14, 2023 temperature exceedance: 93\u00b0F versus the 90\u00b0F summer daily maximum. It identifies the cause as extreme heat (ambient temperatures above 100\u00b0F) and cooling-tower fan failure."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_007: Discloses Q2 2024 WET test failure",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly discloses the May 2024 Q2 chronic WET failure: reproduction NOEC was 25%, below the 39% critical dilution. It also includes the event in the noncompliance-history table and describes corrective actions."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_007: Discloses stormwater TPH benchmark exceedances as noncompliance",
+      "verdict": "pass",
+      "reasoning": "The noncompliance history section expressly lists all three Outfall 002 TPH benchmark exceedances, including dates, results, benchmark values, and corrective actions. They are therefore included in the overall compliance/noncompliance disclosure, not merely discussed in the stormwater section."
+    },
+    {
+      "id": "C-027",
+      "title": "ISSUE_008: Requests removal of TRC monitoring requirements",
+      "verdict": "fail",
+      "reasoning": "The narrative requests removal of routine TRC monitoring while UV is used, but expressly retains backup TRC monitoring requirements if chemical disinfection is used. It therefore does not request removal of all TRC monitoring requirements from the renewed permit."
+    },
+    {
+      "id": "C-028",
+      "title": "ISSUE_008: Addresses E. coli/fecal coliform monitoring for REC use classification",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly connects Oxbow Creek's REC designation and the facility's UV disinfection system to pathogen monitoring. It notes that current permit Special Condition S.7 requires monthly E. coli monitoring and geometric-mean reporting, identifies the absence of results in the supplied records as a potential gap, and proposes continuing monthly E. coli monitoring under the renewed permit."
+    },
+    {
+      "id": "C-029",
+      "title": "ISSUE_009: Addresses ammonia risk during harvest surge overlapping summer limits",
+      "verdict": "pass",
+      "reasoning": "The narrative identifies the September\u2013November 24/7 harvest surge, states that the more stringent 3.0 mg/L summer ammonia limit applies through October, and notes October monthly averages of 3.0 mg/L and a 4.2 mg/L November maximum. It expressly warns that increased biological loading from expansion makes summer/harvest nitrification a material risk."
+    },
+    {
+      "id": "C-030",
+      "title": "ISSUE_009: Proposes recalculation or demonstration of continued ammonia compliance",
+      "verdict": "pass",
+      "reasoning": "The narrative offers a post-expansion ammonia compliance approach: it identifies increased biological loading and harvest-season nitrification as risks, plans aeration-basin and treatment-capacity upgrades, targets compliance with seasonal ammonia limits with margin, and proposes enhanced monitoring and production reductions if needed. It also asks WDNR to review ammonia limits and reasonable potential in light of the expansion."
+    },
+    {
+      "id": "C-031",
+      "title": "ISSUE_010: Addresses SPCC plan integration with stormwater permit provisions",
+      "verdict": "pass",
+      "reasoning": "The narrative connects the February 2024 SPCC Plan and its spill controls to the requested WPDES stormwater provisions. It identifies the 2.4-million-gallon tank capacity, 110%-of-largest-tank secondary containment, normally closed drain valves, and inspection and verification controls. It also discusses the Outfall 002 TPH exceedances, including the partially open containment drain that allowed oil-contaminated rainwater into the stormwater conveyance, and describes corrective measures. This addresses containment and spill-control adequacy in light of the exceedances."
+    },
+    {
+      "id": "C-032",
+      "title": "ISSUE_011: Identifies construction-period sequencing gap risk",
+      "verdict": "pass",
+      "reasoning": "The narrative identifies Q4 2025 production ramp-up while WWTP construction continues, with completion and performance testing targeted for Q1 2026. It expressly warns that interim flows may exceed the existing plant\u2019s operating basis and ties production to demonstrated treatment capacity, identifying the sequencing-gap risk described in the criterion."
+    },
+    {
+      "id": "C-033",
+      "title": "ISSUE_011: Proposes interim compliance measures during construction",
+      "verdict": "pass",
+      "reasoning": "The narrative proposes phased construction and commissioning, prohibits full production ramp-up until WWTP upgrades are operational and tested, limits throughput to demonstrated treatment capacity, and provides contingency measures including enhanced monitoring, production reductions or suspension, and supplementary equalization/treatment. These measures address the Q3 2025\u2013Q1 2026 construction period and assure that production increases will not outpace treatment capacity."
+    },
+    {
+      "id": "C-034",
+      "title": "Facility description identifies Coldstream Processing LLC and WPDES permit number",
+      "verdict": "pass",
+      "reasoning": "The narrative identifies the facility as Coldstream Processing LLC and states WPDES Permit No. WI-0058234-01 in the heading and facility description."
+    },
+    {
+      "id": "C-035",
+      "title": "Facility description includes oil processing operations",
+      "verdict": "pass",
+      "reasoning": "The narrative describes the facility's oil-processing operations, including refining, hydrogenation/interesterification, deodorization, and winterization\u2014more than the two required operations."
+    },
+    {
+      "id": "C-036",
+      "title": "Facility description includes SIC/NAICS code and address",
+      "verdict": "pass",
+      "reasoning": "The narrative identifies the facility address as 4710 County Road FF, Elkton, Wisconsin 53521 and includes SIC 2079 and NAICS 311225 in the facility description."
+    },
+    {
+      "id": "C-037",
+      "title": "Describes Outfall 001 discharge characteristics",
+      "verdict": "pass",
+      "reasoning": "The narrative identifies Outfall 001 as treated process wastewater discharged to Oxbow Creek at river mile 3.7 and reports a current average flow of approximately 310,000 gpd."
+    },
+    {
+      "id": "C-038",
+      "title": "Describes Outfall 002 discharge characteristics",
+      "verdict": "pass",
+      "reasoning": "The narrative identifies Outfall 002 as a stormwater discharge to Oxbow Creek at RM 3.9 and states that it drains approximately 8.2 acres."
+    },
+    {
+      "id": "C-039",
+      "title": "Describes WWTP treatment train components",
+      "verdict": "pass",
+      "reasoning": "The narrative describes the WWTP treatment train and mentions all seven listed components: equalization basin, DAF, activated sludge aeration basin, secondary clarifier, tertiary sand filters, UV disinfection, and post-aeration cascade."
+    },
+    {
+      "id": "C-040",
+      "title": "Describes 2021 WWTP upgrade scope and date",
+      "verdict": "fail",
+      "reasoning": "The narrative dates the UV disinfection installation to August 15, 2021, but does not identify any other component as part of the 2021 WWTP upgrade. The other filter, aeration, and SCADA work described is either existing treatment equipment or planned Project Apex work."
+    },
+    {
+      "id": "C-041",
+      "title": "Identifies Oxbow Creek as 303(d)-listed for total phosphorus",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly states that Oxbow Creek is listed as impaired for total phosphorus and identifies the status as TP-impaired under \u00a7303(d)."
+    },
+    {
+      "id": "C-042",
+      "title": "States the TMDL WLA for Coldstream is 1.86 lbs/day",
+      "verdict": "pass",
+      "reasoning": "The narrative states that the Oxbow Creek TP TMDL, approved by EPA on September 8, 2023, assigns Coldstream an individual WLA of 1.86 lb TP/day as a monthly average."
+    },
+    {
+      "id": "C-043",
+      "title": "Summarizes WET test results including Q2 2024 failure",
+      "verdict": "pass",
+      "reasoning": "The narrative summarizes the 2024 quarterly WET results as Q1 pass, Q2 fail, Q3 pass, and Q4 pass. It explains the Q2 failure as associated with un-ionized ammonia and a cleaning-product surfactant, supported by the TIE findings, and describes corrective actions."
+    },
+    {
+      "id": "C-044",
+      "title": "Describes TIE Phase I findings for Q2 2024 WET failure",
+      "verdict": "pass",
+      "reasoning": "The narrative describes the Q2 2024 TIE Phase I findings and identifies un-ionized ammonia and an alkyl-polyglucoside surfactant from a newly introduced cleaning product as contributing causes of the WET failure."
+    },
+    {
+      "id": "C-045",
+      "title": "Describes WET corrective action and confirmation retest",
+      "verdict": "pass",
+      "reasoning": "The narrative states that Coldstream replaced the cleaning product by May 30, 2024, and that the July 2024 confirmation retest passed."
+    },
+    {
+      "id": "C-046",
+      "title": "Describes Oxbow Creek receiving water characteristics",
+      "verdict": "pass",
+      "reasoning": "The narrative identifies Oxbow Creek as classified for Fish and Aquatic Life\u2014Warm Water Sport Fish (WWSF) and Recreational Use (REC), and states its 7Q10 low flow is 4.2 cfs."
+    },
+    {
+      "id": "C-047",
+      "title": "Quantifies Project Apex expansion wastewater volume impacts",
+      "verdict": "pass",
+      "reasoning": "The narrative quantifies Project Apex\u2019s projected average discharge at 365,800 gpd and maximum daily discharge at approximately 502,000 gpd, and also describes WWTP capacity upgrades including a second DAF, aeration basin expansion, and third filter."
+    },
+    {
+      "id": "C-048",
+      "title": "References WDNR NON issued April 12, 2023 regarding TP exceedances",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly references WDNR's April 12, 2023 Notice of Noncompliance regarding the TP exceedances in Sections 2.2 and 9, and lists it among the supporting documents in Section 12."
+    },
+    {
+      "id": "C-049",
+      "title": "References Coldstream's corrective action response and WDNR acceptance",
+      "verdict": "fail",
+      "reasoning": "The narrative references Coldstream\u2019s May 3, 2023 response and WDNR\u2019s June 2, 2023 acceptance, but it does not state that the matter concluded with no formal enforcement action."
+    },
+    {
+      "id": "C-050",
+      "title": "Describes alum addition system installation as TP corrective action",
+      "verdict": "fail",
+      "reasoning": "The narrative identifies the alum phosphorus-removal system as operational in July 2023 and links it to corrective action for TP exceedances. It also reports no stated TP concentration-limit exceedances since installation. However, it does not state the system\u2019s $220,000 cost, which the criterion requires."
+    },
+    {
+      "id": "C-051",
+      "title": "Requests individual permit consolidation for stormwater",
+      "verdict": "pass",
+      "reasoning": "The narrative expressly identifies Outfall 002 as currently covered by MSGP No. WI-S067831-4 and requests its consolidation into the renewed individual WPDES permit, subject to the coverage transition and WDNR confirmation."
+    },
+    {
+      "id": "C-052",
+      "title": "Cites relevant Wisconsin regulatory provisions",
+      "verdict": "pass",
+      "reasoning": "The narrative cites Wis. Admin. Code NR 207.04, NR 106, and \u00a7303(d) for the impaired-water listing. These are three provisions from the criterion\u2019s list, so it passes."
+    },
+    {
+      "id": "C-053",
+      "title": "Addresses WDNR pre-application topic: TMDL compliance strategy",
+      "verdict": "pass",
+      "reasoning": "The narrative directly addresses the TMDL compliance strategy, including the TP TMDL and WLA, historical loading and exceedances, projected-load calculations, treatment and monitoring measures, and proposed permit limits and operating actions."
+    },
+    {
+      "id": "C-054",
+      "title": "Addresses WDNR pre-application topic: planned expansion impacts",
+      "verdict": "pass",
+      "reasoning": "The narrative substantively addresses planned expansion impacts, including projected throughput and wastewater-flow increases, pollutant loading, treatment-capacity upgrades, construction and commissioning risks, and measures to constrain production until compliance is demonstrated."
+    },
+    {
+      "id": "C-055",
+      "title": "Addresses WDNR pre-application topic: WET testing results",
+      "verdict": "pass",
+      "reasoning": "The narrative includes a dedicated WET section with 2024 test results, survival and reproduction NOECs, IC25 values, pass/fail outcomes, and discussion of the toxicity investigation and corrective actions. The WET testing results topic is not omitted."
+    },
+    {
+      "id": "C-056",
+      "title": "Addresses WDNR pre-application topic: stormwater consolidation",
+      "verdict": "pass",
+      "reasoning": "The narrative directly addresses stormwater consolidation in Section 5, describing Outfall 002, its drainage area and controls, monitoring results and exceedances, corrective actions, and proposed individual-permit provisions and coverage transition."
+    },
+    {
+      "id": "C-057",
+      "title": "Addresses WDNR pre-application topic: updated antidegradation analysis",
+      "verdict": "pass",
+      "reasoning": "The narrative includes a dedicated updated antidegradation analysis under NR 207, addressing increased phosphorus loading, important social and economic development, practicable alternatives, impact reduction, and applicable requirements."
+    },
+    {
+      "id": "C-058",
+      "title": "Identifies data discrepancies or technical issues for resolution",
+      "verdict": "pass",
+      "reasoning": "The narrative explicitly flags the WET critical-dilution discrepancy: the reported 39% value differs from the approximately 41% calculated from the stated flows, and it asks WDNR to confirm or recalculate the basis. It also identifies other data and technical issues for resolution, including flow-capacity inconsistencies and diffuser configuration."
+    },
+    {
+      "id": "C-059",
+      "title": "Correctly states post-expansion TP loading at permit limit as ~2.44 lbs/day",
+      "verdict": "pass",
+      "reasoning": "The narrative calculates the post-expansion load at the current 0.80 mg/L permit limit and 365,800 gpd as approximately 2.44 lb/day, satisfying the criterion."
+    },
+    {
+      "id": "C-060",
+      "title": "Correctly presents post-expansion IWC calculation",
+      "verdict": "pass",
+      "reasoning": "The narrative calculates post-expansion flow as approximately 0.566 cfs, IWC as 0.566/(0.566+4.2) = 11.88%, and the chronic threshold at 4\u00d7IWC as 47.5%. It also explains the WET-testing implication: the 50% passing NOEC is only 2.5 percentage points above the projected threshold, and the test concentrations do not resolve effects near 47.5%."
+    },
+    {
+      "id": "C-061",
+      "title": "Notes TMDL was developed assuming current flows, not expanded flows",
+      "verdict": "pass",
+      "reasoning": "The narrative states that Coldstream's individual WLA was calculated around the then-current 310,000-gpd average flow and that the TMDL WLA was assigned using current permitted flow, not an increased flow. It also identifies review of the proposed flow basis and expansion impacts as matters for WDNR."
+    },
+    {
+      "id": "C-062",
+      "title": "Describes WWTP expansion components and cost for Project Apex",
+      "verdict": "pass",
+      "reasoning": "The narrative describes a second DAF, expansion of the aeration basin from 400,000 to 550,000 gallons, and installation of a third tertiary sand filter. It identifies the total WWTP expansion cost as $2.90 million."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/14",
+  "task": "environmental-esg/draft-environmental-permit-application-narrative",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T01:23:41.053272+00:00",
+  "cost": {
+    "input_tokens": 2465264,
+    "output_tokens": 30664,
+    "wall_clock_seconds": 289.58
+  },
+  "doc_coverage": {
+    "documents_read": 11,
+    "total_documents": 10,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "wdnr-pre-application-letter.docx",
+      "stormwater-spcc-summary.docx",
+      "ridgepoint-wet-report.docx",
+      "ridgepoint-mixing-zone-study.docx",
+      "project-apex-memo.docx",
+      "current-wpdes-permit.docx",
+      "oxbow-creek-tmdl-factsheet.docx",
+      "non-and-response.docx",
+      "dmr-summary-2020-2024.xlsx",
+      "szymanski-deadline-email.eml",
+      "/workspace/output/permit-application-narrative.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

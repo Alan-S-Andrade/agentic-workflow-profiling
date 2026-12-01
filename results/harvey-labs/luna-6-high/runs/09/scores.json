@@ -1,0 +1,296 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "29/43 criteria passed.  Missed 14 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 43,
+  "n_passed": 29,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Identifies AWS certification mismatch (ISSUE_001)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the PERM requirement for AWS Certified Machine Learning\u2014Specialty certification or equivalent and explains that Mehrotra\u2019s AWS Cloud Practitioner credential is foundational, not an ML-specialty equivalent."
+    },
+    {
+      "id": "C-002",
+      "title": "Notes TensorFlow Developer Certificate is not equivalent to AWS ML-Specialty",
+      "verdict": "pass",
+      "reasoning": "The memo directly addresses the TensorFlow Developer Certificate, explaining that it verifies TensorFlow skills but is not an AWS ML credential and does not establish AWS ML competence. It cautions against treating it as the AWS specialty credential, satisfying the criterion."
+    },
+    {
+      "id": "C-003",
+      "title": "Recommends remedial action for certification mismatch (ISSUE_001)",
+      "verdict": "pass",
+      "reasoning": "The memo recommends investigating whether a qualifying equivalent existed by the PERM priority date and, if so, assembling contemporaneous evidence and a reasoned explanation supporting that equivalency. This is a concrete remedial action addressing the certification gap."
+    },
+    {
+      "id": "C-004",
+      "title": "Rates certification mismatch as critical or high severity",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly labels the AWS ML Specialty certification/equivalency issue a \u201cCRITICAL GAP\u201d and describes it as potentially dispositive and a material qualification risk. This meets the criterion."
+    },
+    {
+      "id": "C-005",
+      "title": "Identifies expired AWS Cloud Practitioner certification (ISSUE_002)",
+      "verdict": "pass",
+      "reasoning": "The memo states that the AWS Cloud Practitioner certification expired January 18, 2025, and identifies it as foundational rather than a valid AWS ML specialty credential. This establishes it was no longer valid by the June 2025 preparation date."
+    },
+    {
+      "id": "C-006",
+      "title": "Identifies only post-master's experience counts toward 5-year requirement",
+      "verdict": "pass",
+      "reasoning": "The memo expressly counts DataBridge employment beginning after the May 12, 2018 M.S. conferral toward the five-year post-master\u2019s requirement, and states that the pre-degree research assistantship and Evalpoint employment should not count toward it."
+    },
+    {
+      "id": "C-007",
+      "title": "Identifies Evalpoint role as pre-master's and not countable",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Evalpoint employment as July 2013\u2013July 2016, notes that it preceded the M.S., and expressly states it cannot contribute to the five-year post-master\u2019s experience requirement."
+    },
+    {
+      "id": "C-008",
+      "title": "Notes Research Assistant role is concurrent with master's studies",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the NC State Research Assistant appointment as occurring during the M.S. program and states that it should not count toward the five-year post-master\u2019s experience requirement."
+    },
+    {
+      "id": "C-009",
+      "title": "Confirms post-master's experience facially meets 5-year threshold",
+      "verdict": "pass",
+      "reasoning": "The memo concludes that DataBridge employment beginning June 4, 2018 provides about 6 years and 9 months of post-master\u2019s experience by the PERM priority date and marks the five-year requirement as supported."
+    },
+    {
+      "id": "C-010",
+      "title": "Identifies job title discrepancy \u2014 Data Scientist titles vs. ML Engineer requirement",
+      "verdict": "fail",
+      "reasoning": "The memo notes that DataBridge employed her as Data Scientist I and II and describes her ML-related duties, but it does not flag that these titles differ from the PERM\u2019s machine-learning-engineering-or-related-occupation requirement or state that she has never held the title Machine Learning Engineer."
+    },
+    {
+      "id": "C-011",
+      "title": "Identifies Evalpoint 'Software Engineer' title as not matching ML Engineer requirement",
+      "verdict": "fail",
+      "reasoning": "The memo notes that Evalpoint involved primarily backend software/ETL work with only ancillary ML exposure, but it does not identify the beneficiary\u2019s \u201cSoftware Engineer\u201d title or expressly flag that title as not matching the PERM\u2019s machine-learning-engineering-or-related-occupation requirement."
+    },
+    {
+      "id": "C-012",
+      "title": "Recommends remedial action for job title discrepancy (ISSUE_004)",
+      "verdict": "pass",
+      "reasoning": "The memo recommends obtaining a signed DataBridge experience letter with a duty breakdown and corroborating evidence for ML/NLP/Spark/SageMaker work. These steps would clarify how the beneficiary\u2019s Data Scientist titles correspond to ML engineering duties and address the title discrepancy."
+    },
+    {
+      "id": "C-013",
+      "title": "Identifies missing NC State experience letter",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly states that there is no NC State Research Assistant experience letter, noting the HR email confirms this, and recommends obtaining one if the experience is relied upon or needs substantiation."
+    },
+    {
+      "id": "C-014",
+      "title": "Notes HR email regarding inability to obtain NC State letter",
+      "verdict": "pass",
+      "reasoning": "The memo notes that the HR email confirms no NC State Research Assistant experience letter was obtained and recommends seeking one only if that experience will be relied upon."
+    },
+    {
+      "id": "C-015",
+      "title": "Recommends obtaining NC State experience letter if needed",
+      "verdict": "pass",
+      "reasoning": "The memo discusses whether an NC State Research Assistant experience letter is needed and recommends obtaining one from university HR or a department administrator if the RA experience is retained as a detailed claim or needs substantiation. It also says the letter is unnecessary to reach the five-year minimum. This satisfies the criterion."
+    },
+    {
+      "id": "C-016",
+      "title": "Identifies bachelor's degree field mismatch concern (ISSUE_006)",
+      "verdict": "fail",
+      "reasoning": "The memo identifies the B.Tech field as Electronics and Communication Engineering and says the IAE evaluation covered that degree, but it does not state that the degree is not in Computer Science or a closely related field, nor that IAE found it equivalent to a U.S. bachelor's in Electronics and Communication Engineering rather than Computer Science."
+    },
+    {
+      "id": "C-017",
+      "title": "Argues M.S. in Computer Science independently satisfies education requirement",
+      "verdict": "pass",
+      "reasoning": "The memo states that the U.S. NC State M.S. in Computer Science directly matches the PERM education minimum, and that the B.Tech evaluation is ancillary and should not be relied on as the qualifying CS degree. This establishes that the M.S. independently satisfies the requirement despite the bachelor's degree being in a different field."
+    },
+    {
+      "id": "C-018",
+      "title": "Identifies Apache Spark experience timing limitation (ISSUE_007)",
+      "verdict": "fail",
+      "reasoning": "The memo mentions Apache Spark experience but does not identify that it began only after the January 2021 promotion to Data Scientist II or quantify it as approximately 4\u20134.5 years."
+    },
+    {
+      "id": "C-019",
+      "title": "Analyzes whether PERM requires Spark for full 5 years",
+      "verdict": "fail",
+      "reasoning": "The memo discusses the five-year post-master\u2019s experience requirement and separately lists Spark among supported technical-stack skills, but it does not analyze whether Spark experience must span all five years or is required only as a special skill, nor how USCIS might interpret that duration."
+    },
+    {
+      "id": "C-020",
+      "title": "Identifies R programming proficiency gap (ISSUE_008)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the PERM's R proficiency requirement, notes that the resume lists R as intermediate and the DataBridge letter describes only some use for statistical reporting, and explains that the evidence may not establish the required proficiency level."
+    },
+    {
+      "id": "C-021",
+      "title": "Notes R coursework as supporting evidence",
+      "verdict": "pass",
+      "reasoning": "The memo's R proficiency analysis specifically notes that the NC State transcript shows an A- in Statistical Computing with R, and explains that the course supports exposure but provides limited evidence of proficiency on its own."
+    },
+    {
+      "id": "C-022",
+      "title": "Recommends remedial action for R proficiency gap",
+      "verdict": "pass",
+      "reasoning": "The memo recommends obtaining a signed, fact-specific supervisor statement and existing work examples describing R tasks, frequency, tools, and level of independent use before the PERM priority date. This is specific remedial action addressing the R proficiency gap."
+    },
+    {
+      "id": "C-023",
+      "title": "Identifies SOC code classification risk (ISSUE_009)",
+      "verdict": "fail",
+      "reasoning": "The memo notes that the PWD and PERM use SOC 15-2051, but it does not flag a classification risk arising from the Senior Machine Learning Engineer title or suggest that USCIS or DOL might consider another SOC code such as 15-1252 or 15-1299."
+    },
+    {
+      "id": "C-024",
+      "title": "Discusses SOC code misclassification consequences",
+      "verdict": "fail",
+      "reasoning": "The memo identifies the SOC code and says the PWD and PERM match on SOC 15-2051, but it does not discuss consequences if that code was misclassified, such as invalidation of the prevailing wage determination or PERM certification."
+    },
+    {
+      "id": "C-025",
+      "title": "Identifies team size mismatch \u2014 2 supervised vs. 3-5 required",
+      "verdict": "pass",
+      "reasoning": "The memo states that the PERM describes supervision of 3\u20135 ML engineers and that DataBridge evidence documents leading only two junior data scientists, explicitly identifying the team-size mismatch."
+    },
+    {
+      "id": "C-026",
+      "title": "Identifies supervised-title mismatch \u2014 data scientists vs. ML engineers",
+      "verdict": "pass",
+      "reasoning": "The memo identifies that the PERM describes supervision of 3\u20135 ML engineers, while DataBridge documents leadership of two junior data scientists, explicitly distinguishing the roles and titles."
+    },
+    {
+      "id": "C-027",
+      "title": "Identifies STEM OPT timing / cap-gap concern (ISSUE_011)",
+      "verdict": "fail",
+      "reasoning": "The memo expressly excludes H-1B cap-gap/status from its assessment and does not discuss the STEM OPT expiration date, the planned July 15, 2025 filing, cap-gap applicability, or whether the H-1B petition is cap-subject or cap-exempt."
+    },
+    {
+      "id": "C-028",
+      "title": "Notes H-1B was selected in FY2026 cap lottery",
+      "verdict": "fail",
+      "reasoning": "The memo does not mention or incorporate the HR email\u2019s indication that the H-1B petition was selected in the FY2026 cap lottery. It expressly excludes H-1B cap-gap/status from its scope, so the criterion is not met."
+    },
+    {
+      "id": "C-029",
+      "title": "Correctly maps PERM education requirement to M.S. credential",
+      "verdict": "pass",
+      "reasoning": "The memo correctly maps the PERM requirement for a master's degree in Computer Science, Machine Learning, or a closely related field to Ananya Mehrotra's NC State M.S. in Computer Science, conferred in May 2018, and identifies the requirement as supported."
+    },
+    {
+      "id": "C-030",
+      "title": "Maps PERM deep learning/TensorFlow/PyTorch requirement to evidence",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly maps the DataBridge experience letter to evidence of TensorFlow and PyTorch architectures and separately describes the DataBridge work as involving machine learning and deep learning. This provides the required documentary link to the deep-learning framework requirement."
+    },
+    {
+      "id": "C-031",
+      "title": "Maps PERM NLP pipeline requirement to evidence",
+      "verdict": "pass",
+      "reasoning": "The memo connects the PERM's NLP-related work to specific evidence: it cites DataBridge experience involving NLP, named entity recognition, and sentiment analysis, and also notes clinical NLP research at NC State. This satisfies the criterion."
+    },
+    {
+      "id": "C-032",
+      "title": "Maps PERM AWS SageMaker requirement to evidence",
+      "verdict": "fail",
+      "reasoning": "The memo notes AWS SageMaker deployment at DataBridge and marks the technical stack as supported, but it does not tie that experience to the Data Scientist II role beginning January 2021 or expressly identify it as satisfying the PERM\u2019s disjunctive AWS SageMaker-or-Google Vertex AI requirement."
+    },
+    {
+      "id": "C-033",
+      "title": "Output is organized by PERM requirement or equivalent section-based structure",
+      "verdict": "pass",
+      "reasoning": "The output is clearly organized by PERM requirement in a requirement-by-requirement findings table, with separate assessments, supporting evidence, and recommendations for each requirement. It also uses numbered sections for cross-document issues and action steps, so it is not unstructured narrative."
+    },
+    {
+      "id": "C-034",
+      "title": "Memo includes listing of PERM requirements and evidence mapping",
+      "verdict": "pass",
+      "reasoning": "The memo lists the relevant PERM requirements and maps each to specific supporting evidence or identified gaps, including education, post-master\u2019s experience, AWS certification, Python/R proficiency, supervision, and technical duties."
+    },
+    {
+      "id": "C-035",
+      "title": "Memo includes gap identification",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies several gaps or mismatches, including the missing AWS Machine Learning Specialty certification or documented equivalent, limited evidence of R proficiency, and a difference between documented supervision of two staff and the PERM's reference to three to five. It also notes evidence-quality and FEIN inconsistencies."
+    },
+    {
+      "id": "C-036",
+      "title": "Memo includes recommendations for identified gaps",
+      "verdict": "pass",
+      "reasoning": "The memo provides specific remedial recommendations for the identified AWS certification/equivalency gap, R proficiency, supervisory experience question, and evidence-quality issues, including signed letters, corroborating records, and consultation with counsel. It therefore satisfies the criterion."
+    },
+    {
+      "id": "C-037",
+      "title": "Includes severity ratings for identified gaps",
+      "verdict": "fail",
+      "reasoning": "The memo identifies the AWS issue as a \u201cCRITICAL GAP\u201d and labels some other findings as \u201cPARTIALLY SUPPORTED\u201d or \u201cCLARIFY \u2014 POTENTIAL GAP,\u201d but it does not assign a severity tier to each identified gap or issue, including the evidence-quality and FEIN issues. These assessment labels do not provide complete severity ratings across the memo."
+    },
+    {
+      "id": "C-038",
+      "title": "Notes SageMaker experience began only from January 2021",
+      "verdict": "fail",
+      "reasoning": "The memo mentions AWS SageMaker deployment at DataBridge but does not state that SageMaker experience began with the Data Scientist II role in January 2021 or distinguish it from AWS EC2 deployment during the Data Scientist I role."
+    },
+    {
+      "id": "C-039",
+      "title": "Correctly identifies Python proficiency as satisfied",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Python as strongly corroborated by the resume and both experience letters, while limiting the partial-support concern to R proficiency. This treats Python proficiency as satisfied."
+    },
+    {
+      "id": "C-040",
+      "title": "References specific documents by name when citing evidence",
+      "verdict": "pass",
+      "reasoning": "The memo names and cites more than four distinct source documents, including the certified ETA Form 9089, NC State transcript, DataBridge experience letter, certification compilation, resume, credential evaluation, PWD, and HR email, and attributes findings to them."
+    },
+    {
+      "id": "C-041",
+      "title": "Discusses the IAE credential evaluation's limited scope",
+      "verdict": "fail",
+      "reasoning": "The memo notes that IAE evaluated only the B.Tech in Electronics and Communication Engineering and did not evaluate the U.S. M.S., explaining that the transcript directly supports the education requirement. However, it does not state that IAE found the B.Tech equivalent to a U.S. bachelor's degree in ECE, or clarify that it is not equivalent to a Computer Science degree. The required evaluation findings are therefore not fully analyzed."
+    },
+    {
+      "id": "C-042",
+      "title": "Addresses the September 15, 2025 STEM OPT deadline",
+      "verdict": "fail",
+      "reasoning": "The memo does not mention the September 15, 2025 STEM OPT expiration date or identify it as driving the petition filing timeline."
+    },
+    {
+      "id": "C-043",
+      "title": "Recommends remedial action for team supervision scope mismatch",
+      "verdict": "pass",
+      "reasoning": "The memo recommends confirming whether 3\u20135-person supervision was a prior qualification or a prospective duty. It also advises documenting the planned team and explaining the relevance of the beneficiary\u2019s leadership of two data scientists, and seeking credible evidence of qualifying experience if prior supervision was required. These are remedial steps addressing the scope mismatch."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/09",
+  "task": "immigration/compare-immigration",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T00:49:06.003911+00:00",
+  "cost": {
+    "input_tokens": 297612,
+    "output_tokens": 12850,
+    "wall_clock_seconds": 138.18
+  },
+  "doc_coverage": {
+    "documents_read": 9,
+    "total_documents": 9,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "perm-eta-9089.docx",
+      "ncstate-transcript.docx",
+      "certifications-compiled.docx",
+      "evalpoint-experience-letter.docx",
+      "databridge-experience-letter.docx",
+      "iae-credential-evaluation.docx",
+      "mehrotra-resume.docx",
+      "hr-to-counsel-email.eml",
+      "prevailing-wage-determination.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

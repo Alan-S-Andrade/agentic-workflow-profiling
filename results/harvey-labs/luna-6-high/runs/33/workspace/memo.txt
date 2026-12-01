@@ -1,0 +1,1016 @@
+                                                ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+
+                 GOVERNANCE DILIGENCE
+                    MEMORANDUM
+ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+CONFIDENTIAL — FOR COUNSEL AND CLIENT USE ONLY
+
+To: Elena Marchetti; Jonathan Hsieh
+From: Governance Diligence Team
+Date: October 14, 2024
+Re: Proposed acquisition of Terravox Systems, Inc. by Hargrove Capital Partners III, LP —
+governance diligence
+
+    Time-sensitive alert: The SensorLink LOI appears to contain an automatic renewal of
+    exclusivity unless timely written termination notice was delivered. The September 25
+    minutes record uncertainty whether notice was sent and incorrectly describe the initial
+    September 8 expiration as the end of exclusivity. Obtain the LOI and notice evidence
+    immediately; seek a written termination/release and confirm the current term before
+    signing any Hargrove exclusivity or definitive agreement. Separately, Stonemill has an
+    express Series C consent right, but the Stockholders’ Agreement drag-along may create
+    a route to compel its transaction vote if all drag conditions are met. This is not an
+    unconditional, litigation-free closing path; see Sections 1–2.
+
+Executive Summary
+This preliminary memorandum reviews the governance materials made available for Terravox
+Systems, Inc. (the Company or Terravox) in connection with Hargrove Capital Partners III, LP’s
+(Hargrove) proposed $485 million enterprise-value reverse triangular merger. At the stated $12
+million debt balance, the indicative equity value is approximately $473 million before cash,
+transaction expenses, working-capital adjustments, payoff items and other customary closing
+adjustments. The review is based on the documents listed in Scope below and the board minutes
+through September 25, 2024. It is not confirmation that the documents are executed, current,
+complete, or filed in the forms described.
+
+Principal conclusions and severity
+   1. Critical — Stonemill has a facially dispositive Series C charter consent right,
+      subject to the drag-along analysis. The Restated Certificate requires approval of at
+      least 66⅔% of outstanding Series C for any Liquidation Event. On the stated 7.8 million
+      Series C shares, that is 5.2 million shares; Stonemill holds all 7.8 million. The proposed
+      cash-out reverse triangular merger is a Liquidation Event. Absent a valid route to obtain
+      Stonemill’s vote, waiver or court relief, the transaction cannot satisfy this charter condition.
+      The all-Preferred majority vote is different: it requires more than 8.25 million of 16.5
+      million preferred shares, and Ridgeline (3.5 million) plus Northbridge (5.2 million) can meet
+      it with 8.7 million, without Stonemill.
+   2. Critical — The contractual drag-along may permit a route over Stonemill’s
+      objection, but do not treat it as a settled override. The Stockholders’ Agreement
+      requires (i) a majority of Common Stock on an as-converted basis, (ii) a majority of
+      Preferred on an as-converted basis, and (iii) at least two of the three Investor Stockholders.
+      Ridgeline and Northbridge can satisfy the preferred and investor prongs without Stonemill.
+      The common/overall denominator is not reliably calculable from the supplied fully diluted
+      schedule; under a 33.9 million fully diluted reading, founders plus A/B investors total 16.0
+      million and need at least 0.95 million more affirmative shares. If a valid Drag-Along
+      Approval is obtained, Stonemill is expressly required to vote all covered shares for the sale
+
+                          TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 1
+                                             ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+     and granted an irrevocable proxy. That could supply the affirmative Series C vote rather
+     than erase the charter requirement. Enforceability, proxy scope/form, current holdings, the
+     meaning of the common threshold, conditions to drag, and potential equitable defenses
+     should be analyzed by Delaware counsel before relying on this path.
+3.   Significant — No transaction approval has yet been obtained. The September 25,
+     2024 Board resolution only authorizes negotiation of definitive documentation, expressly
+     subject to future Board approval and all required consents. No merger agreement,
+     stockholder consent, preferred consent, drag notice, or final approval appears in the record
+     provided. DGCL §251 requires Board approval and approval by holders of a majority of
+     outstanding shares entitled to vote, in addition to applicable charter and contractual
+     approvals.
+4.   Significant — SensorLink exclusivity may still be live. The CEO was unsure whether a
+     written termination notice was sent by the deadline. The automatic renewal provision
+     described in the minutes extends exclusivity for successive 90-day periods unless notice is
+     given at least 15 days before the then-current expiry. If the initial term ended September 8
+     without timely notice, it likely renewed through approximately December 7, 2024, subject
+     to the exact LOI language and any termination right or mutual release. This could restrict
+     the Company from pursuing Hargrove; resolve immediately.
+5.   Significant — The special committee’s independence and process are vulnerable
+     to challenge. Sandra Okafor is Northbridge’s designated director and a Northbridge
+     principal; that creates a material question about disinterest and independence given
+     Northbridge’s investment and liquidation preference. The Voting Agreement also requires
+     at least one Investor Stockholder designee on each Board committee absent written
+     agreement otherwise. The committee’s recorded mandate is to evaluate and recommend,
+     not approve a sale. Stonemill director Julian Trask was absent from the April 17 meeting
+     authorizing Hargrove engagement and later objected; the Board nevertheless had a
+     quorum and voted 5–0. Separately, the Stonemill observer’s absence raises a
+     notice/materials compliance question. These facts do not establish invalid action but
+     should be addressed prospectively.
+6.   Significant — The $12 million Clearfield term loan exceeds the charter’s $5
+     million debt threshold. The Restated Certificate required prior consent of a majority of
+     Preferred for indebtedness above $5 million, subject to limited exceptions that do not
+     appear applicable. The October 2023 minutes show only 7–0 Board approval and no
+     preferred-holder consent. Verify whether the loan was funded and obtain the written
+     consent or a counsel-led ratification/cure analysis. Payoff, lender consent and lien releases
+     will also be closing items.
+7.   Significant — The preferred waterfall and minutes’ per-share conclusion require
+     correction. The minutes use $473 million divided by 33.9 million fully diluted shares
+     (~$13.95) and say all preferred holders would be better off converting. That figure is below
+     the Series C $18.50 per-share liquidation preference, so the conclusion is not true for
+     Series C on that simplified comparison. The charter provides a senior Series C preference
+     ($144.3 million), then Series B ($48.1 million), then Series A ($14.0 million), with no
+     participation after preference. A reliable proceeds model requires current capitalization,
+     actual option/RSU terms, debt and transaction adjustments. The Series C waterfall position
+     is a major source of Stonemill negotiating leverage, but the reviewed documents do not
+     give Stonemill a right to a special allocation or management rights.
+8.   Significant — Equity plan/award documents and stockholder consents are
+     missing. The 2021 Equity Incentive Plan, its July 2023 amendment, award agreements,
+     current reserve and complete award ledger were not provided. Change-in-control vesting
+     and cancellation, assumption or cash-out economics are unknown. The plan reserve rose
+     from 8.0 million to 9.5 million by Board vote; the record does not show stockholder
+     approval, but Delaware law does not make stockholder approval automatic for every
+
+
+                        TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 2
+                                                ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+       private-company reserve increase. Determine what the plan, charter, listing status and
+       applicable agreements required.
+   9. Moderate/Significant — Execution and document completeness are unverified.
+       The versions provided contain blank signature lines; no certified filed charter, executed
+       signature pages, current cap table or complete stockholder consent records were included.
+       The minutes also refer to an “Investors’ Rights Agreement” and a separate “Right of First
+       Refusal and Co-Sale Agreement,” neither of which was supplied as a separate document.
+       Confirm whether these were superseded, misdescribed, or remain in effect.
+   10. Moderate — RRA termination language is defective or ambiguous. The Registration
+       Rights Agreement terminates on a “Deemed Liquidation Event” but does not define that
+       term or expressly incorporate the charter’s “Liquidation Event.” Although the reverse
+       merger should satisfy the charter definition and likely the intended termination trigger,
+       secure an express closing termination, waiver and release from the requisite parties.
+
+Stonemill’s leverage at a glance
+      Direct legal leverage: sole holder of the Series C class and therefore sole holder capable
+       of giving the 66⅔% Series C consent under the charter, unless the drag-along proxy can be
+       validly used to cast that vote. It also has a Board designee and a contractual observer right
+       while holding at least 1 million Series C (or converted Common) shares.
+      Not an absolute blocker under every provision: Ridgeline and Northbridge together
+       hold 8.7 million preferred shares, enough for the all-Preferred majority protective vote and
+       the Preferred majority drag prong; they are also two of three investors for the drag’s third
+       prong. The Common prong and satisfaction of the drag’s other conditions require an
+       updated cap table and affirmative votes from any additional holders needed.
+      Economic leverage: Series C’s $144.3 million preference ranks ahead of B and A. The
+       reviewed documents prescribe the waterfall, not a side allocation to Stonemill. Its consent
+       leverage may nonetheless create negotiation pressure. Any differential side payment,
+       management right or other benefit should be fully disclosed, analyzed for fiduciary/equal-
+       treatment implications, and documented with appropriate approvals.
+      No current transaction consent: Trask expressly reserved Stonemill’s rights at the July
+       and September 2024 meetings; no Stonemill consent or waiver is in the record.
+
+Scope, assumptions and limitations
+Reviewed: (1) Third Amended and Restated Certificate of Incorporation dated November 3, 2021
+(the Restated Certificate); (2) Amended and Restated Bylaws dated November 3, 2021 (the
+Bylaws); (3) Stockholders’ Agreement dated November 3, 2021; (4) Voting Agreement dated
+November 3, 2021; (5) Registration Rights Agreement dated November 3, 2021 (RRA); (6)
+compiled Board minutes from January 18, 2023 through September 25, 2024; and (7) Jonathan
+Hsieh’s October 14, 2024 diligence email. No independent verification of Secretary of State filings,
+signatures, share issuances, consents, meeting notices, transfer-agent records or underlying
+contracts was performed. References to current share counts rely on the 2021 schedules and later
+minutes’ 33.9 million fully diluted figure, both of which require updating. “Unknown” in the matrix
+means the supplied record is silent; it is not an assertion that no approval exists.
+
+This is a diligence analysis for transaction planning, not a Delaware-law opinion. The proxy/drag
+and fiduciary issues identified below should be addressed by Delaware corporate counsel on the
+complete executed record. No direct outreach to Terravox or Avery, Pollard & Glenn LLP is
+recommended; route requests through Jonathan and Elena.
+
+
+
+
+                           TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 3
+                                                                ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+1. Change-of-Control Consent Requirements
+
+Transaction characterization
+
+The proposed transaction is a reverse triangular merger in which a Hargrove subsidiary merges
+into Terravox, Terravox survives as Hargrove’s wholly owned subsidiary, and all Terravox equity is
+cancelled for cash. Pre-transaction Terravox holders will not retain voting control of the surviving
+target or the Hargrove parent. This is a “Liquidation Event” under Restated Certificate §4.3.2(d)(i)
+(merger/business combination, except where prior holders retain at least 50% of voting power)
+and a “Sale of the Company” under Stockholders’ Agreement §1.1 and Voting Agreement §1
+(same basic continuity test). The charter’s separate Series C and all-Preferred votes are therefore
+implicated. Stockholders’ Agreement drag-along provisions and Voting Agreement termination are
+implicated as discussed below.
+
+Approval checklist
+
+Provision / action                Threshold                          Required parties / voters       Status in record
+
+DGCL §251; Bylaws §§2.5–2.6;      Board approval of merger           Terravox Board; then all        Board: not final. Sept. 25
+Restated Certificate §§5.3, 6.2   agreement; then affirmative        voting stockholders as          resolution only authorizes
+                                  vote of holders of a majority of   determined by current record-   negotiation. Stockholder
+                                  outstanding shares entitled to     date cap table                  vote: not obtained /
+                                  vote (unless a valid statutory                                     unknown.
+                                  exception applies)
+
+Restated Certificate              Prior written consent /            Series A, B and C holders;      Not obtained / unknown.
+§§4.3.2(d), 4.3.6(a)(vi)          affirmative vote of a majority     Ridgeline + Northbridge hold    No consent record supplied.
+                                  (>50%) of all outstanding          8.7m on stated schedule and
+                                  Preferred voting together as-      can satisfy without Stonemill
+                                  converted; stated 16.5m
+                                  shares means more than
+                                  8.25m (minimum whole-share
+                                  amount 8,250,001 if
+                                  unchanged)
+
+Restated Certificate §4.3.6(b)    At least 66⅔% of outstanding       Series C holders; Stonemill     Not obtained. Stonemill has
+(i)                               Series C as a separate class;      holds all 7.8m on supplied      reserved rights. Potential
+                                  stated 7.8m means 5.2m             schedule                        drag/proxy route is
+                                                                                                     unresolved; see §2.
+
+Stockholders’ Agreement           Common majority + Preferred        Voting parties / Restricted     Not triggered or
+§§3.1–3.3 (drag)                  majority as-converted + at         Stockholders; Ridgeline +       established. No final sale
+                                  least 2 of 3 Investor              Northbridge can meet            approval/drag notice or voting
+                                  Stockholders; each condition       preferred and 2-investor        record.
+                                  required                           prongs; common threshold
+                                                                     requires updated count and
+                                                                     votes
+
+Voting Agreement §§3.1–3.4        No transaction voting              No separate merger vote         Not applicable as an
+                                  obligation; §3.2 expressly         under this agreement;           independent affirmative
+                                  disclaims one except board-        ordinary charter/statutory      merger approval.
+                                  composition votes                  votes and Stockholders’         Agreement terminates on Sale
+                                                                     Agreement drag remain           under §7.1(b).
+
+Stockholders’ Agreement           Agreement terminates on            No separate consent to          At closing, if Sale
+§§6.1(b), 6.3                     consummation of Sale of            termination; transaction must   consummated. Not yet
+                                  Company                            meet definition                 triggered.
+
+RRA §9(c)                         Termination upon “Deemed           Company and each Holder;        Ambiguous / not
+                                  Liquidation Event” (undefined      additional majority-holder      confirmed. Obtain express
+                                  in RRA)                            termination route under §9      termination and waiver.
+
+Clearfield loan documents (not    Lender consent, payoff and         Clearfield National Bank and    Unknown. Not a governance-
+provided)                         lien releases as contractually     Company                         document approval, but a
+                                  required                                                           closing dependency.
+
+
+
+
+                                   TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 4
+                                                         ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+Provision / action            Threshold                        Required parties / voters     Status in record
+
+D&O / indemnity obligations   Charter and Bylaws rights; any   Company, surviving entity /   Not addressed in proposed
+                              merger agreement                 Buyer as agreed               documentation supplied.
+                              covenant/tail                                                  Preserve rights and obtain
+                                                                                             tail/assumption provisions.
+
+
+Key threshold observations
+       The Restated Certificate states that a “majority” for §4.3.6(a) requires more than 8.25
+        million shares based on 16.5 million preferred outstanding. Ridgeline and Northbridge
+        together have 8.7 million and can pass this vote without Stonemill, assuming current
+        holdings and valid consents.
+       Stonemill alone holds the entire Series C class; there is no other Series C holder identified.
+        Its 7.8 million shares exceed the 5.2 million Series C approval threshold, so it can
+        independently provide the class consent, but cannot be outvoted by any other holder
+        within that class on the schedule provided.
+       The charter’s protective provisions are cumulative. A majority all-Preferred vote does not
+        itself satisfy the Series C separate-class vote. Conversely, a Series C affirmative vote does
+        not replace the all-Preferred vote or the DGCL §251 stockholder vote.
+       The Board’s September 25 authorization is not final corporate approval. The merger
+        agreement should be brought back to the Board, with a properly documented
+        recommendation, disclosure of conflicts, and a precise closing consent plan.
+
+2. Drag-Along Analysis
+
+Three-prong trigger and arithmetic
+
+Stockholders’ Agreement §3.1(a) requires all three conditions, and §3.1(b) confirms none is
+dispensable:
+
+   1. Common Stock / as-converted majority. The agreement says “majority of the
+      outstanding shares of Common Stock,” calculated on an as-converted basis and treating
+      each Preferred share as converted. The precise denominator is ambiguous: it could mean
+      all outstanding voting equity on an as-converted basis, or a majority of Common Stock
+      (including only shares actually issued as Common) with the conversion language
+      describing Preferred voting. The exhibit’s 33.9 million fully diluted count includes options
+      and RSUs, which ordinarily are not outstanding voting shares unless issued/settled. It is not
+      a legally reliable denominator for this consent.
+   2. Preferred majority. Stated outstanding Preferred is 16.5 million. A majority is more than
+      8.25 million. Ridgeline’s 3.5 million plus Northbridge’s 5.2 million equals 8.7 million
+      (52.73%). This prong can be met without Stonemill, assuming current ownership and
+      votes.
+   3. Two of three Investor Stockholders. Ridgeline and Northbridge are two of the three;
+      this prong also can be met without Stonemill.
+
+For a rough sensitivity only, the Stockholders’ Agreement exhibit lists 33.9 million fully diluted
+shares. If that entire amount were the denominator, the majority would be 16.95 million. Founders
+(7.3 million) plus Ridgeline and Northbridge (8.7 million) equal 16.0 million, a shortfall of 0.95
+million. At least that many additional affirmative shares from non-Stonemill holders would be
+required. Because the 33.9 million is fully diluted and includes a mixed “Common Holders / Option
+Pool” line, the actual voting denominator and actual Common shares are unknown. Obtain a
+certified record-date capitalization table breaking out issued Common, each Preferred series,
+options, RSUs, warrants, treasury/reacquired shares, and current beneficial/record holders. Do not
+
+
+
+                               TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 5
+                                                ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+advise the client that the common prong is met until that table and the operative interpretation
+are confirmed.
+
+Can a drag be triggered without Stonemill?
+
+Potentially yes as a contractual trigger, but the present record does not prove all three
+prongs. Ridgeline and Northbridge can satisfy the Preferred and two-investor prongs. The
+Common prong appears capable of being met without Stonemill if enough other Common holders
+support the sale; exact voting shares and the denominator must be established. Stonemill is not
+indispensable to the first two investor-related thresholds as stated.
+
+If Drag-Along Approval is validly obtained, §3.1(a) binds every Restricted Stockholder, including a
+non-consenting stockholder, to vote its Shares for the Sale and take reasonably necessary steps.
+Section 3.3 grants the approving holders an irrevocable proxy to vote those Shares in favor of the
+Sale and associated matters. The proxy and drag obligation potentially provide the mechanism to
+obtain Stonemill’s Series C class vote even if Stonemill itself refuses to sign a separate consent.
+The threshold must be established before using the proxy, and any proxy notice, execution,
+duration, scope and process requirements must be satisfied.
+
+Does the drag override the charter veto?
+
+No, not by nullifying the charter condition. The corporation still must satisfy Restated
+Certificate §4.3.6(b) and the other statutory and charter requirements. The stronger argument for
+a non-Stonemill path is that Stonemill, having signed §3.1 and §3.3, is contractually obligated to
+vote its shares for a qualifying Sale, and the proxy may be exercised to cast the affirmative Series
+C vote required by the charter. This distinction is important: the charter consent remains a
+condition; the drag may supply the vote rather than eliminate it.
+
+This route is legally and factually sensitive. Confirm (i) Stonemill remains a party and has not
+transferred shares or amended/waived the agreement; (ii) current cap table and exact vote
+counts satisfy every drag prong; (iii) the merger is a “Sale of the Company” and the transaction
+meets all drag conditions; (iv) the proxy is valid, effective and broad enough to cover the separate
+Series C consent and any written consent; (v) notice and procedural steps are observed; and (vi)
+no later amendment or side arrangement changes the analysis. Obtain a Delaware-law opinion or
+written advice before relying on compelled voting. Stonemill may seek an injunction or argue that
+the transaction, consideration, process or proxy use fails the agreement or fiduciary duties. The
+Stockholders’ Agreement permits equitable relief, and litigation could impair timing even if the
+company ultimately prevails.
+
+Allocation and drag terms
+
+Section 3.2(a) requires the same form and amount per share on an as-converted basis, but
+expressly preserves the charter liquidation waterfall. Section 3.2(b) allocates sale costs by
+consideration received. Section 3.2(c) limits stockholder representations to title,
+authority/capacity and enforceability and makes indemnity several and proportionate, capped at
+the holder’s consideration; §3.2(d) disallows a required non-compete or indemnity exceeding net
+consideration. These terms do not create a right for Stonemill to receive a special allocation
+beyond the charter waterfall. They constrain the drag package and should be incorporated in the
+merger agreement and stockholder support documents.
+
+Practical path: First establish whether the Common prong can be met. If yes, obtain
+Ridgeline/Northbridge approvals (and the necessary other common votes), satisfy the all-Preferred
+vote, and evaluate use of the contractual drag/proxy to deliver Stonemill’s Series C vote. If not,
+negotiate Stonemill’s consent or secure sufficient non-Stonemill Common votes; the charter alone
+
+
+
+                           TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 6
+                                                ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+leaves Stonemill with a hard class-level blocking right. Either route requires a current
+capitalization analysis and Delaware counsel’s view.
+
+3. Impediments to Closing a Reverse Triangular Merger
+The reverse triangular structure is conventional and does not by itself avoid the relevant
+governance triggers. Terravox survives legally, but Hargrove’s merger subsidiary becomes the
+sole owner and pre-closing holders receive cash and cease to own voting equity. The “continuity”
+exceptions in the definitions are not met: former stockholders do not retain 50% of the voting
+power of the surviving Terravox or the Hargrove parent.
+
+      Restated Certificate §4.3.2(d)(i): expressly includes a merger/business combination
+       unless the old stockholders continue to hold at least 50% of voting power of the surviving
+       or resulting entity. In a reverse triangular merger Terravox is technically the surviving
+       corporation, but former holders’ shares are cancelled. They retain no voting power in
+       Terravox. The definition therefore captures the transaction on its plain terms.
+      Stockholders’ Agreement §1.1 and Voting Agreement §1: both capture a
+       merger/reorganization where the pre-transaction holders do not retain majority voting
+       power in the surviving/resulting entity. Cash-out of all holders plainly fails continuity. These
+       definitions are substantially aligned with the charter for this deal.
+      Series C vote: because a Liquidation Event is also expressly subject to §4.3.6(b)(i), use of
+       a merger subsidiary does not avoid the Series C protective provision.
+      Potential drafting ambiguity: the definitions speak of surviving/resulting entity while a
+       reverse triangular merger preserves Terravox as the survivor but transfers its ownership to
+       Hargrove. The 50% test and cash conversion resolve the ambiguity here; nevertheless, the
+       definitive merger agreement should expressly acknowledge the transaction is a Liquidation
+       Event/Sale of the Company and obtain all applicable approvals. Avoid relying on
+       transaction form to argue outside a definition.
+
+The target may remain as a subsidiary with existing charter/bylaws and indemnification rights
+unless amended after closing. The merger agreement should specify post-closing governance,
+board resignations/appointments, amendments/restatements to target organizational documents,
+assumption/termination of stockholder agreements, treatment of securities, and whether any
+former investor rights survive. Existing Clearfield liens, debt covenants and change-of-control
+provisions may independently require consent or payoff. These financing documents were not
+provided.
+
+4. Transfer Restrictions
+Stockholders’ Agreement Article 2 provides a Company right of first refusal, followed by a
+stockholder ROFR, co-sale rights for Investor Stockholders and separate tag-along rights on
+qualifying Founder transfers. It also makes violating transfers void and prohibits registration of a
+non-compliant transfer. The reverse triangular merger is not, in the ordinary corporate-law sense,
+a voluntary secondary sale by an individual Restricted Stockholder: shares are
+converted/cancelled by operation of the merger. Therefore the ROFR and co-sale process should
+not apply as a typical third-party stock transfer, and the Founder tag-along is not triggered by a
+merger of the Company.
+
+The text does not contain a broad, express “merger consideration is excluded” sentence. Sections
+2.1 and 2.7(e) recognize a Sale of the Company consummated in accordance with Article 3 as an
+exception/permitted transfer, and Article 3 separately governs a drag sale. If the transaction is not
+being consummated pursuant to a valid drag, there is some drafting uncertainty about whether
+the Article 2 exception applies. The better reading is that a merger under DGCL is governed by
+the merger and sale provisions, not an individual transfer subject to ROFR; do not rely on that
+
+
+                           TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 7
+                                                         ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+alone. Obtain express written waivers/consents of ROFR, co-sale and tag rights from all relevant
+parties, or a closing certificate confirming they are inapplicable, and ensure the merger
+agreement states that all rights are terminated at closing.
+
+The Stockholders’ Agreement terminates upon a Sale of the Company under §6.1(b), with transfer,
+ROFR, co-sale, tag and drag rights ending under §6.3. The reverse merger qualifies as a Sale of
+the Company under §1.1. Termination occurs on consummation, not merely signing. Any required
+joinder or transfer agent legend removal should be handled after closing. Confirm no separate
+unproduced ROFR/co-sale agreement exists (see §6).
+
+5. Board Composition — Post-Closing Implications
+Voting Agreement §§2.1–2.4 provide a seven-member Board, including one designee each for
+Ridgeline, Northbridge and Stonemill; the CEO; one additional Founder designee; and two
+independent directors. The investor designation rights continue while each fund holds at least one
+million shares of its series (or Common received on conversion). The Board minutes identify a
+Stonemill observer; Voting Agreement §4 entitles Stonemill to one non-voting observer and
+Board/committee materials while it holds at least one million Series C or converted Common
+shares, subject to limited privilege/conflict exclusions and confidentiality obligations.
+
+The Voting Agreement terminates at consummation of a Sale of the Company under §7.1(b), so
+designation rights and observer rights under that agreement should end at closing; they do not
+survive merely because the five-year outside sunset is November 3, 2026. The sale definition
+captures this reverse merger. Before closing, however, the agreement remains in force and gives
+Stonemill a board seat/observer right and access to information (with the specified limitations).
+Confirm the observer was properly notified and furnished materials for every Board and
+committee meeting, including April 17, 2024, when the observer was absent. The April minutes do
+not say the observer was excluded under §4.2; if no notice/materials were provided, investigate a
+potential contractual breach.
+
+The director’s absence is distinct from the fund’s voting rights. Trask was a director, not a proxy
+for Stonemill; he had no vote at the April meeting because he was absent. The five directors
+present constituted a quorum under Bylaws §3.7 (four required), and the 5–0 approval was valid
+on the face of the minutes, assuming proper notice. His April 19 objection does not undo the vote.
+Nevertheless, the record should confirm notice, materials, special committee process, and
+whether the Stonemill observer was given the required access.
+
+The Board/committee requirements matter before closing. The Voting Agreement requires at least
+one Investor Stockholder designee on each Board committee unless the Investor Stockholders
+agree otherwise in writing (§2.4). This may constrain efforts to reconstitute the Special Committee
+exclusively with independent directors; seek written waiver or an agreed committee structure.
+Any post-closing Board changes, resignations, and management appointments should be set out
+in the merger agreement and closing deliverables. No reviewed governance provision gives
+Stonemill a post-closing observer or management right once the Sale is consummated, absent a
+new agreement.
+
+6. Cross-Document Definitional Inconsistencies
+Term / document                         Definition and effect                       Diligence finding
+
+“Liquidation Event” — Restated          Includes merger unless pre-transaction      Captures cash reverse merger; triggers
+Certificate §4.3.2(d)                   holders retain at least 50% voting power;   liquidation waterfall and §4.3.6 protective
+                                        asset disposition; >50% voting-power        vote.
+                                        transfer; dissolution
+
+
+
+
+                                 TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 8
+                                                          ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+Term / document                          Definition and effect                     Diligence finding
+
+“Sale of the Company” — Stockholders’    Merger/reorganization where old holders   Substantially aligned with charter for this
+Agreement §1.1                           do not retain majority;                   transaction; triggers drag framework and
+                                         sale/lease/exclusive license of           agreement termination.
+                                         substantially all assets; >50% voting
+                                         power transfer
+
+“Sale of the Company” — Voting           Same three principal limbs as             Substantially aligned; terminates Voting
+Agreement §1                             Stockholders’ Agreement                   Agreement under §7.1(b). No
+                                                                                   independent merger vote commitment
+                                                                                   (Voting Agreement §3.2).
+
+“Deemed Liquidation Event” — RRA §9(c)   Used as a termination trigger but not     Material ambiguity. Likely intended to
+                                         defined in the RRA and not expressly      encompass a charter Liquidation Event,
+                                         cross-referenced to the charter           but cannot assume. Express closing
+                                                                                   termination/waiver required.
+
+Other governance agreement references    Minutes’ introductory paragraph           Neither was provided separately. The
+in minutes                               references an “Investors’ Rights          Stockholders’ Agreement includes
+                                         Agreement” and separate “Right of First   transfer rights and the RRA provides
+                                         Refusal and Co-Sale Agreement”            registration rights; confirm whether these
+                                                                                   references are stale/mislabeled or
+                                                                                   identify additional live contracts.
+
+
+The core merger definitions in the charter and two stockholder agreements are functionally
+aligned for the proposed transaction. The principal mismatch is the undefined RRA trigger, plus
+record-level uncertainty about additional agreements. Require each stockholder agreement and
+registration rights agreement to be terminated at closing, with no continuing rights except
+expressly surviving indemnity, confidentiality or accrued claims. Obtain customary
+representations in the merger agreement that no other investor, voting, registration, information,
+ROFR, co-sale or side-letter rights exist, subject to disclosure schedules.
+
+7. Outstanding Equity Awards and Change-of-Control Acceleration
+The minutes evidence at least two awards: (i) 350,000 stock options to Raj Malhotra, VP
+Engineering, approved April 12, 2023 at $14.30 per share with four-year vesting and one-year
+cliff; and (ii) 200,000 RSUs to CFO Linda Yeung, approved April 17, 2024 with three-year annual
+vesting. The Board also approved an increase in the 2021 Equity Incentive Plan reserve from 8.0
+million to 9.5 million shares on July 19, 2023. The Plan, amendment, award agreements, award
+ledger and stockholder approval materials were not provided.
+
+Accordingly, the following cannot yet be answered: whether the merger is a “change in control” or
+“corporate transaction”; whether unvested awards accelerate on a single-trigger or double-trigger
+basis; whether awards are assumed, substituted, cashed out, cancelled or rolled over; whether
+vested and unvested options are exercisable/cancelled; how tax withholding and escrow apply;
+and the aggregate fully diluted share count and dollar cost. The merger agreement should include
+a precise award-treatment schedule and require delivery of all notices and consents.
+
+Illustrative economics only: using the minutes’ approximate $13.95 per fully diluted share as a
+rough benchmark, 200,000 RSUs represent about $2.79 million gross before vesting, tax, escrow
+and waterfall/capitalization adjustments. The 350,000 options at $14.30 are out of the money
+against that benchmark and would have zero intrinsic value if that were the applicable per-share
+consideration; actual award treatment is document-dependent. Do not include these estimates in
+deal consideration until a current award-level schedule and correct waterfall are prepared. The
+reported 33.9 million fully diluted count already includes options and RSUs in a combined line, so
+avoid double counting.
+
+The share reserve increase was Board-approved 7–0. The charter’s anti-dilution exception for plan
+issuances requires a Board-approved equity plan and at least one director elected by Preferred;
+the minutes show a full Board and preferred designees, but the actual Plan and voting records
+
+
+                                 TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 9
+                                                          ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+should confirm compliance. The reserve increase does not on its face increase the 50 million
+authorized Common shares, and the charter’s protected action against increasing authorized
+Common/Preferred shares is not automatically triggered. Delaware law does not categorically
+require stockholder approval for every private-company equity-plan reserve increase; approval
+may nevertheless be required by the Plan, the charter, another contract, applicable
+securities/exchange rules, or the manner of issuance. Obtain any stockholder consents and
+counsel’s analysis rather than infer an approval failure from the minutes alone.
+
+Additional conflict issue: Yeung was the recipient of the April 2024 RSU grant and is listed as
+present as CFO/recording secretary. The minutes do not state whether she disclosed the interest,
+recused herself, or whether the Compensation Committee separately approved the award. Obtain
+committee minutes, compensation approvals and the award agreement. This is a moderate
+governance/process issue and could affect award enforceability or fiduciary review.
+
+8. Authorization of Corporate Actions — Board Minutes Review
+The compiled minutes show seven-member Board meetings with full attendance at most
+meetings; April 17 had five directors present, above the four-director quorum. On the face of the
+record, Board actions received stated vote counts. The main exceptions are separate approvals
+required by the charter or other documents, which are not evidenced by Board votes alone.
+
+Date / action                             Board record                          Separate approval / diligence
+                                                                                conclusion
+
+Jan. 18, 2023 — FY2023 budget             7–0                                   Routine Board approval; no separate
+                                                                                preferred consent apparent.
+
+Jan. 18, 2023 — Permian Basin MSA, up     CEO authorized; 7–0                   No specific stockholder consent
+to $15m                                                                         apparent; obtain executed MSA and
+                                                                                verify material covenants/change-of-
+                                                                                control effects.
+
+Jan. 18, 2023 — Meridian engagement /     CEO/CFO may engage; terms to be       Preliminary process authority, not sale
+strategic alternatives                    negotiated and approved by CEO; 7–0   approval. Review engagement letter,
+                                                                                conflicts and fees.
+
+Apr. 12, 2023 — Special Committee;        7–0                                   Committee authority is to evaluate,
+Malhotra 350,000 options                                                        engage advisors and recommend. Obtain
+                                                                                special committee charter/minutes and
+                                                                                Plan/award records.
+
+Jul. 19, 2023 — Beta 45-day exclusivity   6–1; Trask opposed                    Board approval on its face; no sale
+                                                                                consent required merely for exclusivity.
+                                                                                Record reflects process disagreement.
+                                                                                Obtain exclusivity agreement and notice
+                                                                                of termination.
+
+Jul. 19, 2023 — plan reserve +1.5m        7–0                                   Board approval shown. No stockholder
+                                                                                approval record; not automatically
+                                                                                required by law, but plan/charter/contract
+                                                                                conditions unknown. Obtain plan,
+                                                                                amendment and consent record.
+
+Oct. 11, 2023 — Clearfield $12m secured   7–0                                   Potential charter breach: $12m
+term loan                                                                       exceeds $5m limit in Restated Certificate
+                                                                                §4.3.6(a)(v); minutes show no majority-
+                                                                                Preferred consent (>8.25m of stated
+                                                                                16.5m), and ordinary-course equipment
+                                                                                exception caps at $2m. Obtain
+                                                                                closing/funding documents and written
+                                                                                Preferred consent; if absent, counsel to
+                                                                                assess ratification/cure, lender status and
+                                                                                consequences.
+
+Oct. 11, 2023 — pause Meridian process;   Reported/concurred                    No formal resolution recorded, but no
+retain standby                                                                  sale approval implicated.
+
+
+
+
+                                 TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 10
+                                                              ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+Date / action                               Board record                                 Separate approval / diligence
+                                                                                         conclusion
+
+Jan. 24, 2024 — FY2024 budget and           7–0                                          Board approval/acceptance shown; audit
+FY2023 audited financials                                                                reported clean, no material
+                                                                                         weaknesses/significant deficiencies.
+                                                                                         Obtain actual audited statements and
+                                                                                         audit/committee materials.
+
+Jan. 24, 2024 — SensorLink LOI authority,   7–0; authorized non-binding LOI,             LOI executed March 8. Obtain LOI and
+up to $22m                                  definitive docs to return to Board           determine whether binding exclusivity
+                                                                                         was within authority; no definitive
+                                                                                         acquisition approval shown. Automatic
+                                                                                         renewal issue is urgent (see below).
+
+Apr. 17, 2024 — Hargrove engagement /       Five directors present; 5–0; Trask/Garrett   Quorum satisfied under Bylaws §3.7.
+data room                                   absent                                       Trask’s absence/objection does not itself
+                                                                                         invalidate action. Verify proper notice to
+                                                                                         directors and observer; observer right
+                                                                                         under Voting Agreement §4.1.
+
+Apr. 17, 2024 — Yeung 200,000 RSUs          5–0                                          Recipient attended as CFO/secretary; no
+                                                                                         recusal/disclosure recorded. Verify
+                                                                                         process, plan and agreement.
+
+Jul. 10, 2024 — Hargrove 60-day             6–1; Trask opposed                           Board authorized; no final transaction
+exclusivity                                                                              consent. Obtain signed agreement and
+                                                                                         check waiver/extension.
+
+Jul. 10, 2024 — Thornbury valuation         7–0                                          Board approval; obtain engagement
+engagement                                                                               letter, scope, conflicts and final
+                                                                                         analysis/fairness materials.
+
+Sept. 25, 2024 — negotiate Hargrove         6–1; Trask opposed                           Preliminary authority only; resolution
+definitive docs at $485m EV                                                              expressly conditions on further Board
+                                                                                         approval and required consents. No
+                                                                                         stockholder/charter consents shown.
+
+Sept. 25, 2024 — SensorLink status          CEO unsure notice sent; outside counsel      Urgent unresolved exclusivity.
+                                            identified 90-day automatic renewals         Minutes’ statement that initial term
+                                                                                         expired Sept. 8 is incomplete. If no notice
+                                                                                         by Aug. 24, likely renewed. Confirm and
+                                                                                         obtain release/termination.
+
+
+SensorLink — immediate issue
+
+According to the September minutes, the LOI’s initial six-month exclusivity ended September 8,
+2024 and auto-extends for successive 90-day periods unless either party provides written
+termination notice at least 15 days before the then-current expiration. The CEO could not confirm
+that such a notice was sent. For an initial September 8 expiry, the notice deadline was
+approximately August 24. If missed, the first renewal likely runs to about December 7, subject to
+the LOI’s counting convention and any separate termination clause. A notice sent now may stop a
+later renewal but may not terminate the current renewed term. The LOI itself is needed to confirm
+remedies, carve-outs, permitted parallel discussions, and whether a mutual termination is
+available.
+
+Action today through Jonathan: obtain executed LOI, every amendment/extension, all
+termination notices and delivery evidence, and any written mutual agreement to end exclusivity.
+Ask counsel to seek an immediate written mutual termination/release; until resolved, avoid
+signing a conflicting exclusivity or definitive arrangement with Hargrove. If Hargrove requires
+exclusivity, make it expressly subject to a SensorLink release and include a closing/termination
+condition and a no-conflict representation.
+
+
+
+
+                                  TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 11
+                                                ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+9. Fiduciary Duty / Sale Process Concerns
+
+Special Committee composition and mandate
+
+The Special Committee formed April 12, 2023 consisted of Rebecca Lau (Chair), Thomas Garrett
+and Sandra Okafor. Okafor is Northbridge’s Board designee and a Northbridge principal.
+Northbridge’s Series B preference is $48.1 million and it has a financial interest as an investor.
+Even where transaction consideration is expected to exceed preferences, investor affiliation may
+create incentives different from common holders and can be a basis to question
+independence/disinterestedness. The Voting Agreement identifies Lau and Garrett as independent
+directors and states that independent directors cannot be employees of Terravox or affiliates of an
+Investor Stockholder; it does not establish that Okafor is independent. The committee therefore
+should not be described as wholly independent on this record.
+
+The resolution authorizes the committee to evaluate alternatives, retain advisors and recommend
+to the full Board. It does not clearly delegate authority to negotiate or approve a transaction,
+reject offers, or bind the Company. The Board later approved exclusivity and negotiations. Obtain
+the committee’s charter, full minutes, engagement letters, conflicts questionnaires and records of
+deliberations. Consider reconstituting or supplementing the committee with directors whose
+independence is verified, retaining separate committee counsel, and obtaining written Investor
+Stockholder agreement/waiver under Voting Agreement §2.4 (which requires an investor designee
+on every committee unless the Investor Stockholders agree otherwise). A committee process that
+is both independent and compliant with §2.4 needs to be designed, not assumed.
+
+Process and Trask objection
+
+The Board first authorized a strategic process in January 2023. Three indications were received;
+Beta was given 45-day exclusivity in July, but its financing failed and the process paused.
+Hargrove’s inbound approach in April 2024 was reviewed by the committee; the Board authorized
+engagement 5–0 on April 17 with two directors absent. Trask later objected, citing lack of
+Stonemill input. In July, the full Board approved 60-day exclusivity 6–1, and in September it
+approved negotiation of definitive documents 6–1. The dissent and April absence do not invalidate
+Board action on the face of the minutes: five directors satisfied quorum under Bylaws §3.7 and
+Trask had no proxy or contractual right to cast a Board vote while absent. However, his objection
+provides a litigation narrative about process and access.
+
+There is no evidence in the supplied materials of an active broad auction in 2024, a formal market
+check after Hargrove’s offer, detailed committee deliberations, final fairness opinion, or evaluation
+of alternatives. The 2023 process provides some market evidence but is stale and one bidder
+failed financing. Thornbury’s preliminary valuation assessment is not described as a fairness
+opinion. For a sale-of-control transaction, the Board should continue an informed, value-
+maximizing process, document its alternatives and rationale for exclusivity, test market interest
+where practicable, and evaluate financing certainty, conditionality, regulatory risk, rollover, timing
+and consideration. Ensure the process is designed to maximize value for stockholders as a whole
+and that directors act in their corporate capacities, not as representatives of their funds.
+
+Stonemill-specific concerns and response
+
+Stonemill has a direct Series C consent right and may use it as bargaining leverage. That leverage
+does not itself entitle Stonemill to higher consideration, a side payment, or post-closing
+management rights. Charter preferences and Stockholders’ Agreement §3.2 dictate the
+documented distribution and equal treatment subject to the waterfall. Any side arrangement with
+Stonemill or another holder should be disclosed to the Board and committee, assessed for fairness
+and fiduciary implications, and not used to divert merger consideration improperly. Consider a no-
+
+
+
+                          TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 12
+                                                ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+side-letter covenant and representation in the merger agreement, plus a schedule of all benefits
+provided to stockholders, directors and management.
+
+April observer access is a discrete contractual issue. Verify the Stonemill observer received notice
+and Board/committee materials, or was excluded only on the narrow §4.2 grounds (good-faith
+Board determination on counsel’s advice to preserve privilege or address a bona fide conflict). Do
+not treat the observer’s right as a right to veto or to participate in negotiations; it is non-voting
+and subject to limits. Trask, as a director, owes duties to Terravox and its stockholders, not merely
+Stonemill.
+
+For litigation planning, Bylaws Article VIII selects Delaware Chancery (or the specified Delaware
+fallback court) for derivative, fiduciary-duty, DGCL and internal-affairs claims, and federal court for
+Securities Act claims, subject to its terms. Restated Certificate §7.1 exculpates directors from
+monetary damages to the fullest extent permitted by the DGCL, but preserves liability for loyalty
+breaches, bad faith/knowing violations, unlawful dividends/redemptions and improper personal
+benefit. These provisions do not eliminate injunctive or other equitable claims, and do not cure a
+defective approval process. Confirm individual indemnification agreements and D&O
+coverage/tail.
+
+10. Registration Rights Post-Transaction
+The RRA gives Holders demand, piggyback and Form S-3 rights; demand rights commence after
+November 3, 2024, and the agreement’s termination provision is therefore relevant even if no
+registration demand has yet been made. Section 9 terminates rights for a Holder on the earliest of
+Rule 144 unrestricted resale, five years after IPO, or a “Deemed Liquidation Event.” The term
+“Deemed Liquidation Event” is not defined in the supplied RRA; the RRA defines “IPO” and
+“Registrable Securities” but does not incorporate the charter’s Liquidation Event definition.
+Section 9 does not expressly say a Sale of the Company under the Stockholders’ Agreement is a
+termination event.
+
+The reverse merger plainly fits the Restated Certificate’s Liquidation Event definition. It likely was
+intended to end registration rights under RRA §9(c), but there is a textual risk that a Holder could
+assert the undefined term does not reach this transaction. In addition, the RRA states that the
+agreement as a whole terminates only when all Holder rights have ended under clauses (a)–(c), or
+when the Company and holders of a majority of Registrable Securities consent in writing. A
+transaction may not itself terminate all RRA obligations on the face of the text. The rights are
+material: demand registration rights (up to two Form S-1 demands, exercisable after November 3,
+2024, by holders of 30% of Registrable Securities), piggyback rights, unlimited eligible Form S-3
+registrations subject to a $5 million offering threshold, Company-paid Registration Expenses, and
+holder indemnification/lock-up obligations. Permitted transferees may acquire rights by
+assignment under §10, subject to the joinder and share threshold. Confirm the complete Holder
+universe, including joinders and assignments, before obtaining waivers.
+
+Required cure: include a specific closing deliverable, signed by the Company and every Holder
+(or at minimum the required amendment/termination threshold with counsel confirming
+authority), terminating the RRA and waiving all registration, piggyback, demand,
+information/reporting and lock-up claims arising from the transaction, with any agreed surviving
+indemnification and accrued-claim provisions stated expressly. The termination should be
+effective immediately before or concurrently with the merger and should bind
+transferees/assignees. Confirm all permitted transferees have joined and identify any outstanding
+Registrable Securities. Do not rely solely on implied “Deemed Liquidation Event” termination.
+
+
+
+
+                           TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 13
+                                              ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+Recommended Next Steps / Action Items
+
+Immediate — before further Hargrove exclusivity or definitive signing
+   1. SensorLink (Critical): Through Jonathan, request executed LOI, amendments,
+      termination/release, written notice and delivery evidence. Confirm whether written notice
+      was delivered by approximately August 24, 2024. Seek a mutual written
+      termination/release immediately and confirm permitted discussions during any current
+      renewal. Do not contact Company counsel directly.
+   2. Stonemill/drag path (Critical): Obtain current certified capitalization and holder ledger;
+      confirm all preferred and common shares outstanding, options/RSUs, transfers, joinders
+      and any amendments/waivers. Recalculate all votes, particularly the Common drag prong
+      and actual DGCL §251 majority. Obtain Delaware counsel advice on proxy enforceability
+      and ability to satisfy charter’s Series C vote through the drag mechanism. Develop both
+      paths: negotiated Stonemill consent; alternatively, a fully documented drag vote/proxy
+      plus required stockholder approval.
+   3. Clearfield loan (Significant): Request executed loan/notes/security/IP security
+      documents, funding ledger, current payoff, lender change-of-control consent/covenants
+      and liens. Request the contemporaneous majority-Preferred consent (or written
+      confirmation none exists). If absent, have Delaware counsel assess validity/ratification or
+      other cure and the effect on the proposed merger. Include payoff and releases in funds
+      flow/closing conditions.
+   4. Transaction consents (Significant): Request all draft/final Board resolutions,
+      stockholder written consents, preferred class consents, notices, proxies and drag notices.
+      No final sale approval is established by September 25 minutes.
+
+Before merger agreement execution / signing process
+   5. Equity plan and awards (Significant): Request the 2021 Equity Incentive Plan and all
+      amendments (including July 2023 reserve increase), stockholder approvals if any, award
+      forms and executed award agreements, current award ledger with vesting/acceleration,
+      change-in-control, exercise, settlement, tax and termination terms, and plan
+      committee/Board minutes. Obtain award treatment schedule and calculate
+      gross/intrinsic/fully diluted consideration under the correct waterfall.
+   6. Special Committee (Significant): Obtain committee charter and all minutes, notices,
+      materials and advisor engagement letters/conflicts. Verify Lau/Garrett independence;
+      assess Okafor’s conflict and participation. Consider separate committee counsel,
+      reconstitution/supplementation and a written Voting Agreement §2.4 waiver if needed.
+      Ensure the committee has a clear mandate, authority, access to advisors and documented
+      deliberations. Obtain final valuation/fairness work product and underlying analyses.
+   7. Observer and Trask (Significant): Confirm April 17 notice to Trask and the Stonemill
+      observer, observer delivery of materials and any exclusion determination. Preserve the
+      April 19 objection and respond through appropriate counsel; do not imply that it was a
+      proxy or vote. Confirm notice for all Board meetings and any committee meetings.
+   8. RRA and other agreements (Significant): Obtain executed agreements, schedules, all
+      joinders/assignments and amendments. Require closing termination/waivers for the RRA,
+      Stockholders’ Agreement, Voting Agreement and any separate investor/ROFR/co-sale
+      agreement. Obtain no-side-letter representation and confirm termination of transfer
+      legends/observer and designation rights at closing.
+   9. Organizational / execution evidence (Significant): Obtain certified Delaware-filed
+      Restated Certificate and amendments; certified current Bylaws; fully executed signature
+      pages for all agreements; stockholder consents adopting charter/plan; current good-
+      standing certificate and stock ledger. The supplied versions contain blank signature blocks.
+      Confirm effectiveness, filing and that no later amendments exist.
+
+                         TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 14
+                                                             ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+   10. Capitalization and waterfall (Significant): Reconcile fully diluted capitalization to
+       actual voting shares and award schedule. Prepare distribution model at merger equity
+       value reflecting debt payoff, cash, transaction expenses, escrow, rollover, taxes, option
+       strikes, RSUs, liquidation preferences and conversion elections. Specifically correct the
+       minutes’ statement that all Preferred benefit from conversion; Series C’s $18.50
+       preference exceeds the rough $13.95 fully diluted value.
+   11. Sale process / side arrangements (Moderate/Significant): Request all offers,
+       indications, bids, process letters, exclusivity agreements, communications with bidders,
+       advisor fee arrangements, special committee evaluations, and any side letters or proposed
+       management arrangements. Document process rationale, market check, financing
+       certainty and equal-treatment analysis. Confirm no investor or director receives
+       consideration outside the disclosed waterfall except bona fide employment/rollover
+       consideration approved on proper terms.
+   12. Indemnification and D&O (Moderate): Request individual director indemnification
+       agreements, current D&O policies, claims history, and confirm minimum $5 million
+       coverage under Stockholders’ Agreement §5.3. Include six-year (or customary statutory)
+       tail/assumption and successor indemnification protections in merger documents, subject to
+       negotiated scope.
+   13. Other material contracts (Moderate): Request MSA, Clearfield documents, SensorLink
+       LOI, and change-of-control/assignment consents for material contracts. Review Board and
+       committee minutes for all actions after September 25 through signing.
+
+Consent / Approval Matrix (Closing Control List)
+Item                           Required threshold / action      Non-Stonemill route?              Status / owner
+
+Final Board approval of        Board adopts definitive          Yes; normal Board process,        Not obtained. Company
+merger agreement and           agreement and                    but fiduciary record must be      Board / counsel to prepare.
+merger                         recommends/approves              sound
+                               merger; Board quorum/action
+                               under Bylaws; final resolution
+                               required
+
+DGCL §251 stockholder          Majority of outstanding voting   Potentially; exact denominator    Not obtained / unknown.
+approval                       shares entitled to vote, at      and holders unknown               Update ledger and prepare
+                               record date; vote/consent                                          consent.
+                               mechanics under DGCL and
+                               Bylaws
+
+Charter all-Preferred          >50% of 16.5m = >8.25m (at       Yes: Ridgeline + Northbridge      Not obtained / unknown.
+protective vote                least 8,250,001 if count         = 8.7m                            Written consent record
+                               unchanged)                                                         required.
+
+Charter Series C class vote    ≥66⅔% of 7.8m = 5.2m             Ordinarily no (Stonemill owns     Not obtained. Stonemill
+                                                                all Series C); possible           reserved rights; Delaware
+                                                                contractual drag/proxy route if   advice required.
+                                                                valid
+
+Stockholders’ Agreement drag   Majority per §3.1(a)(i);         Possibly; founders and other      Unknown / not triggered.
+common prong                   reconcile denominator/current    non-Stonemill holders must        Determine exact count and
+                               actual Common and as-            meet threshold                    votes.
+                               converted shares
+
+Stockholders’ Agreement drag   >50% of stated 16.5m =           Yes: A + B = 8.7m                 Not obtained. Requires
+Preferred prong                >8.25m                                                             actual affirmative votes.
+
+Stockholders’ Agreement two-   At least 2 of Ridgeline,         Yes: Ridgeline + Northbridge      Not obtained. Written
+investor prong                 Northbridge, Stonemill                                             support required.
+
+Drag/proxy to compel           All drag prongs met; comply      Potentially, not automatic;       Unresolved. Obtain Delaware
+Stonemill                      with §§3.1–3.3; counsel          litigation risk                   counsel analysis and draft
+                               validates proxy                                                    procedures.
+
+
+
+
+                               TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 15
+                                                                  ATTORNEY–CLIENT PRIVILEGED | ATTORNEY WORK PRODUCT
+
+
+
+Item                             Required threshold / action         Non-Stonemill route?                Status / owner
+
+ROFR/co-sale/tag waivers         Written waiver or counsel-          Likely yes, but avoid relying       Not obtained. Include closing
+                                 confirmed inapplicability; all      on implication                      waivers.
+                                 affected parties/holders
+
+RRA termination                  Express termination/waiver by       Yes if threshold met; safest all-   Not obtained. Include closing
+                                 Company and all Holders or          holder signature                    deliverable.
+                                 requisite amendment
+                                 threshold; resolve undefined
+                                 term
+
+Voting Agreement /               Automatic on consummated            Yes by transaction, subject to      Not yet triggered. Obtain
+Stockholders’ Agreement          Sale; document termination          definition                          closing acknowledgment.
+termination                      and no surviving rights
+
+Clearfield payoff / consent /    Under loan documents; payoff,       Not applicable                      Unknown. Request executed
+lien releases                    lender consent if required and                                          debt docs and payoff.
+                                 releases
+
+SensorLink exclusivity release   Comply with LOI or mutual           Not applicable                      Urgent / unknown.
+                                 termination; resolve any auto-                                          Immediate action via
+                                 renewal                                                                 Jonathan.
+
+Awards and equity treatment      Plan/award approvals, notices       Not applicable                      Unknown. Plan and award
+                                 and treatment; obtain any                                               documents absent.
+                                 awardholder consents
+                                 required
+
+
+Severity Classification and Closing View
+        Critical: SensorLink auto-renewal/exclusivity conflict; Stonemill Series C charter vote and
+         uncertainty around drag/proxy path. Both require resolution before signing/closing plans
+         are fixed.
+        Significant: no final corporate/stockholder approvals; potential Clearfield $12 million debt-
+         consent defect; special committee independence/process; missing equity plan and award
+         acceleration information; RRA undefined termination trigger; incomplete executed
+         agreements/capitalization; potentially inadequate observer access evidence; incorrect
+         preliminary waterfall characterization.
+        Moderate: Yeung RSU conflict documentation; D&O/indemnification continuity; no
+         separate supplied Investors’ Rights or ROFR/Co-Sale agreement despite minute references;
+         customary post-closing board, legends and records matters.
+
+Closing view: The documents do not support treating Stonemill’s consent as either automatically
+indispensable or safely dispensable. It has the sole Series C class vote on the stated capitalization.
+A contractually compelled drag vote may furnish that affirmative vote if all drag conditions are
+satisfied, particularly the presently unverified Common threshold, and if the proxy is enforceable
+and procedurally usable. The Board and Buyer should maintain a negotiated-consent path while
+building and validating a backup drag path. In parallel, immediately clear SensorLink exclusivity,
+confirm the Clearfield consent/cure position, and obtain the missing equity, cap table and
+execution records. No conclusion on a closing path should be communicated as certain until those
+items are resolved.
+
+
+
+
+                                 TERRAVOX GOVERNANCE DILIGENCE • CONFIDENTIAL • 16
+

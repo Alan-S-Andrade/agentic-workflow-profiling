@@ -1,0 +1,286 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "36/42 criteria passed.  Missed 6 \u2014 task FAIL.  3 could not be graded.",
+  "all_pass": false,
+  "n_criteria": 42,
+  "n_passed": 36,
+  "n_grading_errors": 3,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "ISSUE_001: Flags overbroad processing purpose clause in Section 2.1",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies Section 2.1\u2019s authorization for CloudNest\u2019s own legitimate business purposes, including service improvement, analytics, benchmarking, and product development, and explains that this exceeds the Controller\u2019s documented instructions."
+    },
+    {
+      "id": "C-002",
+      "title": "ISSUE_001: Cites playbook requirement for processing only on Controller instructions",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly states that the playbook requires processing only on Verdana\u2019s documented instructions and cites GDPR Article 28(3)(a) in connection with the own-purpose processing issue."
+    },
+    {
+      "id": "C-003",
+      "title": "ISSUE_001: Recommends deletion of 'legitimate business purposes' language",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies Section 2.1\u2019s \u201clegitimate business purposes\u201d language as a critical defect and recommends replacing it with processing solely on the Controller\u2019s documented instructions, expressly prohibiting Processor\u2019s own-purpose processing."
+    },
+    {
+      "id": "C-004",
+      "title": "ISSUE_002: Flags general authorization for sub-processors instead of prior specific consent",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies Section 5.1 as granting general authorization to engage and replace sub-processors and contrasts this with the playbook requirement for prior specific written consent. It recommends replacing the clause with an affirmative prior-consent requirement."
+    },
+    {
+      "id": "C-005",
+      "title": "ISSUE_002: Flags absence of 30-day advance notice period for new sub-processors",
+      "verdict": "pass",
+      "reasoning": "The memorandum flags that the DPA lacks advance notice for new sub-processors and expressly recommends at least 30 calendar days' prior written notice, consistent with the playbook requirement."
+    },
+    {
+      "id": "C-006",
+      "title": "ISSUE_002: Flags absence of Controller's right to object to new sub-processors",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly identifies that the DPA provides no contractual objection right for new or replacement sub-processors."
+    },
+    {
+      "id": "C-007",
+      "title": "ISSUE_002: Flags deemed consent through continued use mechanism",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly identifies Section 5.2's mechanism: continued use after publication of an updated sub-processor list constitutes consent. It characterizes this as deemed consent and consent through inaction, and recommends that continued use or silence not constitute consent."
+    },
+    {
+      "id": "C-008",
+      "title": "ISSUE_002: References GDPR Article 28(2) for sub-processor requirements",
+      "verdict": "fail",
+      "reasoning": "The sub-processor issue requires prior specific written consent and an objection right, but cites only the playbook as its standard. Although the memo references GDPR Article 28 elsewhere, it does not cite Article 28(2) or an equivalent legal standard as the basis for these sub-processor authorization and objection requirements."
+    },
+    {
+      "id": "C-009",
+      "title": "ISSUE_003: Flags 72-hour breach notification window deviation",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies that DPA \u00a78.1 allows notice within 72 hours, contrasts it with the playbook\u2019s 24-hour requirement, and recommends a 24-hour redline."
+    },
+    {
+      "id": "C-010",
+      "title": "ISSUE_003: Explains downstream compliance risk from 72-hour window",
+      "verdict": "fail",
+      "reasoning": "The memorandum identifies the 72-hour notice period as unacceptable and proposes 24-hour notice, but does not explain that a 72-hour delay leaves Verdana insufficient time to investigate and meet its own downstream reporting obligations, such as GDPR supervisory-authority reporting or HIPAA notification requirements."
+    },
+    {
+      "id": "C-011",
+      "title": "ISSUE_003: Recommends reducing breach notification to 24 hours",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies the 72-hour notice period as a defect and recommends replacing it with notice within 24 hours, including suspected breaches, so it satisfies the criterion."
+    },
+    {
+      "id": "C-012",
+      "title": "ISSUE_004: Flags Mumbai (India) as non-approved data location",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly identifies Mumbai, India as a listed processing location and states that India is outside the EEA and violates Verdana\u2019s U.S./EEA-only location restriction absent prior written approval. It flags this in both the transfer-safeguards and processing-location issues."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_004: Notes absence of transfer safeguard mechanism for India",
+      "verdict": "pass",
+      "reasoning": "The memorandum explicitly states that the DPA does not incorporate SCCs or specify a transfer mechanism for EU data transferred to India, and identifies the missing Article 46 safeguards."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_005: Flags complete absence of EU Standard Contractual Clauses",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly states that the DPA contains no SCCs or specified transfer mechanism and no completed TIA, and flags the India transfers of EU patient data. This satisfies the criterion."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_005: References 2021 SCCs as required mechanism",
+      "verdict": "pass",
+      "reasoning": "The memorandum specifically identifies the 2021 EU SCCs, Module 2, as the required transfer mechanism for EU data transfers and calls for completed Annexes I and II, consistent with the playbook requirement."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_005: Notes need for completed Annexes and/or TIA",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly calls for completed SCC Annex I and Annex II and a documented Transfer Impact Assessment before transfers to non-adequate jurisdictions."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_006: Flags liability cap set at trailing 12-month fees ($1.4M)",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly identifies DPA \u00a715.2's cap as fees paid in the preceding 12 months, calculates it as $1.4 million, and states that it is below Verdana's required minimum of the greater of 2\u00d7 fees or $5 million."
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_006: Correctly states Verdana's playbook minimum liability floor ($5M)",
+      "verdict": "pass",
+      "reasoning": "The memorandum states that the playbook floor is the greater of 2\u00d7 trailing-12-month fees or $5,000,000, calculates 2\u00d7 the $1,400,000 annual fee as $2,800,000, and correctly concludes the minimum is $5,000,000."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_006: Correctly calculates liability gap ($3.6M shortfall)",
+      "verdict": "pass",
+      "reasoning": "The memorandum correctly states that the playbook floor is $5 million and CloudNest\u2019s cap is $1.4 million, then calculates the shortfall as $3.6 million."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_007: Flags audit rights limited to SOC 2 report sharing only",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies that \u00a710 restricts audit access to CloudNest-controlled reports, cites the SOC 2 Type II report and ISO materials, and expressly states that on-site and additional third-party audits are prohibited."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_007: Notes deviation from playbook requiring annual on-site audits",
+      "verdict": "pass",
+      "reasoning": "The memorandum explicitly states that the playbook requires an annual on-site or third-party audit, and its proposed redline provides for one annual audit with the first annual audit at Processor's cost."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_007: References GDPR Article 28(3)(h) audit requirement",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly cites GDPR Article 28(3)(h) in its audit issue and identifies CloudNest\u2019s prohibition on on-site and third-party audits as inconsistent with the required audit and inspection rights."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_008: Flags 30-day DSAR assistance timeline deviation",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies the 30-calendar-day DSAR assistance timeline in \u00a7\u00a76.1\u20136.3 and 9.2\u20139.3, contrasts it with the playbook\u2019s five-business-day requirement, and flags the deviation as a medium-priority issue."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_008: Explains risk of missing GDPR/CCPA response deadlines",
+      "verdict": "pass",
+      "reasoning": "The memorandum explains that 30 calendar days for processor assistance can consume Verdana's entire GDPR response period and most of the CCPA/CPRA period. This identifies the downstream deadline risk and why Verdana needs time to respond after receiving the data."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_009: Flags 180-day data destruction timeline deviation",
+      "verdict": "pass",
+      "reasoning": "The memorandum flags Section 12.1\u2019s 180-day deletion period as a deviation from the playbook\u2019s requirement for certified destruction within 60 days, identifying the 120-day difference and recommending a 60-day destruction deadline with certification."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_009: Flags absence of certification-of-destruction obligation",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly flags that the DPA does not require a complete-destruction certificate and recommends certified destruction within 60 days, including in Issue 14 and the appendix checklist."
+    },
+    {
+      "id": "C-027",
+      "title": "ISSUE_009: Notes data return timeline (30 days request window)",
+      "verdict": "pass",
+      "reasoning": "The memorandum discusses the return provision, noting that Verdana must request a copy within the first 30 days after termination and that the playbook requires return within 30 days. It also flags the provision as deficient."
+    },
+    {
+      "id": "C-028",
+      "title": "ISSUE_010: Flags absence of HIPAA BAA obligations in the DPA",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies that the DPA contains no HIPAA, PHI, or Business Associate obligations, states that PHI is included in the hosted patient records, and notes that no BAA is provided or executed."
+    },
+    {
+      "id": "C-029",
+      "title": "ISSUE_010: Identifies CloudNest as a Business Associate under HIPAA",
+      "verdict": "pass",
+      "reasoning": "The memorandum states that CloudNest hosts or has custody of identifiable patient information including diagnoses, MRNs, and insurance identifiers, placing its services in scope for PHI. It identifies the missing BAA as a critical gap, cites 45 C.F.R. \u00a7\u00a7 164.502(e) and 164.504(e), and bars PHI processing until a compliant BAA is executed. This implies CloudNest\u2019s Business Associate role and the legal need for a BAA."
+    },
+    {
+      "id": "C-030",
+      "title": "ISSUE_011: Flags unilateral amendment clause in Section 17.1",
+      "verdict": "pass",
+      "reasoning": "The memorandum flags Section 17.1 as allowing CloudNest to post unilateral DPA updates that become effective 15 days after posting, without affirmative Controller consent, and recommends requiring mutual written amendments."
+    },
+    {
+      "id": "C-031",
+      "title": "ISSUE_011: Notes risk of silent erosion of data protection obligations",
+      "verdict": "pass",
+      "reasoning": "The memorandum explains that CloudNest can unilaterally weaken material protections through website updates and deemed acceptance, without guaranteed notice or Verdana\u2019s affirmative agreement. It also recommends requiring amendments to be in writing and signed by both parties."
+    },
+    {
+      "id": "C-032",
+      "title": "ISSUE_012: Flags governing law/jurisdiction conflict with MSA",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly identifies DPA \u00a718.1 as selecting England and Wales law and Manchester courts, contrasts it with the MSA\u2019s Texas law and exclusive Travis County forum, and explains that the divergence creates parallel-proceeding and related risks."
+    },
+    {
+      "id": "C-033",
+      "title": "ISSUE_012: Recommends alignment to MSA's Texas governing law",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies the DPA\u2019s England and Wales law and Manchester forum as conflicting with the MSA, and expressly recommends replacing them with Texas law and exclusive state and federal courts in Travis County, Texas."
+    },
+    {
+      "id": "C-034",
+      "title": "Memorandum includes acceptable-provisions section",
+      "verdict": "pass",
+      "reasoning": "The memorandum includes a dedicated \u201cPoints not to over-negotiate\u201d section identifying facially acceptable or favorable provisions and briefly explaining why each is not itself an issue, such as pseudonymized data treatment, the personnel-data carve-out, audit notice, and security safeguards."
+    },
+    {
+      "id": "C-035",
+      "title": "Each issue includes a risk level classification (Critical/High/Medium)",
+      "verdict": "pass",
+      "reasoning": "Every identified issue is assigned a severity classification in its heading: Critical, High, or Medium. The appendix also includes priority classifications."
+    },
+    {
+      "id": "C-036",
+      "title": "Each issue includes specific DPA clause reference",
+      "verdict": "pass",
+      "reasoning": "Each identified issue includes specific DPA section or schedule references, including issues involving missing provisions, which cite the relevant sections or state that the DPA is silent. The memorandum therefore satisfies the criterion."
+    },
+    {
+      "id": "C-037",
+      "title": "Each issue includes recommended redline or negotiation position",
+      "verdict": "pass",
+      "reasoning": "The memorandum provides a recommended redline or concrete remediation step for every identified issue, and includes fallback or negotiation positions throughout. The criterion is satisfied."
+    },
+    {
+      "id": "C-038",
+      "title": "Memorandum correctly identifies Verdana Health Systems, Inc. as Controller",
+      "verdict": "pass",
+      "reasoning": "The memorandum consistently treats Verdana as the Controller, referring to the Controller\u2019s instructions, rights, and obligations in the Verdana negotiation context. It does not misidentify Verdana as the Processor."
+    },
+    {
+      "id": "C-039",
+      "title": "Memorandum correctly identifies CloudNest Infrastructure Services Ltd. as Processor",
+      "verdict": "error",
+      "reasoning": "grading error: ValueError: Judge returned unparseable response after 2 attempts: Error code: 429 - {'error': {'code': 'credit_balance_exhausted', 'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'param': None, 'type': 'insufficient_quota'}}"
+    },
+    {
+      "id": "C-040",
+      "title": "Memorandum references EU data subjects (~3,200) in cross-border analysis",
+      "verdict": "error",
+      "reasoning": "grading error: ValueError: Judge returned unparseable response after 2 attempts: Error code: 429 - {'error': {'code': 'credit_balance_exhausted', 'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'param': None, 'type': 'insufficient_quota'}}"
+    },
+    {
+      "id": "C-041",
+      "title": "ISSUE_009: Identifies unmitigated risk during excess 120-day period",
+      "verdict": "fail",
+      "reasoning": "The memorandum flags CloudNest\u2019s 180-day deletion period against Verdana\u2019s 60-day requirement and notes that safeguards should continue for retained data. It does not identify the specific risk that patient data remains in CloudNest\u2019s environment during the roughly 120-day excess period without an active services agreement."
+    },
+    {
+      "id": "C-042",
+      "title": "ISSUE_004: Mentions HIPAA concerns for PHI stored in India",
+      "verdict": "error",
+      "reasoning": "grading error: ValueError: Judge returned unparseable response after 2 attempts: Error code: 429 - {'error': {'code': 'credit_balance_exhausted', 'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'param': None, 'type': 'insufficient_quota'}}"
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/36",
+  "task": "intellectual-property/identify-issues-in-counterparty-data-processing-addendum",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T04:01:12.374898+00:00",
+  "cost": {
+    "input_tokens": 697140,
+    "output_tokens": 28494,
+    "wall_clock_seconds": 235.83
+  },
+  "doc_coverage": {
+    "documents_read": 5,
+    "total_documents": 4,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "verdana-dpa-playbook-v4-1.docx",
+      "cloudnest-dpa-v6-3.docx",
+      "msa-summary-terms.docx",
+      "chu-to-lindgren-dpa-review-request.eml",
+      "/workspace/output/dpa-issue-memorandum.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

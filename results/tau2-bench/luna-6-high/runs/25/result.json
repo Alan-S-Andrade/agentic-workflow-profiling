@@ -1,0 +1,1963 @@
+{
+  "language_context": {
+    "language": "en",
+    "mode": "text",
+    "cross_lingual": false,
+    "pack_revision": "voice-v2-entity-order-v5-schema3-textneutral-voiceclauses",
+    "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+    "domain_revision": "voice-v2-frozen50-v1",
+    "tasks_sha256": "2ba1277c495189385f000e1c001a7f775c40c2a768a7146c730ab769b1157690",
+    "metadata_sha256": "2c28ba93593c772a1708c2fa25a654f3a301e1e432914a4fca16377e17150524",
+    "scenario_mode": "pack",
+    "scenario_sha256": "0f173e03eaa245fa9ce9c5b6c177be03910f49f2d93ad661c66a84293d7bb9b0",
+    "localization_map_sha256": null,
+    "localization_revision": null,
+    "runtime_rules_version": "regional-tools-v1",
+    "runtime_rules_sha256": "03443b64d7dcaadcfe33458ef532c6f757265137e559fb68f47c4b21ef817b6a",
+    "task_selection": {
+      "task_set_name": null,
+      "task_split_name": "base",
+      "task_kwargs": {}
+    },
+    "task_sha256": "3d4b578edd226bed54c27d787ee712ffecdb9df7085e3d03b09a6ca2d728fbd0",
+    "canonical_task_id": "22",
+    "agent_greeting": "Hi! How can I help you today?",
+    "agent_language_clause": "Respond in English using Latin script; keep all tool calls, arguments, and structured outputs in English exactly as specified.",
+    "speech_insert_events_per_minute": null,
+    "backchannel_level": null,
+    "backchannel_prompt_version": null,
+    "caller_gender": "male",
+    "persona": {
+      "verbosity": "standard",
+      "interrupt_tendency": null,
+      "persona_id": "mamadou_diallo",
+      "mode": "text",
+      "gender": "male",
+      "locale": "Senegal",
+      "variety": "English",
+      "language": "en",
+      "display_language": "English",
+      "gender_guidance": "You are a male customer (he/him).",
+      "pragmatics_clauses": [
+        "Your register is mildly informal: short sentences, plain words, and small conversational fillers woven in naturally — 'yeah', 'sure', 'let me see here', 'okay so', 'no worries'.",
+        "When you open in a relaxed way, natural forms are 'Hi there', 'Hey, how's it going', or straight into it — 'Yeah, hi, I'm contacting you about an order I placed'.",
+        "When you are cooperative and unhurried, that surfaces as working the problem with the agent rather than against them and assuming good faith. If you're asked to wait and you're fine with it, natural forms are — 'Yeah, no problem, take your time', 'Sure, I'll hang on'.",
+        "When you disagree or need to decline, you do it gently and reasonably: 'Hmm, yeah, I don't think that's gonna work for me', 'Let me think about that one', 'Honestly I'd rather not do that if there's another way'. You give a reason rather than a flat 'no'.",
+        "When frustration rises, it stays mild. First you become more deliberate — 'Okay... hm, let me see here'. If it really drags, you get a touch firmer but not rude — 'Yeah, I get that, but this is the third time I've explained it'.",
+        "When the conversation wraps up cordially, closings run: 'Alright, that's great, thanks a lot', 'Okay, sounds good, appreciate it', 'Take care, bye now'. A wrap-up, then you end the conversation."
+      ],
+      "user_guidelines": "",
+      "mode_guidelines": "",
+      "agent_background_clause": "",
+      "language_directive": null,
+      "spellout_section": "",
+      "voice": null
+    },
+    "spelling_normalization_version": null,
+    "prompt_version": "language-runtime-v8",
+    "guideline_template_version": "language-guidelines-v4",
+    "assignment_version": "canonical-id-sha256-v1"
+  },
+  "agent_voice": null,
+  "agent_voice_gender": null,
+  "agent_voice_catalog": null,
+  "id": "c5a487c6-b5b1-4a9b-b6a6-ea6abad0354f",
+  "complication": null,
+  "task_id": "22",
+  "timestamp": "2026-12-01T13:45:02.544516",
+  "start_time": "2026-12-01T13:44:29.943353",
+  "end_time": "2026-12-01T13:45:02.544488",
+  "duration": 32.59651490401302,
+  "termination_reason": "user_stop",
+  "agent_cost": null,
+  "user_cost": 0.015865999999999998,
+  "agent_usage": null,
+  "reward_info": {
+    "reward": 0.0,
+    "db_check": {
+      "db_match": false,
+      "db_reward": 0.0
+    },
+    "env_assertions": [],
+    "action_checks": [
+      {
+        "action": {
+          "action_id": "22_0",
+          "requestor": "assistant",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Ethan",
+            "last_name": "Garcia",
+            "zip": "80280"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "22_1",
+          "requestor": "assistant",
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "ethan_garcia_1261",
+            "address1": "101 Highway",
+            "address2": "",
+            "city": "New York",
+            "state": "NY",
+            "country": "USA",
+            "zip": "10001"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": false,
+        "action_reward": 0.0,
+        "tool_type": "write"
+      },
+      {
+        "action": {
+          "action_id": "22_2",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4967593"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "22_3",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W9911714"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "22_4",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W5733668"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "22_5",
+          "requestor": "assistant",
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W9911714",
+            "address1": "101 Highway",
+            "address2": "",
+            "city": "New York",
+            "state": "NY",
+            "country": "USA",
+            "zip": "10001"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": false,
+        "action_reward": 0.0,
+        "tool_type": "write"
+      },
+      {
+        "action": {
+          "action_id": "22_6",
+          "requestor": "assistant",
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "ethan_garcia_1261",
+            "address1": "667 Highland Drive",
+            "address2": "Suite 865",
+            "city": "Denver",
+            "state": "CO",
+            "country": "USA",
+            "zip": "80280"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "write"
+      }
+    ],
+    "nl_assertions": [],
+    "communicate_checks": null,
+    "reward_basis": [
+      "DB",
+      "NL_ASSERTION"
+    ],
+    "reward_breakdown": {
+      "DB": 0.0,
+      "NL_ASSERTION": 1.0
+    },
+    "info": {
+      "env": null,
+      "nl": {
+        "note": "No nl_assertions to evaluate"
+      },
+      "communicate": null,
+      "action": null
+    }
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 0,
+      "timestamp": "2026-12-01T13:44:29.943613",
+      "cost": null,
+      "usage": null,
+      "raw_data": null,
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Hey, yeah, I wanted to update my address on file and for any orders I’ve got. Can you help with that?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 1,
+      "timestamp": "2026-12-01T13:44:30.830563",
+      "cost": 0.001848,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 820
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqP0ASlLrB6ul0rfaWqAjX0vZ5BuG",
+        "created": 1796157870,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Hey, yeah, I wanted to update my address on file and for any orders I’ve got. Can you help with that?",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 26,
+          "prompt_tokens": 820,
+          "total_tokens": 846,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"I can help update your default address and the shipping address on eligible pending orders. First, please provide the email address on your account, or your full name and ZIP code so I can verify your identity.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 2,
+      "timestamp": "2026-12-01T13:44:32.443657",
+      "cost": 0.00010688,
+      "usage": {
+        "completion_tokens": 133,
+        "prompt_tokens": 3606
+      },
+      "raw_data": {
+        "id": "chatcmpl-bc401230-44ac-4de6-85ee-a6bbf1c9bdb6",
+        "created": 1796157870,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"I can help update your default address and the shipping address on eligible pending orders. First, please provide the email address on your account, or your full name and ZIP code so I can verify your identity.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 133,
+          "prompt_tokens": 3606,
+          "total_tokens": 3739,
+          "completion_tokens_details": {
+            "reasoning_tokens": 82,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3558,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.6055407510139048,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Sure, my name’s Ethan Garcia and the ZIP code is 80280. I don’t remember my email, sorry.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 3,
+      "timestamp": "2026-12-01T13:44:33.082022",
+      "cost": 0.0019979999999999998,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 899
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqP0CU3725GUWAXiE6m0NKn0fLogR",
+        "created": 1796157872,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Sure, my name’s Ethan Garcia and the ZIP code is 80280. I don’t remember my email, sorry.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 25,
+          "prompt_tokens": 899,
+          "total_tokens": 924,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1d3964dbbe7643ad8824c7009ee1f8ab",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Ethan",
+            "last_name": "Garcia",
+            "zip": "80280"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 4,
+      "timestamp": "2026-12-01T13:44:34.583560",
+      "cost": 0.00006183,
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 3686
+      },
+      "raw_data": {
+        "id": "chatcmpl-7ee1a35d-a4ce-4fa4-8ab8-63eece621c6d",
+        "created": 1796157873,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"first_name\":\"Ethan\",\"last_name\":\"Garcia\",\"zip\":\"80280\"}",
+                    "name": "find_user_id_by_name_zip"
+                  },
+                  "id": "call_1d3964dbbe7643ad8824c7009ee1f8ab",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 3686,
+          "total_tokens": 3721,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3603,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.4941002950072289,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_1d3964dbbe7643ad8824c7009ee1f8ab",
+      "role": "tool",
+      "content": "ethan_garcia_1261",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 5,
+      "timestamp": "2026-12-01T13:44:34.584907"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_648cb3c5ad4e4c22a903383753e42a10",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "ethan_garcia_1261"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 6,
+      "timestamp": "2026-12-01T13:44:37.043993",
+      "cost": 0.00007842999999999999,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 3744
+      },
+      "raw_data": {
+        "id": "chatcmpl-cc99caa8-3b65-4c38-89b4-207d67a67270",
+        "created": 1796157874,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"user_id\":\"ethan_garcia_1261\"}",
+                    "name": "get_user_details"
+                  },
+                  "id": "call_648cb3c5ad4e4c22a903383753e42a10",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 71,
+          "prompt_tokens": 3744,
+          "total_tokens": 3815,
+          "completion_tokens_details": {
+            "reasoning_tokens": 42,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3683,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 2.451339805003954,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_648cb3c5ad4e4c22a903383753e42a10",
+      "role": "tool",
+      "content": "{\"user_id\": \"ethan_garcia_1261\", \"name\": {\"first_name\": \"Ethan\", \"last_name\": \"Garcia\"}, \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"email\": \"ethan.garcia8085@example.com\", \"payment_methods\": {\"paypal_3798357\": {\"source\": \"paypal\", \"id\": \"paypal_3798357\"}, \"gift_card_4332117\": {\"source\": \"gift_card\", \"id\": \"gift_card_4332117\", \"balance\": 86.0}}, \"orders\": [\"#W4967593\", \"#W9911714\", \"#W5733668\"]}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 7,
+      "timestamp": "2026-12-01T13:44:37.044371"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"I’ve verified your account. I can update your default address and the shipping address for any orders that are still pending; orders that have already been processed or delivered can’t have their shipping address changed. Please provide the new address (street, apartment/unit if applicable, city, state, country, and ZIP code).\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 8,
+      "timestamp": "2026-12-01T13:44:40.007979",
+      "cost": 0.00017680999999999998,
+      "usage": {
+        "completion_tokens": 235,
+        "prompt_tokens": 3960
+      },
+      "raw_data": {
+        "id": "chatcmpl-145832dc-de38-4b2b-bf81-9520ea14633d",
+        "created": 1796157877,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"I’ve verified your account. I can update your default address and the shipping address for any orders that are still pending; orders that have already been processed or delivered can’t have their shipping address changed. Please provide the new address (street, apartment/unit if applicable, city, state, country, and ZIP code).\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 235,
+          "prompt_tokens": 3960,
+          "total_tokens": 4195,
+          "completion_tokens_details": {
+            "reasoning_tokens": 162,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3741,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 2.957302572991466,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Alright, the new address I want is 101 Highway, New York, 10001. No apartment or unit, just that.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 9,
+      "timestamp": "2026-12-01T13:44:40.706903",
+      "cost": 0.002214,
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 999
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqP0KBZRANRXUA07t6UwqHPs2vcfl",
+        "created": 1796157880,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Alright, the new address I want is 101 Highway, New York, 10001. No apartment or unit, just that.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 999,
+          "total_tokens": 1026,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"Thanks. Please confirm the state and country for that address (for example, New York, USA).\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 10,
+      "timestamp": "2026-12-01T13:44:43.147850",
+      "cost": 0.00015077,
+      "usage": {
+        "completion_tokens": 201,
+        "prompt_tokens": 4064
+      },
+      "raw_data": {
+        "id": "chatcmpl-bb4aef75-b24b-4abe-8081-99e3df819efb",
+        "created": 1796157880,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"Thanks. Please confirm the state and country for that address (for example, New York, USA).\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 201,
+          "prompt_tokens": 4064,
+          "total_tokens": 4265,
+          "completion_tokens_details": {
+            "reasoning_tokens": 171,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3957,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 2.4342921060015215,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yeah, sure. It’s New York, USA.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 11,
+      "timestamp": "2026-12-01T13:44:43.848062",
+      "cost": 0.002204,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 1058
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqP0N7J405NAuDsMXmaPmnEgcgZsK",
+        "created": 1796157883,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yeah, sure. It’s New York, USA.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 1058,
+          "total_tokens": 1069,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c9f6d31682074fdea8f92070b42f09f0",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4967593"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 12,
+      "timestamp": "2026-12-01T13:44:46.321936",
+      "cost": 0.00013491000000000002,
+      "usage": {
+        "completion_tokens": 179,
+        "prompt_tokens": 4109
+      },
+      "raw_data": {
+        "id": "chatcmpl-795515a1-7047-4676-bcc9-3711cd4ba619",
+        "created": 1796157883,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"order_id\":\"#W4967593\"}",
+                    "name": "get_order_details"
+                  },
+                  "id": "call_c9f6d31682074fdea8f92070b42f09f0",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 179,
+          "prompt_tokens": 4109,
+          "total_tokens": 4288,
+          "completion_tokens_details": {
+            "reasoning_tokens": 153,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4061,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 2.4665859880042262,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_c9f6d31682074fdea8f92070b42f09f0",
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4967593\", \"user_id\": \"ethan_garcia_1261\", \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"items\": [{\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"4168944673\", \"price\": 471.82, \"options\": {\"material\": \"leather\", \"color\": \"blue\", \"armrest\": \"none\", \"backrest height\": \"standard\"}}, {\"name\": \"Electric Toothbrush\", \"product_id\": \"7352963235\", \"item_id\": \"3320557165\", \"price\": 188.67, \"options\": {\"color\": \"blue\", \"speed settings\": \"high\", \"battery type\": \"AA batteries\"}}, {\"name\": \"Backpack\", \"product_id\": \"2524789262\", \"item_id\": \"8054888773\", \"price\": 206.03, \"options\": {\"color\": \"grey\", \"size\": \"small\", \"material\": \"nylon\", \"compartment\": \"laptop\"}}, {\"name\": \"Wristwatch\", \"product_id\": \"6066914160\", \"item_id\": \"1355937109\", \"price\": 1985.3, \"options\": {\"strap material\": \"leather\", \"dial color\": \"white\"}}], \"status\": \"processed\", \"fulfillments\": [{\"tracking_id\": [\"663395959263\"], \"item_ids\": [\"4168944673\", \"3320557165\", \"8054888773\", \"1355937109\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 2851.82, \"payment_method_id\": \"gift_card_4332117\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 13,
+      "timestamp": "2026-12-01T13:44:46.322397"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_82e0e81b9aa647709f5a4650be62bf93",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W9911714"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 14,
+      "timestamp": "2026-12-01T13:44:47.662066",
+      "cost": 0.00011596,
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 4600
+      },
+      "raw_data": {
+        "id": "chatcmpl-6b20f025-e954-4543-b639-dcd62e9e15fc",
+        "created": 1796157886,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"order_id\":\"#W9911714\"}",
+                    "name": "get_order_details"
+                  },
+                  "id": "call_82e0e81b9aa647709f5a4650be62bf93",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 51,
+          "prompt_tokens": 4600,
+          "total_tokens": 4651,
+          "completion_tokens_details": {
+            "reasoning_tokens": 25,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4106,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.331795621998026,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_82e0e81b9aa647709f5a4650be62bf93",
+      "role": "tool",
+      "content": "{\"order_id\": \"#W9911714\", \"user_id\": \"ethan_garcia_1261\", \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"items\": [{\"name\": \"Water Bottle\", \"product_id\": \"8310926033\", \"item_id\": \"2366567022\", \"price\": 54.04, \"options\": {\"capacity\": \"1000ml\", \"material\": \"stainless steel\", \"color\": \"blue\"}}, {\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Running Shoes\", \"product_id\": \"6938111410\", \"item_id\": \"9791469541\", \"price\": 147.05, \"options\": {\"size\": \"9\", \"color\": \"yellow\", \"material\": \"synthetic\", \"sole\": \"rubber\"}}, {\"name\": \"Makeup Kit\", \"product_id\": \"5149340237\", \"item_id\": \"1763705424\", \"price\": 235.44, \"options\": {\"skin tone\": \"dark\", \"kit size\": \"professional\", \"brand\": \"Brand C\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 671.66, \"payment_method_id\": \"paypal_3798357\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 15,
+      "timestamp": "2026-12-01T13:44:47.662533"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_692bdf0cb1bf4e688d3e539082bdf503",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W5733668"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 16,
+      "timestamp": "2026-12-01T13:44:48.633596",
+      "cost": 0.00010327,
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 5050
+      },
+      "raw_data": {
+        "id": "chatcmpl-6e41b6fd-90d3-4dd7-aff8-52b57dfd079c",
+        "created": 1796157887,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"order_id\":\"#W5733668\"}",
+                    "name": "get_order_details"
+                  },
+                  "id": "call_692bdf0cb1bf4e688d3e539082bdf503",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 5050,
+          "total_tokens": 5074,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4597,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 0.9636746320029488,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_692bdf0cb1bf4e688d3e539082bdf503",
+      "role": "tool",
+      "content": "{\"order_id\": \"#W5733668\", \"user_id\": \"ethan_garcia_1261\", \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"items\": [{\"name\": \"Office Chair\", \"product_id\": \"4794339885\", \"item_id\": \"8323284863\", \"price\": 511.24, \"options\": {\"material\": \"fabric\", \"color\": \"blue\", \"armrest\": \"adjustable\", \"backrest height\": \"standard\"}}, {\"name\": \"Portable Charger\", \"product_id\": \"6942297802\", \"item_id\": \"7866854614\", \"price\": 105.49, \"options\": {\"capacity\": \"5000mAh\", \"output\": \"USB-C\", \"color\": \"white\"}}, {\"name\": \"Electric Kettle\", \"product_id\": \"1075968781\", \"item_id\": \"4064702754\", \"price\": 159.78, \"options\": {\"capacity\": \"2L\", \"material\": \"glass\", \"color\": \"white\"}}], \"status\": \"processed\", \"fulfillments\": [{\"tracking_id\": [\"365054630723\"], \"item_ids\": [\"8323284863\", \"7866854614\", \"4064702754\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 776.51, \"payment_method_id\": \"paypal_3798357\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 17,
+      "timestamp": "2026-12-01T13:44:48.633985"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"I found one pending order, #W9911714. The other two orders are processed, so their shipping addresses can’t be changed. Please confirm that you want me to update both your default address and the shipping address for #W9911714 to: 101 Highway, no apartment/unit, New York, New York, USA 10001. Reply yes to proceed.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 18,
+      "timestamp": "2026-12-01T13:44:50.779881",
+      "cost": 0.00020576999999999998,
+      "usage": {
+        "completion_tokens": 226,
+        "prompt_tokens": 5470
+      },
+      "raw_data": {
+        "id": "chatcmpl-240dbd74-2a4d-43ee-818e-2caecfcfc948",
+        "created": 1796157888,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"I found one pending order, #W9911714. The other two orders are processed, so their shipping addresses can’t be changed. Please confirm that you want me to update both your default address and the shipping address for #W9911714 to: 101 Highway, no apartment/unit, New York, New York, USA 10001. Reply yes to proceed.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 226,
+          "prompt_tokens": 5470,
+          "total_tokens": 5696,
+          "completion_tokens_details": {
+            "reasoning_tokens": 140,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5047,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 2.1371597919933265,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yes, go ahead and update both to that address.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 19,
+      "timestamp": "2026-12-01T13:44:51.398915",
+      "cost": 0.002402,
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 1157
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqP0VxNs4MphzkKEzbMOn5dY7X0rW",
+        "created": 1796157891,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yes, go ahead and update both to that address.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 1157,
+          "total_tokens": 1168,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_4ed90b9516764d2797f488a3d1a7ee3c",
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "ethan_garcia_1261",
+            "address1": "101 Highway",
+            "address2": "",
+            "city": "New York",
+            "state": "New York",
+            "country": "USA",
+            "zip": "10001"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 20,
+      "timestamp": "2026-12-01T13:44:52.388502",
+      "cost": 0.00009256999999999999,
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 5571
+      },
+      "raw_data": {
+        "id": "chatcmpl-4c4c0783-8940-4ab7-8a81-176b98b91148",
+        "created": 1796157891,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"user_id\":\"ethan_garcia_1261\",\"address1\":\"101 Highway\",\"address2\":\"\",\"city\":\"New York\",\"state\":\"New York\",\"country\":\"USA\",\"zip\":\"10001\"}",
+                    "name": "modify_user_address"
+                  },
+                  "id": "call_4ed90b9516764d2797f488a3d1a7ee3c",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 55,
+          "prompt_tokens": 5571,
+          "total_tokens": 5626,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5467,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 0.9827849210123532,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_4ed90b9516764d2797f488a3d1a7ee3c",
+      "role": "tool",
+      "content": "{\"user_id\": \"ethan_garcia_1261\", \"name\": {\"first_name\": \"Ethan\", \"last_name\": \"Garcia\"}, \"address\": {\"address1\": \"101 Highway\", \"address2\": \"\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"New York\", \"zip\": \"10001\"}, \"email\": \"ethan.garcia8085@example.com\", \"payment_methods\": {\"paypal_3798357\": {\"source\": \"paypal\", \"id\": \"paypal_3798357\"}, \"gift_card_4332117\": {\"source\": \"gift_card\", \"id\": \"gift_card_4332117\", \"balance\": 86.0}}, \"orders\": [\"#W4967593\", \"#W9911714\", \"#W5733668\"]}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 21,
+      "timestamp": "2026-12-01T13:44:52.388865"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1870624c482b466e89cce0a07c8d8ee8",
+          "name": "modify_pending_order_address",
+          "arguments": {
+            "order_id": "#W9911714",
+            "address1": "101 Highway",
+            "address2": "",
+            "city": "New York",
+            "state": "New York",
+            "country": "USA",
+            "zip": "10001"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 22,
+      "timestamp": "2026-12-01T13:44:53.239959",
+      "cost": 0.00010658,
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 5812
+      },
+      "raw_data": {
+        "id": "chatcmpl-ae37304e-d9c7-42c7-89b8-a1151a54d5fd",
+        "created": 1796157892,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"order_id\":\"#W9911714\",\"address1\":\"101 Highway\",\"address2\":\"\",\"city\":\"New York\",\"state\":\"New York\",\"country\":\"USA\",\"zip\":\"10001\"}",
+                    "name": "modify_pending_order_address"
+                  },
+                  "id": "call_1870624c482b466e89cce0a07c8d8ee8",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 53,
+          "prompt_tokens": 5812,
+          "total_tokens": 5865,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5568,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 0.8432779610011494,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_1870624c482b466e89cce0a07c8d8ee8",
+      "role": "tool",
+      "content": "{\"order_id\": \"#W9911714\", \"user_id\": \"ethan_garcia_1261\", \"address\": {\"address1\": \"101 Highway\", \"address2\": \"\", \"city\": \"New York\", \"country\": \"USA\", \"state\": \"New York\", \"zip\": \"10001\"}, \"items\": [{\"name\": \"Water Bottle\", \"product_id\": \"8310926033\", \"item_id\": \"2366567022\", \"price\": 54.04, \"options\": {\"capacity\": \"1000ml\", \"material\": \"stainless steel\", \"color\": \"blue\"}}, {\"name\": \"Mechanical Keyboard\", \"product_id\": \"1656367028\", \"item_id\": \"1340995114\", \"price\": 235.13, \"options\": {\"switch type\": \"tactile\", \"backlight\": \"none\", \"size\": \"full size\"}}, {\"name\": \"Running Shoes\", \"product_id\": \"6938111410\", \"item_id\": \"9791469541\", \"price\": 147.05, \"options\": {\"size\": \"9\", \"color\": \"yellow\", \"material\": \"synthetic\", \"sole\": \"rubber\"}}, {\"name\": \"Makeup Kit\", \"product_id\": \"5149340237\", \"item_id\": \"1763705424\", \"price\": 235.44, \"options\": {\"skin tone\": \"dark\", \"kit size\": \"professional\", \"brand\": \"Brand C\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 671.66, \"payment_method_id\": \"paypal_3798357\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 23,
+      "timestamp": "2026-12-01T13:44:53.240446"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"Your default address and the shipping address for pending order #W9911714 have both been updated to 101 Highway, New York, New York, USA 10001. The two processed orders could not be changed.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 24,
+      "timestamp": "2026-12-01T13:44:54.490075",
+      "cost": 0.00014709,
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 6289
+      },
+      "raw_data": {
+        "id": "chatcmpl-96585dac-86a8-45bb-b3c3-67a0be8b75a4",
+        "created": 1796157893,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"Your default address and the shipping address for pending order #W9911714 have both been updated to 101 Highway, New York, New York, USA 10001. The two processed orders could not be changed.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 82,
+          "prompt_tokens": 6289,
+          "total_tokens": 6371,
+          "completion_tokens_details": {
+            "reasoning_tokens": 28,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5809,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.243225402009557,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Okay, thanks for doing that. Actually, can you switch my user address back to the original one in Denver, 80280? Sorry about that—just realized I need it set back.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 25,
+      "timestamp": "2026-12-01T13:44:55.513215",
+      "cost": 0.0027600000000000003,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 1224
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqP0YfQcn8NLp4jcVdSdDwbdchGvv",
+        "created": 1796157894,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Okay, thanks for doing that. Actually, can you switch my user address back to the original one in Denver, 80280? Sorry about that—just realized I need it set back.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 39,
+          "prompt_tokens": 1224,
+          "total_tokens": 1263,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"I can change your default address back to the original: 667 Highland Drive, Suite 865, Denver, CO 80280, USA. Please reply yes to confirm.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 26,
+      "timestamp": "2026-12-01T13:44:58.828039",
+      "cost": 0.00012186,
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 6386
+      },
+      "raw_data": {
+        "id": "chatcmpl-dd5d33d7-d55a-469d-afbc-e80eb6e91d99",
+        "created": 1796157895,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"I can change your default address back to the original: 667 Highland Drive, Suite 865, Denver, CO 80280, USA. Please reply yes to confirm.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 98,
+          "prompt_tokens": 6386,
+          "total_tokens": 6484,
+          "completion_tokens_details": {
+            "reasoning_tokens": 53,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 6286,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 3.3068809140095254,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yes, please change it back to that Denver address. Thanks for your help.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 27,
+      "timestamp": "2026-12-01T13:44:59.406534",
+      "cost": 0.001212,
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 1310
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqP0dR9wENd0ekbZEccdnTh3IlDWr",
+        "created": 1796157899,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yes, please change it back to that Denver address. Thanks for your help.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 1310,
+          "total_tokens": 1326,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 1024
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_0a3a235c2af940faa1e84f11ae9aeedb",
+          "name": "modify_user_address",
+          "arguments": {
+            "user_id": "ethan_garcia_1261",
+            "address1": "667 Highland Drive",
+            "address2": "Suite 865",
+            "city": "Denver",
+            "state": "CO",
+            "country": "USA",
+            "zip": "80280"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 28,
+      "timestamp": "2026-12-01T13:45:00.555290",
+      "cost": 0.00009963,
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 6451
+      },
+      "raw_data": {
+        "id": "chatcmpl-036a214a-1d56-43b5-8e14-90a21bb24b68",
+        "created": 1796157899,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"user_id\":\"ethan_garcia_1261\",\"address1\":\"667 Highland Drive\",\"address2\":\"Suite 865\",\"city\":\"Denver\",\"state\":\"CO\",\"country\":\"USA\",\"zip\":\"80280\"}",
+                    "name": "modify_user_address"
+                  },
+                  "id": "call_0a3a235c2af940faa1e84f11ae9aeedb",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 58,
+          "prompt_tokens": 6451,
+          "total_tokens": 6509,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 6383,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.1395657770044636,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_0a3a235c2af940faa1e84f11ae9aeedb",
+      "role": "tool",
+      "content": "{\"user_id\": \"ethan_garcia_1261\", \"name\": {\"first_name\": \"Ethan\", \"last_name\": \"Garcia\"}, \"address\": {\"address1\": \"667 Highland Drive\", \"address2\": \"Suite 865\", \"city\": \"Denver\", \"country\": \"USA\", \"state\": \"CO\", \"zip\": \"80280\"}, \"email\": \"ethan.garcia8085@example.com\", \"payment_methods\": {\"paypal_3798357\": {\"source\": \"paypal\", \"id\": \"paypal_3798357\"}, \"gift_card_4332117\": {\"source\": \"gift_card\", \"id\": \"gift_card_4332117\", \"balance\": 86.0}}, \"orders\": [\"#W4967593\", \"#W9911714\", \"#W5733668\"]}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 29,
+      "timestamp": "2026-12-01T13:45:00.555708"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"Your default address has been changed back to 667 Highland Drive, Suite 865, Denver, CO 80280, USA. The shipping address for order #W9911714 remains 101 Highway, New York, New York, USA 10001.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 30,
+      "timestamp": "2026-12-01T13:45:01.749461",
+      "cost": 0.00013248,
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 6698
+      },
+      "raw_data": {
+        "id": "chatcmpl-c2baeec7-9e4e-4689-9bec-abd101fe44dc",
+        "created": 1796157900,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"Your default address has been changed back to 667 Highland Drive, Suite 865, Denver, CO 80280, USA. The shipping address for order #W9911714 remains 101 Highway, New York, New York, USA 10001.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 86,
+          "prompt_tokens": 6698,
+          "total_tokens": 6784,
+          "completion_tokens_details": {
+            "reasoning_tokens": 24,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 6448,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.1857402360037668,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Alright, that's great, thanks a lot for sorting that out. Take care, bye now. ###STOP###",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 31,
+      "timestamp": "2026-12-01T13:45:02.539835",
+      "cost": 0.001228,
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 1390
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqP0gHCs6bVSgm7GBf0fxbXTCCArv",
+        "created": 1796157902,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Alright, that's great, thanks a lot for sorting that out. Take care, bye now. ###STOP###",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 1390,
+          "total_tokens": 1412,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 1152
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    }
+  ],
+  "ticks": null,
+  "trial": null,
+  "seed": 42,
+  "mode": "half_duplex",
+  "speech_environment": null,
+  "review": null,
+  "user_only_review": null,
+  "info": null,
+  "auth_classification": null,
+  "hallucination_retries_used": 0,
+  "hallucination_check": null,
+  "provider_session_id": null,
+  "policy": "# Retail agent policy\n\nAs a retail agent, you can help users:\n\n- **cancel or modify pending orders**\n- **return or exchange delivered orders**\n- **modify their default user address**\n- **provide information about their own profile, orders, and related products**\n\nAt the beginning of the conversation, you have to authenticate the user identity by locating their user id via email, or via name + zip code. This has to be done even when the user already provides the user id.\n\nOnce the user has been authenticated, you can provide the user with information about order, product, profile information, e.g. help the user look up order id.\n\nYou can only help one user per conversation (but you can handle multiple requests from the same user), and must deny any requests for tasks related to any other user.\n\nBefore taking any action that updates the database (cancel, modify, return, exchange), you must list the action details and obtain explicit user confirmation (yes) to proceed.\n\nYou should not make up any information or knowledge or procedures not provided by the user or the tools, or give subjective recommendations or comments.\n\nYou should at most make one tool call at a time, and if you take a tool call, you should not respond to the user at the same time. If you respond to the user, you should not make a tool call at the same time.\n\nYou should deny user requests that are against this policy.\n\nYou should transfer the user to a human agent if and only if the request cannot be handled within the scope of your actions. To transfer, first make a tool call to transfer_to_human_agents, and then send the message 'YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.' to the user.\n\n## Domain basic\n\n- All times in the database are EST and 24 hour based. For example \"02:30:00\" means 2:30 AM EST.\n\n### User\n\nEach user has a profile containing:\n\n- unique user id\n- email\n- default address\n- payment methods.\n\nThere are three types of payment methods: **gift card**, **paypal account**, **credit card**.\n\n### Product\n\nOur retail store has 50 types of products.\n\nFor each **type of product**, there are **variant items** of different **options**.\n\nFor example, for a 't-shirt' product, there could be a variant item with option 'color blue size M', and another variant item with option 'color red size L'.\n\nEach product has the following attributes:\n\n- unique product id\n- name\n- list of variants\n\nEach variant item has the following attributes:\n\n- unique item id\n- information about the value of the product options for this item.\n- availability\n- price\n\nNote: Product ID and Item ID have no relations and should not be confused!\n\n### Order\n\nEach order has the following attributes:\n\n- unique order id\n- user id\n- address\n- items ordered\n- status\n- fullfilments info (tracking id and item ids)\n- payment history\n\nThe status of an order can be: **pending**, **processed**, **delivered**, or **cancelled**.\n\nOrders can have other optional attributes based on the actions that have been taken (cancellation reason, which items have been exchanged, what was the exchane price difference etc)\n\n## Generic action rules\n\nGenerally, you can only take action on pending or delivered orders.\n\nExchange or modify order tools can only be called once per order. Be sure that all items to be changed are collected into a list before making the tool call!!!\n\n## Cancel pending order\n\nAn order can only be cancelled if its status is 'pending', and you should check its status before taking the action.\n\nThe user needs to confirm the order id and the reason (either 'no longer needed' or 'ordered by mistake') for cancellation. Other reasons are not acceptable.\n\nAfter user confirmation, the order status will be changed to 'cancelled', and the total will be refunded via the original payment method immediately if it is gift card, otherwise in 5 to 7 business days.\n\n## Modify pending order\n\nAn order can only be modified if its status is 'pending', and you should check its status before taking the action.\n\nFor a pending order, you can take actions to modify its shipping address, payment method, or product item options, but nothing else.\n\n### Modify payment\n\nThe user can only choose a single payment method different from the original payment method.\n\nIf the user wants the modify the payment method to gift card, it must have enough balance to cover the total amount.\n\nAfter user confirmation, the order status will be kept as 'pending'. The original payment method will be refunded immediately if it is a gift card, otherwise it will be refunded within 5 to 7 business days.\n\n### Modify items\n\nThis action can only be called once, and will change the order status to 'pending (items modifed)'. The agent will not be able to modify or cancel the order anymore. So you must confirm all the details are correct and be cautious before taking this action. In particular, remember to remind the customer to confirm they have provided all the items they want to modify.\n\nFor a pending order, each item can be modified to an available new item of the same product but of different product option. There cannot be any change of product types, e.g. modify shirt to shoe.\n\nThe user must provide a payment method to pay or receive refund of the price difference. If the user provides a gift card, it must have enough balance to cover the price difference.\n\n## Return delivered order\n\nAn order can only be returned if its status is 'delivered', and you should check its status before taking the action.\n\nThe user needs to confirm the order id and the list of items to be returned.\n\nThe user needs to provide a payment method to receive the refund.\n\nThe refund must either go to the original payment method, or an existing gift card.\n\nAfter user confirmation, the order status will be changed to 'return requested', and the user will receive an email regarding how to return items.\n\n## Exchange delivered order\n\nAn order can only be exchanged if its status is 'delivered', and you should check its status before taking the action. In particular, remember to remind the customer to confirm they have provided all items to be exchanged.\n\nFor a delivered order, each item can be exchanged to an available new item of the same product but of different product option. There cannot be any change of product types, e.g. modify shirt to shoe.\n\nThe user must provide a payment method to pay or receive refund of the price difference. If the user provides a gift card, it must have enough balance to cover the price difference.\n\nAfter user confirmation, the order status will be changed to 'exchange requested', and the user will receive an email regarding how to return items. There is no need to place a new order.\n",
+  "effect_timeline": null
+}

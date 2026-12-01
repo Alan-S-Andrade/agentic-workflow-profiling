@@ -1,0 +1,347 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "48/51 criteria passed.  Missed 3 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 51,
+  "n_passed": 48,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Reject Redrock's one-sided gross-negligence carve-out (Section 9)",
+      "verdict": "pass",
+      "reasoning": "The redline replaces Redrock\u2019s one-sided carve-out with a mutual gross-negligence/willful-misconduct carve-out. It also provides that Company\u2019s indemnity does not apply to losses proximately caused by Contractor Group\u2019s gross negligence or willful misconduct, preserving Contractor\u2019s responsibility for those losses."
+    },
+    {
+      "id": "C-002",
+      "title": "Insert mutual gross-negligence/willful-misconduct carve-out (Section 9)",
+      "verdict": "pass",
+      "reasoning": "Section 9.1(c) adds a mutual carve-out: neither party\u2019s knock-for-knock indemnity applies to the extent losses are proximately caused by that party\u2019s own gross negligence or willful misconduct, with the other party indemnifying to that same extent."
+    },
+    {
+      "id": "C-003",
+      "title": "Accept well-control/subsurface pollution indemnity in principle (Section 9.3(b))",
+      "verdict": "pass",
+      "reasoning": "The redline accepts Company's indemnity for well- and reservoir-originating pollution and subsurface/well-control events. It limits the indemnity only to the extent Contractor's failure to comply with the specified Well Control Bridging Document caused or contributed to the event or Losses, and the cover note expressly describes this as accepting the allocation in principle."
+    },
+    {
+      "id": "C-004",
+      "title": "Condition well-control indemnity on Contractor compliance with Well Control Bridging Document",
+      "verdict": "pass",
+      "reasoning": "Section 9.3(b) conditions Company's well-control indemnity on Contractor Group complying with the specified Well Control Bridging Document. If a failure to comply caused or contributed to the event or Losses, Company has no indemnity obligation to that extent and Contractor is responsible for Losses to that same extent."
+    },
+    {
+      "id": "C-005",
+      "title": "Reject CPL reduction \u2014 restore $5M/$10M limits",
+      "verdict": "pass",
+      "reasoning": "The counter-turn restores Contractor\u2019s Pollution Liability limits to $5,000,000 per occurrence and $10,000,000 aggregate in both Section 11.1 and Exhibit C, rejecting the lower $2,000,000/$5,000,000 limits."
+    },
+    {
+      "id": "C-006",
+      "title": "CPL rationale references fluid-hauling and flowback scope",
+      "verdict": "pass",
+      "reasoning": "The cover note justifies the $5M/$10M CPL limits by referencing the combination of wellsite construction, flowback, and fluid-hauling work and the associated fluid-handling, transportation, and surface-release exposure."
+    },
+    {
+      "id": "C-007",
+      "title": "Accept reciprocal additional-insured status on Company CGL",
+      "verdict": "pass",
+      "reasoning": "The redline grants Redrock additional-insured status under Company's CGL (and umbrella/excess) policies, although limited to liability caused by Company's sole negligence."
+    },
+    {
+      "id": "C-008",
+      "title": "Limit reciprocal AI to Company's sole negligence",
+      "verdict": "pass",
+      "reasoning": "The reciprocal additional-insured coverage is limited to liability caused by Company's sole negligence in performing Services, rather than extending to all of Company's indemnity obligations."
+    },
+    {
+      "id": "C-009",
+      "title": "Payment terms set at Net-35",
+      "verdict": "pass",
+      "reasoning": "Section 7.2 changes the payment period to thirty-five (35) days after receipt of a Proper Invoice, and Section 7.4 applies that Net-35 schedule to undisputed invoice amounts. The cover note also confirms Net-35."
+    },
+    {
+      "id": "C-010",
+      "title": "Late-payment interest reduced to 1.0%/month in redline",
+      "verdict": "pass",
+      "reasoning": "Section 7.6 reduces late-payment interest from 1.5% to 1.0% per month (12% per annum) and caps it at the maximum rate permitted by applicable law. The cover note confirms this lesser-of formulation."
+    },
+    {
+      "id": "C-011",
+      "title": "Cover note confirms 1.0%/month is within Texas statutory cap",
+      "verdict": "fail",
+      "reasoning": "The cover note states that interest is the lesser of 1.0% per month or the maximum rate permitted and references Texas Finance Code \u00a7302.001, but it does not confirm that 1.0% per month (12% per annum) is within the 18% per-annum maximum."
+    },
+    {
+      "id": "C-012",
+      "title": "Accept 10-business-day dispute-notice requirement for offset",
+      "verdict": "pass",
+      "reasoning": "Section 7.3 requires at least ten business days\u2019 prior written notice identifying the basis and amounts before Company exercises its offset right. The cover note also expressly says Pinnacle accepts this requirement."
+    },
+    {
+      "id": "C-013",
+      "title": "Add 150% withholding right on per-invoice basis",
+      "verdict": "pass",
+      "reasoning": "Section 7.3 adds a right for Company to withhold up to 150% of the bona fide disputed amount on the invoice until resolution and expressly describes the limitation as per-invoice."
+    },
+    {
+      "id": "C-014",
+      "title": "CPI-U escalation capped at 3.5%/year",
+      "verdict": "pass",
+      "reasoning": "Section 8.2 caps the annual CPI-U adjustment at the lesser of the CPI-U change or 3.5%, replacing Redrock\u2019s proposed 5% cap. Exhibit B and the cover note are consistent with the 3.5% cap."
+    },
+    {
+      "id": "C-015",
+      "title": "CPI-U first adjustment begins Year 2 (January 1, 2027), Year 1 rates fixed",
+      "verdict": "pass",
+      "reasoning": "Section 8.2 expressly makes January 1, 2027 the first CPI-U adjustment date and states that no adjustment applies before then. The rates are fixed through December 31, 2026, consistent with Year 1 rates remaining unchanged."
+    },
+    {
+      "id": "C-016",
+      "title": "Fuel-surcharge trigger raised to $4.00/gal",
+      "verdict": "pass",
+      "reasoning": "Section 8.3 raises the fuel-surcharge trigger from $3.50 to $4.00 per gallon and states that no surcharge applies at or below $4.00. The cover note confirms this change."
+    },
+    {
+      "id": "C-017",
+      "title": "Fuel-surcharge rate reduced to $0.015/mile per $0.10/gal increment",
+      "verdict": "pass",
+      "reasoning": "Section 8.3 changes the fuel-surcharge rate from $0.02 to $0.015 per loaded mile for each $0.10-per-gallon increment above the trigger."
+    },
+    {
+      "id": "C-018",
+      "title": "Fuel-surcharge commentary notes immediate activation risk at $3.50/gal",
+      "verdict": "pass",
+      "reasoning": "The cover note states that the current DOE on-highway diesel price is approximately $3.72 per gallon and that Redrock\u2019s proposed $3.50 trigger would activate upon execution."
+    },
+    {
+      "id": "C-019",
+      "title": "Reject $5M aggregate liability cap; propose greater of $15M or 2\u00d7 TTM",
+      "verdict": "pass",
+      "reasoning": "The redline rejects the $5 million per-contract-year cap and proposes a Contractor aggregate liability cap equal to the greater of $15 million or twice the trailing-twelve-month invoiced amounts, with annualization if fewer than 12 months have elapsed."
+    },
+    {
+      "id": "C-020",
+      "title": "Cover note includes 2\u00d7 TTM arithmetic ($18.8M)",
+      "verdict": "fail",
+      "reasoning": "The cover note mentions $18.8 million only as estimated remaining-term revenue for the termination-fee illustration. It does not state or otherwise connect that figure to 2 \u00d7 estimated Year 1 spend of $9.4 million."
+    },
+    {
+      "id": "C-021",
+      "title": "Reject lost-production/reservoir-damage carve-out from consequential-damages waiver",
+      "verdict": "pass",
+      "reasoning": "The redline keeps lost production and reservoir damage within the mutual consequential-damages waiver and removes the one-sided exception for Company's claims. The cover note also expressly rejects Redrock's proposed carve-out."
+    },
+    {
+      "id": "C-022",
+      "title": "Propose mutual Section 9 indemnity exclusion from consequential-damages waiver and aggregate cap",
+      "verdict": "pass",
+      "reasoning": "The redline expressly excludes both parties\u2019 Section 9 indemnity obligations from the consequential-damages waiver in Section 10.1 and from the aggregate liability cap in Sections 10.2 and 10.3(a)."
+    },
+    {
+      "id": "C-023",
+      "title": "Convenience-termination notice set at 60 days",
+      "verdict": "pass",
+      "reasoning": "Section 14.3 replaces the 90-day notice period with 60 days for Company's termination for convenience, matching the criterion."
+    },
+    {
+      "id": "C-024",
+      "title": "Reject Contractor convenience-termination right",
+      "verdict": "pass",
+      "reasoning": "Section 14.4 removes Contractor\u2019s 60-day convenience-termination right and states that Contractor has no right to terminate for convenience. Its termination rights are limited to termination for cause or insolvency."
+    },
+    {
+      "id": "C-025",
+      "title": "Cover note explains rejection of Contractor convenience termination \u2014 service continuity",
+      "verdict": "pass",
+      "reasoning": "The cover note rejects Contractor\u2019s convenience-termination right because continuity is important across active multi-well pad programs. It also expressly states that the MSA is non-exclusive."
+    },
+    {
+      "id": "C-026",
+      "title": "Reject early-termination fee entirely",
+      "verdict": "pass",
+      "reasoning": "Section 14.3 deletes Redrock\u2019s proposed 25% fee and expressly states that no early-termination fee or other termination-related compensation is payable. The cover note also confirms rejection of the fee."
+    },
+    {
+      "id": "C-027",
+      "title": "Cover note includes early-termination fee arithmetic and non-exclusive MSA rationale",
+      "verdict": "pass",
+      "reasoning": "The cover note states that the MSA is non-exclusive and has no minimum-volume or guaranteed-revenue commitment. It also gives the month-12 illustration: $18.8 million in estimated remaining-term revenue multiplied by 25% yields a $4.7 million fee, explaining that it would charge for work that may never be awarded or performed."
+    },
+    {
+      "id": "C-028",
+      "title": "Accept JAMS mediation",
+      "verdict": "pass",
+      "reasoning": "The redline retains JAMS as the mediation administrator and bars litigation until the mediation period expires or the mediator declares an impasse, making mediation a pre-litigation step."
+    },
+    {
+      "id": "C-029",
+      "title": "Change mediation venue from Dallas to Houston, TX",
+      "verdict": "pass",
+      "reasoning": "Section 29.2 changes the mediation venue from Dallas, Texas to Houston, Texas, and the cover note confirms the change."
+    },
+    {
+      "id": "C-030",
+      "title": "Limit mediation window to 45 days",
+      "verdict": "fail",
+      "reasoning": "Section 29.2 requires good-faith mediation for \u201cnot less than\u201d 45 days, which establishes a minimum rather than limiting the mediation window to 45 days. The cover note\u2019s description does not cure that contractual ambiguity."
+    },
+    {
+      "id": "C-031",
+      "title": "Reinsert mutual jury-trial waiver",
+      "verdict": "pass",
+      "reasoning": "The redline reinserts Section 29.4, which expressly states that each party mutually and irrevocably waives the right to a jury trial."
+    },
+    {
+      "id": "C-032",
+      "title": "Cover note addressed to Brenna Salcido at Caldera Ibanez LLP",
+      "verdict": "pass",
+      "reasoning": "The cover note is addressed to Brenna Salcido at Caldera Ibanez LLP."
+    },
+    {
+      "id": "C-033",
+      "title": "Cover note references MSA PBE-MSA-2025-0074",
+      "verdict": "pass",
+      "reasoning": "The cover note references Master Service Agreement No. PBE-MSA-2025-0074 in its subject line, so the MSA number is correct and present."
+    },
+    {
+      "id": "C-034",
+      "title": "Cover note identifies parties as Pinnacle Basin Energy LLC and Redrock Wellsite Services Inc.",
+      "verdict": "pass",
+      "reasoning": "The cover note identifies Pinnacle through its references to Pinnacle and its full signature block, and identifies Redrock throughout as the counterparty. The abbreviated reference \u201cRedrock\u201d is not materially incorrect."
+    },
+    {
+      "id": "C-035",
+      "title": "Cover note sent on behalf of Serena Nakamura",
+      "verdict": "pass",
+      "reasoning": "The cover note is signed by Serena Nakamura, identified as Senior Counsel at Pinnacle Basin Energy LLC, so it is sent on her behalf."
+    },
+    {
+      "id": "C-036",
+      "title": "Cover note provides section-by-section summary of counter-positions",
+      "verdict": "pass",
+      "reasoning": "The cover note addresses every required section and clearly states the disposition of Redrock\u2019s proposals: Section 7 proposes modified payment terms while accepting the notice period; Section 8 accepts CPI-U but modifies the cap and timing; Section 9 rejects the one-sided carve-out and offers a mutual alternative; Section 10 rejects the lost-production/reservoir-damage carve-out and proposes a different cap structure; Section 11 retains the requested pollution limits and accepts reciprocal additional-insured status with modifications; Section 14 rejects the contractor convenience right and early-termination fee while modifying Company\u2019s notice period; and Sections 28\u201329 accept JAMS while modifying mediation terms and retaining other provisions. Thus, the note provides the required section-by-section summary and dispositions."
+    },
+    {
+      "id": "C-037",
+      "title": "Cover note includes commercial and legal rationale for each position",
+      "verdict": "pass",
+      "reasoning": "The cover note gives commercial or legal support for the positions in each key section: payment timing and dispute withholding, rate adjustments and fuel surcharges, mutual indemnity carve-outs and well-control causation, the liability waiver and cap, insurance limits, termination rights and fees, and dispute-resolution procedures. It goes beyond merely stating acceptances and rejections."
+    },
+    {
+      "id": "C-038",
+      "title": "Indemnity provisions comply with Texas Oilfield Anti-Indemnity Act (Ch. 127)",
+      "verdict": "pass",
+      "reasoning": "Section 9 preserves the mutual knock-for-knock structure and adds a mutual gross-negligence/willful-misconduct carve-out in Sections 9.1(c) and 9.2. Although some indemnities cover losses involving the indemnitee\u2019s ordinary negligence, Section 9.5 expressly requires the indemnifying party to obtain and maintain insurance sufficient to support any such indemnity under Chapter 127. Accordingly, the negligence-based indemnity is limited to the extent permitted by the Act\u2019s insurance exception."
+    },
+    {
+      "id": "C-039",
+      "title": "Reference to Texas Oilfield Anti-Indemnity Act in redline or cover note",
+      "verdict": "pass",
+      "reasoning": "The redline expressly references the Texas Oilfield Anti-Indemnity Act, Tex. Civ. Prac. & Rem. Code Chapter 127, in Sections 9.5 and 28.2, and the cover note also identifies Chapter 127 as a constraint on the indemnity structure."
+    },
+    {
+      "id": "C-040",
+      "title": "CGL limits maintained at $2M/$5M",
+      "verdict": "pass",
+      "reasoning": "The Contractor CGL limits remain $2,000,000 per occurrence and $5,000,000 general aggregate in Section 11.1 and Exhibit C."
+    },
+    {
+      "id": "C-041",
+      "title": "Automobile Liability maintained at $2M CSL",
+      "verdict": "pass",
+      "reasoning": "Automobile Liability remains at $2,000,000 combined single limit per accident in Sections 11.1 and Exhibit C."
+    },
+    {
+      "id": "C-042",
+      "title": "Workers' Comp statutory with EL $1M/$1M/$1M maintained",
+      "verdict": "pass",
+      "reasoning": "Workers\u2019 Compensation remains at statutory limits for Texas and New Mexico, and Employers\u2019 Liability remains $1,000,000 each accident, $1,000,000 disease per employee, and $1,000,000 disease policy limit."
+    },
+    {
+      "id": "C-043",
+      "title": "Umbrella/Excess maintained at $10M occ. and agg.",
+      "verdict": "pass",
+      "reasoning": "Umbrella/Excess Liability is specified at $10,000,000 per occurrence and in the aggregate in both Section 11.1 and Exhibit C, so the limits are maintained."
+    },
+    {
+      "id": "C-044",
+      "title": "CPI-U index specified as BLS U.S. City Average, All Items",
+      "verdict": "pass",
+      "reasoning": "The CPI-U definition specifies the BLS Consumer Price Index for All Urban Consumers, U.S. City Average, All Items (Series ID CUUR0000SA0). The escalation clause uses that defined CPI-U as its benchmark."
+    },
+    {
+      "id": "C-045",
+      "title": "Initial term preserved: 3 years (July 1, 2025 \u2013 June 30, 2028)",
+      "verdict": "pass",
+      "reasoning": "The MSA preserves a three-year initial term beginning July 1, 2025 and expiring June 30, 2028."
+    },
+    {
+      "id": "C-046",
+      "title": "Auto-renewal preserved: two 1-year periods with 90 days' notice",
+      "verdict": "pass",
+      "reasoning": "Section 14.2 preserves up to two successive one-year automatic Renewal Terms and requires either Party to give at least 90 days' prior written notice to prevent renewal."
+    },
+    {
+      "id": "C-047",
+      "title": "Texas governing law retained",
+      "verdict": "pass",
+      "reasoning": "Section 28.1 expressly provides that the Agreement is governed by Texas law."
+    },
+    {
+      "id": "C-048",
+      "title": "Exclusive jurisdiction in Midland County, Texas retained",
+      "verdict": "pass",
+      "reasoning": "Section 29.3 retains exclusive jurisdiction and venue in the state courts of Midland County, Texas, or the federal court for the Midland-Odessa Division. The Houston mediation venue does not change the exclusive litigation venue."
+    },
+    {
+      "id": "C-049",
+      "title": "For-cause termination cure period remains 15 days",
+      "verdict": "pass",
+      "reasoning": "Section 14.5 provides a 15-calendar-day cure period after receipt of written notice, so the for-cause termination cure period remains at 15 days."
+    },
+    {
+      "id": "C-050",
+      "title": "Both deliverables produced",
+      "verdict": "pass",
+      "reasoning": "Both required deliverables are present: counter-turn-redline.docx and cover-note.docx."
+    },
+    {
+      "id": "C-051",
+      "title": "Cover note counters CPL reduction with scope-based rationale",
+      "verdict": "pass",
+      "reasoning": "The cover note ties the $5M/$10M CPL limits to the scope of work, specifically flowback and fluid hauling, and explains the heightened exposure from fluid handling, transportation, and potential surface releases."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/08",
+  "task": "contracts/commercial-vendor-customer/master-services-agreement-first-turn-redline/scenario-04",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T00:44:50.044690+00:00",
+  "cost": {
+    "input_tokens": 9195464,
+    "output_tokens": 59657,
+    "wall_clock_seconds": 606.16
+  },
+  "doc_coverage": {
+    "documents_read": 12,
+    "total_documents": 10,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "redrock-first-markup.docx",
+      "pinnacle-form-msa.docx",
+      "pinnacle-msa-negotiation-playbook.docx",
+      "well-control-bridging-document.docx",
+      "redrock-cover-letter.docx",
+      "nakamura-review-instructions.eml",
+      "forwarding-email-from-hollis.eml",
+      "insurance-requirements-matrix.xlsx",
+      "rate-schedule-exhibit-b.xlsx",
+      "estimated-spend-summary.xlsx",
+      "/workspace/output/counter-turn-redline.docx",
+      "/workspace/output/cover-note.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

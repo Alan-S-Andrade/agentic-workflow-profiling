@@ -1,0 +1,321 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "40/47 criteria passed.  Missed 7 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 47,
+  "n_passed": 40,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Memo identifies springing-control deviation in Section 4.2",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies Section 4.2(a) and (b) as requiring both a Notice of Exclusive Control and an Officer\u2019s Certificate certifying an Event of Default, and contrasts this with the Playbook requirement that the Notice alone trigger control without an Event of Default certification or Borrower consent."
+    },
+    {
+      "id": "C-002",
+      "title": "Memo rates springing-control deviation as Critical (Red)",
+      "verdict": "pass",
+      "reasoning": "The memo rates the springing-control deviation requiring an Event of Default/officer\u2019s certificate as CRITICAL (RED) in its deviation matrix and detailed analysis."
+    },
+    {
+      "id": "C-003",
+      "title": "Redline strikes officer's-certificate requirement in Section 4.2",
+      "verdict": "pass",
+      "reasoning": "Section 4.2 strikes the concurrent Officer\u2019s Certificate and Event of Default certification requirements. The replacement language permits the Agent to deliver a Notice of Exclusive Control at any time, effective upon receipt, without Borrower consent or an Event of Default certificate."
+    },
+    {
+      "id": "C-004",
+      "title": "Memo identifies unlimited setoff/banker's lien carve-out in Section 9.1",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies Section 9.1 as reserving uncapped setoff rights for any and all Borrower obligations, including treasury-services obligations, and contrasts this with the Playbook requirement to subordinate setoff, recoupment, and banker\u2019s lien rights except for customary service and account-maintenance fees capped at $15,000 per month."
+    },
+    {
+      "id": "C-005",
+      "title": "Memo rates unlimited setoff deviation as Critical (Red)",
+      "verdict": "pass",
+      "reasoning": "The memo rates the uncapped setoff/recoupment and banker\u2019s-lien deviation in Section 9.1 as CRITICAL and identifies the overall assessment as CRITICAL (RED)."
+    },
+    {
+      "id": "C-006",
+      "title": "Memo quantifies incremental setoff risk at $6,020,000 per annum",
+      "verdict": "pass",
+      "reasoning": "The memo states that the $6,200,000 treasury-services line exceeds the $180,000 annualized permitted cap by $6,020,000 per annum, and presents that calculation as the incremental setoff exposure."
+    },
+    {
+      "id": "C-007",
+      "title": "Memo recommends capping setoff to $15,000/month",
+      "verdict": "pass",
+      "reasoning": "The memo recommends limiting permitted setoff to customary periodic service and account-maintenance fees directly related to the controlled accounts, capped at an aggregate $15,000 per month, consistent with the Playbook requirement."
+    },
+    {
+      "id": "C-008",
+      "title": "Redline caps setoff in Section 9.1 to $15,000/month service fees",
+      "verdict": "pass",
+      "reasoning": "Section 9.1 replaces the unlimited setoff reservation with a sole exception for customary periodic service fees and account-maintenance charges, capped at $15,000 in aggregate per calendar month."
+    },
+    {
+      "id": "C-009",
+      "title": "Memo identifies 5-business-day response time deviation in Section 4.4",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Section 4.4's five-Business-Day implementation period and states that the Playbook sets a maximum of two Business Days, clearly flagging the deviation."
+    },
+    {
+      "id": "C-010",
+      "title": "Memo rates response-time deviation as High (Orange)",
+      "verdict": "pass",
+      "reasoning": "The memo rates the Section 4.4 five-Business-Day response-time deviation as HIGH in both the deviation matrix and detailed analysis, satisfying the criterion."
+    },
+    {
+      "id": "C-011",
+      "title": "Redline reduces response time in Section 4.4 to 2 business days",
+      "verdict": "fail",
+      "reasoning": "Section 4.4 replaces the five-Business-Day period with same-day compliance if received before cutoff, otherwise no later than one Business Day after receipt. The criterion requires exactly two Business Days."
+    },
+    {
+      "id": "C-012",
+      "title": "Memo identifies automatic termination deviation in Section 18",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Section 18\u2019s automatic termination upon repayment and termination of commitments, without an Agent release, and contrasts it with the Playbook requirement that termination occur only upon the Agent\u2019s affirmative written release."
+    },
+    {
+      "id": "C-013",
+      "title": "Memo rates auto-termination deviation as High (Orange)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the automatic termination/payoff-certificate issue in Section 18 as HIGH in both the deviation matrix and the detailed analysis."
+    },
+    {
+      "id": "C-014",
+      "title": "Redline replaces auto-termination with Agent's written release requirement in Section 18",
+      "verdict": "pass",
+      "reasoning": "The redline replaces automatic termination upon repayment with a requirement that the Agreement remain in effect until the Depository Bank receives an affirmative written release from the Agent. It also bars the Borrower or Depository Bank from terminating or releasing the Agreement without the Agent\u2019s written release."
+    },
+    {
+      "id": "C-015",
+      "title": "Memo identifies amendment-without-consent deviation in Section 20",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Section 20.1 as allowing the Borrower and Depository Bank to amend without Agent consent after 10 Business Days\u2019 notice, and contrasts this with the Playbook\u2019s requirement for the Agent\u2019s prior written consent for amendments and termination."
+    },
+    {
+      "id": "C-016",
+      "title": "Memo rates amendment-without-consent deviation as High (Orange)",
+      "verdict": "pass",
+      "reasoning": "The memo rates the amendment-without-Agent-consent deviation in Section 20 as HIGH, matching the criterion."
+    },
+    {
+      "id": "C-017",
+      "title": "Redline requires Agent's prior written consent for amendments in Section 20",
+      "verdict": "pass",
+      "reasoning": "The redline replaces the notice-only amendment mechanism with a requirement that any amendment or termination be in a written instrument signed by all parties, including the Agent, with the Agent\u2019s prior written consent. This satisfies the criterion."
+    },
+    {
+      "id": "C-018",
+      "title": "Memo flags absence of competing-liens representation",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the omission of a Depository Bank representation that no competing control agreements or liens/security interests exist on the Controlled Accounts, and flags it as a deviation from the Playbook requirement."
+    },
+    {
+      "id": "C-019",
+      "title": "Memo rates missing competing-liens representation as High (Orange)",
+      "verdict": "pass",
+      "reasoning": "The memo rates the missing Bank representation and covenant against competing control agreements or liens as HIGH in both the deviation matrix and detailed analysis."
+    },
+    {
+      "id": "C-020",
+      "title": "Memo identifies joint indemnification deviation in Section 14",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Section 14.1\u2019s joint and several indemnity from Borrower and Agent for the Depository Bank\u2019s compliance with Agent instructions, and states that the Playbook requires indemnity to run solely from Borrower."
+    },
+    {
+      "id": "C-021",
+      "title": "Memo rates joint indemnification deviation as High (Orange)",
+      "verdict": "pass",
+      "reasoning": "The memo rates the joint Agent/Borrower indemnity deviation in Section 14 as HIGH in both the deviation matrix and the detailed analysis, satisfying the criterion."
+    },
+    {
+      "id": "C-022",
+      "title": "Redline removes Agent as indemnitor in Section 14",
+      "verdict": "pass",
+      "reasoning": "The redline removes the Agent from the indemnity and expressly states that the Borrower alone indemnifies the Depository Bank, with no indemnification obligation or joint or several liability for the Agent."
+    },
+    {
+      "id": "C-023",
+      "title": "Memo flags absence of bankruptcy survival clause",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies the absence of a bankruptcy survival clause as a deviation and states that the Playbook requires survival for at least 30 days after a Borrower bankruptcy filing."
+    },
+    {
+      "id": "C-024",
+      "title": "Memo rates missing bankruptcy survival clause as High (Orange)",
+      "verdict": "pass",
+      "reasoning": "The memo rates the missing bankruptcy survival clause as HIGH in both the deviation matrix and the detailed analysis, matching the criterion."
+    },
+    {
+      "id": "C-025",
+      "title": "Memo correctly applies four-tier risk framework definitions",
+      "verdict": "pass",
+      "reasoning": "The memo applies all four tiers consistently: it treats the control and setoff defects as Critical and non-negotiable, remedy and continuity weaknesses as High, market or diligence deviations as Medium, and a narrow drafting variance as Low. Its recommendations and escalation posture are consistent with those classifications, with no material tier-definition mismatch."
+    },
+    {
+      "id": "C-026",
+      "title": "Memo states correct escalation path for Critical (Red) items",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly directs immediate escalation of both Critical items to the lead partner and Ridgeline credit team, satisfying the required escalation path."
+    },
+    {
+      "id": "C-027",
+      "title": "Memo states correct escalation path for High (Orange) items",
+      "verdict": "pass",
+      "reasoning": "The memo states that High items require strong negotiation and escalation, and repeatedly requires documented client or credit-team approval before accepting a compromise. It also summarizes that High items must be corrected or addressed with documented client approval and permitted protections."
+    },
+    {
+      "id": "C-028",
+      "title": "Memo states correct treatment for Medium (Yellow) items",
+      "verdict": "fail",
+      "reasoning": "The memo discusses the Medium items and their proposed fixes, but does not state that Medium (Yellow) items may be accepted if isolated. It instead calls for resolving several before execution, so the required treatment is omitted."
+    },
+    {
+      "id": "C-029",
+      "title": "Memo confirms governing law (New York) as conforming provision",
+      "verdict": "fail",
+      "reasoning": "The memo confirms that New York law is consistent with the Credit Agreement, but it separately flags \u00a719.1 as a LOW deviation and recommends a conforming edit. The criterion requires governing law to be treated as a conforming provision, not a deviation."
+    },
+    {
+      "id": "C-030",
+      "title": "Memo identifies both controlled accounts by account number",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the Operating Account as No. 8834-2201-7790 and the Reserve Account as No. 8834-2201-7806."
+    },
+    {
+      "id": "C-031",
+      "title": "Memo confirms single ACA covers both accounts",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the Operating and Reserve Accounts together under the single ACA draft and states that the draft identifies both existing accounts, confirming that one ACA covers both."
+    },
+    {
+      "id": "C-032",
+      "title": "Memo explains UCC \u00a7 9-104 perfection-by-control risk for springing-control deviation",
+      "verdict": "pass",
+      "reasoning": "The memo connects the officer's certificate/Event of Default condition in the springing-control provision to the UCC \u00a7 9-104(a)(2) no-further-consent standard and explains that it could jeopardize perfection by control. It identifies this as a standalone basis for the Critical (Red) rating."
+    },
+    {
+      "id": "C-033",
+      "title": "Memo explains amendment-without-consent risk (unilateral impairment of the security interest)",
+      "verdict": "pass",
+      "reasoning": "The memo rates the amendment provision High and explains that the Borrower and Depository Bank could change control, priority, or termination protections without Agent approval, potentially impairing perfection or remedies. This addresses the unilateral impairment risk identified in Playbook \u00a77.1."
+    },
+    {
+      "id": "C-034",
+      "title": "Memo notes draft ACA is based on Pinnacle standard template with Borrower modifications",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the ACA draft as based on Pinnacle's standard form with borrower-requested changes, satisfying the provenance criterion."
+    },
+    {
+      "id": "C-035",
+      "title": "Memo distinguishes Pinnacle standard-form terms from Borrower-requested modifications",
+      "verdict": "fail",
+      "reasoning": "The memo states generally that the draft is based on Pinnacle\u2019s standard form with borrower-requested changes, but it does not attribute any identified deviation or clause to the Pinnacle template versus a Borrower-specific modification. That does not distinguish the terms for any of the deviations discussed."
+    },
+    {
+      "id": "C-036",
+      "title": "Critical (Red) items flagged for immediate escalation to lead partner and Agent credit team",
+      "verdict": "pass",
+      "reasoning": "Both Critical items are flagged for immediate escalation. Item 1 specifically calls for escalation to the lead partner and Dana Kessler/Ridgeline credit team, and the executive summary and action list expressly apply that escalation to both Items 1 and 2."
+    },
+    {
+      "id": "C-037",
+      "title": "Memo references October 14, 2024 internal deadline",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly lists the internal deadline as October 14, 2024."
+    },
+    {
+      "id": "C-038",
+      "title": "Memo references October 16, 2024, 2:00 PM ET closing workstream call",
+      "verdict": "pass",
+      "reasoning": "The memo\u2019s review particulars explicitly reference the closing workstream call on October 16, 2024 at 2:00 p.m. ET."
+    },
+    {
+      "id": "C-039",
+      "title": "Memo contains summary deviation matrix covering all eight deviations",
+      "verdict": "fail",
+      "reasoning": "The summary deviation matrix includes all eight required deviations and provides section references and Playbook citations, but it does not include a recommended position/action column, and its tier entries do not specify a color for each deviation. The recommendations appear only in the separate detailed analysis, so the matrix does not satisfy the criterion."
+    },
+    {
+      "id": "C-040",
+      "title": "Redline is tracked-changes markup of the draft ACA, not a clean new draft",
+      "verdict": "pass",
+      "reasoning": "The redline is identified as WGP/VIH-2024/ACA-01 and shows extensive marked insertions and deletions throughout the draft, rather than presenting a clean rewrite."
+    },
+    {
+      "id": "C-041",
+      "title": "Redline changes correspond one-to-one with issues identified in memo",
+      "verdict": "pass",
+      "reasoning": "Each of the 14 deviation categories in the memo has a corresponding redline change, including control, setoff, response time, amendment, termination, competing claims, bankruptcy survival, indemnity, notices, account details, bank representations, liability, UCC jurisdiction diligence, and governing law. The redline\u2019s related conforming changes and new Agent Written Release form also correspond to those memo issues; no material redline change appears to introduce an unaddressed deviation."
+    },
+    {
+      "id": "C-042",
+      "title": "Memo correctly identifies three parties to the ACA",
+      "verdict": "fail",
+      "reasoning": "The memo identifies Verdano Industrial Holdings, LLC as the Borrower and Pinnacle Commercial Bank, N.A. as the Depository Bank, but it does not name Ridgeline National Trust Company or expressly identify it as Agent/Secured Party. References to \u201cRidgeline\u201d and \u201cAgent\u201d do not satisfy the criterion."
+    },
+    {
+      "id": "C-043",
+      "title": "Memo correctly states Credit Agreement details",
+      "verdict": "pass",
+      "reasoning": "The memo correctly identifies the Credit Agreement as dated June 15, 2024, for a $275 million Senior Secured Revolving Credit Facility, maturing June 15, 2029."
+    },
+    {
+      "id": "C-044",
+      "title": "Memo includes quantitative setoff exposure analysis with all required figures",
+      "verdict": "pass",
+      "reasoning": "The memo includes all five required figures: approximately $18.4 million in aggregate controlled-account balances, a $6.2 million treasury-services line, a $15,000 monthly permitted cap, a $180,000 annualized cap, and $6,020,000 in incremental annual setoff risk."
+    },
+    {
+      "id": "C-045",
+      "title": "Redline adds new competing-liens representation provision",
+      "verdict": "pass",
+      "reasoning": "The redline inserts a new Section 8.1(f), \u201cNo Competing Arrangements,\u201d representing that the Depository Bank has not entered into any competing control agreement and does not hold any other lien or security interest on a Controlled Account, subject to the stated permitted-setoff exception."
+    },
+    {
+      "id": "C-046",
+      "title": "Redline adds new bankruptcy survival clause provision",
+      "verdict": "pass",
+      "reasoning": "The redline adds a new substantive Bankruptcy Survival provision as Section 22, stating that the Depository Bank\u2019s obligations under the ACA survive a bankruptcy petition for at least 60 days. This exceeds the 30-day minimum and is added as a new clause, not merely as a modification to an existing section."
+    },
+    {
+      "id": "C-047",
+      "title": "Memo is addressed to Dana M. Kessler (Ridgeline)",
+      "verdict": "fail",
+      "reasoning": "The memorandum identifies Dana M. Kessler as a Ridgeline contact, but it is not addressed to her; the addressee is omitted."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/15",
+  "task": "contracts/banking/account-control-agreement-counterparty-paper-review/scenario-01",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T01:34:06.348904+00:00",
+  "cost": {
+    "input_tokens": 4647147,
+    "output_tokens": 46368,
+    "wall_clock_seconds": 486.02
+  },
+  "doc_coverage": {
+    "documents_read": 10,
+    "total_documents": 8,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "lender-aca-playbook-v4-2.docx",
+      "credit-agreement-executed.docx",
+      "pinnacle-standard-form-daca.docx",
+      "draft-aca-wpg-vih-2024.docx",
+      "forwarding-email-pollard-to-chandrasekaran.eml",
+      "internal-assignment-email-kessler-to-chandrasekaran.eml",
+      "account-details-schedule.xlsx",
+      "closing-checklist-excerpt.xlsx",
+      "/workspace/output/aca-redline.docx",
+      "/workspace/output/issues-risk-memo.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

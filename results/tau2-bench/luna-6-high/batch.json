@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "user_model": "gpt-4.1-2025-04-14",
+  "domains": [
+    "airline",
+    "retail",
+    "telecom"
+  ],
+  "language": "en",
+  "task_split": "base",
+  "count": 50,
+  "seed": 42,
+  "concurrency": 1,
+  "max_steps": 9223372036854775807,
+  "max_errors": 10
+}

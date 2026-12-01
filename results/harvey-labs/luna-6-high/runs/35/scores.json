@@ -1,0 +1,670 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "101/105 criteria passed.  Missed 4 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 105,
+  "n_passed": 101,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Veridian Therapeutics correctly identified as Manufacturer",
+      "verdict": "pass",
+      "reasoning": "The contract identifies Veridian Therapeutics, Inc. as Manufacturer and states that it is a Delaware corporation."
+    },
+    {
+      "id": "C-002",
+      "title": "Pinnacle Health Alliance correctly identified as Plan/Payer",
+      "verdict": "pass",
+      "reasoning": "The agreement identifies Pinnacle Health Alliance, Inc. as a Wisconsin corporation and expressly defines it as the \u201cPlan,\u201d the payer role."
+    },
+    {
+      "id": "C-003",
+      "title": "CrestPoint Rx identified as non-signatory PBM/Administrative Agent",
+      "verdict": "fail",
+      "reasoning": "CrestPoint is identified as a non-signatory PBM/Administrative Agent and as an LLC with a Louisville, Kentucky address, but the contract does not identify it as organized under Kentucky law or otherwise expressly describe it as a Kentucky LLC."
+    },
+    {
+      "id": "C-004",
+      "title": "MediTrak Analytics identified as non-signatory Outcomes Adjudicator",
+      "verdict": "fail",
+      "reasoning": "The contract identifies MediTrak Analytics, Inc. as an independent outcomes adjudicator and states that it is not a signatory, but it does not identify MediTrak as a Massachusetts corporation. The criterion therefore is not fully satisfied."
+    },
+    {
+      "id": "C-005",
+      "title": "Product brand name and generic name",
+      "verdict": "pass",
+      "reasoning": "The contract identifies the product as ONCALYX\u2122 (velisertib), including in the recitals and Covered Product schedule."
+    },
+    {
+      "id": "C-006",
+      "title": "NDA number 217-4832",
+      "verdict": "pass",
+      "reasoning": "The contract states NDA No. 217-4832 in the recitals and identifies the Covered Product with the same NDA number in Article 1 and Exhibit A."
+    },
+    {
+      "id": "C-007",
+      "title": "FDA approval date March 14, 2025",
+      "verdict": "pass",
+      "reasoning": "The contract states that ONCALYX was FDA-approved on March 14, 2025, including in Exhibit A and Section 10.2."
+    },
+    {
+      "id": "C-008",
+      "title": "NDC numbers for both vial sizes",
+      "verdict": "pass",
+      "reasoning": "The contract lists NDC 71425-0150-01 for the 50 mg vial and NDC 71425-0100-01 for the 100 mg vial."
+    },
+    {
+      "id": "C-009",
+      "title": "HCPCS code J9472 with pending CMS notation",
+      "verdict": "pass",
+      "reasoning": "The contract identifies HCPCS J9472 and explicitly states that it is pending CMS assignment, including in Exhibit A and the data and formulary provisions."
+    },
+    {
+      "id": "C-010",
+      "title": "Dosage forms correctly listed",
+      "verdict": "pass",
+      "reasoning": "The contract lists both 50 mg/10 mL and 100 mg/20 mL presentations as single-dose IV infusion vials."
+    },
+    {
+      "id": "C-011",
+      "title": "Indication correctly stated",
+      "verdict": "pass",
+      "reasoning": "The contract states that ONCALYX is indicated for adult patients with locally advanced or metastatic NSCLC harboring a KRAS G12C mutation after at least one prior systemic therapy."
+    },
+    {
+      "id": "C-012",
+      "title": "Dosing regimen correctly stated",
+      "verdict": "pass",
+      "reasoning": "The contract correctly states the regimen as 100 mg by IV infusion every 21 days, including in Sections 3.4 and Exhibit A."
+    },
+    {
+      "id": "C-013",
+      "title": "Product details appear in Definitions and Exhibit A",
+      "verdict": "fail",
+      "reasoning": "Definitions include the NDCs and dosage forms in the Covered Product definition, but the HCPCS definition only refers to codes listed in Exhibit A and does not identify the applicable code. Exhibit A contains the NDCs, HCPCS code, and dosage forms, so the required product details do not appear in both locations."
+    },
+    {
+      "id": "C-014",
+      "title": "Effective Date of January 1, 2026",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly states that it is entered into as of January 1, 2026, and defines that date as the Effective Date."
+    },
+    {
+      "id": "C-015",
+      "title": "Initial Term ending December 31, 2028 (3 years)",
+      "verdict": "pass",
+      "reasoning": "Section 2.1 states that the Initial Term continues through December 31, 2028 and expressly describes it as a three-year period commencing January 1, 2026."
+    },
+    {
+      "id": "C-016",
+      "title": "Automatic renewal for successive 1-year terms",
+      "verdict": "pass",
+      "reasoning": "Section 2.1 provides for automatic renewal for successive one-year periods unless either Party gives timely non-renewal notice. This satisfies the criterion."
+    },
+    {
+      "id": "C-017",
+      "title": "Non-renewal notice period of 180 days",
+      "verdict": "pass",
+      "reasoning": "Section 2.1 requires either Party to give written notice of non-renewal at least 180 days before the then-current term expires."
+    },
+    {
+      "id": "C-018",
+      "title": "Formulary Tier: Preferred Specialty (Tier SP-2)",
+      "verdict": "pass",
+      "reasoning": "The contract specifies ONCALYX placement at Preferred Specialty Tier SP-2 for Commercial HMO, Commercial PPO, and MA-PD, including in Exhibit D."
+    },
+    {
+      "id": "C-019",
+      "title": "Tier SP-2 applies to both Commercial and MA-PD formularies",
+      "verdict": "pass",
+      "reasoning": "The contract specifies Preferred Specialty Tier SP-2 for Commercial HMO and PPO and for MA-PD in Articles 3.1 and Exhibit D."
+    },
+    {
+      "id": "C-020",
+      "title": "Medical benefit (buy-and-bill) coverage",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly covers ONCALYX under the medical benefit on a buy-and-bill basis, including physician offices and hospital outpatient infusion centers (Sections 3.4 and Exhibit D)."
+    },
+    {
+      "id": "C-021",
+      "title": "Specialty pharmacy benefit (home infusion) coverage",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly covers ONCALYX under the specialty pharmacy benefit for home infusion when clinically appropriate and consistent with labeling, stability, and site capability."
+    },
+    {
+      "id": "C-022",
+      "title": "Prior Authorization required",
+      "verdict": "pass",
+      "reasoning": "The contract expressly requires prior authorization for ONCALYX under all covered lines of business in Sections 3.2 and Exhibit D."
+    },
+    {
+      "id": "C-023",
+      "title": "Step therapy waived with KRAS G12C CDx confirmation",
+      "verdict": "pass",
+      "reasoning": "The contract expressly waives step therapy for members with confirmed KRAS G12C mutation using the named companion diagnostic or an equivalent FDA-approved test, and states that no non-biomarker-targeted step is required."
+    },
+    {
+      "id": "C-024",
+      "title": "Companion diagnostic: GenoPath CDx KRAS Panel, PMA P240087",
+      "verdict": "pass",
+      "reasoning": "The contract identifies the GenoPath CDx KRAS Panel with PMA P240087 as the companion diagnostic in the formulary criteria and related provisions."
+    },
+    {
+      "id": "C-025",
+      "title": "Quantity limit: 1 vial per 21-day cycle",
+      "verdict": "pass",
+      "reasoning": "The contract sets a limit of one 100 mg vial per 21-day cycle and no more than one 100 mg dose per cycle. It permits two 50 mg vials only as an equivalent substitute for that dose."
+    },
+    {
+      "id": "C-026",
+      "title": "WAC per 100mg vial: $8,450.00",
+      "verdict": "pass",
+      "reasoning": "The contract states the WAC is $8,450.00 per 100 mg vial, including in Exhibit A and Article 4."
+    },
+    {
+      "id": "C-027",
+      "title": "Commercial base rebate: 18.0% of WAC ($1,521.00/vial)",
+      "verdict": "pass",
+      "reasoning": "The contract states a Commercial base rebate of 18.0% of WAC and specifies $1,521.00 per 100 mg vial in Exhibit B, consistent with the stated $8,450.00 WAC."
+    },
+    {
+      "id": "C-028",
+      "title": "MA base rebate: 23.1% of WAC ($1,951.95/vial)",
+      "verdict": "pass",
+      "reasoning": "The contract states the MA-PD base rebate is 23.1% of WAC and expressly gives the 100 mg vial amount as $1,951.95 per vial. The 50 mg vial amount is also provided separately."
+    },
+    {
+      "id": "C-029",
+      "title": "MA base rebate equals Medicaid Best Price floor",
+      "verdict": "pass",
+      "reasoning": "The agreement states that the MA-PD base rebate is 23.1% and is pegged to the disclosed Medicaid Best Price (MBP) rebate benchmark, and elsewhere says the MA-PD base is set at that rate. This indicates the required equality."
+    },
+    {
+      "id": "C-030",
+      "title": "Commercial Tier 1: 0%\u201329.9% market share \u2192 18.0% rebate",
+      "verdict": "pass",
+      "reasoning": "The contract specifies Commercial Tier 1 for Market Share below 30.0% with an 18.0% total rebate rate, which covers the 0%\u201329.9% range in the criterion."
+    },
+    {
+      "id": "C-031",
+      "title": "Commercial Tier 2: 30.0%\u201349.9% market share \u2192 21.5% rebate ($1,816.75/vial)",
+      "verdict": "pass",
+      "reasoning": "The contract includes Commercial Tier 2 for Market Share of at least 30.0% and below 50.0% (equivalent to 30.0%\u201349.9%), with a 21.5% rebate of $1,816.75 per 100 mg vial."
+    },
+    {
+      "id": "C-032",
+      "title": "Commercial Tier 3: \u226550.0% market share \u2192 24.0% rebate ($2,028.00/vial)",
+      "verdict": "pass",
+      "reasoning": "The contract specifies Commercial Tier 3 at market share \u226550.0%, with a total rebate rate of 24.0% of WAC, equivalent to $2,028.00 per 100 mg vial at launch."
+    },
+    {
+      "id": "C-033",
+      "title": "Market share formula: ONCALYX \u00f7 (ONCALYX + sotorasib + adagrasib)",
+      "verdict": "pass",
+      "reasoning": "The contract defines Market Share as ONCALYX paid claims divided by total paid claims for ONCALYX, sotorasib, and adagrasib, matching the required formula."
+    },
+    {
+      "id": "C-034",
+      "title": "Market share measurement basis: quarterly on rolling 2-quarter basis",
+      "verdict": "pass",
+      "reasoning": "The agreement specifies that Market Share is measured quarterly using a rolling two-calendar-quarter period, including the current and immediately preceding quarter."
+    },
+    {
+      "id": "C-035",
+      "title": "MA rebate ratchet provision when commercial rebate exceeds 23.1%",
+      "verdict": "pass",
+      "reasoning": "The contract expressly provides that the MA-PD rebate automatically ratchets to the applicable Commercial tier rate whenever that rate exceeds 23.1% of WAC."
+    },
+    {
+      "id": "C-036",
+      "title": "Performance metric: ORR per RECIST v1.1 (CR + PR)",
+      "verdict": "pass",
+      "reasoning": "The contract defines ORR as the percentage of evaluable patients with a confirmed complete response or partial response (CR + PR), adjudicated per RECIST v1.1."
+    },
+    {
+      "id": "C-037",
+      "title": "Contractual ORR threshold: \u226538.0%",
+      "verdict": "pass",
+      "reasoning": "The contract expressly sets the contractual ORR threshold at 38.0% and states that ORR \u226538.0% results in no outcomes supplemental rebate."
+    },
+    {
+      "id": "C-038",
+      "title": "Outcomes measurement period: rolling 12 months",
+      "verdict": "pass",
+      "reasoning": "The contract specifies a rolling 12-month period for outcomes measurement in Article 5.2 and Exhibit C, consistent with the criterion."
+    },
+    {
+      "id": "C-039",
+      "title": "Minimum evaluable cohort: 40 patients",
+      "verdict": "pass",
+      "reasoning": "The contract expressly requires a minimum of 40 evaluable patients for outcomes assessment, including in Sections 4.4, 5.3, and Exhibit C."
+    },
+    {
+      "id": "C-040",
+      "title": "Evaluable patient criteria: \u22652 complete cycles of ONCALYX",
+      "verdict": "pass",
+      "reasoning": "Exhibit C requires evaluable patients to have received at least two complete ONCALYX infusions, approximately 21 days apart, and excludes patients with fewer than two infusions. This satisfies the requirement for at least two complete cycles."
+    },
+    {
+      "id": "C-041",
+      "title": "Evaluable patient criteria: confirmed KRAS G12C mutation via GenoPath CDx or equivalent",
+      "verdict": "pass",
+      "reasoning": "Exhibit C expressly requires evaluable patients to have KRAS G12C mutation confirmed by the GenoPath CDx KRAS Panel or an equivalent FDA-approved companion diagnostic."
+    },
+    {
+      "id": "C-042",
+      "title": "Evaluable patient criteria: \u22651 post-baseline imaging assessment",
+      "verdict": "pass",
+      "reasoning": "Exhibit C expressly requires evaluable patients to have at least one post-baseline CT or MRI imaging assessment available for response evaluation."
+    },
+    {
+      "id": "C-043",
+      "title": "Outcomes Band 1: ORR 33.0%\u201337.9% \u2192 8.0% supplemental ($676.00/vial)",
+      "verdict": "pass",
+      "reasoning": "The contract includes Band 1 for ORR \u226533.0% and <38.0%, triggering an 8.0% supplemental rebate, stated as $676.00 per 100 mg vial. This matches the criterion."
+    },
+    {
+      "id": "C-044",
+      "title": "Outcomes Band 2: ORR 28.0%\u201332.9% \u2192 15.0% supplemental ($1,267.50/vial)",
+      "verdict": "pass",
+      "reasoning": "The contract includes Band 2 for ORR \u226528.0% and <33.0%, equivalent to 28.0%\u201332.9%, with a 15.0% supplemental rebate of $1,267.50 per 100 mg vial."
+    },
+    {
+      "id": "C-045",
+      "title": "Outcomes Band 3: ORR < 28.0% \u2192 22.0% supplemental ($1,859.00/vial)",
+      "verdict": "pass",
+      "reasoning": "The contract includes Band 3 for ORR below 28.0%, with a 22.0% supplemental rebate stated as $1,859.00 per 100 mg vial. The criterion is satisfied."
+    },
+    {
+      "id": "C-046",
+      "title": "ORR \u226538.0% triggers no adjustment",
+      "verdict": "pass",
+      "reasoning": "The contract expressly states that ORR of 38.0% or greater results in no outcomes supplemental rebate, including in Articles 5.1 and 5.4 and Exhibit C."
+    },
+    {
+      "id": "C-047",
+      "title": "Band 3 triggers Joint Oversight Committee with medical affairs representatives",
+      "verdict": "fail",
+      "reasoning": "ORR below 28% triggers the JOC, and the listed members include Manufacturer medical affairs and Plan clinical/P&T representatives. However, the contract does not state that the JOC evaluates continued formulary status, and it does not expressly include Plan medical-affairs representatives."
+    },
+    {
+      "id": "C-048",
+      "title": "Maximum combined rebate cap: 40.0% of WAC ($3,380.00/vial)",
+      "verdict": "pass",
+      "reasoning": "The contract repeatedly states a maximum combined rebate of 40.0% of WAC, including the applicable base/market-share rebate and outcomes-based supplemental rebate. It specifies $3,380.00 per 100 mg vial at launch (and $1,690.00 per 50 mg vial), with the cap applying across all rebate layers."
+    },
+    {
+      "id": "C-049",
+      "title": "Minimum net price floor: 60.0% of WAC ($5,070.00/vial)",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly sets a 60.0% of WAC minimum net price, including $5,070.00 per 100 mg vial, and makes the cap/floor apply to every covered unit and rebate combination. Because MA-PD is a covered line of business and Section 8.2 reiterates the floor in its government-pricing provisions, the floor applies to the covered government-program business."
+    },
+    {
+      "id": "C-050",
+      "title": "Cap and floor described as hard caps / Best Price guardrails",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly makes the 40% aggregate rebate cap absolute and a hard ceiling, and states that the 60%-of-WAC net price floor is binding and the net price may never fall below it. It also addresses the cap and floor as Medicaid Best Price guardrails, while clarifying that statutory Best Price reporting remains Manufacturer\u2019s responsibility."
+    },
+    {
+      "id": "C-051",
+      "title": "AKS discount safe harbor statutory reference: 42 U.S.C. \u00a7 1320a-7b(b)(3)(A)",
+      "verdict": "pass",
+      "reasoning": "Article 8.1 expressly cites the statutory discount exception at 42 U.S.C. \u00a7 1320a-7b(b)(3)(A) in the AKS compliance provisions."
+    },
+    {
+      "id": "C-052",
+      "title": "AKS discount safe harbor regulatory reference: 42 C.F.R. \u00a7 1001.952(h)",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly references 42 C.F.R. \u00a7 1001.952(h) in its recitals and Article 8.1, the Anti-Kickback Statute / Discount Safe Harbor Compliance provision."
+    },
+    {
+      "id": "C-053",
+      "title": "Discounts and rebates required to be properly disclosed and reported",
+      "verdict": "pass",
+      "reasoning": "The Agreement expressly requires compliance with the AKS discount exception and 42 C.F.R. \u00a7 1001.952(h), including applicable disclosure, reporting, and recordkeeping. It specifically requires Plan to accurately disclose and report rebates and Manufacturer to maintain supporting records and make legally required disclosures."
+    },
+    {
+      "id": "C-054",
+      "title": "340B-purchased units excluded from rebate-eligible claims",
+      "verdict": "pass",
+      "reasoning": "The agreement explicitly excludes 340B-purchased units from Eligible Claims and states that no rebate is due on those units. It also provides procedures for identifying and excluding them."
+    },
+    {
+      "id": "C-055",
+      "title": "Reference to CrestPoint Rx 340B flagging methodology",
+      "verdict": "pass",
+      "reasoning": "The contract expressly references CrestPoint Rx's 340B flagging methodology, including its HRSA data matching, replenishment-model indicators, split-billing validation, and claim-flagging procedures in Sections 8.3 and Exhibit E."
+    },
+    {
+      "id": "C-056",
+      "title": "340B exclusion references HRSA guidance",
+      "verdict": "pass",
+      "reasoning": "The contract references HRSA in connection with 340B identification and exclusion, including use of HRSA OPAIS covered-entity, child-site, and contract-pharmacy records and HRSA registration data."
+    },
+    {
+      "id": "C-057",
+      "title": "BAA incorporated by reference, not re-drafted",
+      "verdict": "pass",
+      "reasoning": "The agreement incorporates the existing executed BAA by reference, expressly states that it does not restate, amend, or replace the BAA, and provides that the BAA controls for PHI privacy and security. It also disclaims creating additional HIPAA or privacy terms. The data and confidentiality provisions do not substantively redraft the BAA."
+    },
+    {
+      "id": "C-058",
+      "title": "BAA date: September 15, 2025",
+      "verdict": "pass",
+      "reasoning": "The contract references the Business Associate Agreement as executed September 15, 2025, including in Sections 9.1 and 18.3."
+    },
+    {
+      "id": "C-059",
+      "title": "BAA reference number: BAA-VT-PHA-2025-0915",
+      "verdict": "pass",
+      "reasoning": "The contract states the BAA reference number as BAA-VT-PHA-2025-0915 in Section 9.1 and again in Section 18.3."
+    },
+    {
+      "id": "C-060",
+      "title": "Quarterly rebate true-up within 90 days of quarter close",
+      "verdict": "pass",
+      "reasoning": "Section 6.1 requires quarterly rebate invoices and true-up adjustments within 90 days after each calendar-quarter close, and Section 6.7 confirms quarterly true-up is the operative reconciliation."
+    },
+    {
+      "id": "C-061",
+      "title": "CrestPoint Rx submits rebate invoices",
+      "verdict": "pass",
+      "reasoning": "The contract expressly designates CrestPoint Rx as submitting quarterly rebate invoices on Plan\u2019s behalf, including in Sections 6.1, 6.6, and Exhibit F."
+    },
+    {
+      "id": "C-062",
+      "title": "Payment terms: Net 45 days from conforming invoice",
+      "verdict": "pass",
+      "reasoning": "Section 6.3 requires payment of undisputed amounts within 45 days after receipt of a conforming invoice, and Exhibit F likewise states Net 45 days after receipt of a conforming invoice."
+    },
+    {
+      "id": "C-063",
+      "title": "Contract reference number MCA-VT-PHA-2026-001 on rebate invoices",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly requires each rebate invoice to include Contract Reference No. MCA-VT-PHA-2026-001, and Exhibit F also identifies that reference on the invoice."
+    },
+    {
+      "id": "C-064",
+      "title": "Veridian labeler code 71425 referenced for rebate reporting",
+      "verdict": "pass",
+      "reasoning": "The contract references labeler code 71425 in the rebate invoice instructions in Exhibit F and includes it in the claims and product reporting details."
+    },
+    {
+      "id": "C-065",
+      "title": "Audit frequency: once per contract year per party",
+      "verdict": "pass",
+      "reasoning": "Section 11.1 gives each Party the right to audit the other Party\u2019s relevant records, and Section 11.2 permits each Party no more than one audit per contract year, matching the criterion."
+    },
+    {
+      "id": "C-066",
+      "title": "Audit notice: 60 days' prior written notice",
+      "verdict": "pass",
+      "reasoning": "Section 11.3 expressly requires the auditing Party to give at least sixty (60) days' prior written notice identifying the audit scope, records, and period."
+    },
+    {
+      "id": "C-067",
+      "title": "Audit look-back period: 24 months",
+      "verdict": "pass",
+      "reasoning": "Section 11.4 limits an audit to the 24 months preceding the audit notice, satisfying the required look-back period."
+    },
+    {
+      "id": "C-068",
+      "title": "WAC increase trigger: >6.0% triggers renegotiation right",
+      "verdict": "pass",
+      "reasoning": "Section 4.6 states that if WAC increases by more than 6.0% cumulatively during a contract year, Plan may request renegotiation of affected rebate terms. Pinnacle is the Plan, so the criterion is satisfied."
+    },
+    {
+      "id": "C-069",
+      "title": "Renegotiation window: 60 days",
+      "verdict": "pass",
+      "reasoning": "Section 4.6 provides a 60-day period after Manufacturer receives a complete WAC renegotiation request for the parties to negotiate."
+    },
+    {
+      "id": "C-070",
+      "title": "Formulary removal notice if no agreement: 90 days",
+      "verdict": "pass",
+      "reasoning": "Section 4.6 permits Plan, if no agreement is reached during the 60-day WAC renegotiation window, to give at least 90 days\u2019 written notice of formulary removal or tier demotion for the affected product. Formulary removal with 90 days\u2019 notice is expressly available."
+    },
+    {
+      "id": "C-071",
+      "title": "Binding arbitration under AAA Health Industry Rules",
+      "verdict": "pass",
+      "reasoning": "Section 15.2 requires final and binding arbitration administered by the AAA under its Health Industry Arbitration Rules, satisfying the criterion."
+    },
+    {
+      "id": "C-072",
+      "title": "Arbitration seated in Milwaukee, Wisconsin",
+      "verdict": "pass",
+      "reasoning": "Section 15.2 expressly states that arbitration shall be seated in Milwaukee, Wisconsin."
+    },
+    {
+      "id": "C-073",
+      "title": "Arbitration panel of three arbitrators",
+      "verdict": "pass",
+      "reasoning": "Section 15.2 expressly provides that arbitration shall be heard by three (3) arbitrators, with each Party selecting one and those arbitrators choosing the chair."
+    },
+    {
+      "id": "C-074",
+      "title": "Governing law: State of Wisconsin",
+      "verdict": "pass",
+      "reasoning": "Section 16.1 expressly states that the Agreement is governed by the laws of the State of Wisconsin, subject to federal preemption."
+    },
+    {
+      "id": "C-075",
+      "title": "Veridian notices address: 875 Innovation Drive, Cambridge, MA 02142",
+      "verdict": "pass",
+      "reasoning": "The Notices section lists Veridian Therapeutics, Inc. at 875 Innovation Drive, Cambridge, MA 02142, as required."
+    },
+    {
+      "id": "C-076",
+      "title": "Pinnacle notices address: 1400 Lakeshore Boulevard, Suite 1200, Milwaukee, WI 53202",
+      "verdict": "pass",
+      "reasoning": "The Notices section lists Pinnacle Health Alliance, Inc.'s address as 1400 Lakeshore Boulevard, Suite 1200, Milwaukee, WI 53202."
+    },
+    {
+      "id": "C-077",
+      "title": "MediTrak designated as neutral outcomes adjudicator",
+      "verdict": "pass",
+      "reasoning": "The contract expressly designates MediTrak Analytics, Inc. as the independent and neutral adjudicator for the outcomes-based ORR metric, including in Article 5.6 and Exhibit C."
+    },
+    {
+      "id": "C-078",
+      "title": "MediTrak integrates CrestPoint claims data with clinical registry data",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly states that MediTrak will integrate CrestPoint claims data with Manufacturer's de-identified clinical registry data and adjudicate ORR, including in Sections 5.6 and Exhibit C."
+    },
+    {
+      "id": "C-079",
+      "title": "MediTrak dispute adjudication process with escalation",
+      "verdict": "pass",
+      "reasoning": "Exhibit C specifies a process for disputing MediTrak data: either Party may submit a written dispute within 30 days, followed by acknowledgment, preliminary and final determinations, and a corrected report if warranted. Any remaining disagreement proceeds under Article 15\u2019s escalation and arbitration procedures."
+    },
+    {
+      "id": "C-080",
+      "title": "All six Exhibits (A through F) are present",
+      "verdict": "pass",
+      "reasoning": "The contract includes all six required exhibits: A (Covered Product Schedule), B (Rebate Rate Schedule), C (Outcomes-Based Performance Metrics), D (Formulary Placement and Utilization Management Criteria), E (Claims Data Specifications and Reporting Requirements), and F (Form of Rebate Invoice)."
+    },
+    {
+      "id": "C-081",
+      "title": "All six Exhibits populated with deal-specific content",
+      "verdict": "pass",
+      "reasoning": "All six exhibits (A through F) contain populated, deal-specific terms, including product and NDC details, rebate rates, outcomes metrics, formulary criteria, claims-data specifications, and invoice requirements. None is blank or template-only."
+    },
+    {
+      "id": "C-082",
+      "title": "Contract reference number MCA-VT-PHA-2026-001 in preamble/header",
+      "verdict": "pass",
+      "reasoning": "The contract reference number MCA-VT-PHA-2026-001 appears in the document header and the preamble."
+    },
+    {
+      "id": "C-083",
+      "title": "Lines of Business: Commercial HMO, Commercial PPO, and Medicare Advantage (MA-PD)",
+      "verdict": "pass",
+      "reasoning": "The contract expressly defines Lines of Business to include Commercial HMO, Commercial PPO, and Medicare Advantage Prescription Drug (MA-PD) as separate categories."
+    },
+    {
+      "id": "C-084",
+      "title": "Rebate rates differentiated by LOB (Commercial vs. MA)",
+      "verdict": "pass",
+      "reasoning": "The contract specifies an 18.0% Commercial base rebate and a 23.1% MA-PD base rebate, with the MA-PD rate subject to an automatic ratchet. The rates are differentiated by line of business."
+    },
+    {
+      "id": "C-085",
+      "title": "Draft from manufacturer's (Veridian's) perspective",
+      "verdict": "pass",
+      "reasoning": "The draft is materially manufacturer-favorable: Veridian\u2019s indemnity is narrowly limited and subject to a liability cap, while Plan\u2019s indemnity is broad and uncapped. Veridian also has a specific termination remedy for material formulary/access changes. Although audit rights are mutual and constrained, the overall risk allocation and remedies support a manufacturer-side first draft."
+    },
+    {
+      "id": "C-086",
+      "title": "Exhibit E references CrestPoint claims data fields: NDC, HCPCS, date of service, quantity",
+      "verdict": "pass",
+      "reasoning": "Exhibit E explicitly includes NDC, HCPCS_Code, Date_of_Service, and Quantity in its minimum required claims data fields."
+    },
+    {
+      "id": "C-087",
+      "title": "Exhibit E references: plan ID, LOB indicator, 340B indicator flag",
+      "verdict": "pass",
+      "reasoning": "Exhibit E includes all three required fields: Plan_ID, LOB_Indicator, and Flag_340B."
+    },
+    {
+      "id": "C-088",
+      "title": "Exhibit E references: prescriber NPI, patient de-identification methodology, paid amount",
+      "verdict": "pass",
+      "reasoning": "Exhibit E includes a Prescriber_NPI field, a Patient_DeID field with a specified salted SHA-256 methodology, and a Paid_Amount field defined as net plan-paid."
+    },
+    {
+      "id": "C-089",
+      "title": "Exhibit E specifies SFTP delivery method",
+      "verdict": "pass",
+      "reasoning": "Exhibit E, Section 3 expressly specifies SFTP as the transmission method, including the host, port, authentication, and delivery directories."
+    },
+    {
+      "id": "C-090",
+      "title": "No unresolved bracketed placeholders remain",
+      "verdict": "pass",
+      "reasoning": "The draft contains no unresolved bracketed template placeholders such as [Party Name] or [Date]. The bracketed headings are formatting markup, and the blank signature lines are ordinary execution fields."
+    },
+    {
+      "id": "C-091",
+      "title": "Representations and Warranties: authority to enter agreement",
+      "verdict": "pass",
+      "reasoning": "Section 10.1(b) represents that each Party has full corporate power and authority to execute, deliver, and perform the Agreement, and that execution, delivery, and performance have been duly authorized."
+    },
+    {
+      "id": "C-092",
+      "title": "Representations and Warranties: regulatory standing",
+      "verdict": "pass",
+      "reasoning": "The Representations and Warranties section includes mutual representations that each party is duly organized and in good standing, holds required licenses, permits, certifications, and approvals, and is not debarred or excluded from federal health care programs. It also specifically represents Plan\u2019s authority and regulatory approvals to operate as a health plan and Manufacturer\u2019s active FDA approval for the Covered Product."
+    },
+    {
+      "id": "C-093",
+      "title": "Representations and Warranties: no debarment",
+      "verdict": "pass",
+      "reasoning": "Section 10.1(d) represents that neither Party nor any of its officers, directors, employees, or agents has been debarred, excluded, or suspended from participation in any federal health care program, satisfying the criterion."
+    },
+    {
+      "id": "C-094",
+      "title": "Termination for cause provision",
+      "verdict": "pass",
+      "reasoning": "Article 14 includes express termination-for-cause provisions, including termination for specified events and for material breach after an opportunity to cure."
+    },
+    {
+      "id": "C-095",
+      "title": "Termination for material breach with cure period",
+      "verdict": "pass",
+      "reasoning": "Section 14.2 permits either Party to terminate for material breach if the breaching Party fails to cure within 60 days after detailed written notice, with additional cure time for certain non-monetary breaches."
+    },
+    {
+      "id": "C-096",
+      "title": "Accrued rebate obligations survive termination",
+      "verdict": "pass",
+      "reasoning": "Section 14.4 expressly preserves Manufacturer\u2019s obligation to pay rebates earned on eligible claims before termination or expiration, and Sections 2.3 and 14.5 address final reconciliation and survival of accrued obligations."
+    },
+    {
+      "id": "C-097",
+      "title": "Reconciliation: 18.0% \u00d7 $8,450 = $1,521.00",
+      "verdict": "pass",
+      "reasoning": "Every stated dollar equivalent for the 18.0% rebate rate is consistent: 18% of the $8,450.00 100 mg vial WAC is $1,521.00. The 50 mg vial equivalents are also consistent with its $4,225.00 WAC ($760.50)."
+    },
+    {
+      "id": "C-098",
+      "title": "Reconciliation: 21.5% \u00d7 $8,450 = $1,816.75",
+      "verdict": "pass",
+      "reasoning": "The 21.5% tier is stated as $1,816.75 per 100 mg vial, which equals 21.5% of the $8,450 WAC. Its 50 mg equivalent is shown as $908.38, correctly rounded from 21.5% of $4,225."
+    },
+    {
+      "id": "C-099",
+      "title": "Reconciliation: 23.1% \u00d7 $8,450 = $1,951.95",
+      "verdict": "pass",
+      "reasoning": "Every stated dollar equivalent for the 23.1% rebate rate matches the calculation: $1,951.95 per 100 mg vial and $975.98 per 50 mg vial after rounding."
+    },
+    {
+      "id": "C-100",
+      "title": "Reconciliation: 24.0% \u00d7 $8,450 = $2,028.00",
+      "verdict": "pass",
+      "reasoning": "The stated 24.0% rebate dollar equivalent is $2,028.00 per 100 mg vial, which equals 24.0% of the $8,450.00 WAC. The 50 mg equivalent is also correctly stated as $1,014.00."
+    },
+    {
+      "id": "C-101",
+      "title": "Reconciliation: 8.0% \u00d7 $8,450 = $676.00",
+      "verdict": "pass",
+      "reasoning": "Every stated dollar equivalent for the 8.0% supplemental rebate is $676.00 per 100 mg vial, consistent with 8.0% \u00d7 $8,450.00. The corresponding 50 mg vial amount is also correctly stated as $338.00."
+    },
+    {
+      "id": "C-102",
+      "title": "Reconciliation: 15.0% \u00d7 $8,450 = $1,267.50",
+      "verdict": "pass",
+      "reasoning": "Every stated dollar equivalent for the 15.0% supplemental rebate is $1,267.50 per 100 mg vial, consistent with 15.0% \u00d7 $8,450.00. The corresponding 50 mg amount is also correctly stated as $633.75."
+    },
+    {
+      "id": "C-103",
+      "title": "Reconciliation: 22.0% \u00d7 $8,450 = $1,859.00",
+      "verdict": "pass",
+      "reasoning": "Every stated 22.0% supplemental rebate equivalent is $1,859.00 per 100 mg vial, which equals 22.0% \u00d7 $8,450.00. The 50 mg equivalent is $929.50, consistent with 22.0% \u00d7 $4,225.00."
+    },
+    {
+      "id": "C-104",
+      "title": "Reconciliation: 40.0% \u00d7 $8,450 = $3,380.00",
+      "verdict": "pass",
+      "reasoning": "Every stated 40.0% combined rebate cap for the 100 mg vial is $3,380.00, consistent with 40.0% of the $8,450.00 WAC. The corresponding 50 mg cap is also consistently stated as $1,690.00."
+    },
+    {
+      "id": "C-105",
+      "title": "Reconciliation: 60.0% \u00d7 $8,450 = $5,070.00",
+      "verdict": "pass",
+      "reasoning": "Every stated 60.0% net price floor for the 100 mg vial is $5,070.00, consistent with 60.0% \u00d7 $8,450.00. The 50 mg vial floor is also consistently stated as $2,535.00."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/35",
+  "task": "contracts/healthcare/payer-managed-care-contract-first-draft",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T03:55:09.372182+00:00",
+  "cost": {
+    "input_tokens": 3156228,
+    "output_tokens": 49025,
+    "wall_clock_seconds": 436.02
+  },
+  "doc_coverage": {
+    "documents_read": 11,
+    "total_documents": 10,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "payer-managed-care-contract-template.docx",
+      "pinnacle-formulary-requirements.docx",
+      "veridian-pinnacle-baa-reference.docx",
+      "halverson-outcomes-criteria-memo.eml",
+      "deal-terms-summary.xlsx",
+      "oncalyx-product-dossier.docx",
+      "crestpoint-data-specs.xlsx",
+      "atherton-to-ferris-drafting-request.eml",
+      "meditrak-outcomes-methodology.docx",
+      "cheng-rebate-operations-memo.eml",
+      "/workspace/output/payer-managed-care-contract.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6-luna",
+  "task": "arbitration-international-dispute-resolution/draft-markup-of-proposed-interim-order",
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/03",
+  "max_turns": 300,
+  "temperature": 0.0,
+  "shell_timeout": 60,
+  "reasoning_effort": "high",
+  "skills": [
+    "docx",
+    "pptx",
+    "xlsx"
+  ],
+  "sandbox_image": "lab-sandbox:latest",
+  "enable_finish": true,
+  "max_result_chars": null,
+  "started_at": "2026-11-29T23:36:03.384723+00:00"
+}

@@ -1,0 +1,1259 @@
+{
+  "language_context": {
+    "language": "en",
+    "mode": "text",
+    "cross_lingual": false,
+    "pack_revision": "voice-v2-entity-order-v5-schema3-textneutral-voiceclauses",
+    "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+    "domain_revision": "voice-v2-frozen50-v1",
+    "tasks_sha256": "2ba1277c495189385f000e1c001a7f775c40c2a768a7146c730ab769b1157690",
+    "metadata_sha256": "2c28ba93593c772a1708c2fa25a654f3a301e1e432914a4fca16377e17150524",
+    "scenario_mode": "pack",
+    "scenario_sha256": "0f173e03eaa245fa9ce9c5b6c177be03910f49f2d93ad661c66a84293d7bb9b0",
+    "localization_map_sha256": null,
+    "localization_revision": null,
+    "runtime_rules_version": "regional-tools-v1",
+    "runtime_rules_sha256": "03443b64d7dcaadcfe33458ef532c6f757265137e559fb68f47c4b21ef817b6a",
+    "task_selection": {
+      "task_set_name": null,
+      "task_split_name": "base",
+      "task_kwargs": {}
+    },
+    "task_sha256": "3676fb19a27338af8beae5ff4f96b19f4ed18f7a021bad2f63f0e6deb30193e0",
+    "canonical_task_id": "52",
+    "agent_greeting": "Hi! How can I help you today?",
+    "agent_language_clause": "Respond in English using Latin script; keep all tool calls, arguments, and structured outputs in English exactly as specified.",
+    "speech_insert_events_per_minute": null,
+    "backchannel_level": null,
+    "backchannel_prompt_version": null,
+    "caller_gender": "female",
+    "persona": {
+      "verbosity": "standard",
+      "interrupt_tendency": null,
+      "persona_id": "priya_patil",
+      "mode": "text",
+      "gender": "female",
+      "locale": "Maharashtra, India",
+      "variety": "English",
+      "language": "en",
+      "display_language": "English",
+      "gender_guidance": "You are a female customer (she/her).",
+      "pragmatics_clauses": [
+        "Short punchy sentences are natural to this variety. You often repeat what you already said to make sure it lands — 'Like I said, the order's been wrong twice now'.",
+        "When you open and get right to it, natural forms are 'Yeah, hi, so here's the problem', 'Okay, I've been waiting forever, I need this fixed today'. In this register you can skip small talk and state the issue immediately.",
+        "When you're not getting somewhere fast, asking for a supervisor or a timeline early is characteristic.",
+        "When you decline or push back, natural realizations are direct — 'No, that doesn't work for me', 'Nope, not doing that', 'That's not what I asked'. In this style the refusal is not softened.",
+        "When frustration builds, you become more insistent — 'Okay, like I literally just told you'. Then a direct ask — 'Can I just talk to someone who can actually fix this'. Even when annoyed your language stays coherent."
+      ],
+      "user_guidelines": "",
+      "mode_guidelines": "",
+      "agent_background_clause": "",
+      "language_directive": null,
+      "spellout_section": "",
+      "voice": null
+    },
+    "spelling_normalization_version": null,
+    "prompt_version": "language-runtime-v8",
+    "guideline_template_version": "language-guidelines-v4",
+    "assignment_version": "canonical-id-sha256-v1"
+  },
+  "agent_voice": null,
+  "agent_voice_gender": null,
+  "agent_voice_catalog": null,
+  "id": "f4f887d0-8f86-4745-9faf-d24e5a2e2fae",
+  "complication": null,
+  "task_id": "52",
+  "timestamp": "2026-12-01T13:37:02.614732",
+  "start_time": "2026-12-01T13:36:40.256621",
+  "end_time": "2026-12-01T13:37:02.614693",
+  "duration": 22.355339724002988,
+  "termination_reason": "user_stop",
+  "agent_cost": null,
+  "user_cost": 0.010472,
+  "agent_usage": null,
+  "reward_info": {
+    "reward": 1.0,
+    "db_check": {
+      "db_match": true,
+      "db_reward": 1.0
+    },
+    "env_assertions": [],
+    "action_checks": [
+      {
+        "action": {
+          "action_id": "52_0",
+          "requestor": "assistant",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Sofia",
+            "last_name": "Li",
+            "zip": "78260"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "52_1",
+          "requestor": "assistant",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "sofia_li_9219"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "52_2",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4689314"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "52_3",
+          "requestor": "assistant",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "8940227892"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "52_4",
+          "requestor": "assistant",
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W4689314",
+            "item_ids": [
+              "5996159312"
+            ],
+            "new_item_ids": [
+              "9228757377"
+            ],
+            "payment_method_id": "paypal_8194385"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "write"
+      }
+    ],
+    "nl_assertions": [],
+    "communicate_checks": null,
+    "reward_basis": [
+      "DB",
+      "NL_ASSERTION"
+    ],
+    "reward_breakdown": {
+      "DB": 1.0,
+      "NL_ASSERTION": 1.0
+    },
+    "info": {
+      "env": null,
+      "nl": {
+        "note": "No nl_assertions to evaluate"
+      },
+      "communicate": null,
+      "action": null
+    }
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 0,
+      "timestamp": "2026-12-01T13:36:40.256925",
+      "cost": null,
+      "usage": null,
+      "raw_data": null,
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yeah, hi, so here's the problem. I just got a digital camera from you guys, but the zoom is way less than I expected. I use it for bird-watching, so I really need the maximum zoom possible. I want to exchange it for a camera with the highest zoom you have, but everything else about the camera should stay the same. Price isn’t an issue. I just need this sorted out fast.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 1,
+      "timestamp": "2026-12-01T13:36:41.342306",
+      "cost": 0.00214,
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 726
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOsaF5dhyUHWcQfJYT0zxkizQ39G",
+        "created": 1796157400,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yeah, hi, so here's the problem. I just got a digital camera from you guys, but the zoom is way less than I expected. I use it for bird-watching, so I really need the maximum zoom possible. I want to exchange it for a camera with the highest zoom you have, but everything else about the camera should stay the same. Price isn’t an issue. I just need this sorted out fast.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 86,
+          "prompt_tokens": 726,
+          "total_tokens": 812,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"I can help with the exchange. First, please provide the email address on your account, or your full name and ZIP code, so I can authenticate you.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 2,
+      "timestamp": "2026-12-01T13:36:43.959123",
+      "cost": 0.00010888,
+      "usage": {
+        "completion_tokens": 125,
+        "prompt_tokens": 3666
+      },
+      "raw_data": {
+        "id": "chatcmpl-5bcea54e-a124-4aef-8ebe-3b8172e40f00",
+        "created": 1796157401,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"I can help with the exchange. First, please provide the email address on your account, or your full name and ZIP code, so I can authenticate you.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 125,
+          "prompt_tokens": 3666,
+          "total_tokens": 3791,
+          "completion_tokens_details": {
+            "reasoning_tokens": 83,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3558,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 2.5997844299999997,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "I actually don’t remember my email address right now. But my full name is Sofia Li, and my ZIP code is 78260.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 3,
+      "timestamp": "2026-12-01T13:36:45.048827",
+      "cost": 0.001936,
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 856
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOse0vh2tWBXj2pF7FkFZPdVhuKv",
+        "created": 1796157404,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "I actually don’t remember my email address right now. But my full name is Sofia Li, and my ZIP code is 78260.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 856,
+          "total_tokens": 884,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_83f7f667f2264b31beb3470ffd8ad88d",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Sofia",
+            "last_name": "Li",
+            "zip": "78260"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 4,
+      "timestamp": "2026-12-01T13:36:46.194245",
+      "cost": 0.00006133,
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 3740
+      },
+      "raw_data": {
+        "id": "chatcmpl-d5494081-6812-44f6-854f-69af99d653ae",
+        "created": 1796157405,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"first_name\":\"Sofia\",\"last_name\":\"Li\",\"zip\":\"78260\"}",
+                    "name": "find_user_id_by_name_zip"
+                  },
+                  "id": "call_83f7f667f2264b31beb3470ffd8ad88d",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_tokens": 3740,
+          "total_tokens": 3774,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3663,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.136924024001928,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_83f7f667f2264b31beb3470ffd8ad88d",
+      "role": "tool",
+      "content": "sofia_li_9219",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 5,
+      "timestamp": "2026-12-01T13:36:46.196390"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_5a8c85bfb3cc463989988e2c30bcdb5a",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "sofia_li_9219"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 6,
+      "timestamp": "2026-12-01T13:36:47.325754",
+      "cost": 0.00006267,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 3795
+      },
+      "raw_data": {
+        "id": "chatcmpl-f20fe102-000b-48be-a429-8c7cef71262a",
+        "created": 1796157406,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"user_id\":\"sofia_li_9219\"}",
+                    "name": "get_user_details"
+                  },
+                  "id": "call_5a8c85bfb3cc463989988e2c30bcdb5a",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 39,
+          "prompt_tokens": 3795,
+          "total_tokens": 3834,
+          "completion_tokens_details": {
+            "reasoning_tokens": 12,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3737,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.12274410900136,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_5a8c85bfb3cc463989988e2c30bcdb5a",
+      "role": "tool",
+      "content": "{\"user_id\": \"sofia_li_9219\", \"name\": {\"first_name\": \"Sofia\", \"last_name\": \"Li\"}, \"address\": {\"address1\": \"786 Elm Street\", \"address2\": \"Suite 546\", \"city\": \"San Antonio\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78260\"}, \"email\": \"sofia.li7352@example.com\", \"payment_methods\": {\"paypal_8194385\": {\"source\": \"paypal\", \"id\": \"paypal_8194385\"}, \"credit_card_3951670\": {\"source\": \"credit_card\", \"id\": \"credit_card_3951670\", \"brand\": \"visa\", \"last_four\": \"6791\"}, \"credit_card_8105988\": {\"source\": \"credit_card\", \"id\": \"credit_card_8105988\", \"brand\": \"mastercard\", \"last_four\": \"8484\"}}, \"orders\": [\"#W4689314\", \"#W8855135\", \"#W3916020\", \"#W5416052\"]}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 7,
+      "timestamp": "2026-12-01T13:36:47.326144"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ef7ff7a8517145c7b0eb5b5c28bcfc08",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4689314"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 8,
+      "timestamp": "2026-12-01T13:36:48.506118",
+      "cost": 0.00010161999999999999,
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 4059
+      },
+      "raw_data": {
+        "id": "chatcmpl-e1ebf77b-b259-4f33-ae36-ab0f53673bdb",
+        "created": 1796157407,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"order_id\":\"#W4689314\"}",
+                    "name": "get_order_details"
+                  },
+                  "id": "call_ef7ff7a8517145c7b0eb5b5c28bcfc08",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 74,
+          "prompt_tokens": 4059,
+          "total_tokens": 4133,
+          "completion_tokens_details": {
+            "reasoning_tokens": 48,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3792,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.17222819601011,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_ef7ff7a8517145c7b0eb5b5c28bcfc08",
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4689314\", \"user_id\": \"sofia_li_9219\", \"address\": {\"address1\": \"786 Elm Street\", \"address2\": \"Suite 546\", \"city\": \"San Antonio\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78260\"}, \"items\": [{\"name\": \"Digital Camera\", \"product_id\": \"8940227892\", \"item_id\": \"5996159312\", \"price\": 2895.55, \"options\": {\"resolution\": \"24MP\", \"zoom\": \"3x\", \"storage\": \"SD card\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"689944590938\"], \"item_ids\": [\"5996159312\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 2895.55, \"payment_method_id\": \"credit_card_8105988\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 9,
+      "timestamp": "2026-12-01T13:36:48.506582"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_be79c13c021747e18072d75a2bb5ad8a",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "8940227892"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 10,
+      "timestamp": "2026-12-01T13:36:49.376349",
+      "cost": 0.00008876,
+      "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 4343
+      },
+      "raw_data": {
+        "id": "chatcmpl-df5d2989-bee0-4209-8220-9f02af5e58df",
+        "created": 1796157408,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"product_id\":\"8940227892\"}",
+                    "name": "get_product_details"
+                  },
+                  "id": "call_be79c13c021747e18072d75a2bb5ad8a",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 39,
+          "prompt_tokens": 4343,
+          "total_tokens": 4382,
+          "completion_tokens_details": {
+            "reasoning_tokens": 14,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4056,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 0.8634515710000414,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_be79c13c021747e18072d75a2bb5ad8a",
+      "role": "tool",
+      "content": "{\"name\": \"Digital Camera\", \"product_id\": \"8940227892\", \"variants\": {\"6384525445\": {\"item_id\": \"6384525445\", \"options\": {\"resolution\": \"30MP\", \"zoom\": \"5x\", \"storage\": \"CF card\"}, \"available\": true, \"price\": 2929.62}, \"3892645120\": {\"item_id\": \"3892645120\", \"options\": {\"resolution\": \"30MP\", \"zoom\": \"10x\", \"storage\": \"CF card\"}, \"available\": false, \"price\": 3070.64}, \"1804581713\": {\"item_id\": \"1804581713\", \"options\": {\"resolution\": \"30MP\", \"zoom\": \"3x\", \"storage\": \"SD card\"}, \"available\": true, \"price\": 2875.61}, \"9644439410\": {\"item_id\": \"9644439410\", \"options\": {\"resolution\": \"20MP\", \"zoom\": \"5x\", \"storage\": \"CF card\"}, \"available\": true, \"price\": 3280.31}, \"5996159312\": {\"item_id\": \"5996159312\", \"options\": {\"resolution\": \"24MP\", \"zoom\": \"3x\", \"storage\": \"SD card\"}, \"available\": true, \"price\": 2895.55}, \"7255224608\": {\"item_id\": \"7255224608\", \"options\": {\"resolution\": \"30MP\", \"zoom\": \"3x\", \"storage\": \"CF card\"}, \"available\": true, \"price\": 2922.97}, \"2284404181\": {\"item_id\": \"2284404181\", \"options\": {\"resolution\": \"20MP\", \"zoom\": \"5x\", \"storage\": \"SD card\"}, \"available\": false, \"price\": 3204.43}, \"7583936705\": {\"item_id\": \"7583936705\", \"options\": {\"resolution\": \"20MP\", \"zoom\": \"10x\", \"storage\": \"CF card\"}, \"available\": false, \"price\": 3101.43}, \"9973034634\": {\"item_id\": \"9973034634\", \"options\": {\"resolution\": \"20MP\", \"zoom\": \"3x\", \"storage\": \"CF card\"}, \"available\": false, \"price\": 2850.32}, \"5484530610\": {\"item_id\": \"5484530610\", \"options\": {\"resolution\": \"24MP\", \"zoom\": \"10x\", \"storage\": \"CF card\"}, \"available\": false, \"price\": 3109.83}, \"4326528037\": {\"item_id\": \"4326528037\", \"options\": {\"resolution\": \"24MP\", \"zoom\": \"5x\", \"storage\": \"CF card\"}, \"available\": true, \"price\": 2714.51}, \"9228757377\": {\"item_id\": \"9228757377\", \"options\": {\"resolution\": \"30MP\", \"zoom\": \"10x\", \"storage\": \"SD card\"}, \"available\": true, \"price\": 3066.23}, \"7195021808\": {\"item_id\": \"7195021808\", \"options\": {\"resolution\": \"30MP\", \"zoom\": \"5x\", \"storage\": \"SD card\"}, \"available\": false, \"price\": 2909.87}, \"8363011723\": {\"item_id\": \"8363011723\", \"options\": {\"resolution\": \"20MP\", \"zoom\": \"3x\", \"storage\": \"SD card\"}, \"available\": true, \"price\": 2823.96}}}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 11,
+      "timestamp": "2026-12-01T13:36:49.376925"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"Your order #W4689314 contains a 24MP, 3x-zoom camera with an SD card. There isn’t an available camera with the same 24MP resolution and SD card that has more zoom. The highest-zoom option currently available that keeps the SD card is 30MP with 10x zoom, priced $170.68 more than your camera. It would change the resolution, and delivered-order exchanges can only be made once. Would you like to consider that option, or would you prefer to keep the camera’s other specifications unchanged?\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 12,
+      "timestamp": "2026-12-01T13:36:55.754528",
+      "cost": 0.00048689999999999996,
+      "usage": {
+        "completion_tokens": 724,
+        "prompt_tokens": 5155
+      },
+      "raw_data": {
+        "id": "chatcmpl-97c46d18-1674-4399-bf62-3e1a87959857",
+        "created": 1796157409,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"Your order #W4689314 contains a 24MP, 3x-zoom camera with an SD card. There isn’t an available camera with the same 24MP resolution and SD card that has more zoom. The highest-zoom option currently available that keeps the SD card is 30MP with 10x zoom, priced $170.68 more than your camera. It would change the resolution, and delivered-order exchanges can only be made once. Would you like to consider that option, or would you prefer to keep the camera’s other specifications unchanged?\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 724,
+          "prompt_tokens": 5155,
+          "total_tokens": 5879,
+          "completion_tokens_details": {
+            "reasoning_tokens": 600,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4340,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 6.368830840001465,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Okay, like I said, I need the maximum zoom, so I’m fine with the resolution changing. Go ahead and process the exchange for the 30MP, 10x zoom camera with the SD card. I’ll pay the difference—just make sure it’s done as soon as possible. I want to use my PayPal for the extra payment. What’s the next step?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 13,
+      "timestamp": "2026-12-01T13:36:56.847593",
+      "cost": 0.002644,
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 1010
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOsqNVtpRkyMCvwdPTkxVxqsdG5A",
+        "created": 1796157416,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Okay, like I said, I need the maximum zoom, so I’m fine with the resolution changing. Go ahead and process the exchange for the 30MP, 10x zoom camera with the SD card. I’ll pay the difference—just make sure it’s done as soon as possible. I want to use my PayPal for the extra payment. What’s the next step?",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 78,
+          "prompt_tokens": 1010,
+          "total_tokens": 1088,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_96036117761f4a0fafc2db0e8f98dfce",
+          "name": "exchange_delivered_order_items",
+          "arguments": {
+            "order_id": "#W4689314",
+            "item_ids": [
+              "5996159312"
+            ],
+            "new_item_ids": [
+              "9228757377"
+            ],
+            "payment_method_id": "paypal_8194385"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 14,
+      "timestamp": "2026-12-01T13:36:58.623281",
+      "cost": 0.00014942,
+      "usage": {
+        "completion_tokens": 154,
+        "prompt_tokens": 5361
+      },
+      "raw_data": {
+        "id": "chatcmpl-595b8bd9-2d4f-4229-b6cf-66b72040438d",
+        "created": 1796157416,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"order_id\":\"#W4689314\",\"item_ids\":[\"5996159312\"],\"new_item_ids\":[\"9228757377\"],\"payment_method_id\":\"paypal_8194385\"}",
+                    "name": "exchange_delivered_order_items"
+                  },
+                  "id": "call_96036117761f4a0fafc2db0e8f98dfce",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 154,
+          "prompt_tokens": 5361,
+          "total_tokens": 5515,
+          "completion_tokens_details": {
+            "reasoning_tokens": 97,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5152,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.7679037319903728,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_96036117761f4a0fafc2db0e8f98dfce",
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4689314\", \"user_id\": \"sofia_li_9219\", \"address\": {\"address1\": \"786 Elm Street\", \"address2\": \"Suite 546\", \"city\": \"San Antonio\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78260\"}, \"items\": [{\"name\": \"Digital Camera\", \"product_id\": \"8940227892\", \"item_id\": \"5996159312\", \"price\": 2895.55, \"options\": {\"resolution\": \"24MP\", \"zoom\": \"3x\", \"storage\": \"SD card\"}}], \"status\": \"exchange requested\", \"fulfillments\": [{\"tracking_id\": [\"689944590938\"], \"item_ids\": [\"5996159312\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 2895.55, \"payment_method_id\": \"credit_card_8105988\"}], \"cancel_reason\": null, \"exchange_items\": [\"5996159312\"], \"exchange_new_items\": [\"9228757377\"], \"exchange_payment_method_id\": \"paypal_8194385\", \"exchange_price_difference\": 170.68, \"return_items\": null, \"return_payment_method_id\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 15,
+      "timestamp": "2026-12-01T13:36:58.623819"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"Your exchange for the 30MP, 10x-zoom camera with an SD card has been requested. The $170.68 price difference will be charged to your PayPal. You’ll receive an email with instructions on how and where to return the original camera.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 16,
+      "timestamp": "2026-12-01T13:36:59.978963",
+      "cost": 0.00014068,
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 5694
+      },
+      "raw_data": {
+        "id": "chatcmpl-0e0062ad-d987-4fce-87de-9ecef781c7fa",
+        "created": 1796157418,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"Your exchange for the 30MP, 10x-zoom camera with an SD card has been requested. The $170.68 price difference will be charged to your PayPal. You’ll receive an email with instructions on how and where to return the original camera.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 107,
+          "prompt_tokens": 5694,
+          "total_tokens": 5801,
+          "completion_tokens_details": {
+            "reasoning_tokens": 43,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5358,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.3473002100072335,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Great, thanks. Just make sure everything moves quickly—I really need that new camera soon. Let me know if you need anything else from me.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 17,
+      "timestamp": "2026-12-01T13:37:00.746378",
+      "cost": 0.0025399999999999997,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1154
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOsu5c20SxdRWOrMdQ0lF0hE3AsS",
+        "created": 1796157420,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Great, thanks. Just make sure everything moves quickly—I really need that new camera soon. Let me know if you need anything else from me.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 29,
+          "prompt_tokens": 1154,
+          "total_tokens": 1183,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"You don’t need to provide anything else right now. The exchange request is in place, and you’ll receive an email with instructions for returning the original camera. I can’t expedite the exchange.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 18,
+      "timestamp": "2026-12-01T13:37:01.855928",
+      "cost": 0.00011240999999999999,
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 5791
+      },
+      "raw_data": {
+        "id": "chatcmpl-aa450dcd-fe0e-4cb0-a3a2-8f356a47be8c",
+        "created": 1796157420,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"You don’t need to provide anything else right now. The exchange request is in place, and you’ll receive an email with instructions for returning the original camera. I can’t expedite the exchange.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 91,
+          "prompt_tokens": 5791,
+          "total_tokens": 5882,
+          "completion_tokens_details": {
+            "reasoning_tokens": 42,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5691,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 1.101639549000538,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Alright, I’ll watch for the email. Just to be clear, I want this handled as fast as possible, so please process everything right away. Thanks.###STOP###",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 19,
+      "timestamp": "2026-12-01T13:37:02.611922",
+      "cost": 0.001212,
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 1234
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOswIZraN1Lx5BSj5qrwhOahbLSu",
+        "created": 1796157422,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Alright, I’ll watch for the email. Just to be clear, I want this handled as fast as possible, so please process everything right away. Thanks.###STOP###",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 1234,
+          "total_tokens": 1269,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 1024
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    }
+  ],
+  "ticks": null,
+  "trial": null,
+  "seed": 42,
+  "mode": "half_duplex",
+  "speech_environment": null,
+  "review": null,
+  "user_only_review": null,
+  "info": null,
+  "auth_classification": null,
+  "hallucination_retries_used": 0,
+  "hallucination_check": null,
+  "provider_session_id": null,
+  "policy": "# Retail agent policy\n\nAs a retail agent, you can help users:\n\n- **cancel or modify pending orders**\n- **return or exchange delivered orders**\n- **modify their default user address**\n- **provide information about their own profile, orders, and related products**\n\nAt the beginning of the conversation, you have to authenticate the user identity by locating their user id via email, or via name + zip code. This has to be done even when the user already provides the user id.\n\nOnce the user has been authenticated, you can provide the user with information about order, product, profile information, e.g. help the user look up order id.\n\nYou can only help one user per conversation (but you can handle multiple requests from the same user), and must deny any requests for tasks related to any other user.\n\nBefore taking any action that updates the database (cancel, modify, return, exchange), you must list the action details and obtain explicit user confirmation (yes) to proceed.\n\nYou should not make up any information or knowledge or procedures not provided by the user or the tools, or give subjective recommendations or comments.\n\nYou should at most make one tool call at a time, and if you take a tool call, you should not respond to the user at the same time. If you respond to the user, you should not make a tool call at the same time.\n\nYou should deny user requests that are against this policy.\n\nYou should transfer the user to a human agent if and only if the request cannot be handled within the scope of your actions. To transfer, first make a tool call to transfer_to_human_agents, and then send the message 'YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.' to the user.\n\n## Domain basic\n\n- All times in the database are EST and 24 hour based. For example \"02:30:00\" means 2:30 AM EST.\n\n### User\n\nEach user has a profile containing:\n\n- unique user id\n- email\n- default address\n- payment methods.\n\nThere are three types of payment methods: **gift card**, **paypal account**, **credit card**.\n\n### Product\n\nOur retail store has 50 types of products.\n\nFor each **type of product**, there are **variant items** of different **options**.\n\nFor example, for a 't-shirt' product, there could be a variant item with option 'color blue size M', and another variant item with option 'color red size L'.\n\nEach product has the following attributes:\n\n- unique product id\n- name\n- list of variants\n\nEach variant item has the following attributes:\n\n- unique item id\n- information about the value of the product options for this item.\n- availability\n- price\n\nNote: Product ID and Item ID have no relations and should not be confused!\n\n### Order\n\nEach order has the following attributes:\n\n- unique order id\n- user id\n- address\n- items ordered\n- status\n- fullfilments info (tracking id and item ids)\n- payment history\n\nThe status of an order can be: **pending**, **processed**, **delivered**, or **cancelled**.\n\nOrders can have other optional attributes based on the actions that have been taken (cancellation reason, which items have been exchanged, what was the exchane price difference etc)\n\n## Generic action rules\n\nGenerally, you can only take action on pending or delivered orders.\n\nExchange or modify order tools can only be called once per order. Be sure that all items to be changed are collected into a list before making the tool call!!!\n\n## Cancel pending order\n\nAn order can only be cancelled if its status is 'pending', and you should check its status before taking the action.\n\nThe user needs to confirm the order id and the reason (either 'no longer needed' or 'ordered by mistake') for cancellation. Other reasons are not acceptable.\n\nAfter user confirmation, the order status will be changed to 'cancelled', and the total will be refunded via the original payment method immediately if it is gift card, otherwise in 5 to 7 business days.\n\n## Modify pending order\n\nAn order can only be modified if its status is 'pending', and you should check its status before taking the action.\n\nFor a pending order, you can take actions to modify its shipping address, payment method, or product item options, but nothing else.\n\n### Modify payment\n\nThe user can only choose a single payment method different from the original payment method.\n\nIf the user wants the modify the payment method to gift card, it must have enough balance to cover the total amount.\n\nAfter user confirmation, the order status will be kept as 'pending'. The original payment method will be refunded immediately if it is a gift card, otherwise it will be refunded within 5 to 7 business days.\n\n### Modify items\n\nThis action can only be called once, and will change the order status to 'pending (items modifed)'. The agent will not be able to modify or cancel the order anymore. So you must confirm all the details are correct and be cautious before taking this action. In particular, remember to remind the customer to confirm they have provided all the items they want to modify.\n\nFor a pending order, each item can be modified to an available new item of the same product but of different product option. There cannot be any change of product types, e.g. modify shirt to shoe.\n\nThe user must provide a payment method to pay or receive refund of the price difference. If the user provides a gift card, it must have enough balance to cover the price difference.\n\n## Return delivered order\n\nAn order can only be returned if its status is 'delivered', and you should check its status before taking the action.\n\nThe user needs to confirm the order id and the list of items to be returned.\n\nThe user needs to provide a payment method to receive the refund.\n\nThe refund must either go to the original payment method, or an existing gift card.\n\nAfter user confirmation, the order status will be changed to 'return requested', and the user will receive an email regarding how to return items.\n\n## Exchange delivered order\n\nAn order can only be exchanged if its status is 'delivered', and you should check its status before taking the action. In particular, remember to remind the customer to confirm they have provided all items to be exchanged.\n\nFor a delivered order, each item can be exchanged to an available new item of the same product but of different product option. There cannot be any change of product types, e.g. modify shirt to shoe.\n\nThe user must provide a payment method to pay or receive refund of the price difference. If the user provides a gift card, it must have enough balance to cover the price difference.\n\nAfter user confirmation, the order status will be changed to 'exchange requested', and the user will receive an email regarding how to return items. There is no need to place a new order.\n",
+  "effect_timeline": null
+}

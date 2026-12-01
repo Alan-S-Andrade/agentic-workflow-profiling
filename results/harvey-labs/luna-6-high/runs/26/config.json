@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6-luna",
+  "task": "firm-knowledge/tasks/004",
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/26",
+  "max_turns": 300,
+  "temperature": 0.0,
+  "shell_timeout": 60,
+  "reasoning_effort": "high",
+  "skills": [
+    "docx",
+    "pptx",
+    "xlsx"
+  ],
+  "sandbox_image": "lab-sandbox:latest",
+  "enable_finish": true,
+  "max_result_chars": null,
+  "started_at": "2026-11-30T02:38:10.532127+00:00"
+}

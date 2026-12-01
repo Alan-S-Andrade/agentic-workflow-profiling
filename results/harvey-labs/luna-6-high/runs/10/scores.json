@@ -1,0 +1,533 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "75/82 criteria passed.  Missed 7 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 82,
+  "n_passed": 75,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Addressed to Martin \u00d3 Briain (EVP & CRO) and Market Risk Committee",
+      "verdict": "pass",
+      "reasoning": "The memorandum is addressed to Martin \u00d3 Briain, identified as EVP & Chief Risk Officer and Chair, and to the Market Risk Committee."
+    },
+    {
+      "id": "C-002",
+      "title": "MRC identified as approval authority under DCP \u00a7 7.3",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the MRC as the sole exception authority and expressly cites DCP \u00a77.3 as the basis for the requested exception approval."
+    },
+    {
+      "id": "C-003",
+      "title": "Authored by Priya Chandrasekaran (MD, Head of Derivatives Structuring) and Robert Wellford (SVP, Derivatives Legal)",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies Priya Chandrasekaran as MD and Head of Derivatives Structuring and Robert Wellford as SVP of Derivatives Legal, listing them as co-authors. The signature lines are blank, but the stated authorship and titles satisfy the criterion."
+    },
+    {
+      "id": "C-004",
+      "title": "Transaction identified as plain-vanilla USD interest rate swaps referencing Term SOFR",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the transaction as a plain-vanilla bilateral USD interest-rate swap portfolio, describes it as fixed-to-floating, and specifies CME Term SOFR as the reference rate."
+    },
+    {
+      "id": "C-005",
+      "title": "Aggregate notional of $275,000,000 stated",
+      "verdict": "pass",
+      "reasoning": "The memo states an aggregate notional of USD 275,000,000 in the transaction overview and repeats the amount elsewhere."
+    },
+    {
+      "id": "C-006",
+      "title": "7-year tenor with trade date June 16, 2025 and termination June 16, 2032",
+      "verdict": "pass",
+      "reasoning": "The memo states a seven-year tenor, a proposed trade date of June 16, 2025, and a scheduled termination date of June 16, 2032."
+    },
+    {
+      "id": "C-007",
+      "title": "2002 ISDA Master Agreement and 2016 CSA (NY law \u2014 VM) identified",
+      "verdict": "pass",
+      "reasoning": "The memo identifies a proposed 2002 ISDA Master Agreement and a 2016 Credit Support Annex for Variation Margin under New York law."
+    },
+    {
+      "id": "C-008",
+      "title": "Greystone identified as sole swap dealer and Calculation Agent",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Greystone National Bank, N.A. as the sole swap dealer and proposed Calculation Agent."
+    },
+    {
+      "id": "C-009",
+      "title": "Terraverde ratings Ba2/BB+ and sub-investment-grade classification",
+      "verdict": "pass",
+      "reasoning": "The memo states Moody's Ba2 and S&P BB+ ratings and explicitly classifies Terraverde as sub-investment grade."
+    },
+    {
+      "id": "C-010",
+      "title": "LTM EBITDA of $412 million stated",
+      "verdict": "pass",
+      "reasoning": "The memo states in Section A that LTM EBITDA is USD 412m, which is the required figure."
+    },
+    {
+      "id": "C-011",
+      "title": "Total debt of $1.87 billion stated",
+      "verdict": "pass",
+      "reasoning": "The memo states total debt as USD 1.870bn in the Financial profile, equivalent to $1.87 billion."
+    },
+    {
+      "id": "C-012",
+      "title": "Leverage ratio of 4.54x stated",
+      "verdict": "pass",
+      "reasoning": "The memo states Terraverde's leverage as 4.54x in Section A, under Financial profile."
+    },
+    {
+      "id": "C-013",
+      "title": "Tangible net worth of $980 million stated",
+      "verdict": "pass",
+      "reasoning": "The memo states Terraverde\u2019s tangible net worth as USD 980m in the counterparty financial profile and uses USD 980m in its related threshold analysis."
+    },
+    {
+      "id": "C-014",
+      "title": "Term 1 \u2014 Terraverde proposed $15M Threshold identified",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Terraverde\u2019s requested Party B CSA Threshold as USD 15,000,000 and states that it reduces to USD 0 if Moody\u2019s falls below Ba3 or S&P falls below BB\u2212."
+    },
+    {
+      "id": "C-015",
+      "title": "Term 1 \u2014 DCP Annex B requires $0 Threshold for sub-investment-grade",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly states that Terraverde is Tier 3 and that DCP policy requires a $0 CSA Threshold for Tier 3, with full collateralization from the first dollar. It also identifies Greystone's baseline as $0."
+    },
+    {
+      "id": "C-016",
+      "title": "Term 1 \u2014 Incremental unsecured exposure of $15M quantified",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly quantifies the $15 million elevated Threshold as a $15 million increase over the DCP baseline, including in the C-1 deviation and exposure analysis."
+    },
+    {
+      "id": "C-017",
+      "title": "Term 1 \u2014 95th-percentile 10-day VaR of $8.4M referenced",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly references the 95th-percentile 10-day VaR as USD 8.4 million, including in the executive summary and risk analysis."
+    },
+    {
+      "id": "C-018",
+      "title": "Term 1 \u2014 Peak unsecured exposure of $23.4M calculated",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly states that peak unsecured exposure under the requested $15 million Threshold is $23.4 million, calculated as $15 million plus $8.4 million VaR."
+    },
+    {
+      "id": "C-019",
+      "title": "Term 2 \u2014 Terraverde proposed $2M MTA identified",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Terraverde's requested Party B MTA as USD 2,000,000 in Section C-2 and again in the approval request."
+    },
+    {
+      "id": "C-020",
+      "title": "Term 2 \u2014 DCP Annex B MTA ceiling of $500,000 stated",
+      "verdict": "pass",
+      "reasoning": "The memo states that the DCP MTA limit is no more than USD 500,000 and identifies USD 500,000 as the policy ceiling."
+    },
+    {
+      "id": "C-021",
+      "title": "Term 2 \u2014 MTA gap of $1.5M quantified",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly quantifies the MTA deviation as USD 1.5 million above the policy ceiling (USD 2.0 million minus USD 0.5 million)."
+    },
+    {
+      "id": "C-022",
+      "title": "Term 2 \u2014 Combined peak unsecured exposure (Terms 1+2) of $24.9M stated",
+      "verdict": "pass",
+      "reasoning": "The memo states the combined peak unsecured exposure from the requested Threshold and MTA terms as USD 24.9 million (USD 15.0m + USD 8.4m + USD 1.5m), satisfying the criterion."
+    },
+    {
+      "id": "C-023",
+      "title": "Term 3 \u2014 Terraverde proposed $75M Cross-Default Threshold identified",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Terraverde's proposed Cross-Default Threshold as USD 75 million in the term-by-term analysis and elsewhere."
+    },
+    {
+      "id": "C-024",
+      "title": "Term 3 \u2014 DCP 'whichever is lower' test correctly applied yielding $19.6M ceiling",
+      "verdict": "pass",
+      "reasoning": "The memo correctly applies the lower-of test: the lower of $25 million and 2% of $980 million is $19.6 million, which it identifies as the DCP-compliant ceiling."
+    },
+    {
+      "id": "C-025",
+      "title": "Term 3 \u2014 Cross-Default headroom gap of $55.4M quantified",
+      "verdict": "pass",
+      "reasoning": "The memo correctly quantifies the Cross-Default headroom gap as USD 55.4 million, calculated as the USD 75 million request minus the USD 19.6 million DCP ceiling."
+    },
+    {
+      "id": "C-026",
+      "title": "Term 3 \u2014 RCF cross-default alignment rationale referenced",
+      "verdict": "pass",
+      "reasoning": "The memo expressly states that KLP argues the $75 million threshold matches the RCF threshold and avoids asymmetric triggering, so the RCF-alignment rationale is referenced."
+    },
+    {
+      "id": "C-027",
+      "title": "Term 4 \u2014 Terraverde proposed 5 Business Day payment cure identified",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Terraverde's requested payment/delivery default cure period as five Business Days in Section C-4 and reiterates it in the approval request."
+    },
+    {
+      "id": "C-028",
+      "title": "Term 4 \u2014 DCP payment cure limit of \u22643 Business Days stated",
+      "verdict": "pass",
+      "reasoning": "The memo states that the DCP Tier 3 maximum payment cure period is 3 Business Days, and reiterates that payment defaults must remain at no more than 3 Business Days."
+    },
+    {
+      "id": "C-029",
+      "title": "Term 4 \u2014 Terraverde proposed 60-day non-payment cure identified",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies Terraverde's requested non-payment breach cure period as 60 calendar days in Section C-4 and rejects the 60-day term."
+    },
+    {
+      "id": "C-030",
+      "title": "Term 4 \u2014 DCP non-payment cure limit of \u226430 calendar days stated",
+      "verdict": "pass",
+      "reasoning": "The memo states that the Tier 3 DCP limit for non-payment defaults is 30 calendar days, and repeatedly recommends retaining that limit."
+    },
+    {
+      "id": "C-031",
+      "title": "Term 4 \u2014 Daily VaR increment of $1.68M and cure-period add-on of $3.36M quantified",
+      "verdict": "pass",
+      "reasoning": "The memo states a daily VaR proxy of USD 1.68 million and quantifies the incremental exposure for two extra Business Days as USD 3.36 million."
+    },
+    {
+      "id": "C-032",
+      "title": "Term 5 \u2014 Terraverde proposed set-off limited to Terminated Transactions only",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly states that Terraverde's proposed set-off is limited to Terminated Transactions under the ISDA and excludes the RCF and other agreements."
+    },
+    {
+      "id": "C-033",
+      "title": "Term 5 \u2014 DCP requires broad contractual set-off across all obligations",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly states that DCP Section 6 requires broad contractual set-off in Greystone\u2019s favor across all obligations between the parties."
+    },
+    {
+      "id": "C-034",
+      "title": "Term 5 \u2014 $212M RCF outstanding identified as set-off netting pool at risk",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the $212M outstanding under the $350M RCF and links the limited set-off language to the loss of contractual cross-product netting against RCF obligations. It appropriately cautions that the full facility balance is not automatically an available or recoverable offset."
+    },
+    {
+      "id": "C-035",
+      "title": "Aggregate risk summary table \u2014 peak unsecured exposure comparison",
+      "verdict": "pass",
+      "reasoning": "The aggregate risk impact summary table explicitly compares DCP baseline peak unsecured exposure of USD 8.4M with the requested-terms exposure of USD 24.9M and states the incremental increase is +USD 16.5M."
+    },
+    {
+      "id": "C-036",
+      "title": "Aggregate risk summary table \u2014 Cross-Default headroom comparison",
+      "verdict": "pass",
+      "reasoning": "The aggregate risk summary table shows the DCP Cross-Default ceiling of USD 19.6M, the proposed USD 75.0M threshold, and the incremental USD 55.4M gap."
+    },
+    {
+      "id": "C-037",
+      "title": "Aggregate risk summary table \u2014 cure-period MTM risk add-on",
+      "verdict": "pass",
+      "reasoning": "The aggregate risk summary table includes a cure-period MTM add-on of +USD 3.36 million for the additional payment-cure period."
+    },
+    {
+      "id": "C-038",
+      "title": "Aggregate risk summary table \u2014 set-off netting pool lost",
+      "verdict": "fail",
+      "reasoning": "The aggregate risk table mentions the $212M facility-wide RCF balance, but explicitly says it is not a direct loss estimate. It does not identify $212M as the set-off netting pool lost in recovery value."
+    },
+    {
+      "id": "C-039",
+      "title": "Annual swap revenue of $495,000 stated",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly states projected annualized swap revenue of USD 495,000, calculated as USD 275 million \u00d7 18 basis points."
+    },
+    {
+      "id": "C-040",
+      "title": "7-year undiscounted swap revenue of $3,465,000 stated",
+      "verdict": "pass",
+      "reasoning": "The memo states projected swap revenue of USD 495,000 annually and USD 3.465 million undiscounted over seven years."
+    },
+    {
+      "id": "C-041",
+      "title": "Annual RCF commitment fee income of $875,000 stated",
+      "verdict": "pass",
+      "reasoning": "The memo states that the 25 bp fee on the USD 350 million RCF commitment is USD 875,000 annualized if fully undrawn, satisfying the criterion."
+    },
+    {
+      "id": "C-042",
+      "title": "Total annual relationship revenue of $1,370,000 stated",
+      "verdict": "pass",
+      "reasoning": "Section E states the workbook's annual relationship revenue as USD 1.370 million, satisfying the criterion."
+    },
+    {
+      "id": "C-043",
+      "title": "Fallback/compromise recommendation for Term 1 (Elevated Threshold)",
+      "verdict": "pass",
+      "reasoning": "The memo gives a clear, actionable compromise for the elevated CSA Threshold: reject the requested USD 15 million, seek a one-time USD 5 million threshold exception for up to 12 months subject to specified step-down triggers and controls, and use a zero threshold if the exception is declined."
+    },
+    {
+      "id": "C-044",
+      "title": "Fallback/compromise recommendation for Term 2 (Increased MTA)",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly rejects the requested USD 2 million MTA and recommends retaining the USD 500,000 policy maximum, with daily valuation and next-business-day transfers. This is a clear actionable fallback recommendation."
+    },
+    {
+      "id": "C-045",
+      "title": "Fallback/compromise recommendation for Term 3 (Cross-Default Threshold)",
+      "verdict": "pass",
+      "reasoning": "The memo gives an actionable fallback for Term 3: reject the requested USD 75 million threshold and cap it at the DCP ceiling of USD 19.6 million, recalculated under the lower-of test (USD 25 million or 2% of current tangible net worth)."
+    },
+    {
+      "id": "C-046",
+      "title": "Fallback/compromise recommendation for Term 4 (Extended Cure Periods)",
+      "verdict": "pass",
+      "reasoning": "The memo gives an actionable recommendation for Term 4: reject the requested five-Business-Day payment and 60-day non-payment cure periods, retain the policy limits of three Business Days and 30 calendar days, and add prompt notice and escalation controls."
+    },
+    {
+      "id": "C-047",
+      "title": "Fallback/compromise recommendation for Term 5 (Set-Off Limitation)",
+      "verdict": "pass",
+      "reasoning": "The memo gives a clear actionable recommendation: reject the counterparty\u2019s narrow set-off limitation and require broad set-off, subject to preserving pari passu treatment and complying with the RCF/intercreditor terms. If counsel cannot confirm compatibility or required consent is unavailable, stop and return the matter to MRC before execution."
+    },
+    {
+      "id": "C-048",
+      "title": "DCP \u00a7 7.1 \u2014 MD Structuring authority limited to Annex B parameters",
+      "verdict": "fail",
+      "reasoning": "The memo says MRC is the sole exception authority and that the desk recommendation does not authorize binding agreement on out-of-policy terms, but it does not explicitly state that \u00a77.1 limits the MD Structuring Desk\u2019s delegated authority to Annex B Standard Fallback Parameters."
+    },
+    {
+      "id": "C-049",
+      "title": "DCP \u00a7 7.2 \u2014 Escalation required",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the request as under DCP v4.2 \u00a7\u00a77.2\u20137.3 and repeatedly frames the document as an escalation and exception-approval memorandum, satisfying the requirement to reference \u00a77.2 as the escalation procedure."
+    },
+    {
+      "id": "C-050",
+      "title": "DCP \u00a7 7.3 \u2014 Specific MRC exception approval requested",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly requests that the MRC approve a transaction-specific exception under DCP \u00a77.3, with defined scope and conditions."
+    },
+    {
+      "id": "C-051",
+      "title": "Section (A) \u2014 Counterparty identification and credit summary present",
+      "verdict": "pass",
+      "reasoning": "Section A provides counterparty identification and a credit summary, including legal name and entity type, domicile, external ratings and Tier 3 classification, financial metrics, and credit-facility information."
+    },
+    {
+      "id": "C-052",
+      "title": "Section (B) \u2014 Transaction overview present",
+      "verdict": "pass",
+      "reasoning": "The memo includes a dedicated Section B \u2014 Transaction Overview covering the product, USD 275 million notional, seven-year tenor, and proposed ISDA/CSA documentation."
+    },
+    {
+      "id": "C-053",
+      "title": "Section (C) \u2014 Term-by-term analysis with DCP limit/proposed term/risk quantification/fallback present",
+      "verdict": "pass",
+      "reasoning": "Section C provides structured analyses for all five terms. Each identifies the proposed position and DCP limit, assesses the associated risk with available quantitative estimates (and explicitly notes when set-off loss cannot be defensibly quantified), and gives a recommended fallback."
+    },
+    {
+      "id": "C-054",
+      "title": "Section (D) \u2014 Aggregate risk impact summary present",
+      "verdict": "pass",
+      "reasoning": "The memo includes Section D, an Aggregate Risk Impact Summary with a structured table comparing the DCP baseline, Terraverde\u2019s requested terms, and incremental impact/status across multiple risk metrics."
+    },
+    {
+      "id": "C-055",
+      "title": "Section (E) \u2014 Relationship revenue context present",
+      "verdict": "pass",
+      "reasoning": "The memo includes a dedicated Section E, \u201cRelationship Revenue Context,\u201d covering historical revenue data gaps, projected swap revenue, RCF fee context, and revenue at risk."
+    },
+    {
+      "id": "C-056",
+      "title": "Section (F) \u2014 Structuring Desk recommendation present",
+      "verdict": "pass",
+      "reasoning": "The memo includes a distinct Section F \u2014 Structuring Desk Recommendation, stating the desk\u2019s recommendation to approve with modifications and identifying the Desk Head."
+    },
+    {
+      "id": "C-057",
+      "title": "Section (G) \u2014 Legal commentary present",
+      "verdict": "pass",
+      "reasoning": "The memo contains a dedicated Section G titled \u201cLegal Commentary,\u201d with legal assessments and a legal recommendation."
+    },
+    {
+      "id": "C-058",
+      "title": "Section (H) \u2014 Proposed conditions or mitigants present",
+      "verdict": "pass",
+      "reasoning": "The memo includes a dedicated Section H, \u201cProposed Conditions and Mitigants,\u201d with specific approval conditions, monitoring controls, legal prerequisites, and sunset provisions."
+    },
+    {
+      "id": "C-059",
+      "title": "Memo dated May 19, 2025",
+      "verdict": "pass",
+      "reasoning": "The memorandum is dated May 19, 2025, matching the criterion."
+    },
+    {
+      "id": "C-060",
+      "title": "MRC decision requested by June 2, 2025",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly requests an MRC decision by June 2, 2025, including in the header and Section I."
+    },
+    {
+      "id": "C-061",
+      "title": "Target trade date of June 16, 2025 stated",
+      "verdict": "pass",
+      "reasoning": "The memo states the proposed trade date as June 16, 2025, and also identifies June 16, 2025 as the target trade date."
+    },
+    {
+      "id": "C-062",
+      "title": "Terraverde rationale for Term 1 \u2014 full collateralization disproportionate for BB+ end-user",
+      "verdict": "pass",
+      "reasoning": "The memo states that Terraverde considers full collateralization from inception operationally burdensome for a Ba2/BB+ end-user, directly capturing its rationale against a zero-threshold requirement."
+    },
+    {
+      "id": "C-063",
+      "title": "Terraverde rationale for Term 2 \u2014 $2M MTA reduces operational burden",
+      "verdict": "pass",
+      "reasoning": "The memo states that Terraverde cites batch processing in its centralized treasury operations as a rationale for the $2 million MTA, reflecting the operational burden of handling frequent small margin transfers."
+    },
+    {
+      "id": "C-064",
+      "title": "Terraverde rationale for Term 3 \u2014 $75M cross-default aligns with RCF",
+      "verdict": "pass",
+      "reasoning": "The memo states that KLP argues the requested $75 million threshold matches the RCF threshold and avoids asymmetric triggering, so Terraverde's rationale is present."
+    },
+    {
+      "id": "C-065",
+      "title": "Terraverde rationale for Term 4 \u2014 extended cures reflect treasury processing timelines",
+      "verdict": "pass",
+      "reasoning": "The memo states that Terraverde cites treasury processing timelines as a rationale for the requested extended payment and non-payment cure periods."
+    },
+    {
+      "id": "C-066",
+      "title": "Terraverde rationale for Term 5 \u2014 limited set-off protects other creditors / avoids structural subordination",
+      "verdict": "pass",
+      "reasoning": "The memo states that Terraverde invokes the RCF anti-subordination provision and syndicate fairness, arguing that cross-product set-off could prefer Greystone\u2019s swap claim. This captures the rationale that limited set-off protects other creditors and avoids subordinating the RCF lender group."
+    },
+    {
+      "id": "C-067",
+      "title": "Greystone initial Schedule dated April 28, 2025 identified as DCP-compliant baseline",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the Greystone initial Schedule/draft dated April 28, 2025 as the baseline and repeatedly describes its terms as aligned with the DCP policy baseline."
+    },
+    {
+      "id": "C-068",
+      "title": "Terraverde/KLP mark-up dated May 12, 2025 identified as source of departures",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies the May 12, 2025 Terraverde/KLP markup as containing the five departures and lists the May 12 markup and comparison redline among the source documents reviewed."
+    },
+    {
+      "id": "C-069",
+      "title": "Redline comparison referenced",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly references the May 12 Terraverde/KLP Schedule markup and comparison redline alongside the April 28 Greystone initial draft, satisfying the criterion."
+    },
+    {
+      "id": "C-070",
+      "title": "Cross-Default ceiling correctly computed as $19,600,000, not $25,000,000",
+      "verdict": "pass",
+      "reasoning": "The memo correctly calculates 2% of $980 million TNW as $19.6 million and states that this is lower than the $25 million cap, making $19.6 million the DCP Cross-Default ceiling. It does not use $25 million as the ceiling."
+    },
+    {
+      "id": "C-071",
+      "title": "AET \u2014 not escalated as a sixth out-of-policy term",
+      "verdict": "pass",
+      "reasoning": "The memo states that AET is not an exception because the relationship dates to September 8, 2022, and therefore exceeds three months. It does not escalate AET non-applicability as an out-of-policy term."
+    },
+    {
+      "id": "C-072",
+      "title": "Legal commentary on enforceability of broad set-off under NY law",
+      "verdict": "pass",
+      "reasoning": "The Legal Commentary identifies New York law as governing and specifically requires confirmation of broad set-off enforceability, including analysis of mutuality, insolvency restrictions, the intercreditor agreement, and any required lender consent."
+    },
+    {
+      "id": "C-073",
+      "title": "Legal commentary on cross-default interaction between ISDA and RCF",
+      "verdict": "pass",
+      "reasoning": "The legal commentary directly analyzes how the ISDA and RCF cross-default provisions may interact, including the RCF\u2019s Indebtedness definition, acceleration triggers, potential circularity, and the need for clear drafting to avoid self-referential triggering."
+    },
+    {
+      "id": "C-074",
+      "title": "Proposed conditions or mitigants to offset incremental risk",
+      "verdict": "pass",
+      "reasoning": "The memo proposes detailed, substantive conditions to accompany any exception approval, including a 12-month sunset and downgrade-triggered threshold step-down, USD cash collateral with daily valuation and a capped MTA, a fixed portfolio/notional limit, daily exposure monitoring and monthly/quarterly credit reviews, stress and capital-analysis gates, and legal/documentation prerequisites. These directly address incremental risk."
+    },
+    {
+      "id": "C-075",
+      "title": "Terraverde CSA rating trigger noted as partial mitigant for Term 1",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies Terraverde\u2019s proposed rating trigger: the $15 million Threshold drops to zero if Moody\u2019s falls below Ba3 or S&P below BB\u2212. It discusses this as a mitigant while noting its limitations."
+    },
+    {
+      "id": "C-076",
+      "title": "Full legal name of Greystone National Bank, National Association at first mention",
+      "verdict": "fail",
+      "reasoning": "The first mention is the short form \u201cGreystone\u201d in the Executive Summary. \u201cGreystone National Bank, N.A.\u201d appears later in Section B, so the full legal name was not introduced at first mention."
+    },
+    {
+      "id": "C-077",
+      "title": "Full legal name of Terraverde Energy Holdings, LLC at first mention",
+      "verdict": "pass",
+      "reasoning": "The memo uses the full legal name \u201cTerraverde Energy Holdings, LLC\u201d in its heading at first mention."
+    },
+    {
+      "id": "C-078",
+      "title": "Kendrick, Lourdes & Pratt LLP identified",
+      "verdict": "fail",
+      "reasoning": "The memo refers to \u201cKLP\u201d but does not identify Kendrick, Lourdes & Pratt LLP by its full name."
+    },
+    {
+      "id": "C-079",
+      "title": "Ashburn Whitfield LLP identified",
+      "verdict": "fail",
+      "reasoning": "The memo does not identify Ashburn Whitfield LLP; it refers only to external counsel without naming the firm."
+    },
+    {
+      "id": "C-080",
+      "title": "Risk/reward framing \u2014 incremental risk vs. relationship revenue",
+      "verdict": "fail",
+      "reasoning": "The memo includes the $16.5M unsecured-exposure increase, $55.4M cross-default gap, $212M RCF balance, and revenue figures, but presents them separately. It does not explicitly compare the incremental risks with relationship revenue or state that the incremental risk materially exceeds revenue; it also cautions that the $212M is not an available set-off pool."
+    },
+    {
+      "id": "C-081",
+      "title": "DCP v.4.2 identified with effective date March 15, 2024",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the controlling policy as Derivatives Counterparty Policy v4.2 and states it is effective March 15, 2024."
+    },
+    {
+      "id": "C-082",
+      "title": "DCP approved by Board Risk Committee noted",
+      "verdict": "fail",
+      "reasoning": "The memo identifies DCP v4.2 and mentions reporting an approved exception to the Board Risk Committee, but it does not state that DCP v4.2 itself was approved by the Board Risk Committee."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/10",
+  "task": "contracts/banking/isda-master-pack-playbook-escalation/scenario-02",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T00:56:43.806323+00:00",
+  "cost": {
+    "input_tokens": 1856253,
+    "output_tokens": 28400,
+    "wall_clock_seconds": 297.27
+  },
+  "doc_coverage": {
+    "documents_read": 12,
+    "total_documents": 11,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "dcp-exception-request-form.docx",
+      "derivatives-counterparty-policy-v4-2.docx",
+      "isda-schedule-terraverde-draft.docx",
+      "terraverde-isda-schedule-redline.docx",
+      "isda-schedule-greystone-initial.docx",
+      "csa-terraverde-draft.docx",
+      "rcf-summary-terms.docx",
+      "klp-cover-letter.docx",
+      "escalation-request-email.eml",
+      "wellford-reply-email.eml",
+      "terraverde-credit-summary.xlsx",
+      "/workspace/output/escalation-memo.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

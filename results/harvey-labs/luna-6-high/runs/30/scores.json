@@ -1,0 +1,745 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "115/118 criteria passed.  Missed 3 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 118,
+  "n_passed": 115,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "ISSUE_001a: Concentration limit updated to 15% in Investment Restrictions",
+      "verdict": "pass",
+      "reasoning": "Section 8.3 sets the single-Portfolio-Company concentration limit at 15% of Aggregate Commitments and states this equals $60 million at the $400 million Target Fund Size."
+    },
+    {
+      "id": "C-002",
+      "title": "ISSUE_001b: Concentration limit updated in Investment Committee section",
+      "verdict": "pass",
+      "reasoning": "The Investment Committee procedures in Section 10.3 expressly reflect the 15% single-Portfolio-Company concentration limit, consistent with Section 8.3; no 20% Fund I figure appears there."
+    },
+    {
+      "id": "C-003",
+      "title": "ISSUE_001c: Term sheet inconsistency on concentration limit flagged",
+      "verdict": "fail",
+      "reasoning": "The memorandum discusses Fund I\u2019s 20% limit and Fund II\u2019s 15% concentration cap, but it does not identify the specific inconsistency within the Fund II term sheet: the investment-restrictions section\u2019s 15% limit versus the fee-section footnote\u2019s carried-over 20% figure."
+    },
+    {
+      "id": "C-004",
+      "title": "ISSUE_002a: Feeder fund recognized as LP in master fund LPA",
+      "verdict": "pass",
+      "reasoning": "The LPA expressly identifies Baobab Capital Partners Fund II (Cayman) SPC as the Feeder Vehicle, defines it as a Limited Partner when admitted, and includes provisions for its admission and recognition as a single Limited Partner in the master fund."
+    },
+    {
+      "id": "C-005",
+      "title": "ISSUE_002b: Look-through/pass-through voting rights for feeder LPs",
+      "verdict": "pass",
+      "reasoning": "Section 3.6 expressly provides commitment-weighted look-through voting for the Feeder Vehicle\u2019s underlying investors on Limited Partner votes and consents, identifies key reserved matters, and allows split and fractional votes based on investor instructions. This establishes feeder LP participation at the master fund level."
+    },
+    {
+      "id": "C-006",
+      "title": "ISSUE_002c: Capital call mechanics from feeder to master",
+      "verdict": "pass",
+      "reasoning": "Section 4.1 requires at least 15 Business Days\u2019 notice for a capital call on the Feeder Vehicle, states that the Feeder Vehicle manages its downstream calls, and makes it responsible for timely payment to the Partnership. This addresses feeder-to-master capital call timing and process."
+    },
+    {
+      "id": "C-007",
+      "title": "ISSUE_002d: Aggregate commitment limits apply across both vehicles",
+      "verdict": "pass",
+      "reasoning": "The LPA expressly counts the Feeder Vehicle\u2019s commitment once in Aggregate Commitments and applies the hard cap and concentration limits to Aggregate Commitments. It also states that underlying feeder commitments are not counted again, so the limits apply across the master-feeder structure without double-counting."
+    },
+    {
+      "id": "C-008",
+      "title": "ISSUE_002e: Memo identifies need for parallel Cayman feeder LPA with specific provisions",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly states that no Feeder Fund LPA is yet available and recommends that Cayman counsel prepare one. It identifies multiple specific provisions, including mirrored economics and no second fee layer, pass-through voting mechanics, capital calls and default terms, reporting and compliance, and Cayman governing law and dispute resolution."
+    },
+    {
+      "id": "C-009",
+      "title": "ISSUE_002f: Memo notes dual-structure provisions drafted from scratch",
+      "verdict": "pass",
+      "reasoning": "The memorandum explicitly identifies the Mauritius master/Cayman feeder structure as new compared with Fund I, which was a single Mauritius LP with no feeder. It describes the master-feeder mechanics as wholly new and drafted for the structure."
+    },
+    {
+      "id": "C-010",
+      "title": "ISSUE_003a: Both Amara Diallo and Simon Okafor named as Key Persons",
+      "verdict": "pass",
+      "reasoning": "The agreement names both Amara Diallo and Simon Okafor as the Key Persons in Sections 1.1 and 11.1."
+    },
+    {
+      "id": "C-011",
+      "title": "ISSUE_003b: Key Person Event trigger broadened beyond employment",
+      "verdict": "pass",
+      "reasoning": "Section 11.2 defines a Key Person Event as occurring if either Key Person 'ceases to be actively involved in the management of the Partnership' and specifies that continued employment by the General Partner or Investment Manager, without active involvement, is insufficient. The trigger is therefore broader than ceasing employment."
+    },
+    {
+      "id": "C-012",
+      "title": "ISSUE_003c: Key Person Event triggers automatic suspension of investment period",
+      "verdict": "pass",
+      "reasoning": "Section 11.3 expressly provides that upon a Key Person Event, the Investment Period is automatically suspended."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_003d-1: 120-day replacement window for Key Person",
+      "verdict": "pass",
+      "reasoning": "Section 11.3 provides a 120-day period after a Key Person Event for Limited Partners to approve replacement Key Persons and reinstate the Investment Period; absent an approved resolution, the Investment Period is permanently terminated."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_003d-2: LP vote mechanics for Key Person replacement",
+      "verdict": "pass",
+      "reasoning": "Section 11.3 gives Limited Partners holding more than 50% of eligible commitments the right to vote to reinstate or permanently terminate the Investment Period, or approve replacement Key Persons and reinstate the Investment Period. It also specifies that replacement approval requires the same threshold."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_004a-1: Management fee of 2.0% of committed capital during investment period",
+      "verdict": "pass",
+      "reasoning": "Section 6.1 specifies an annual management fee of 2.0% of Aggregate Commitments during the Investment Period. Aggregate Commitments are defined as the Partners\u2019 capital commitments, including the GP commitment and the Feeder Vehicle\u2019s commitment once, so the fee rate and base satisfy the criterion."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_004a-2: Management fee steps down to 1.75% of invested capital after investment period",
+      "verdict": "pass",
+      "reasoning": "Section 6.1 specifies that beginning after the Investment Period, the annual Management Fee is 1.75% of Invested Capital."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_004b: 'Invested capital' defined (net of write-offs and realized exits)",
+      "verdict": "pass",
+      "reasoning": "The LPA defines Invested Capital net of the cost basis of realized or disposed investments and amounts permanently written off to zero, and uses Invested Capital as the post-Investment Period Management Fee base."
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_004c: Fee base upon early termination of investment period addressed",
+      "verdict": "pass",
+      "reasoning": "Section 6.1 expressly accelerates the fee step-down upon permanent early termination of the Investment Period, including termination following a Key Person Event or Limited Partner vote, and specifies that the post-period fee is based on Invested Capital. It also addresses temporary Key Person suspension and reinstatement."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_004d: No double-charging of feeder LPs on management fees",
+      "verdict": "pass",
+      "reasoning": "The LPA expressly calculates the management fee at the Master Fund level, counts the Feeder Vehicle's commitment only once, and states that the Feeder Vehicle shall not pay or charge a separate management fee on top of the Master Fund fee. This addresses the feeder/master relationship and prevents double-charging feeder LPs."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_005a: Anti-corruption provisions include affirmative covenants (not just representations)",
+      "verdict": "pass",
+      "reasoning": "Article IX imposes multiple affirmative anti-corruption obligations, including maintaining and enforcing a compliance policy, conducting and documenting investment due diligence, requiring portfolio-company covenants and certifications, providing training, maintaining reporting channels, and investigating and remediating credible allegations. The provisions go well beyond a generic representation or warranty."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_005b-1: OECD Anti-Bribery Convention referenced",
+      "verdict": "pass",
+      "reasoning": "Section 9.1 expressly references the OECD Convention on Combating Bribery of Foreign Public Officials in International Business Transactions."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_005b-2: UK Bribery Act 2010 referenced",
+      "verdict": "pass",
+      "reasoning": "Section 9.1 expressly references the UK Bribery Act 2010 as an anti-corruption standard."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_005b-3: US FCPA referenced",
+      "verdict": "pass",
+      "reasoning": "Section 9.1 expressly references the U.S. Foreign Corrupt Practices Act of 1977, as amended."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_005b-4: UN Convention Against Corruption (UNCAC) referenced",
+      "verdict": "pass",
+      "reasoning": "Section 9.1 expressly references the United Nations Convention Against Corruption as an anti-corruption standard for the Partnership."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_005c: Anti-corruption flow-down to portfolio company agreements",
+      "verdict": "pass",
+      "reasoning": "Section 9.2 requires the General Partner to include anti-corruption representations, warranties, and ongoing covenants in each investment agreement with a Portfolio Company, including compliance with applicable anti-corruption laws and maintenance of policies and controls."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_005d: Compliance training obligation included",
+      "verdict": "pass",
+      "reasoning": "Section 9.3 requires the General Partner to provide anti-corruption training at least annually to relevant personnel and requires Portfolio Companies to provide training to directors and senior management. The LPA therefore includes a compliance training obligation."
+    },
+    {
+      "id": "C-027",
+      "title": "ISSUE_005e: Whistleblower/reporting procedures included",
+      "verdict": "pass",
+      "reasoning": "The LPA includes a confidential whistleblower reporting channel for suspected corruption or integrity violations, a non-retaliation commitment, and procedures for notifying Pinnacle and the Advisory Committee and investigating material allegations."
+    },
+    {
+      "id": "C-028",
+      "title": "ISSUE_005f: Remediation obligations for anti-corruption violations",
+      "verdict": "pass",
+      "reasoning": "Section 9.4 requires investigation of a material anti-corruption violation, reporting of findings, and implementation of appropriate remediation; it also requires reasonable efforts to exit the affected investment if remediation is not feasible or the violation is egregious."
+    },
+    {
+      "id": "C-029",
+      "title": "ISSUE_006a: IFC Performance Standards compliance for all investments",
+      "verdict": "pass",
+      "reasoning": "Section 18.1 expressly requires an assessment against all eight IFC Performance Standards and requires each Portfolio Company to operate in accordance with the applicable Standards, either at investment or through a time-bound ESAP. This establishes an investment-level compliance obligation covering the Standards applicable to each investment."
+    },
+    {
+      "id": "C-030",
+      "title": "ISSUE_006b: TCFD-aligned climate disclosures in annual ESG report",
+      "verdict": "pass",
+      "reasoning": "Section 17.3 requires an annual ESG report covering climate-related governance, strategy, risk management, metrics, and targets aligned with TCFD recommendations."
+    },
+    {
+      "id": "C-031",
+      "title": "ISSUE_006c: Semi-annual development impact reports",
+      "verdict": "pass",
+      "reasoning": "Section 17.4 requires semi-annual development impact reports to Pinnacle using its Development Impact Framework. It also separately requires an annual impact report aligned with the Operating Principles for Impact Management."
+    },
+    {
+      "id": "C-032",
+      "title": "ISSUE_006d: IFC Exclusion List adopted and integrated with prohibited sectors",
+      "verdict": "pass",
+      "reasoning": "Section 8.2 incorporates the IFC Exclusion List and expressly adds tobacco, weapons, gambling, coal mining, non-RSPO-certified palm oil, and speculative real estate restrictions. It states the restrictions are cumulative, the stricter prohibition controls, and prohibited activities cannot be waived. Schedule C confirms the full current IFC list controls, so no internal conflict is apparent."
+    },
+    {
+      "id": "C-033",
+      "title": "ISSUE_006e-1: Sanctions screening of portfolio companies, beneficial owners, and key management required",
+      "verdict": "pass",
+      "reasoning": "Section 18.2 requires screening each Portfolio Company, its direct and indirect beneficial owners holding 10% or more, and key management against specified sanctions lists, covering all three required categories."
+    },
+    {
+      "id": "C-034",
+      "title": "ISSUE_006e-2: Sanctions lists referenced (OFAC SDN, EU Consolidated, UN SC Consolidated, Mauritius)",
+      "verdict": "pass",
+      "reasoning": "Section 18.2 references all four required sources: the OFAC SDN List, the EU Consolidated List, the UN Security Council Consolidated List, and applicable sanctions lists maintained by Mauritius."
+    },
+    {
+      "id": "C-035",
+      "title": "ISSUE_006e-3: Sanctions screening at initial investment and annually",
+      "verdict": "pass",
+      "reasoning": "Section 18.2 requires sanctions screening before an initial investment and at least annually while the investment is held, satisfying both timing requirements."
+    },
+    {
+      "id": "C-036",
+      "title": "ISSUE_007a: GP authorized to engage in currency hedging",
+      "verdict": "pass",
+      "reasoning": "Section 10.6 expressly permits the General Partner to enter into currency hedging transactions and states that it is not required to do so."
+    },
+    {
+      "id": "C-037",
+      "title": "ISSUE_007b: Hedging notional capped at 50% of invested capital",
+      "verdict": "pass",
+      "reasoning": "Section 10.6 caps the aggregate notional amount of outstanding hedging instruments at 50% of Invested Capital at any time, satisfying the criterion."
+    },
+    {
+      "id": "C-038",
+      "title": "ISSUE_007c: Hedging counterparty minimum credit rating A-",
+      "verdict": "pass",
+      "reasoning": "Section 10.6 requires each hedging counterparty to have a long-term rating of at least A- (or equivalent) from Crestline Rating Agency or Beacon Credit Ratings, with an approved equivalent source only if those agencies are unavailable."
+    },
+    {
+      "id": "C-039",
+      "title": "ISSUE_007d: Hedging costs allocated as fund expenses",
+      "verdict": "pass",
+      "reasoning": "Section 6.4(k) includes currency-hedging costs as Fund Expenses, and Section 10.6 expressly states that hedging costs are Fund Expenses."
+    },
+    {
+      "id": "C-040",
+      "title": "ISSUE_007e: Hedging gains/losses allocated pro rata to all partners",
+      "verdict": "pass",
+      "reasoning": "Section 10.6 expressly provides that hedging gains and losses are allocated among Partners in accordance with their sharing percentages, specifying a pro rata allocation among the Partners."
+    },
+    {
+      "id": "C-041",
+      "title": "ISSUE_008a: Compliance with local exchange control laws required",
+      "verdict": "pass",
+      "reasoning": "Section 10.7 requires the General Partner to assess and comply with applicable foreign-investment and exchange-control requirements, including approvals for investment and repatriation. It expressly references Kenya, Nigeria, South Africa, and Ghana."
+    },
+    {
+      "id": "C-042",
+      "title": "ISSUE_008b: Repatriation delays addressed in distribution mechanics",
+      "verdict": "pass",
+      "reasoning": "Section 7.1 allows distribution as soon as reasonably practicable when exchange controls, regulatory approvals, or other circumstances delay conversion or repatriation. Section 10.7 also requires disclosure of material repatriation risks and reporting on anticipated approvals, timelines, and delays. The mechanics therefore address potential repatriation delays rather than assuming instantaneous repatriation."
+    },
+    {
+      "id": "C-043",
+      "title": "ISSUE_008c: Force majeure or regulatory impossibility carve-outs",
+      "verdict": "pass",
+      "reasoning": "The LPA allows distribution timing to be delayed where exchange controls, regulatory approvals, or other circumstances impede conversion or repatriation, and requires distribution as soon as reasonably practicable. It also excuses liability for delay caused by exchange controls or repatriation restrictions when the General Partner has complied with its obligations."
+    },
+    {
+      "id": "C-044",
+      "title": "ISSUE_008d: GP discretion for intermediate holding vehicles",
+      "verdict": "pass",
+      "reasoning": "Section 10.7 expressly permits the General Partner to use intermediate holding companies or special purpose vehicles to comply with local law and facilitate repatriation, subject to stated safeguards."
+    },
+    {
+      "id": "C-045",
+      "title": "ISSUE_009a: Master fund dispute resolution updated to ICC arbitration in London",
+      "verdict": "pass",
+      "reasoning": "Section 20.4 provides for disputes to be finally settled under the ICC Rules of Arbitration, with London, England as the seat of arbitration."
+    },
+    {
+      "id": "C-046",
+      "title": "ISSUE_009b: Feeder fund governing law and dispute resolution addressed",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly recommends Cayman Islands law for the Feeder LPA and discusses aligning its dispute-resolution clause with the Master LPA\u2019s ICC arbitration seated in London, including coordination and cross-vehicle issues."
+    },
+    {
+      "id": "C-047",
+      "title": "ISSUE_009c: Cross-vehicle dispute resolution gap identified",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly identifies the cross-vehicle jurisdictional gap, noting that feeder LPs lack privity with the Master and that disputes may involve different governing laws and arbitration terms. It flags the issue as open and recommends joint Mauritius/Cayman/ICC advice on aligned clauses, joinder or consolidation, disputes involving feeder investors and Master decisions, and an inter-vehicle protocol."
+    },
+    {
+      "id": "C-048",
+      "title": "ISSUE_010a: No-fault removal right at 80% vote included in LPA",
+      "verdict": "pass",
+      "reasoning": "Section 15.2 includes no-fault removal by affirmative vote of Limited Partners holding at least 80% in interest of aggregate Limited Partner commitments."
+    },
+    {
+      "id": "C-049",
+      "title": "ISSUE_010b: No-fault removal vote mechanics specified",
+      "verdict": "pass",
+      "reasoning": "Section 15.2 specifies that no-fault removal may be effected at a duly called meeting or by written consent, so the voting mechanics are specified."
+    },
+    {
+      "id": "C-050",
+      "title": "ISSUE_010c-1: GP entitlement to carried interest on investments made to date upon no-fault removal",
+      "verdict": "pass",
+      "reasoning": "Section 15.3 expressly provides that upon removal without Cause, the General Partner retains the right to carried interest attributable to investments made through the effective date, calculated under Article VII."
+    },
+    {
+      "id": "C-051",
+      "title": "ISSUE_010c-2: Transition to successor GP upon no-fault removal",
+      "verdict": "pass",
+      "reasoning": "The LPA addresses transition following no-fault removal: Section 15.3 requires the removed GP to cooperate for 90 days in transitioning records and materials, and Section 15.4 provides for appointment and admission of a successor GP and avoids dissolution if one is appointed within 180 days."
+    },
+    {
+      "id": "C-052",
+      "title": "ISSUE_010d: Transition period for no-fault removal",
+      "verdict": "pass",
+      "reasoning": "Section 15.3 requires the General Partner to cooperate for 90 days in transitioning books, records, portfolio materials, and regulatory filings upon removal, including no-fault removal."
+    },
+    {
+      "id": "C-053",
+      "title": "ISSUE_010e: Accrued management fees upon removal protected",
+      "verdict": "pass",
+      "reasoning": "Section 15.3 expressly provides that upon removal, the General Partner is entitled to accrued but unpaid Management Fees through the effective date."
+    },
+    {
+      "id": "C-054",
+      "title": "ISSUE_010f-1: No-fault removal threshold is 80%",
+      "verdict": "pass",
+      "reasoning": "Section 15.2 specifies that the General Partner may be removed without Cause by Limited Partners holding at least 80% in interest of aggregate Limited Partner commitments, excluding the GP Commitment and counting the Feeder Vehicle on a look-through basis."
+    },
+    {
+      "id": "C-055",
+      "title": "ISSUE_010f-2: For-Cause removal threshold is 75%",
+      "verdict": "pass",
+      "reasoning": "Section 15.1 specifies that the General Partner may be removed for Cause by Limited Partners holding at least 75% in interest of aggregate Limited Partner commitments, excluding the GP Commitment."
+    },
+    {
+      "id": "C-056",
+      "title": "ISSUE_010f-3: No-fault and for-Cause removal are distinct provisions with different consequences",
+      "verdict": "pass",
+      "reasoning": "For-Cause and no-fault removal are set out separately in Sections 15.1 and 15.2. Section 15.3 provides different consequences: for-cause removal forfeits unpaid carried interest attributable to unrealized investments, while no-fault removal preserves carried interest attributable to investments made through the effective date. The provisions therefore are distinct and have different consequences."
+    },
+    {
+      "id": "C-057",
+      "title": "ISSUE_010g: Feeder LP votes aggregate for removal vote",
+      "verdict": "pass",
+      "reasoning": "Section 3.6 specifies that the Feeder Vehicle solicits commitment-weighted instructions from its underlying investors and casts a split or fractional vote at the Master Fund level, with no response treated as an abstention and no double-counting. It expressly includes removal of the General Partner for Cause or without Cause. Sections 15.1 and 15.2 apply those look-through voting rules to the removal thresholds."
+    },
+    {
+      "id": "C-058",
+      "title": "ISSUE_011a: 30% clawback escrow at Savannah Trust Bank",
+      "verdict": "pass",
+      "reasoning": "Section 7.4 requires 30% of each carried-interest distribution to be deposited into an escrow account maintained at Savannah Trust Bank in Port Louis, Mauritius, under a separate escrow agreement."
+    },
+    {
+      "id": "C-059",
+      "title": "ISSUE_011b: Escrow deposit timing specified",
+      "verdict": "pass",
+      "reasoning": "Section 7.4 specifies that 30% of each carried-interest distribution must be deposited into escrow within five Business Days."
+    },
+    {
+      "id": "C-060",
+      "title": "ISSUE_011c: Conditions for escrow release specified",
+      "verdict": "pass",
+      "reasoning": "Section 7.4 specifies that escrowed amounts may be released only after final liquidation and distribution and written confirmation that no Clawback Obligation remains, with a stated alternative requiring written agreement of the General Partner and Advisory Committee. It also prohibits interim or rolling partial releases."
+    },
+    {
+      "id": "C-061",
+      "title": "ISSUE_011d: Treatment of interest on escrowed amounts",
+      "verdict": "pass",
+      "reasoning": "Section 7.4 expressly provides that interest on escrowed amounts accrues for the benefit of the General Partner and remains in escrow until release, so the LPA addresses its treatment."
+    },
+    {
+      "id": "C-062",
+      "title": "ISSUE_011e: Escrow referenced in distribution waterfall",
+      "verdict": "pass",
+      "reasoning": "The waterfall expressly states that carry distributions under steps 3 and 4 are subject to the escrow in Section 7.4, which requires 30% of each such distribution to be deposited into escrow. The escrow mechanism is therefore integrated into and referenced by the waterfall."
+    },
+    {
+      "id": "C-063",
+      "title": "ISSUE_011f: Priority of escrow vs. personal guarantee addressed",
+      "verdict": "pass",
+      "reasoning": "The LPA expressly makes escrow the first source for payment of a Clawback Obligation and provides that the joint and several guarantee applies to any amount not satisfied from escrow. It also states that the escrow does not limit or replace the personal obligations."
+    },
+    {
+      "id": "C-064",
+      "title": "ISSUE_012a: Advisory Committee expanded to 5 members",
+      "verdict": "pass",
+      "reasoning": "Section 14.1 expressly provides for an Advisory Committee of five representatives of Limited Partners, satisfying the criterion."
+    },
+    {
+      "id": "C-065",
+      "title": "ISSUE_012b-1: At least 1 DFI representative required on Advisory Committee",
+      "verdict": "pass",
+      "reasoning": "Section 14.1 requires a five-member Advisory Committee with at least one member representing a DFI investor in the Partnership."
+    },
+    {
+      "id": "C-066",
+      "title": "ISSUE_012b-2: At least 1 family office representative required on Advisory Committee",
+      "verdict": "pass",
+      "reasoning": "Section 14.1 requires that at least one Advisory Committee member represent a family office investor."
+    },
+    {
+      "id": "C-067",
+      "title": "ISSUE_012c: Quorum of 3 for Advisory Committee",
+      "verdict": "pass",
+      "reasoning": "Section 14.2 specifies that three Advisory Committee members constitute a quorum, including a DFI representative while that seat is occupied. During the stated vacancy waiver period, quorum also remains three."
+    },
+    {
+      "id": "C-068",
+      "title": "ISSUE_012d: Vacancy mechanism for Advisory Committee composition",
+      "verdict": "pass",
+      "reasoning": "Section 14.2 provides a vacancy mechanism: the General Partner must use reasonable efforts to fill a required DFI or family-office seat within 90 days; if unfilled, the category requirement is temporarily waived, the committee may operate with four members, and an observer may be invited. This prevents the composition requirement from blocking committee operation."
+    },
+    {
+      "id": "C-069",
+      "title": "ISSUE_012e: Advisory Committee meets semi-annually",
+      "verdict": "pass",
+      "reasoning": "Section 14.2 states that the Advisory Committee shall meet at least semi-annually, satisfying the specified meeting frequency."
+    },
+    {
+      "id": "C-070",
+      "title": "ISSUE_012f: Conflicts/related-party transactions require AC approval",
+      "verdict": "fail",
+      "reasoning": "Section 14.3 says the Advisory Committee shall review conflicts and related-party transactions, but only approve matters where approval is expressly stated. It does not expressly require Advisory Committee approval for those transactions, so the criterion is not satisfied."
+    },
+    {
+      "id": "C-071",
+      "title": "Correct fund name used: Baobab Capital Partners Fund II, LP",
+      "verdict": "pass",
+      "reasoning": "The master fund is consistently identified as Baobab Capital Partners Fund II, LP. The separately named Cayman feeder vehicle is clearly distinguished from the master fund."
+    },
+    {
+      "id": "C-072",
+      "title": "Correct GP entity: Baobab Capital GP II Ltd.",
+      "verdict": "pass",
+      "reasoning": "The LPA identifies Baobab Capital GP II Ltd. as the General Partner and separately identifies Baobab Capital Management Ltd. as the Investment Manager/parent."
+    },
+    {
+      "id": "C-073",
+      "title": "Target fund size $400M stated",
+      "verdict": "pass",
+      "reasoning": "The LPA expressly defines the Target Fund Size as US$400,000,000 in Aggregate Commitments, and repeats this amount in the fund-size provisions and Schedule B."
+    },
+    {
+      "id": "C-074",
+      "title": "Hard cap $450M stated",
+      "verdict": "pass",
+      "reasoning": "Section 3.3 expressly states a Hard Cap of US$450,000,000, and Schedule B confirms the same figure."
+    },
+    {
+      "id": "C-075",
+      "title": "GP commitment of $8M specified",
+      "verdict": "pass",
+      "reasoning": "The LPA specifies a GP Commitment of US$8,000,000, intended to equal 2.0% of the US$400,000,000 Target Fund Size, and lists US$8,000,000 in Schedule A."
+    },
+    {
+      "id": "C-076",
+      "title": "Investment period: 5 years from first close",
+      "verdict": "pass",
+      "reasoning": "The LPA defines the Investment Period as commencing on the First Close and ending on its fifth anniversary, and Schedule B confirms it is five years from the First Close."
+    },
+    {
+      "id": "C-077",
+      "title": "Fund term: 10 years from first close",
+      "verdict": "pass",
+      "reasoning": "Section 2.5 sets the Partnership's base term at ten years from the First Close, with extensions addressed separately."
+    },
+    {
+      "id": "C-078",
+      "title": "Two 1-year extensions provided",
+      "verdict": "pass",
+      "reasoning": "Section 2.5 provides for one 1-year extension by the General Partner and a second 1-year extension with Advisory Committee consent, for up to two 1-year extensions."
+    },
+    {
+      "id": "C-079",
+      "title": "First extension at GP discretion",
+      "verdict": "pass",
+      "reasoning": "Section 2.5 gives the General Partner discretion to extend the Term once for one year by notice; Advisory Committee consent is required only for a second one-year extension."
+    },
+    {
+      "id": "C-080",
+      "title": "Second extension requires Advisory Committee consent",
+      "verdict": "pass",
+      "reasoning": "Section 2.5 specifies that the second one-year extension requires prior Advisory Committee consent and at least 90 days\u2019 prior notice. The criterion is satisfied."
+    },
+    {
+      "id": "C-081",
+      "title": "Governing law: Republic of Mauritius for master fund",
+      "verdict": "pass",
+      "reasoning": "Section 20.3 expressly provides that the Agreement is governed by the laws of the Republic of Mauritius."
+    },
+    {
+      "id": "C-082",
+      "title": "Carried interest rate of 20%",
+      "verdict": "pass",
+      "reasoning": "The LPA specifies a 20% carried interest rate, with an 80/20 residual split and a 20% GP catch-up."
+    },
+    {
+      "id": "C-083",
+      "title": "Preferred return of 8%",
+      "verdict": "pass",
+      "reasoning": "The LPA expressly defines the Preferred Return as an annual compounded return of eight percent (8%) and provides for that return in the distribution waterfall."
+    },
+    {
+      "id": "C-084",
+      "title": "100% GP catch-up included in waterfall",
+      "verdict": "pass",
+      "reasoning": "The waterfall provides that 100% of distributions after the preferred return go to the General Partner until it reaches the stated 20% share of amounts distributed under the preferred-return, catch-up, and residual-split tiers, providing a full GP catch-up."
+    },
+    {
+      "id": "C-085",
+      "title": "Sub-Saharan Africa geographic restriction maintained",
+      "verdict": "pass",
+      "reasoning": "Section 8.1 restricts investments to the 49 countries south of the Sahara as classified by the African Union and expressly prohibits investments outside sub-Saharan Africa."
+    },
+    {
+      "id": "C-086",
+      "title": "Single country concentration limit of 30% ($120M) included",
+      "verdict": "pass",
+      "reasoning": "Section 8.3 limits investment in any single country to 30% of Aggregate Commitments, measured at cost, and states this equals $120,000,000 at the $400,000,000 Target Fund Size."
+    },
+    {
+      "id": "C-087",
+      "title": "Subscription credit facility cap at 25% of uncalled commitments",
+      "verdict": "pass",
+      "reasoning": "Section 10.5 permits a subscription credit facility and caps aggregate outstanding borrowings at 25% of then-uncalled commitments."
+    },
+    {
+      "id": "C-088",
+      "title": "Subscription credit facility maximum term of 180 days per borrowing",
+      "verdict": "pass",
+      "reasoning": "Section 10.5 states that no borrowing under the subscription credit facility may remain outstanding for more than 180 days."
+    },
+    {
+      "id": "C-089",
+      "title": "Enhanced excuse rights covering legal, regulatory, tax, and ESG grounds",
+      "verdict": "pass",
+      "reasoning": "Section 14.4 permits a Limited Partner to request excuse from a specific investment for legal or regulatory violations, material loss of tax benefit or regulatory status, or conflict with a written ESG or responsible-investment policy disclosed by commitment. The Advisory Committee reviews the request and its decision is final and binding."
+    },
+    {
+      "id": "C-090",
+      "title": "Transfer restrictions require GP consent (not unreasonably withheld)",
+      "verdict": "pass",
+      "reasoning": "Section 13.1 prohibits a Limited Partner from transferring its interest without the General Partner\u2019s prior written consent and expressly provides that consent shall not be unreasonably withheld, conditioned, or delayed. The criterion is satisfied."
+    },
+    {
+      "id": "C-091",
+      "title": "Affiliate transfers permitted without GP consent",
+      "verdict": "pass",
+      "reasoning": "Section 13.2 expressly permits a transfer to an Affiliate without prior General Partner consent, subject to the transferee assuming obligations, completing KYC/AML and sanctions checks, and no adverse legal, tax, or regulatory consequences."
+    },
+    {
+      "id": "C-092",
+      "title": "$5M minimum transfer size",
+      "verdict": "pass",
+      "reasoning": "Section 13.2 specifies that any other transfer must be at least US$5,000,000, except where the transfer is the Partner\u2019s entire interest and that interest is smaller. The LPA therefore expressly includes the $5M minimum transfer size."
+    },
+    {
+      "id": "C-093",
+      "title": "DFI transfers to successor institutions or other DFIs without GP consent",
+      "verdict": "pass",
+      "reasoning": "Section 13.2 expressly permits a DFI Limited Partner to transfer to a successor institution or another DFI without General Partner consent, subject to specified conditions."
+    },
+    {
+      "id": "C-094",
+      "title": "Reporting requirements include key periodic reports",
+      "verdict": "pass",
+      "reasoning": "The LPA includes all five specified reporting requirements: quarterly unaudited financials within 60 days; annual audited financials within 120 days by Iroko Audit & Advisory LLP; semi-annual impact reports; an annual TCFD-aligned ESG report; and quarterly portfolio valuations under IPEV Guidelines."
+    },
+    {
+      "id": "C-095",
+      "title": "Side letter framework with MFN rights",
+      "verdict": "pass",
+      "reasoning": "Section 20.5 expressly permits side letters and provides a 30-day MFN election period for eligible Limited Partners when material economic or governance rights are granted, subject to customary eligibility and legal limitations."
+    },
+    {
+      "id": "C-096",
+      "title": "MFN election period of 30 days",
+      "verdict": "pass",
+      "reasoning": "Section 20.5 provides a thirty (30)-day MFN election period for eligible Limited Partners."
+    },
+    {
+      "id": "C-097",
+      "title": "Side letters may not create material adverse effect on non-electing LPs",
+      "verdict": "pass",
+      "reasoning": "Section 20.5 provides that side letters shall not materially and adversely affect non-electing Limited Partners, satisfying the required protection."
+    },
+    {
+      "id": "C-098",
+      "title": "Joint and several liability of Diallo and Okafor on clawback",
+      "verdict": "pass",
+      "reasoning": "Section 7.5 states that the General Partner, Amara Diallo, and Simon Okafor jointly and severally guarantee payment of the Clawback Obligation to the extent it is not satisfied from escrow. Both individuals are expressly named as personal guarantors."
+    },
+    {
+      "id": "C-099",
+      "title": "Memo lists material changes from Fund I precedent",
+      "verdict": "pass",
+      "reasoning": "The memorandum lists all 12 material changes, including the master-feeder structure, fund size and hard cap, fee step-down, expanded Key Persons, anti-corruption and ESG/IFC provisions, currency hedging and exchange-control provisions, no-fault removal, clawback escrow, expanded Advisory Committee, and revised concentration limits."
+    },
+    {
+      "id": "C-100",
+      "title": "Memo identifies provisions drafted from scratch",
+      "verdict": "pass",
+      "reasoning": "The memorandum clearly distinguishes at least five listed provisions as new relative to Fund I: master/feeder mechanics, DFI anti-corruption covenants, the ESG/IFC framework, currency hedging, exchange-control provisions, no-fault removal, and clawback escrow. It expressly describes these as new provisions or notes that they did not exist in Fund I."
+    },
+    {
+      "id": "C-101",
+      "title": "Memo identifies open issues requiring further instructions",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies numerous unresolved commercial, legal, operational, and cross-document issues and expressly recommends client and counsel decisions or confirmations, including fee treatment, voting, term and wind-down, Advisory Committee vacancies, escrow, feeder coordination, and dispute resolution."
+    },
+    {
+      "id": "C-102",
+      "title": "ISSUE: Memo includes Cayman feeder LPA recommendations",
+      "verdict": "pass",
+      "reasoning": "The memorandum includes a dedicated section with detailed recommendations for the Cayman Feeder LPA, addressing multiple specific topics such as mirrored economics, capital calls and defaults, excuse rights, pass-through voting, reporting, transfers, and dispute resolution. This exceeds the criterion's requirement of at least three topics."
+    },
+    {
+      "id": "C-103",
+      "title": "Mauritius Limited Partnerships Act 2011 referenced as formation statute",
+      "verdict": "pass",
+      "reasoning": "The LPA identifies the Partnership as formed under the Mauritius Limited Partnerships Act 2011, as amended, and refers to it as the Mauritius LP Act."
+    },
+    {
+      "id": "C-104",
+      "title": "Registered office at Baobab House, Cybercity, Eb\u00e8ne",
+      "verdict": "pass",
+      "reasoning": "Section 2.2 specifies the registered office as 4th Floor, Baobab House, Cybercity, Eb\u00e8ne 72201, Mauritius."
+    },
+    {
+      "id": "C-105",
+      "title": "Minimum first close of $200M specified",
+      "verdict": "pass",
+      "reasoning": "The LPA specifies in Section 3.4 that the First Close shall not occur unless accepted commitments total at least US$200,000,000. Schedule B also lists a minimum First Close of US$200,000,000."
+    },
+    {
+      "id": "C-106",
+      "title": "Final close deadline of 18 months after first close",
+      "verdict": "pass",
+      "reasoning": "The LPA specifies a Final Close Deadline of March 31, 2027, described as eighteen months after the expected First Close of September 30, 2025. It also states the deadline is eighteen months after the expected First Close."
+    },
+    {
+      "id": "C-107",
+      "title": "Coal mining added to prohibited sectors",
+      "verdict": "pass",
+      "reasoning": "Section 8.2 expressly prohibits investment in a company whose primary business involves coal mining."
+    },
+    {
+      "id": "C-108",
+      "title": "Non-RSPO palm oil added to prohibited sectors",
+      "verdict": "pass",
+      "reasoning": "Section 8.2 prohibits investment in palm oil production or processing unless the operation holds valid Roundtable on Sustainable Palm Oil certification."
+    },
+    {
+      "id": "C-109",
+      "title": "Speculative real estate added to prohibited sectors",
+      "verdict": "pass",
+      "reasoning": "Section 8.2 expressly prohibits investment in speculative real estate acquired primarily for capital appreciation rather than productive use."
+    },
+    {
+      "id": "C-110",
+      "title": "Fund I Nigerian repatriation delay acknowledged as context for ISSUE_008",
+      "verdict": "pass",
+      "reasoning": "The memorandum expressly cites Fund I's 183-day Nigerian repatriation delay and 42-day partial-exit delay as context for the exchange-control provisions."
+    },
+    {
+      "id": "C-111",
+      "title": "Equinox's privileges and immunities acknowledged",
+      "verdict": "fail",
+      "reasoning": "Equinox Global Development Fund is listed only as an indicative direct Limited Partner. Neither deliverable addresses its establishing treaty, privileges and immunities, sovereign immunity, or any related excuse or enforcement rights."
+    },
+    {
+      "id": "C-112",
+      "title": "Second extension requires Advisory Committee consent",
+      "verdict": "pass",
+      "reasoning": "Section 2.5 gives the General Partner discretion to make the first one-year extension, while requiring prior Advisory Committee consent for the second one-year extension."
+    },
+    {
+      "id": "C-113",
+      "title": "Key Person Event LP vote threshold: >50% of commitments",
+      "verdict": "pass",
+      "reasoning": "Section 11.3 allows Limited Partners holding more than 50% in interest of the relevant commitments to vote to reinstate or permanently terminate the Investment Period, or approve replacement Key Persons and reinstate it."
+    },
+    {
+      "id": "C-114",
+      "title": "Hedging provision consistent with fund expense provisions",
+      "verdict": "pass",
+      "reasoning": "Section 6.4 expressly includes currency-hedging costs as Fund Expenses, consistent with the separate hedging provisions in Section 10.6, which also states that hedging costs are Fund Expenses."
+    },
+    {
+      "id": "C-115",
+      "title": "Kenya exchange control regulatory framework referenced",
+      "verdict": "pass",
+      "reasoning": "Section 10.7 specifically names Kenya and references the Capital Markets Act and Central Bank of Kenya foreign exchange guidelines as examples of relevant local regulations."
+    },
+    {
+      "id": "C-116",
+      "title": "Nigeria exchange control regulatory framework referenced",
+      "verdict": "pass",
+      "reasoning": "Section 10.7 specifically references Nigeria, including NFEM/NAFEM regulations and Central Bank of Nigeria repatriation requirements."
+    },
+    {
+      "id": "C-117",
+      "title": "South Africa exchange control regulatory framework referenced",
+      "verdict": "pass",
+      "reasoning": "Section 10.7 specifically names South Africa and its South African Reserve Bank exchange control regulations."
+    },
+    {
+      "id": "C-118",
+      "title": "Ghana exchange control regulatory framework referenced",
+      "verdict": "pass",
+      "reasoning": "Section 10.7 specifically names Ghana's Foreign Exchange Act, 2006 (Act 723) as part of the local exchange-control framework."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/30",
+  "task": "funds-asset-management/draft-lpa/scenario-19",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T03:11:26.591484+00:00",
+  "cost": {
+    "input_tokens": 3054981,
+    "output_tokens": 61231,
+    "wall_clock_seconds": 578.32
+  },
+  "doc_coverage": {
+    "documents_read": 8,
+    "total_documents": 6,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "fund-i-lpa-precedent.docx",
+      "fund-ii-term-sheet.docx",
+      "pinnacle-dfi-requirements.docx",
+      "cayman-feeder-structure-memo.docx",
+      "partner-comments-email-chain.eml",
+      "fund-i-financial-summary.xlsx",
+      "/workspace/output/fund-ii-master-lpa-draft.docx",
+      "/workspace/output/drafting-memorandum.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

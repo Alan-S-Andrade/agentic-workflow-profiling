@@ -1,0 +1,421 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "49/63 criteria passed.  Missed 14 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 63,
+  "n_passed": 49,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Redline restores GEP Damages to $15.00/MWh",
+      "verdict": "pass",
+      "reasoning": "The redline rejects the $12.00/MWh rate and inserts $15.00/MWh for GEP Damages, consistent with the Buyer\u2019s counter-position."
+    },
+    {
+      "id": "C-002",
+      "title": "Cover note explains rationale for restoring GEP Damages to $15.00/MWh",
+      "verdict": "pass",
+      "reasoning": "The cover note explains that restoring GEP Damages to $15.00/MWh is consistent with the term-sheet economics and addresses PMEA\u2019s replacement-energy exposure when annual deliveries fall short."
+    },
+    {
+      "id": "C-003",
+      "title": "Redline rejects 3-year rolling-average cure for GEP shortfalls",
+      "verdict": "pass",
+      "reasoning": "The redline deletes the GEP Rolling Average definition and the Section 5.2(c) rolling-average cure, and expressly provides that each Contract Year is measured independently with no multi-year rolling average. The seller's cure provision is rejected."
+    },
+    {
+      "id": "C-004",
+      "title": "Redline inserts one-time 2% Year-1 tolerance band with effective floor of 508,375 MWh",
+      "verdict": "pass",
+      "reasoning": "The redline sets the GEP Floor at 508,375 MWh (83% of expected generation) for Contract Year 1 only, and restores the 520,625 MWh (85%) floor for Contract Year 2 onward. This is the specified one-time 2% tolerance."
+    },
+    {
+      "id": "C-005",
+      "title": "Cover note explains Year-1 tolerance as limited commissioning ramp-up concession",
+      "verdict": "fail",
+      "reasoning": "The cover note states that the 2% tolerance applies only to Contract Year 1 and rejects the rolling-average cure, but it does not characterize the tolerance as a limited concession for commissioning ramp-up."
+    },
+    {
+      "id": "C-006",
+      "title": "Redline sets Delay LDs at $3,000/MW/month",
+      "verdict": "pass",
+      "reasoning": "The redline sets Delay Liquidated Damages at $3,000 per MW of Nameplate Capacity per month, confirming the $750,000 monthly amount for 250 MW. The cover note states the same compromise rate."
+    },
+    {
+      "id": "C-007",
+      "title": "Redline states monthly Delay LD amount as $750,000",
+      "verdict": "pass",
+      "reasoning": "The redline states Delay LDs at $3,000 per MW per month and expressly calculates 250 MW \u00d7 $3,000/MW/month as $750,000 per month."
+    },
+    {
+      "id": "C-008",
+      "title": "Cover note frames Delay LDs as split-the-difference position",
+      "verdict": "fail",
+      "reasoning": "The cover note describes $3,000/MW/month as a substantial movement from Buyer\u2019s original $3,500 position, but does not mention Seller\u2019s proposed $2,000 rate or frame the counter-position as a compromise or split-the-difference."
+    },
+    {
+      "id": "C-009",
+      "title": "Redline accepts FM extension to GCOD but limits to 60 days",
+      "verdict": "pass",
+      "reasoning": "The redline limits the Force Majeure Extension Period to sixty (60) days in the definition and Section 11.3, and the cover note confirms the 60-day limit."
+    },
+    {
+      "id": "C-010",
+      "title": "Cover note explains reduction of FM extension from 90 to 60 days",
+      "verdict": "fail",
+      "reasoning": "The cover note explains that PMEA accepts a force-majeure extension of up to 60 days and gives the schedule-buffer rationale, but it does not state that this reduces Seller\u2019s proposed 90-day extension."
+    },
+    {
+      "id": "C-011",
+      "title": "Redline includes 18-month cap on total Delay LDs at $13,500,000",
+      "verdict": "pass",
+      "reasoning": "The redline states an 18-month Delay LD period and an aggregate Delay LD cap of $13,500,000, calculated as 18 months multiplied by $750,000 per month."
+    },
+    {
+      "id": "C-012",
+      "title": "Redline includes Buyer termination right upon expiry of 18-month Delay LD cap",
+      "verdict": "pass",
+      "reasoning": "Section 3.6 gives Buyer the right to terminate if Commercial Operation has not been achieved by expiration of the Delay LD Period, which is defined as 18 months after the Guaranteed COD as extended. The right is exercisable on 30 days\u2019 written notice."
+    },
+    {
+      "id": "C-013",
+      "title": "Cover note explains Delay LD cap and associated termination right",
+      "verdict": "pass",
+      "reasoning": "The cover note states that Delay LDs accrue for up to 18 months, with a $13,500,000 cap, and that Buyer may terminate on 30 days\u2019 notice if Commercial Operation has not occurred by the end of that period."
+    },
+    {
+      "id": "C-014",
+      "title": "Redline sets Performance Security at $50/kW ($12,500,000 LC)",
+      "verdict": "pass",
+      "reasoning": "The redline sets the required irrevocable standby Letter of Credit at $12,500,000, expressly calculated as $50/kW \u00d7 250,000 kW. The Parent Guaranty is supplemental and does not replace or reduce the required LC."
+    },
+    {
+      "id": "C-015",
+      "title": "Redline requires LC from Acceptable Issuer rated at least A-/A3",
+      "verdict": "pass",
+      "reasoning": "The redline defines an Acceptable Credit Rating as at least A- from S&P or A3 from Moody\u2019s (or equivalent Fitch rating), and requires the Performance Security LC to be issued by an Acceptable LC Issuer meeting that rating standard."
+    },
+    {
+      "id": "C-016",
+      "title": "Cover note explains Performance Security as compromise at $50/kW",
+      "verdict": "fail",
+      "reasoning": "The cover note states the $12.5 million LC equals $50/kW, but does not explain that this amount is a compromise between Buyer's original $60/kW position and Seller's proposed $40/kW position."
+    },
+    {
+      "id": "C-017",
+      "title": "Redline rejects parent guaranty as full substitute for LC",
+      "verdict": "pass",
+      "reasoning": "The redline requires a $12.5 million letter of credit and expressly states that any Solara parent guaranty is supplemental only and cannot reduce, replace, or satisfy any portion of the required LC. It therefore rejects the guaranty as a full substitute."
+    },
+    {
+      "id": "C-018",
+      "title": "Redline accepts parent guaranty as supplemental credit support capped at $5,000,000",
+      "verdict": "pass",
+      "reasoning": "The redline requires a $12,500,000 letter of credit and permits an optional supplemental Solara parent guaranty capped at $5,000,000. It expressly says the guaranty does not replace or reduce the required letter of credit, allowing total credit support of $17,500,000."
+    },
+    {
+      "id": "C-019",
+      "title": "Cover note references Solara's Baa2/BBB ratings as reason for rejecting guaranty as sole security",
+      "verdict": "pass",
+      "reasoning": "The cover note identifies Solara's Moody's Baa2 and S&P BBB ratings and explains that they are below the A3/A- LC threshold; therefore, the parent guaranty is supplemental support and not a substitute for the required LC."
+    },
+    {
+      "id": "C-020",
+      "title": "Redline restores economic curtailment threshold to 5% (30,625 MWh/yr)",
+      "verdict": "pass",
+      "reasoning": "The redline restores the Curtailment Threshold to 5% of Expected Annual Generation, expressly stated as 30,625 MWh, and provides that Buyer Curtailment within that threshold is uncompensated."
+    },
+    {
+      "id": "C-021",
+      "title": "Redline adds curtailment compensation at 90% of Contract Price above 5% threshold",
+      "verdict": "pass",
+      "reasoning": "The redline sets the annual Curtailment Threshold at 5% of Expected Annual Generation (30,625 MWh) and requires Buyer to compensate Seller for excess Buyer Curtailment at 90% of the then-applicable Contract Price."
+    },
+    {
+      "id": "C-022",
+      "title": "Cover note explains curtailment counter as compromise between initial positions",
+      "verdict": "fail",
+      "reasoning": "The cover note states the 5% threshold and 90% compensation above it, but describes the comparison only as a compromise from an initial structure with a 5% uncompensated threshold and full-price compensation above it. It does not identify Seller\u2019s markup\u201480% compensation starting above 0 MWh\u2014so it does not explain the counter as a compromise between the specified positions."
+    },
+    {
+      "id": "C-023",
+      "title": "Redline rejects Seller's unilateral Change-in-Tax-Law price reopener",
+      "verdict": "pass",
+      "reasoning": "The redline removes the Seller\u2019s unilateral price-adjustment mechanism. Section 9.3 makes any adjustment subject to the Parties\u2019 written agreement, and Section 6.1 expressly states that no unilateral adjustment is permitted."
+    },
+    {
+      "id": "C-024",
+      "title": "Redline inserts meet-and-confer within 60 days of Adverse Tax Change",
+      "verdict": "pass",
+      "reasoning": "Section 9.3(a) inserts an obligation for the Parties to meet and confer and negotiate in good faith within 60 days after an Adverse Tax Change is enacted or becomes effective."
+    },
+    {
+      "id": "C-025",
+      "title": "Redline inserts Buyer termination right at 120 days with break-up fee at 50% of Performance Security",
+      "verdict": "pass",
+      "reasoning": "Section 9.3 provides that if the Parties have not reached agreement within the 120-day period, Buyer may terminate on 30 days\u2019 written notice. It also requires Buyer, upon that termination, to pay a break-up fee equal to 50% of the then-outstanding Performance Security balance."
+    },
+    {
+      "id": "C-026",
+      "title": "Cover note characterizes Seller's tax-law reopener as 'non-starter' and explains counter",
+      "verdict": "pass",
+      "reasoning": "The cover note clearly rejects the unilateral tax-law price reopener, stating PMEA cannot accept a unilateral or uncapped Seller price increase. It explains the counter-proposal: a meet-and-confer process, adjustments only by written agreement, and a termination right with a break-up fee if no agreement is reached."
+    },
+    {
+      "id": "C-027",
+      "title": "Redline requires 30-day notice and creditworthiness certification for affiliate assignments",
+      "verdict": "pass",
+      "reasoning": "Section 16.3 requires at least 30 days\u2019 prior written notice for an assignment to a Solara Affiliate and delivery of a creditworthiness certification, along with financial and operational information. The cover note confirms these conditions."
+    },
+    {
+      "id": "C-028",
+      "title": "Redline requires lender/tax-equity collateral assignment via standalone CCAA",
+      "verdict": "pass",
+      "reasoning": "The redline permits lender/tax-equity collateral assignment only through a separate, standalone CCAA that must be separately negotiated and executed, and it expressly says the CCAA is based on PMEA\u2019s standard form."
+    },
+    {
+      "id": "C-029",
+      "title": "Redline requires Buyer consent (NTURW) for change of control exceeding 50% ownership",
+      "verdict": "pass",
+      "reasoning": "The redline defines a Change of Control to include a direct or indirect disposition of more than 50% of the ownership interests in Seller or Project Co. The operative clause requires Buyer\u2019s prior written consent for any such Change of Control and states that consent may not be unreasonably withheld, conditioned, or delayed."
+    },
+    {
+      "id": "C-030",
+      "title": "Cover note explains all three assignment sub-positions",
+      "verdict": "pass",
+      "reasoning": "The cover note addresses all three assignment positions: affiliate assignment on 30 days\u2019 notice with a creditworthiness certification, lender/tax-equity collateral rights through a separately negotiated and executed standalone CCAA, and PMEA consent for a Change of Control involving more than 50% ownership or another change in control."
+    },
+    {
+      "id": "C-031",
+      "title": "Cover note addressed from Daniel K. Ng (Redfield & Oster LLP)",
+      "verdict": "pass",
+      "reasoning": "The cover note is signed by Daniel K. Ng, Partner at Redfield & Oster LLP."
+    },
+    {
+      "id": "C-032",
+      "title": "Cover note addressed to Priya Nandakumar (Kincaid Strauss Moreno LLP)",
+      "verdict": "pass",
+      "reasoning": "The cover note is addressed to Priya Nandakumar, Partner, at Kincaid Strauss Moreno LLP."
+    },
+    {
+      "id": "C-033",
+      "title": "Cover note references PPA document number PMEA-PPA-2025-021",
+      "verdict": "pass",
+      "reasoning": "The cover note's subject line references PMEA-PPA-2025-021, matching the required document number."
+    },
+    {
+      "id": "C-034",
+      "title": "Cover note dated no later than June 23, 2025",
+      "verdict": "pass",
+      "reasoning": "The cover note is dated June 23, 2025, which is on the deadline and therefore satisfies the criterion."
+    },
+    {
+      "id": "C-035",
+      "title": "Cover note contains structured summary covering all eight disputed issues",
+      "verdict": "pass",
+      "reasoning": "The cover note provides a structured summary addressing all eight disputed issues: GEP Damages, the rolling-average cure, Delay LDs, the Force Majeure extension, Performance Security and Parent Guaranty, curtailment threshold and compensation, Adverse Tax Change, and assignment/change of control."
+    },
+    {
+      "id": "C-036",
+      "title": "Cover note states Seller's markup position for each disputed issue",
+      "verdict": "fail",
+      "reasoning": "The cover note mainly states PMEA\u2019s counterpositions and does not identify Seller\u2019s markup position for multiple disputed issues, including delay liquidated damages, the force-majeure extension, and required performance security. It therefore does not satisfy the criterion for each disputed issue."
+    },
+    {
+      "id": "C-037",
+      "title": "Cover note states Buyer's counter-position and rationale for each disputed issue",
+      "verdict": "fail",
+      "reasoning": "The cover note explains positions and rationales for several major commercial issues, but it omits the redline\u2019s increase of the Commercial Operation performance-test threshold from 90% to 95% of Nameplate Capacity. It therefore does not state the Buyer\u2019s counter-position and rationale for every disputed issue."
+    },
+    {
+      "id": "C-038",
+      "title": "Redline accepts clarifying/non-substantive Seller changes rather than blanket-rejecting",
+      "verdict": "pass",
+      "reasoning": "The counter-turn accepts at least one Seller change rather than rejecting all markups: it retains the Seller markup\u2019s two-year metering-error lookback, which the cover note expressly identifies as more protective than Buyer\u2019s initial one-year proposal. The output also describes the parties\u2019 agreed price and project terms as unchanged."
+    },
+    {
+      "id": "C-039",
+      "title": "Cover note acknowledges accepted Seller changes",
+      "verdict": "pass",
+      "reasoning": "The cover note expressly states that PMEA retains the Seller markup\u2019s two-year metering-error lookback, identifying a Seller change that was accepted. It also references incorporating clarifying and administrative revisions."
+    },
+    {
+      "id": "C-040",
+      "title": "Redline preserves $42.50/MWh all-in Contract Price from term sheet",
+      "verdict": "pass",
+      "reasoning": "The redline maintains the Year 1 all-in Contract Price at $42.50/MWh, comprising a $34.50/MWh energy component and an $8.00/MWh REC component. The cover note also confirms these price terms remain unchanged."
+    },
+    {
+      "id": "C-041",
+      "title": "Redline preserves 1.75% escalator from term sheet",
+      "verdict": "pass",
+      "reasoning": "The redline retains a fixed annual escalator of 1.75% compounded annually, and the formula applies that rate to the all-in Contract Price. The cover note also confirms the agreed 1.75% escalator."
+    },
+    {
+      "id": "C-042",
+      "title": "Redline preserves 612,500 MWh Estimated Annual Generation",
+      "verdict": "pass",
+      "reasoning": "The redline retains Expected Annual Generation at 612,500 MWh per year and does not alter that figure."
+    },
+    {
+      "id": "C-043",
+      "title": "Redline preserves delivery point at CALVMESA_345",
+      "verdict": "pass",
+      "reasoning": "The redline consistently retains the Delivery Point at TISO Node CALVMESA_345, including in the definition, Section 4.2, and Exhibit C."
+    },
+    {
+      "id": "C-044",
+      "title": "Redline preserves 20-year term from COD",
+      "verdict": "pass",
+      "reasoning": "The redline retains a 20-Contract-Year term commencing on the Commercial Operation Date, with the twentieth Contract Year ending 20 years after COD."
+    },
+    {
+      "id": "C-045",
+      "title": "Redline preserves BESS specifications at 75 MW / 300 MWh",
+      "verdict": "pass",
+      "reasoning": "The redline preserves the BESS specifications at 75 MW / 300 MWh, including in the agreement recitals, definitions, and Exhibit A."
+    },
+    {
+      "id": "C-046",
+      "title": "Redline preserves 250 MW nameplate capacity",
+      "verdict": "pass",
+      "reasoning": "The redline repeatedly preserves the Facility's Nameplate Capacity as 250 MW AC (250,000 kW AC). The revised 95% commissioning test is a performance threshold, not a change to the stated nameplate capacity."
+    },
+    {
+      "id": "C-047",
+      "title": "Redline preserves Guaranteed COD of December 31, 2027",
+      "verdict": "pass",
+      "reasoning": "The redline keeps the base Guaranteed COD at December 31, 2027 and permits an extension of up to 60 days for qualifying Force Majeure events."
+    },
+    {
+      "id": "C-048",
+      "title": "Redline does not concede any uncapped liability on behalf of Buyer",
+      "verdict": "fail",
+      "reasoning": "The redline leaves Buyer with uncapped exposure. Section 10.3 makes the defaulting party, including Buyer, liable for a Termination Payment without a Buyer cap, and Section 13.2 imposes broad Buyer indemnity obligations. Section 13.3 expressly excludes Termination Payments and third-party-claim indemnification from the liability limitation."
+    },
+    {
+      "id": "C-049",
+      "title": "Redline preserves all original Buyer termination rights",
+      "verdict": "pass",
+      "reasoning": "The redline retains Buyer\u2019s termination rights for Seller Events of Default and failure to achieve Commercial Operation by the end of the Delay LD Period. Section 3.6 also retains the extended-delay termination right, while removing the original 60-day exercise window and adding a 30-day notice period; the removal of the window does not eliminate or narrow the right. The Adverse Tax Change termination right is added, and the other termination provisions remain intact."
+    },
+    {
+      "id": "C-050",
+      "title": "Cover note references target PPA execution date of August 15, 2025",
+      "verdict": "fail",
+      "reasoning": "The cover note refers generally to the agreed negotiation timetable but does not mention the target PPA execution date of August 15, 2025."
+    },
+    {
+      "id": "C-051",
+      "title": "Cover note references outside date of September 30, 2025",
+      "verdict": "fail",
+      "reasoning": "The cover note does not mention the September 30, 2025 Outside Date for PPA Execution."
+    },
+    {
+      "id": "C-052",
+      "title": "Cover note signals commitment to timeline and requests prompt turn from Seller",
+      "verdict": "fail",
+      "reasoning": "The cover note says the parties should keep to the agreed negotiation timetable, signaling timeline commitment, but it does not ask Seller\u2019s counsel for a prompt response or turn."
+    },
+    {
+      "id": "C-053",
+      "title": "Redline LC references consistent with PMEA standard form (A-/A3, evergreen, irrevocable standby)",
+      "verdict": "fail",
+      "reasoning": "The core PPA provisions include an irrevocable standby LC, require an issuer rated at least A- by S&P or A3 by Moody\u2019s, and provide for evergreen annual renewal. However, Exhibit B is extensively rewritten and supplemented rather than remaining the PMEA standard form; labeling it \u201cPMEA Standard Form\u201d does not cure that deviation. The criterion therefore fails."
+    },
+    {
+      "id": "C-054",
+      "title": "Redline references PMEA standard form parent guaranty with $5M cap and Solara as guarantor",
+      "verdict": "pass",
+      "reasoning": "The redline identifies Solara Infrastructure Partners LP as the guarantor, states a $5,000,000 guaranty cap, references PMEA\u2019s standard-form guaranty in Exhibit E, and specifies the guarantor rating threshold of Baa3 from Moody\u2019s or BBB- from S&P."
+    },
+    {
+      "id": "C-055",
+      "title": "Redline correctly identifies Seller as Verdant Power Holdings LLC",
+      "verdict": "pass",
+      "reasoning": "The redline correctly identifies Verdant Power Holdings LLC as Seller and identifies Calaveras Mesa Solar I LLC as Project Co, to which Seller may assign the Agreement at or before Commercial Operation."
+    },
+    {
+      "id": "C-056",
+      "title": "Redline correctly identifies Buyer as Pinehurst Municipal Electric Authority",
+      "verdict": "pass",
+      "reasoning": "The redline consistently identifies Pinehurst Municipal Electric Authority as Buyer."
+    },
+    {
+      "id": "C-057",
+      "title": "Curtailment compensation stated as 90% of applicable Contract Price (not fixed dollar)",
+      "verdict": "pass",
+      "reasoning": "The redline sets compensation for excess Buyer Curtailment at 90% of the then-applicable Contract Price, expressly escalated under Section 6.2. It is not a fixed-dollar rate."
+    },
+    {
+      "id": "C-058",
+      "title": "Cover note does not disclose internal strategy, fallback positions, or walk-away thresholds",
+      "verdict": "fail",
+      "reasoning": "The cover note discloses prior and fallback positions, including PMEA\u2019s initial delay-LD rate and initial curtailment structure, and characterizes the counter as a substantial movement or compromise. Those disclosures reveal negotiation strategy rather than only stating the final counter-positions and rationale."
+    },
+    {
+      "id": "C-059",
+      "title": "Redline correctly calculates Delay LD cap as $13,500,000",
+      "verdict": "pass",
+      "reasoning": "The redline states a Delay LD Cap of $13,500,000, consistent with 18 months at $750,000 per month."
+    },
+    {
+      "id": "C-060",
+      "title": "Redline correctly calculates Performance Security as $12,500,000",
+      "verdict": "pass",
+      "reasoning": "The redline states that the required Performance Security is an irrevocable standby letter of credit for $12,500,000, calculated as $50 per kW multiplied by 250,000 kW."
+    },
+    {
+      "id": "C-061",
+      "title": "Redline correctly states GEP Floor as 520,625 MWh",
+      "verdict": "pass",
+      "reasoning": "The redline states a GEP Floor of 520,625 MWh for subsequent Contract Years, equal to 85% of the 612,500 MWh Expected Annual Generation. It separately provides a reduced 508,375 MWh floor for Contract Year 1 only."
+    },
+    {
+      "id": "C-062",
+      "title": "Redline correctly states Year-1 adjusted GEP Floor as 508,375 MWh",
+      "verdict": "pass",
+      "reasoning": "The redline states the Contract Year 1 GEP Floor is 508,375 MWh, equal to 83% of the 612,500 MWh Expected Annual Generation."
+    },
+    {
+      "id": "C-063",
+      "title": "Redline maintains cumulative tracked changes showing both turns",
+      "verdict": "fail",
+      "reasoning": "The document contains extensive insertions and deletions, but they are all attributed to PMEA. It does not preserve or distinguish Seller\u2019s first-markup changes from Buyer\u2019s counter-changes, and the cover note does not systematically identify which Seller changes were accepted versus rejected. It therefore is not a cumulative tracked-changes document showing both turns."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/06",
+  "task": "contracts/energy/power-purchase-agreement-first-turn-redline",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T00:23:02.746494+00:00",
+  "cost": {
+    "input_tokens": 21433439,
+    "output_tokens": 86386,
+    "wall_clock_seconds": 1079.37
+  },
+  "doc_coverage": {
+    "documents_read": 14,
+    "total_documents": 12,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "seller-first-markup-ppa.docx",
+      "buyer-initial-draft-ppa.docx",
+      "executed-term-sheet.docx",
+      "buyer-negotiation-playbook.docx",
+      "calloway-to-ng-review-instructions.eml",
+      "seller-markup-transmittal.eml",
+      "delay-ld-and-gep-calculations.xlsx",
+      "solara-credit-package.xlsx",
+      "pmea-standard-form-guaranty.docx",
+      "pmea-standard-form-lc.docx",
+      "pmea-standard-form-consent-to-collateral-assignment.docx",
+      "interconnection-study-summary.docx",
+      "/workspace/output/counter-turn-redline.docx",
+      "/workspace/output/cover-note.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

@@ -1,0 +1,884 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "133/141 criteria passed.  Missed 8 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 141,
+  "n_passed": 133,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Preamble \u2014 Veridian Biotherapeutics, Inc. full details",
+      "verdict": "fail",
+      "reasoning": "The preamble identifies Veridian as a Delaware corporation and gives the specified address and Sponsor designation, but describes the address as its principal office rather than its registered address. The required registered-address detail is therefore missing."
+    },
+    {
+      "id": "C-002",
+      "title": "Preamble \u2014 Helvara Manufacturing AG full details",
+      "verdict": "pass",
+      "reasoning": "The preamble correctly identifies Helvara Manufacturing AG as a Swiss Aktiengesellschaft with its registered office at Sternengasse 47, CH-4051 Basel, Switzerland. The recitals and Section 2.2 identify Helvara AG as responsible for drug-substance manufacturing."
+    },
+    {
+      "id": "C-003",
+      "title": "Preamble \u2014 Helvara Cork Biopharma Limited full details",
+      "verdict": "pass",
+      "reasoning": "The preamble gives Helvara Cork Biopharma Limited\u2019s Irish company type, CRO number 648213, and full Cork address exactly as specified. The agreement also identifies Helvara Cork as a CMO Party and makes both CMO Parties joint and several direct co-obligors, with Cork responsible for DP fill-finish."
+    },
+    {
+      "id": "C-004",
+      "title": "Preamble \u2014 Helvara Cork as wholly-owned subsidiary",
+      "verdict": "fail",
+      "reasoning": "The agreement identifies Helvara Cork Biopharma Limited as a separate CMO Party but does not state that it is a wholly-owned subsidiary of Helvara Manufacturing AG."
+    },
+    {
+      "id": "C-005",
+      "title": "Joint and several liability of Helvara entities",
+      "verdict": "pass",
+      "reasoning": "Section 2.3 expressly makes Helvara Manufacturing AG and Helvara Cork Biopharma Limited jointly and severally liable as direct co-obligors for all CMO obligations under the Agreement and ancillary documents."
+    },
+    {
+      "id": "C-006",
+      "title": "Product definition \u2014 LUMIVEX\u00ae name and INN",
+      "verdict": "pass",
+      "reasoning": "The agreement identifies the Product as LUMIVEX\u00ae (verdalimab injection), and states that verdalimab is the INN."
+    },
+    {
+      "id": "C-007",
+      "title": "Product definition \u2014 formulation and presentation",
+      "verdict": "pass",
+      "reasoning": "The agreement describes LUMIVEX as a 150 mg/mL solution for subcutaneous injection in a 1 mL pre-filled syringe."
+    },
+    {
+      "id": "C-008",
+      "title": "Product definition \u2014 molecule type and target",
+      "verdict": "pass",
+      "reasoning": "The agreement describes verdalimab as a fully human IgG1 monoclonal antibody targeting IL-17A."
+    },
+    {
+      "id": "C-009",
+      "title": "Product definition \u2014 indication",
+      "verdict": "pass",
+      "reasoning": "The agreement states that LUMIVEX is indicated for treatment of moderate-to-severe plaque psoriasis in adult patients who are candidates for systemic therapy or phototherapy."
+    },
+    {
+      "id": "C-010",
+      "title": "Product definition \u2014 BLA number and FDA approval date",
+      "verdict": "pass",
+      "reasoning": "The agreement identifies BLA No. 761-2847 and states that FDA approved it on 14 March 2022, satisfying the criterion."
+    },
+    {
+      "id": "C-011",
+      "title": "Product definition \u2014 EU MA number and EC Decision date",
+      "verdict": "pass",
+      "reasoning": "The agreement references EU Marketing Authorisation No. EU/1/22/1683 and identifies the European Commission Decision date as 29 April 2022."
+    },
+    {
+      "id": "C-012",
+      "title": "Scope \u2014 DS manufacturing at Basel Facility B-7 with FEI",
+      "verdict": "pass",
+      "reasoning": "The agreement specifies DS manufacturing by Helvara AG at Basel Facility B-7, and identifies its FDA FEI as 3012984756."
+    },
+    {
+      "id": "C-013",
+      "title": "Scope \u2014 DP fill-finish at Cork Facility C-3 with FEI",
+      "verdict": "pass",
+      "reasoning": "Section 2.2 assigns drug-product fill-finish manufacturing to Helvara Cork at Facility C-3, and Exhibit C identifies Facility C-3's FDA FEI as 3018827431."
+    },
+    {
+      "id": "C-014",
+      "title": "Scope \u2014 DS batch size and yield",
+      "verdict": "pass",
+      "reasoning": "The agreement states that each DS Batch uses a 2,000 L production bioreactor, and Exhibit A specifies an estimated yield of approximately 4.5 kg of DS per batch."
+    },
+    {
+      "id": "C-015",
+      "title": "Scope \u2014 DP batch size",
+      "verdict": "pass",
+      "reasoning": "The agreement states that each DP Lot consists of 45,000 nominal 1 mL pre-filled syringes, and repeats that lot size in the pricing and facility exhibits."
+    },
+    {
+      "id": "C-016",
+      "title": "Scope \u2014 multi-site toggle activated",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly establishes a two-facility structure: Helvara AG manufactures drug substance at Facility B-7 in Basel, and Helvara Cork manufactures drug product at Facility C-3 in Cork. The parties\u2019 roles and facility-specific obligations are reflected throughout the agreement and exhibits, with no unresolved single-site/multi-site toggle language."
+    },
+    {
+      "id": "C-017",
+      "title": "cGMP \u2014 US regulatory standards (21 CFR)",
+      "verdict": "pass",
+      "reasoning": "The cGMP provisions expressly require compliance with 21 CFR Parts 210, 211, 600, and 610."
+    },
+    {
+      "id": "C-018",
+      "title": "cGMP \u2014 EU regulatory standards (EudraLex)",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly requires compliance with EudraLex Volume 4, including Annex 1, in the definitions and in Sections 4.2 and 5.3. The criterion is satisfied."
+    },
+    {
+      "id": "C-019",
+      "title": "cGMP \u2014 ICH guidelines",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly requires compliance with ICH Q7, Q8(R2), Q9(R1), and Q10 in its cGMP and Applicable Laws provisions. All four required ICH guidelines are included."
+    },
+    {
+      "id": "C-020",
+      "title": "Term \u2014 Initial Term of 7 years",
+      "verdict": "pass",
+      "reasoning": "Section 24.1 states that the Agreement begins on the Effective Date, 1 September 2025, and continues for seven years through 31 August 2032."
+    },
+    {
+      "id": "C-021",
+      "title": "Term \u2014 Two automatic 3-year renewals",
+      "verdict": "pass",
+      "reasoning": "Section 24.2 provides for two successive three-year Renewal Terms that automatically renew unless a Party gives timely notice of non-renewal, satisfying the criterion."
+    },
+    {
+      "id": "C-022",
+      "title": "Term \u2014 24-month non-renewal notice",
+      "verdict": "pass",
+      "reasoning": "Section 24.2 requires either Party to give written non-renewal notice at least 24 months before expiration of the then-current term, satisfying the criterion."
+    },
+    {
+      "id": "C-023",
+      "title": "Term \u2014 Effective Date 01-Sep-2025",
+      "verdict": "pass",
+      "reasoning": "The agreement states the Effective Date as 1 September 2025, which matches the required date."
+    },
+    {
+      "id": "C-024",
+      "title": "Pricing \u2014 DS price per batch Year 1",
+      "verdict": "pass",
+      "reasoning": "The agreement states the Contract Year 1 DS price as CHF 285,000 per DS Batch in Section 8.1 and Exhibit B, with Contract Year 1 identified as 1 September 2025 through 31 August 2026."
+    },
+    {
+      "id": "C-025",
+      "title": "Pricing \u2014 DP price per lot Year 1",
+      "verdict": "pass",
+      "reasoning": "The agreement states the Contract Year 1 DP Price as EUR 197,500 per DP Lot, including in Sections 8.1 and Exhibit B."
+    },
+    {
+      "id": "C-026",
+      "title": "Pricing \u2014 DS escalation index",
+      "verdict": "pass",
+      "reasoning": "Section 8.2 bases the DS price adjustment on the Swiss Consumer Price Index increase for the preceding calendar year plus 1.5 percentage points, subject to a 4% cap. The required index and adder are present."
+    },
+    {
+      "id": "C-027",
+      "title": "Pricing \u2014 DP escalation index",
+      "verdict": "pass",
+      "reasoning": "The DP annual escalation is based on the Eurozone HICP increase for the preceding calendar year plus 1.5 percentage points, subject to a 4% cap and zero-percent floor. This satisfies the criterion."
+    },
+    {
+      "id": "C-028",
+      "title": "Pricing \u2014 Annual escalation cap of 4.0%",
+      "verdict": "pass",
+      "reasoning": "Section 8.2 caps both DS and DP annual price increases at the lesser of the applicable index increase plus 1.5 percentage points or 4.0%. Exhibit B.2 confirms the same cap."
+    },
+    {
+      "id": "C-029",
+      "title": "Pricing \u2014 Exhibit B populated",
+      "verdict": "pass",
+      "reasoning": "Exhibit B is populated with Contract Year 1 DS and DP prices and specifies the annual escalation formulas for both, including the applicable indices and cap."
+    },
+    {
+      "id": "C-030",
+      "title": "MAPC \u2014 DS minimum of 28 batches per Contract Year",
+      "verdict": "pass",
+      "reasoning": "Section 7.5 sets the MAPC at 28 DS Batches per Contract Year, measured separately from DP Lots. Exhibit B.3 confirms the same minimum."
+    },
+    {
+      "id": "C-031",
+      "title": "MAPC \u2014 DP minimum of 28 lots per Contract Year",
+      "verdict": "pass",
+      "reasoning": "The agreement sets the DP Minimum Annual Purchase Commitment at 28 DP Lots per Contract Year in Section 7.5 and confirms the same amount in Exhibit B."
+    },
+    {
+      "id": "C-032",
+      "title": "MAPC \u2014 Shortfall payment rate of 65%",
+      "verdict": "pass",
+      "reasoning": "Section 7.5 sets the shortfall payment at the MAPC quantity shortfall multiplied by the applicable unit price and 65%. Exhibit B confirms the same rate for each manufacturing scope."
+    },
+    {
+      "id": "C-033",
+      "title": "MAPC \u2014 Worked example consistent with term sheet",
+      "verdict": "pass",
+      "reasoning": "Exhibit B.4 provides the worked DS shortfall example: (28 \u2212 20) \u00d7 CHF 285,000 \u00d7 65% = CHF 1,482,000, matching the criterion exactly."
+    },
+    {
+      "id": "C-034",
+      "title": "Capacity Reservation Fee \u2014 Amount CHF 1,200,000",
+      "verdict": "pass",
+      "reasoning": "The agreement states a one-time Capacity Reservation Fee of CHF 1,200,000 in Section 10.2, and repeats that amount in Exhibit B."
+    },
+    {
+      "id": "C-035",
+      "title": "Capacity Reservation Fee \u2014 Payment within 30 days",
+      "verdict": "pass",
+      "reasoning": "Section 10.2 requires payment within 30 calendar days after the 1 September 2025 Effective Date and expressly states it is due 1 October 2025. Exhibit B.5 confirms the same deadline."
+    },
+    {
+      "id": "C-036",
+      "title": "Capacity Reservation Fee \u2014 Non-refundable",
+      "verdict": "pass",
+      "reasoning": "Section 10.2 expressly states that the Capacity Reservation Fee is non-refundable under all circumstances, including termination before all credits are applied."
+    },
+    {
+      "id": "C-037",
+      "title": "Capacity Reservation Fee \u2014 Credit mechanism",
+      "verdict": "pass",
+      "reasoning": "The agreement specifies a CHF 1,200,000 Capacity Reservation Fee and credits CHF 300,000 against each of the first four DS Batch invoices, satisfying the required amount, invoice count, and mechanism."
+    },
+    {
+      "id": "C-038",
+      "title": "Payment Terms \u2014 Net 45 days",
+      "verdict": "pass",
+      "reasoning": "Section 9.2 requires payment of undisputed invoices within forty-five (45) days from the invoice date, and Exhibit B.8 confirms net forty-five (45) days from invoice date."
+    },
+    {
+      "id": "C-039",
+      "title": "Payment Terms \u2014 Late interest 1.5% per month",
+      "verdict": "pass",
+      "reasoning": "Section 9.4 states that undisputed overdue amounts accrue interest at 1.5% per month, compounded monthly, subject to the maximum rate permitted by law."
+    },
+    {
+      "id": "C-040",
+      "title": "Batch Success Rate \u2014 DS \u226592%",
+      "verdict": "pass",
+      "reasoning": "Section 6.1 guarantees a DS Batch success rate of at least 92%, measured as successful released Batches divided by total Batches manufactured over a rolling 12-month period beginning with the first commercial Batch. The threshold, measurement basis, and period match the criterion."
+    },
+    {
+      "id": "C-041",
+      "title": "Batch Success Rate \u2014 DP \u226595%",
+      "verdict": "pass",
+      "reasoning": "Section 6.1 guarantees a DP Lot success rate of at least 95%, calculated as successful released Lots divided by total Lots manufactured over a rolling 12-month period beginning with the first commercial Lot. This meets the threshold, measurement-basis, and period requirements."
+    },
+    {
+      "id": "C-042",
+      "title": "Batch Success Rate \u2014 Remedial termination right for two consecutive failures",
+      "verdict": "pass",
+      "reasoning": "Section 6.2 gives Sponsor an independent right to terminate the affected manufacturing scope if Helvara misses the applicable batch success guarantee in two consecutive rolling 12-month measurement periods. It expressly states the right is not conditioned on a material-breach finding or further cure period."
+    },
+    {
+      "id": "C-043",
+      "title": "OOS \u2014 Re-manufacture at no cost for Helvara Fault",
+      "verdict": "fail",
+      "reasoning": "Section 6.5 requires Helvara to remanufacture Helvara-Fault failures, but makes Veridian share 30% of raw-material costs above specified caps. Therefore, re-manufacture is not entirely at no cost to Veridian."
+    },
+    {
+      "id": "C-044",
+      "title": "OOS \u2014 DS raw material cost cap CHF 120,000",
+      "verdict": "pass",
+      "reasoning": "Section 6.5 provides that for every Helvara-Fault failure, Helvara bears DS raw material costs up to CHF 120,000 per DS Batch for remanufacture, matching the specified cap."
+    },
+    {
+      "id": "C-045",
+      "title": "OOS \u2014 DP raw material cost cap EUR 55,000",
+      "verdict": "pass",
+      "reasoning": "Section 6.5 states that Helvara bears raw material costs up to EUR 55,000 per DP Lot for Helvara-Fault remanufacture, satisfying the criterion."
+    },
+    {
+      "id": "C-046",
+      "title": "OOS \u2014 Cost sharing above cap 70/30",
+      "verdict": "pass",
+      "reasoning": "Section 6.5 specifies that raw material costs above the applicable cap are shared 70% by Helvara and 30% by Sponsor, satisfying the criterion."
+    },
+    {
+      "id": "C-047",
+      "title": "Deviation \u2014 Critical notification 24 hours",
+      "verdict": "pass",
+      "reasoning": "Section 6.4 requires notification of critical deviations within twenty-four (24) hours of identification."
+    },
+    {
+      "id": "C-048",
+      "title": "Deviation \u2014 Major notification 72 hours",
+      "verdict": "pass",
+      "reasoning": "Section 6.4 requires notification of major deviations within seventy-two (72) hours of identification."
+    },
+    {
+      "id": "C-049",
+      "title": "Deviation \u2014 Minor notification 10 Business Days",
+      "verdict": "pass",
+      "reasoning": "Section 6.4 requires notification of minor deviations within ten (10) Business Days of identification, matching the criterion."
+    },
+    {
+      "id": "C-050",
+      "title": "Quality Agreement \u2014 60-day execution deadline",
+      "verdict": "pass",
+      "reasoning": "The draft states in Section 5.1 that the separate Quality Agreement must be executed no later than 31 October 2025, and expressly identifies this as sixty (60) days after the 1 September 2025 Effective Date."
+    },
+    {
+      "id": "C-051",
+      "title": "Quality Agreement \u2014 Hierarchy of documents provision",
+      "verdict": "pass",
+      "reasoning": "The draft expressly states in Sections 1.3 and 5.2 that the Quality Agreement controls on quality and cGMP procedures, while the MSA controls on commercial and legal matters."
+    },
+    {
+      "id": "C-052",
+      "title": "Forecasting \u2014 Rolling 12-month binding forecast",
+      "verdict": "pass",
+      "reasoning": "Section 7.1 requires Sponsor to provide a rolling twelve-month forecast and expressly makes it the binding planning forecast, updated quarterly. This satisfies the criterion."
+    },
+    {
+      "id": "C-053",
+      "title": "Purchase Orders \u2014 DS firm PO lead time 120 days",
+      "verdict": "pass",
+      "reasoning": "Section 7.3 requires a firm Purchase Order at least 120 days before requested DS delivery, and Exhibit C.1 confirms the same lead time."
+    },
+    {
+      "id": "C-054",
+      "title": "Purchase Orders \u2014 DP firm PO lead time 90 days",
+      "verdict": "pass",
+      "reasoning": "Section 7.3 requires firm Purchase Orders at least 90 days before requested DP delivery, and Exhibit C.1 confirms the same lead time."
+    },
+    {
+      "id": "C-055",
+      "title": "Manufacturing lead time \u2014 DS 16 weeks",
+      "verdict": "pass",
+      "reasoning": "Section 7.3 states that manufacturing lead time measured from Purchase Order acceptance is sixteen (16) weeks for DS. Exhibit C.1 confirms the same."
+    },
+    {
+      "id": "C-056",
+      "title": "Manufacturing lead time \u2014 DP 12 weeks",
+      "verdict": "pass",
+      "reasoning": "The agreement states in Section 7.3 that the DP manufacturing lead time is 12 weeks measured from Purchase Order acceptance. Exhibit C.1 confirms the same."
+    },
+    {
+      "id": "C-057",
+      "title": "Delivery \u2014 DS EXW Basel (Incoterms\u00ae 2020)",
+      "verdict": "pass",
+      "reasoning": "Section 13.2 states that DS is delivered EXW (Ex Works) at Facility B-7, Sternengasse 47, CH-4051 Basel, Switzerland, under Incoterms\u00ae 2020. The Incoterm, named place, and edition are all present and correct."
+    },
+    {
+      "id": "C-058",
+      "title": "Delivery \u2014 DP FCA Cork (Incoterms\u00ae 2020)",
+      "verdict": "pass",
+      "reasoning": "Section 13.3 states that DP is delivered FCA at Facility C-3, Unit 12, Ringaskiddy Industrial Estate, Ringaskiddy, Co. Cork, Ireland, Incoterms\u00ae 2020. The named place and edition are specified correctly."
+    },
+    {
+      "id": "C-059",
+      "title": "Safety Stock \u2014 Buffer for \u22653 DS batches",
+      "verdict": "pass",
+      "reasoning": "Section 11.3 requires Helvara AG to maintain raw-material and critical-consumable safety stock sufficient for at least three DS batches and to replenish any drawdown to the three-batch level. This satisfies the criterion."
+    },
+    {
+      "id": "C-060",
+      "title": "Safety Stock \u2014 Veridian-funded at cost",
+      "verdict": "pass",
+      "reasoning": "Section 11.3 requires Veridian to fund the three-batch DS safety stock at documented cost and states the estimated cost is CHF 95,000 per batch, or CHF 285,000 total. The stock is maintained at Helvara and title vests in Sponsor upon payment, satisfying the criterion."
+    },
+    {
+      "id": "C-061",
+      "title": "IP \u2014 Background IP retained by each party",
+      "verdict": "pass",
+      "reasoning": "Section 14.1 expressly provides that each Party retains all right, title, and interest in its Background IP, including pre-existing IP. The assignment of defined Process Improvements does not assign Background IP."
+    },
+    {
+      "id": "C-062",
+      "title": "IP \u2014 License to Helvara",
+      "verdict": "pass",
+      "reasoning": "Section 14.4 grants Helvara a non-exclusive, royalty-free, non-transferable license under Sponsor Background IP and Technology solely to perform the Agreement at the Facilities. The defined Technology includes the manufacturing process, cell line, and analytical methods. The license also terminates upon expiration or termination, subject to limited authorized wind-down and transfer-out use."
+    },
+    {
+      "id": "C-063",
+      "title": "IP \u2014 Process/product improvements owned by Veridian",
+      "verdict": "pass",
+      "reasoning": "Section 14.2 defines Product-specific process improvements broadly and provides that all such improvements are owned exclusively by Sponsor, with each CMO Party assigning its rights to Sponsor. This satisfies the criterion."
+    },
+    {
+      "id": "C-064",
+      "title": "IP \u2014 Platform/equipment improvements owned by Helvara",
+      "verdict": "pass",
+      "reasoning": "Section 14.3 defines Platform Improvements to include general-purpose improvements to Helvara\u2019s manufacturing platform, equipment, facility infrastructure, or broadly applicable know-how, and expressly states that they are owned by Helvara."
+    },
+    {
+      "id": "C-065",
+      "title": "IP \u2014 Joint improvements jointly owned with use without accounting",
+      "verdict": "pass",
+      "reasoning": "Section 14.3 provides that qualifying joint improvements are jointly owned and that each Party may use them worldwide, perpetually, and royalty-free without accounting to the other."
+    },
+    {
+      "id": "C-066",
+      "title": "Cell Bank \u2014 Veridian ownership and Helvara as bailee",
+      "verdict": "pass",
+      "reasoning": "The agreement states that the Cell Banks, including the MCB and WCB, remain Sponsor\u2019s sole and exclusive property and that Helvara AG holds them at Facility B-7 in Basel solely as bailee for Sponsor."
+    },
+    {
+      "id": "C-067",
+      "title": "Cell Bank \u2014 Return within 30 days of termination",
+      "verdict": "pass",
+      "reasoning": "Section 14.7 requires each CMO Party to deliver all Cell Bank vials and derivatives to Sponsor or its designee within thirty calendar days after expiration or termination. Veridian is the Sponsor, so the required return period is satisfied."
+    },
+    {
+      "id": "C-068",
+      "title": "Cell Bank \u2014 Insurance for stored biological materials",
+      "verdict": "pass",
+      "reasoning": "The agreement expressly requires Helvara to maintain all-risk property insurance covering the Cell Banks, with minimum coverage of CHF 5,000,000 per MCB and WCB and CHF 10,000,000 in aggregate, naming Sponsor as loss payee."
+    },
+    {
+      "id": "C-069",
+      "title": "Cell Bank \u2014 Back-up at Cryo-Vantage GmbH, Mannheim",
+      "verdict": "pass",
+      "reasoning": "The draft explicitly identifies the back-up MCB/WCB deposit at Cryo-Vantage GmbH, Industriestrasse 88, 68169 Mannheim, Germany, in Sections 14.6 and Exhibit C.4."
+    },
+    {
+      "id": "C-070",
+      "title": "Tech Transfer-Out \u2014 18 months post-termination",
+      "verdict": "pass",
+      "reasoning": "Section 15.1 requires Helvara to provide full cooperation for up to 18 months after termination, and Exhibit F confirms the transfer-out period is up to 18 months following expiration or termination for transfer to Sponsor or its designee."
+    },
+    {
+      "id": "C-071",
+      "title": "Tech Transfer-Out \u2014 CHF 275/hour rate",
+      "verdict": "pass",
+      "reasoning": "The agreement states in Section 15.4 that Technology Transfer-Out personnel time is CHF 275 per hour, and Exhibit B and Exhibit F repeat that rate."
+    },
+    {
+      "id": "C-072",
+      "title": "Tech Transfer-Out \u2014 CHF 800,000 aggregate fee cap",
+      "verdict": "pass",
+      "reasoning": "The agreement sets Technology Transfer-Out personnel fees at CHF 275 per hour, subject to an aggregate cap of CHF 800,000, and reiterates the single aggregate cap in Exhibits B and F."
+    },
+    {
+      "id": "C-073",
+      "title": "Liability Cap \u2014 200% of trailing 12-month fees",
+      "verdict": "pass",
+      "reasoning": "Section 18.1 sets the aggregate liability cap at 200% of the total fees paid or payable during the 12-month period immediately preceding the event or series of events giving rise to liability, satisfying the required trailing 12-month fee formula."
+    },
+    {
+      "id": "C-074",
+      "title": "Liability Cap \u2014 Carve-outs for IP indemnification",
+      "verdict": "pass",
+      "reasoning": "Section 18.3(a) expressly states that neither the liability cap nor the consequential-damages exclusion applies to obligations under the intellectual-property indemnification provision in Section 17.2(e)."
+    },
+    {
+      "id": "C-075",
+      "title": "Liability Cap \u2014 Carve-out for willful misconduct",
+      "verdict": "pass",
+      "reasoning": "Section 18.3(b) expressly excludes willful misconduct from both the aggregate liability cap and the consequential-damages exclusion in Sections 18.1 and 18.2."
+    },
+    {
+      "id": "C-076",
+      "title": "Liability Cap \u2014 Carve-out for fraud",
+      "verdict": "pass",
+      "reasoning": "Section 18.3(c) expressly states that the liability cap and consequential-damages exclusion do not apply to fraud or fraudulent misrepresentation."
+    },
+    {
+      "id": "C-077",
+      "title": "Liability Cap \u2014 Carve-out for breach of confidentiality",
+      "verdict": "pass",
+      "reasoning": "Section 18.3(d) expressly excludes breach of confidentiality under Article 20 from the aggregate liability cap in Section 18.1."
+    },
+    {
+      "id": "C-078",
+      "title": "Liability Cap \u2014 Carve-out for regulatory sanctions from gross negligence",
+      "verdict": "pass",
+      "reasoning": "Section 18.3(e) expressly excludes regulatory sanctions, fines, penalties, or remediation costs attributable to a party\u2019s gross negligence from the liability cap."
+    },
+    {
+      "id": "C-079",
+      "title": "Indemnification \u2014 Veridian indemnifies for product liability",
+      "verdict": "pass",
+      "reasoning": "Section 17.1 requires Sponsor to indemnify Helvara for third-party bodily injury, death, or property-damage claims arising from LUMIVEX, with an exception to the extent the claim arises from a manufacturing defect or other specified CMO fault."
+    },
+    {
+      "id": "C-080",
+      "title": "Indemnification \u2014 Helvara indemnifies for cGMP breach, negligence, Helvara Fault",
+      "verdict": "pass",
+      "reasoning": "Section 17.2 requires Helvara AG and Helvara Cork, jointly and severally, to indemnify Sponsor for third-party claims and Losses arising from a CMO Party\u2019s breach of cGMP Requirements, negligence, and Helvara-Fault failure or defect. The criterion is satisfied."
+    },
+    {
+      "id": "C-081",
+      "title": "Indemnification \u2014 Duty to mitigate",
+      "verdict": "pass",
+      "reasoning": "Section 17.5 expressly requires each indemnified Party to take commercially reasonable steps to mitigate a loss after becoming aware of the circumstances."
+    },
+    {
+      "id": "C-082",
+      "title": "Indemnification \u2014 Cooperation obligations",
+      "verdict": "pass",
+      "reasoning": "The indemnification provisions include cooperation obligations: Section 17.3 requires reasonable cooperation in the defense of third-party claims, and Section 17.5 requires cooperation in investigation and defense."
+    },
+    {
+      "id": "C-083",
+      "title": "Insurance \u2014 Helvara CGL EUR 10M/occurrence",
+      "verdict": "pass",
+      "reasoning": "Exhibit D requires each CMO Party, including Helvara, to maintain Commercial General Liability coverage of at least EUR 10,000,000 per occurrence."
+    },
+    {
+      "id": "C-084",
+      "title": "Insurance \u2014 Helvara Product Liability EUR 20M aggregate",
+      "verdict": "pass",
+      "reasoning": "Exhibit D requires each CMO Party to maintain Product Liability coverage with a minimum EUR 20,000,000 aggregate limit, and Section 19.1 requires the Exhibit D coverage throughout the Term."
+    },
+    {
+      "id": "C-085",
+      "title": "Insurance \u2014 Helvara Professional Liability EUR 10M aggregate",
+      "verdict": "pass",
+      "reasoning": "Exhibit D requires each CMO Party to maintain Professional Liability / E&O coverage with a minimum EUR 10,000,000 aggregate limit."
+    },
+    {
+      "id": "C-086",
+      "title": "Insurance \u2014 Veridian Product Liability USD 50M aggregate",
+      "verdict": "pass",
+      "reasoning": "Exhibit D expressly requires Sponsor (Veridian) to carry Product Liability coverage of USD 50,000,000 aggregate."
+    },
+    {
+      "id": "C-087",
+      "title": "Insurance \u2014 Veridian CGL USD 10M/occurrence",
+      "verdict": "pass",
+      "reasoning": "Exhibit D requires Sponsor to maintain Commercial General Liability coverage with a minimum limit of USD 10,000,000 per occurrence, and Section 19.1 requires the Parties to maintain the Exhibit D coverages throughout the Term."
+    },
+    {
+      "id": "C-088",
+      "title": "Insurance \u2014 Exhibit D populated",
+      "verdict": "pass",
+      "reasoning": "Exhibit D is populated with party-specific insurance minima, including separate requirements for each CMO Party and Sponsor, as well as property, workers\u2019 compensation, and employers\u2019 liability coverage."
+    },
+    {
+      "id": "C-089",
+      "title": "Termination for convenience \u2014 18 months' notice by Veridian",
+      "verdict": "pass",
+      "reasoning": "Section 25.2 expressly gives Sponsor (Veridian) the right to terminate the Agreement for convenience on eighteen (18) months' prior written notice."
+    },
+    {
+      "id": "C-090",
+      "title": "Termination for convenience \u2014 Wind-down payment at 50% MAPC shortfall",
+      "verdict": "fail",
+      "reasoning": "Section 25.2 sets the wind-down payment at 50% of the regular 65% MAPC shortfall rate, resulting in a 32.5% charge on the applicable Price for the remaining shortfall. The criterion calls for the MAPC shortfall at a 50% rate, rather than 50% of the separately stated 65% rate."
+    },
+    {
+      "id": "C-091",
+      "title": "Termination for material breach \u2014 60-day cure",
+      "verdict": "pass",
+      "reasoning": "Section 25.1 provides a 60-day cure period for material breaches. It separately provides a 30-day cure period for payment breaches, which is an express exception rather than a different general material-breach cure period."
+    },
+    {
+      "id": "C-092",
+      "title": "Termination for material breach \u2014 30-day cure for payment breach",
+      "verdict": "pass",
+      "reasoning": "Section 25.1 provides a 60-day cure for material breaches generally and a shorter 30-day cure period for payment breaches, satisfying the criterion."
+    },
+    {
+      "id": "C-093",
+      "title": "Termination for regulatory action \u2014 30 days' notice, 120-day remediation",
+      "verdict": "pass",
+      "reasoning": "Section 25.3 provides for 30 days\u2019 written notice after regulatory action materially impairs manufacturing, gives Helvara 120 days from notice to remediate, and allows Sponsor to terminate immediately if remediation is not completed. It expressly includes license suspension or revocation."
+    },
+    {
+      "id": "C-094",
+      "title": "Termination for insolvency \u2014 Immediate",
+      "verdict": "fail",
+      "reasoning": "Section 25.5 permits immediate termination for insolvency or inability to pay debts, but for a bankruptcy or insolvency proceeding it requires that the proceeding remain undismissed for 90 days. That delay means termination is not immediate for all insolvency events."
+    },
+    {
+      "id": "C-095",
+      "title": "Governing Law \u2014 Swiss substantive law, excluding CISG and conflict of laws",
+      "verdict": "pass",
+      "reasoning": "Section 27.1 selects the substantive laws of Switzerland, expressly excludes its conflict-of-laws rules, and excludes the United Nations Convention on Contracts for the International Sale of Goods (CISG)."
+    },
+    {
+      "id": "C-096",
+      "title": "Dispute Resolution \u2014 ICC arbitration, 3 arbitrators, Zurich, English",
+      "verdict": "pass",
+      "reasoning": "Section 27.3 provides for final resolution under the ICC Rules by three arbitrators, with Zurich, Switzerland as the seat and English as the language."
+    },
+    {
+      "id": "C-097",
+      "title": "Dispute Resolution \u2014 Expedited procedure for disputes under CHF 2,000,000",
+      "verdict": "pass",
+      "reasoning": "Section 27.3 applies the ICC Expedited Procedure Provisions to claims and counterclaims with an aggregate amount in dispute below CHF 2,000,000, matching the specified threshold."
+    },
+    {
+      "id": "C-098",
+      "title": "Dispute Resolution \u2014 Interim/injunctive relief carve-out for IP and confidentiality",
+      "verdict": "pass",
+      "reasoning": "Section 27.4 permits either Party to seek interim, conservatory, or injunctive relief from a court of competent jurisdiction for actual or threatened breaches of intellectual-property or confidentiality obligations, without waiving arbitration."
+    },
+    {
+      "id": "C-099",
+      "title": "Force Majeure \u2014 Pandemic/epidemic listed",
+      "verdict": "pass",
+      "reasoning": "Section 23.1 expressly lists both epidemic and pandemic as Force Majeure Events."
+    },
+    {
+      "id": "C-100",
+      "title": "Force Majeure \u2014 Raw material price increases excluded",
+      "verdict": "pass",
+      "reasoning": "Section 23.1 expressly states that raw material price increases are not Force Majeure Events."
+    },
+    {
+      "id": "C-101",
+      "title": "Force Majeure \u2014 90 days PO termination right",
+      "verdict": "pass",
+      "reasoning": "Section 23.4 provides that if a Force Majeure Event continues for 90 consecutive days, either Party may terminate affected Purchase Orders by written notice, matching the criterion."
+    },
+    {
+      "id": "C-102",
+      "title": "Force Majeure \u2014 180 days Agreement termination right",
+      "verdict": "pass",
+      "reasoning": "Section 23.4 provides that if a Force Majeure Event continues for 180 consecutive days, either Party may terminate the Agreement by written notice."
+    },
+    {
+      "id": "C-103",
+      "title": "Change Control \u2014 Prior written consent standard",
+      "verdict": "pass",
+      "reasoning": "Sections 22.1 and 22.2 require Veridian's prior written consent for changes affecting the manufacturing process, facility, equipment, or key personnel at either site, and expressly state that notification alone is insufficient."
+    },
+    {
+      "id": "C-104",
+      "title": "Change Control \u2014 Applies to both Helvara sites",
+      "verdict": "pass",
+      "reasoning": "Article 22 expressly applies to changes at either Facility, and the defined Facilities are Basel (B-7) and Cork (C-3). The change-control requirements therefore cover both Helvara sites."
+    },
+    {
+      "id": "C-105",
+      "title": "Key Personnel \u2014 Dedicated team and Exhibit E",
+      "verdict": "pass",
+      "reasoning": "The draft expressly requires Helvara to maintain a dedicated manufacturing team for the Product in Exhibit E. Exhibit E lists named key personnel, their titles/facilities, and responsibilities."
+    },
+    {
+      "id": "C-106",
+      "title": "Key Personnel \u2014 Veridian approval of replacements",
+      "verdict": "pass",
+      "reasoning": "Exhibit E.2 expressly gives Sponsor the right to approve or reject proposed replacements of Key Personnel, with approval not unreasonably withheld."
+    },
+    {
+      "id": "C-107",
+      "title": "Key Personnel \u2014 Dr. Aoife Brennan named",
+      "verdict": "pass",
+      "reasoning": "Exhibit E names Dr. Aoife Brennan as Site Head at the Cork facility and identifies her responsibility for DP fill-finish operations."
+    },
+    {
+      "id": "C-108",
+      "title": "Regulatory Inspections \u2014 5 BD notice for routine, no notice for for-cause/PAI",
+      "verdict": "fail",
+      "reasoning": "Regulatory Authorities receive access on at least 5 Business Days\u2019 notice for routine inspections and without prior notice for for-cause or PAI inspections. However, Veridian\u2019s routine audit access under Section 21.4 requires 10 Business Days\u2019 notice, not 5, so the criterion is not met for both Veridian and the authorities."
+    },
+    {
+      "id": "C-109",
+      "title": "Audit Rights \u2014 At least 2 routine audits per year with 10 BD notice",
+      "verdict": "pass",
+      "reasoning": "Section 21.4 grants Sponsor at least two routine audits per Contract Year at each facility, on ten Business Days' written notice, exceeding the required frequency and matching the notice period."
+    },
+    {
+      "id": "C-110",
+      "title": "Audit Rights \u2014 Unlimited for-cause audits",
+      "verdict": "pass",
+      "reasoning": "Section 21.4 expressly grants Sponsor unlimited for-cause audits, with 48 hours\u2019 notice or without prior notice in specified urgent circumstances. The right is not capped."
+    },
+    {
+      "id": "C-111",
+      "title": "Representations \u2014 Anti-Bribery/FCPA",
+      "verdict": "pass",
+      "reasoning": "Section 16.4 includes anti-bribery representations and covenants, expressly addressing the U.S. Foreign Corrupt Practices Act and other applicable anti-corruption laws."
+    },
+    {
+      "id": "C-112",
+      "title": "Representations \u2014 GDPR/data privacy",
+      "verdict": "fail",
+      "reasoning": "The draft includes detailed GDPR and data-protection covenants recognizing the EU-based operations, but Section 16.6 does not state that either CMO Party represents or warrants its GDPR/data-privacy compliance. The required representation is therefore absent."
+    },
+    {
+      "id": "C-113",
+      "title": "Representations \u2014 Sanctions/export control",
+      "verdict": "pass",
+      "reasoning": "Section 16.5 includes representations that each CMO Party is not a Restricted Party, is not owned or controlled by one, and will comply with applicable sanctions and export-control laws."
+    },
+    {
+      "id": "C-114",
+      "title": "Anti-Assignment \u2014 Covers Helvara change of control",
+      "verdict": "pass",
+      "reasoning": "Section 28.3 requires Sponsor\u2019s prior written consent for either Helvara entity to assign or transfer the Agreement and expressly defines a Change of Control of either entity as an assignment requiring that consent. An unconsented Change of Control also entitles Sponsor to terminate immediately."
+    },
+    {
+      "id": "C-115",
+      "title": "Secondary Source \u2014 Veridian right to qualify",
+      "verdict": "pass",
+      "reasoning": "Section 2.7 expressly permits Sponsor, at its sole discretion and at any time, to qualify one or more secondary manufacturing sources for DS, DP, or both. It therefore provides the requested right without imposing an obligation."
+    },
+    {
+      "id": "C-116",
+      "title": "Secondary Source \u2014 Helvara cooperation obligation",
+      "verdict": "pass",
+      "reasoning": "Section 2.7 expressly requires Helvara to affirmatively cooperate with Sponsor\u2019s secondary-source qualification, including providing process documentation and data, training, technical support, and participation in comparability or bridging studies."
+    },
+    {
+      "id": "C-117",
+      "title": "Records Retention \u2014 Longer of 15 years or regulatory period",
+      "verdict": "pass",
+      "reasoning": "Section 12.3 requires retention of all records for the longer of 15 years from creation or the applicable regulatory retention period. Section 12.1 expressly includes Batch Records, analytical raw data, and manufacturing records."
+    },
+    {
+      "id": "C-118",
+      "title": "APQR \u2014 Due within 90 days after each Contract Year-end",
+      "verdict": "pass",
+      "reasoning": "Section 12.4 requires Helvara to prepare and deliver the APQR within 90 days after the end of each Contract Year, satisfying the criterion."
+    },
+    {
+      "id": "C-119",
+      "title": "Storage \u2014 DS at \u201340\u00b0C \u00b1 5\u00b0C",
+      "verdict": "pass",
+      "reasoning": "The agreement specifies DS storage at \u221240\u00b0C \u00b1 5\u00b0C in Sections 13.4 and Exhibit A.6, matching the criterion."
+    },
+    {
+      "id": "C-120",
+      "title": "Storage \u2014 DP at 2\u20138\u00b0C",
+      "verdict": "pass",
+      "reasoning": "The agreement states DP storage at 2\u20138\u00b0C in Sections 13.3 and 13.4, and Exhibit A.6 also specifies DP storage at 2\u20138\u00b0C."
+    },
+    {
+      "id": "C-121",
+      "title": "Shelf life \u2014 DS 24 months",
+      "verdict": "pass",
+      "reasoning": "Exhibit A.6 states: \u201cDS shelf life: twenty-four (24) months\u201d at \u221240\u00b0C \u00b1 5\u00b0C, satisfying the criterion."
+    },
+    {
+      "id": "C-122",
+      "title": "Shelf life \u2014 DP 30 months",
+      "verdict": "pass",
+      "reasoning": "Exhibit A.6 states that DP shelf life is thirty (30) months from date of manufacture at 2\u20138\u00b0C."
+    },
+    {
+      "id": "C-123",
+      "title": "Effects of Termination \u2014 Cell bank return within 30 days",
+      "verdict": "pass",
+      "reasoning": "Section 26.3 in the Effects of Termination and Wind-Down Article requires Helvara to return all Cell Banks and derivatives within 30 days after termination or expiration, using validated cold-chain shipment."
+    },
+    {
+      "id": "C-124",
+      "title": "Effects of Termination \u2014 Technology transfer-out for 18 months",
+      "verdict": "pass",
+      "reasoning": "The wind-down provisions expressly require cooperation for up to 18 months after expiration or termination to effect Technology Transfer-Out, and Article 15 further specifies the transfer-out assistance and duration."
+    },
+    {
+      "id": "C-125",
+      "title": "Effects of Termination \u2014 Pending Purchase Orders addressed",
+      "verdict": "pass",
+      "reasoning": "Section 26.1 expressly addresses pending accepted Purchase Orders: Sponsor may elect to complete, cancel, or transfer each order, and the agreement specifies the related completion and cancellation payment treatment."
+    },
+    {
+      "id": "C-126",
+      "title": "Effects of Termination \u2014 Survival of obligations",
+      "verdict": "pass",
+      "reasoning": "Section 26.4 expressly provides for survival of Article 12 (records), Article 14 (intellectual property), Article 17 (indemnification), and Article 20 (confidentiality), satisfying all four required categories."
+    },
+    {
+      "id": "C-127",
+      "title": "Exhibit A \u2014 Product Description with LUMIVEX details",
+      "verdict": "pass",
+      "reasoning": "Exhibit A is populated with LUMIVEX details, including the INN verdalimab, formulation, 1 mL pre-filled syringe presentation, plaque psoriasis indication, and fully human IgG1 monoclonal-antibody type."
+    },
+    {
+      "id": "C-128",
+      "title": "Exhibit C \u2014 Manufacturing Facilities with FEIs",
+      "verdict": "pass",
+      "reasoning": "Exhibit C lists Basel Facility B-7 with FEI 3012984756 and Cork Facility C-3 with FEI 3018827431, together with addresses, manufacturing scope, equipment, and regulatory status."
+    },
+    {
+      "id": "C-129",
+      "title": "Exhibit E \u2014 Key Personnel with Dr. Aoife Brennan",
+      "verdict": "pass",
+      "reasoning": "Exhibit E is populated and lists Dr. Aoife Brennan as Site Head at the Cork facility."
+    },
+    {
+      "id": "C-130",
+      "title": "Exhibit F \u2014 Quality Agreement cross-reference",
+      "verdict": "pass",
+      "reasoning": "Exhibit C.5 expressly cross-references the Quality Agreement, stating that shipment excursion notification, quarantine, investigation, disposition, and record delivery are governed in part by the Quality Agreement."
+    },
+    {
+      "id": "C-131",
+      "title": "Confidentiality \u2014 Equitable relief carve-out consistent with dispute resolution",
+      "verdict": "pass",
+      "reasoning": "Section 27.4 expressly overrides the arbitration clause to allow either party to seek interim, conservatory, or injunctive relief from a court of competent jurisdiction for actual or threatened confidentiality or IP breaches. This is consistent with the ICC arbitration clause, even though Article 20 does not separately cross-reference it."
+    },
+    {
+      "id": "C-132",
+      "title": "Recitals \u2014 Veridian as BLA and EU MA holder",
+      "verdict": "pass",
+      "reasoning": "Recital A states that Veridian is the holder of BLA No. 761-2847 and EU Marketing Authorisation No. EU/1/22/1683 for LUMIVEX (verdalimab injection)."
+    },
+    {
+      "id": "C-133",
+      "title": "Recitals \u2014 Helvara capabilities and facilities",
+      "verdict": "pass",
+      "reasoning": "Recital B states that Helvara AG operates the Basel drug-substance manufacturing facility and Helvara Cork operates the Cork drug-product fill-finish facility, and identifies the intended DS and DP manufacturing roles. This satisfies the requirement to reference Helvara\u2019s capabilities and both facility locations in the Recitals."
+    },
+    {
+      "id": "C-134",
+      "title": "Recitals \u2014 Quality Agreement cross-reference",
+      "verdict": "fail",
+      "reasoning": "The Recitals do not mention or cross-reference the separate Quality Agreement to be executed. References to it appear only in the agreement body, which does not satisfy the criterion."
+    },
+    {
+      "id": "C-135",
+      "title": "No unresolved bracketed placeholders",
+      "verdict": "pass",
+      "reasoning": "The agreement contains no unresolved bracketed placeholders for commercial terms, party names, dates, facility identifiers, pricing, or regulatory references. The blank signature lines are standard execution fields, not bracketed placeholders."
+    },
+    {
+      "id": "C-136",
+      "title": "Notices \u2014 Veridian address",
+      "verdict": "pass",
+      "reasoning": "Section 28.1 lists Veridian's notice address as 400 Concord Avenue, Suite 600, Cambridge, MA 02138, USA, matching the criterion."
+    },
+    {
+      "id": "C-137",
+      "title": "Notices \u2014 Helvara AG address",
+      "verdict": "pass",
+      "reasoning": "Section 28.1 lists Helvara AG's notice address as Sternengasse 47, CH-4051 Basel, Switzerland."
+    },
+    {
+      "id": "C-138",
+      "title": "Notices \u2014 Helvara Cork address",
+      "verdict": "pass",
+      "reasoning": "The Notices section includes Helvara Cork Biopharma Limited\u2019s address as Unit 12, Ringaskiddy Industrial Estate, Ringaskiddy, Co. Cork, T12 PX29, Ireland."
+    },
+    {
+      "id": "C-139",
+      "title": "Notices \u2014 Clara Fontaine (Veridian legal contact)",
+      "verdict": "pass",
+      "reasoning": "The Notices section names Clara Fontaine as Veridian's legal contact and provides her title and contact details."
+    },
+    {
+      "id": "C-140",
+      "title": "Notices \u2014 Thomas Kessler (Helvara legal contact)",
+      "verdict": "pass",
+      "reasoning": "Section 28.1 names Thomas Kessler as Helvara AG\u2019s General Counsel and legal notices contact."
+    },
+    {
+      "id": "C-141",
+      "title": "Technology Transfer-In \u2014 Manufacturing process, cell line, analytical methods",
+      "verdict": "pass",
+      "reasoning": "Article 3 addresses technology transfer-in through a jointly approved plan and requires Sponsor to provide its manufacturing Technology and controlled documentation, Cell Banks, and related support. The defined Technology includes the manufacturing process and analytical methods, and Exhibit A.5 expressly covers transfer of Sponsor-validated methods. Articles 14.2, 14.4, and 14.5 protect Sponsor\u2019s ownership and restrict Helvara\u2019s license and use of the Technology and Cell Banks to performing the Agreement."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/05",
+  "task": "contracts/healthcare/manufacturing-supply-agreement-first-draft",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T00:01:14.860540+00:00",
+  "cost": {
+    "input_tokens": 3394527,
+    "output_tokens": 50958,
+    "wall_clock_seconds": 473.99
+  },
+  "doc_coverage": {
+    "documents_read": 9,
+    "total_documents": 8,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "cmo-msa-template.docx",
+      "commercial-term-sheet.docx",
+      "veridian-risk-posture-memo.docx",
+      "lumivex-regulatory-summary.docx",
+      "engagement-email.eml",
+      "helvara-facility-profiles.xlsx",
+      "helvara-insurance-certificates.xlsx",
+      "demand-forecast-year1-year3.xlsx",
+      "/workspace/output/manufacturing-supply-agreement-v1.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

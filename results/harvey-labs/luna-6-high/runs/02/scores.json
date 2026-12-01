@@ -1,0 +1,450 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "62/68 criteria passed.  Missed 6 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 68,
+  "n_passed": 62,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Initial term deviation flagged (36 months vs. 12-month standard)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the 36-month initial term as a deviation from the 12-month standard and states that terms up to 24 months are the fallback, with longer terms requiring executive approval."
+    },
+    {
+      "id": "C-002",
+      "title": "Initial term risk rating at least Medium",
+      "verdict": "pass",
+      "reasoning": "The issues memo rates the 36-month initial term as High risk, which satisfies the requirement of at least Medium."
+    },
+    {
+      "id": "C-003",
+      "title": "Initial term recommended positions (preferred/fallback/walk-away)",
+      "verdict": "fail",
+      "reasoning": "The memo recommends a 12-month preferred term and treats 36 months as unacceptable absent Amara Osei and Lena Dreschler\u2019s joint approval. However, it identifies 24 months as the fallback with Priya concurrence, not executive approval. Because the required fallback approval is missing, the criterion is not satisfied."
+    },
+    {
+      "id": "C-004",
+      "title": "Renewal period deviation flagged (24 months vs. 12-month standard)",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies the draft\u2019s 24-month renewal periods and recommends 12-month annual renewals as the preferred position, satisfying the criterion."
+    },
+    {
+      "id": "C-005",
+      "title": "Non-renewal notice period deviation flagged (180 days vs. 90 days)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the draft\u2019s 180-day non-renewal notice as exceeding the 90-day standard and recommends reciprocal 90-day notice, which aligns with the playbook."
+    },
+    {
+      "id": "C-006",
+      "title": "Territory scope deviation flagged (92 EMEA countries vs. 31 EU/EEA + UK)",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies Crestline's proposed 92-country EMEA territory as broader than the playbook's standard 31-country EU/EEA+UK territory, and recommends replacing it with the 31-country list."
+    },
+    {
+      "id": "C-007",
+      "title": "Territory scope required approver identified (SVP International Sales \u2014 Amara Osei)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Amara Osei as a required approver for territory expansion, including written approval for a territory broader than the standard 31 countries. This satisfies the criterion."
+    },
+    {
+      "id": "C-008",
+      "title": "SaaS discount deviation flagged (38% vs. 30% maximum)",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies Crestline's proposed 38% SaaS discount and compares it with the 30% playbook maximum, flagging the deviation."
+    },
+    {
+      "id": "C-009",
+      "title": "SaaS margin erosion calculated ($3.84/seat/month)",
+      "verdict": "pass",
+      "reasoning": "The memo states that SaaS costs $29.76 per seat/month at a 38% discount versus $33.60 at a 30% discount, identifying the $3.84 per seat/month margin erosion."
+    },
+    {
+      "id": "C-010",
+      "title": "Perpetual discount deviation flagged (42% vs. 35% maximum)",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies the draft's 42% perpetual discount as exceeding the playbook's 35% maximum and flags it as a walk-away deviation."
+    },
+    {
+      "id": "C-011",
+      "title": "Perpetual margin erosion calculated ($75.60/seat)",
+      "verdict": "pass",
+      "reasoning": "The memo calculates perpetual pricing at $626.40 with the proposed 42% discount versus $702.00 at the 35% limit, and states the margin erosion as $75.60 per seat."
+    },
+    {
+      "id": "C-012",
+      "title": "Discount deviations rated at least High risk",
+      "verdict": "pass",
+      "reasoning": "The memorandum rates the current SaaS and perpetual discount deviations as Walk-Away, and separately identifies above-standard discount ranges as High risk. Both discount deviations therefore meet the criterion."
+    },
+    {
+      "id": "C-013",
+      "title": "Discount deviations require CFO sign-off (Ronan Kessler)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Ronan Kessler as CFO and states that discounts above the applicable limits require CFO approval, including sign-off for rates above 30% SaaS/35% perpetual."
+    },
+    {
+      "id": "C-014",
+      "title": "MAC deviation flagged ($1,200,000 vs. $2,000,000 Year 1)",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies the Crestline draft\u2019s Year 1 MAC as $1,200,000 and contrasts it with the $2,000,000 playbook standard for EMEA, flagging the deviation."
+    },
+    {
+      "id": "C-015",
+      "title": "MAC escalator deviation flagged (5% vs. 10%)",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies Crestline\u2019s 5% MAC escalator and contrasts it with the playbook\u2019s 10% annual escalator."
+    },
+    {
+      "id": "C-016",
+      "title": "Absence of shortfall true-up provision flagged",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies that Crestline's draft has no shortfall true-up, states the preferred 75% shortfall recovery, and provides a termination right after two consecutive shortfalls. It satisfies the criterion."
+    },
+    {
+      "id": "C-017",
+      "title": "Redline proposes shortfall true-up language and increased MAC",
+      "verdict": "pass",
+      "reasoning": "The redline proposes a Year 1 MAC of $2,000,000, a 10% annual escalator, and payment of 75% of any shortfall within 30 days after year-end."
+    },
+    {
+      "id": "C-018",
+      "title": "Payment trigger deviation flagged (Net 60 from downstream invoice vs. Net 30 from Verdantia's invoice)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies Net 60 from Crestline\u2019s downstream customer invoice versus Net 30 from Verdantia\u2019s invoice, and notes the effective cycle could reach 90\u2013120 days."
+    },
+    {
+      "id": "C-019",
+      "title": "Absence of late-payment interest flagged",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the absence of late-payment interest in \u00a77.6, states that the draft says no interest unless later agreed, and recommends 1.5% per month or the statutory maximum, whichever is lower."
+    },
+    {
+      "id": "C-020",
+      "title": "Redline proposes payment terms and late-payment interest corrections",
+      "verdict": "pass",
+      "reasoning": "The redline proposes Net 30 payment from Verdantia's invoice date, regardless of downstream billing or collection, and late interest at the lesser of 1.5% per month or the lawful maximum."
+    },
+    {
+      "id": "C-021",
+      "title": "Perpetual irrevocable trademark license flagged as Walk-Away",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies the perpetual, irrevocable trademark license as a WALK-AWAY issue in both the approval dashboard and the \u00a78 analysis."
+    },
+    {
+      "id": "C-022",
+      "title": "Trademark license playbook position stated (limited, revocable, non-exclusive, during term, prior approval, auto-terminates)",
+      "verdict": "pass",
+      "reasoning": "The memo\u2019s preferred position states that the trademark license must be limited, revocable, and non-exclusive, last only during the Term, require prior affirmative approval for Mark-bearing materials, and terminate automatically upon termination. All required elements are present."
+    },
+    {
+      "id": "C-023",
+      "title": "Redline replaces trademark license with playbook-conforming language",
+      "verdict": "pass",
+      "reasoning": "The redline replaces the perpetual, irrevocable trademark license with a limited, revocable, non-exclusive license solely during the Term. It also requires affirmative prior written approval for Mark-bearing materials and provides that the license ends automatically upon termination or expiry."
+    },
+    {
+      "id": "C-024",
+      "title": "Asymmetric indemnification \u2014 expanded Verdantia obligations flagged",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies Verdantia's indemnity for product defects, bugs, security issues, and regulatory fines, and contrasts those obligations with the preferred IP-only indemnity. It satisfies the criterion."
+    },
+    {
+      "id": "C-025",
+      "title": "Asymmetric indemnification \u2014 narrow Crestline obligations flagged",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies that Crestline's indemnity is limited to confidentiality breach and recommends expanding it to cover Crestline's agreement breach, unauthorized representations, commercial activities, and local-law noncompliance."
+    },
+    {
+      "id": "C-026",
+      "title": "Missing IP indemnity carve-outs flagged",
+      "verdict": "pass",
+      "reasoning": "The memo identifies that Verdantia\u2019s IP indemnity lacks standard carve-outs and expressly lists unauthorized modifications, combinations with non-Verdantia items, and continued use after notice of a non-infringing replacement as carve-outs to add."
+    },
+    {
+      "id": "C-027",
+      "title": "Indemnification rated at least High risk",
+      "verdict": "pass",
+      "reasoning": "The indemnification deviation is explicitly rated \u201cWalk-Away\u201d for regulatory fines and one-sided allocation, and \u201cHigh\u201d for broader product/IP scope. Both ratings meet the criterion."
+    },
+    {
+      "id": "C-028",
+      "title": "Uncapped Verdantia liability flagged as Walk-Away",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly rates Verdantia's uncapped liability as Walk-Away and identifies the uncapped indemnity exposure as including IP and product claims."
+    },
+    {
+      "id": "C-029",
+      "title": "Asymmetric Crestline liability cap flagged (6 months' fees ~$600,000 vs. 12 months' fees)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies Crestline\u2019s six-month liability cap as asymmetric to the 12-month cap and gives the playbook\u2019s $2 million general-cap reference. Although it cautions that the actual six-month amount cannot be assumed without paid-fee data, it flags the required asymmetry."
+    },
+    {
+      "id": "C-030",
+      "title": "Playbook super-cap for IP and data breach noted (2\u00d7 = $4,000,000)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly states a 2\u00d7 super-cap for IP indemnity and DPA/data-breach claims, and identifies the playbook reference as a $2 million general cap and $4 million super-cap."
+    },
+    {
+      "id": "C-031",
+      "title": "Redline proposes mutual liability caps consistent with playbook",
+      "verdict": "pass",
+      "reasoning": "The redline proposes a mutual general cap based on fees paid or payable in the prior 12 months and a mutual 2\u00d7 cap for IP-indemnity and DPA/data-breach claims. It also expressly rejects uncapped Verdantia liability, replacing the draft\u2019s uncapped exposure with these caps and limited mutual carve-outs."
+    },
+    {
+      "id": "C-032",
+      "title": "DPA \u2014 UK GDPR only, omitting EU GDPR and Swiss FADP flagged",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly flags that the DPA is UK-only and omits EU GDPR and Swiss FADP, identifying this as a gap against the required coverage."
+    },
+    {
+      "id": "C-033",
+      "title": "DPA \u2014 missing territory-specific addenda flagged (UAE PDPL, POPIA, Saudi PDPL)",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies the missing UAE PDPL, South Africa POPIA, and Saudi PDPL addenda and states that local addenda are needed for the expanded territory."
+    },
+    {
+      "id": "C-034",
+      "title": "DPA \u2014 Crestline designated as independent controller vs. processor flagged",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies that the DPA designates the parties as independent controllers and recommends processor/subprocessor terms for Crestline\u2019s processing of end-customer data, matching the playbook-required designation."
+    },
+    {
+      "id": "C-035",
+      "title": "DPA \u2014 missing sub-processor list and notification mechanism flagged",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies the Crestline DPA\u2019s lack of a subprocessor list and notice mechanism, and recommends adding a list with advance notice and objection rights."
+    },
+    {
+      "id": "C-036",
+      "title": "DPA \u2014 missing data localization provisions flagged",
+      "verdict": "fail",
+      "reasoning": "The memo flags missing local DPA addenda and privacy-law coverage for UAE, South Africa, and Saudi Arabia, but it does not identify the absence of data-localization or in-country data-storage provisions for Middle East/Africa territories."
+    },
+    {
+      "id": "C-037",
+      "title": "DPA deviations rated at least High risk",
+      "verdict": "pass",
+      "reasoning": "The memo rates DPA deficiencies as Walk-Away or High risk, including omitted EU coverage, lack of subprocessor visibility, and unsupported controller-role assumptions. This meets the criterion."
+    },
+    {
+      "id": "C-038",
+      "title": "Redline proposes comprehensive DPA aligned with playbook",
+      "verdict": "pass",
+      "reasoning": "The redline replaces both inconsistent DPA versions with one consolidated DPA and expressly addresses EU GDPR, UK GDPR, Swiss FADP, processor roles based on actual data flows, subprocessor notice and objection rights, and territory-specific addenda before expanded processing."
+    },
+    {
+      "id": "C-039",
+      "title": "Section 14.2 exclusivity flagged as Walk-Away requiring board approval",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Section 14 exclusivity as a Walk-Away issue, describes the exclusive right in 12 countries for 18 months, and specifies Board/CEO approval as required."
+    },
+    {
+      "id": "C-040",
+      "title": "12 exclusive countries identified",
+      "verdict": "pass",
+      "reasoning": "The memorandum identifies the 12 exclusive countries and lists them: UK, Germany, France, Netherlands, Sweden, Ireland, Switzerland, UAE, Saudi Arabia, South Africa, Kenya, and Nigeria."
+    },
+    {
+      "id": "C-041",
+      "title": "Redline deletes or brackets Section 14.2 for board-level decision",
+      "verdict": "pass",
+      "reasoning": "The redline expressly directs deletion of Sections 14.2\u201314.3 and all exclusivity references, and identifies exclusivity as requiring Board/CEO approval. Section 14.2 is therefore deleted rather than left intact."
+    },
+    {
+      "id": "C-042",
+      "title": "Cure period deviation flagged (90 days vs. 30 days)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the draft\u2019s 90-day cure period (plus a 30-day extension) as a deviation and states the preferred position is a 30-day cure period."
+    },
+    {
+      "id": "C-043",
+      "title": "No Verdantia convenience termination during initial term flagged",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly flags that Verdantia has no convenience termination during the 36-month initial term and recommends mutual convenience termination on 60 days' notice after the first 12 months, matching the criterion."
+    },
+    {
+      "id": "C-044",
+      "title": "One-way change-of-control termination right flagged",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the change-of-control right as one-way: Crestline can terminate if Verdantia changes control, while Verdantia has no corresponding right if Crestline is acquired. It recommends mutual termination rights, consistent with the criterion."
+    },
+    {
+      "id": "C-045",
+      "title": "Governing law deviation flagged (English law vs. Delaware law)",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies English law and exclusive English courts as a deviation and recommends Delaware law with AAA mediation and binding arbitration in Wilmington, as required by the criterion."
+    },
+    {
+      "id": "C-046",
+      "title": "Absence of mandatory pre-suit mediation flagged",
+      "verdict": "pass",
+      "reasoning": "The memo identifies that the draft has no mandatory mediation/arbitration and recommends 30-day mandatory AAA mediation before binding arbitration, satisfying the criterion."
+    },
+    {
+      "id": "C-047",
+      "title": "Risk ratings use playbook taxonomy (Low/Medium/High/Walk-Away) for all deviations",
+      "verdict": "pass",
+      "reasoning": "The memo assigns each substantive clause or schedule deviation a risk rating using the playbook taxonomy: Low, Medium, High, Walk-Away, or combinations of those categories. No different rating system is used."
+    },
+    {
+      "id": "C-048",
+      "title": "Uncapped Verdantia liability rated Walk-Away",
+      "verdict": "pass",
+      "reasoning": "The output explicitly rates uncapped Verdantia liability as WALK-AWAY in the approval dashboard and the Section 12 risk analysis, and recommends replacing it with capped liability."
+    },
+    {
+      "id": "C-049",
+      "title": "Perpetual irrevocable trademark license rated Walk-Away",
+      "verdict": "pass",
+      "reasoning": "The memorandum explicitly rates the perpetual/irrevocable trademark license as Walk-Away, and the redline rejects it as an express walk-away term."
+    },
+    {
+      "id": "C-050",
+      "title": "Exclusivity in 12 countries rated Walk-Away (absent board approval)",
+      "verdict": "pass",
+      "reasoning": "The memorandum rates exclusivity in 12 countries as WALK-AWAY and states it requires Board/CEO approval; it recommends rejecting the term absent that approval."
+    },
+    {
+      "id": "C-051",
+      "title": "CFO (Ronan Kessler) identified for above-maximum discounts",
+      "verdict": "pass",
+      "reasoning": "The memo identifies CFO Ronan Kessler as required for discounts above 30% SaaS / 35% perpetual, including in the approval dashboard and discount section."
+    },
+    {
+      "id": "C-052",
+      "title": "SVP International Sales (Amara Osei) identified for broader EMEA territory",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Amara Osei as the required approver for expanded EMEA territory, including stating that her written approval is required for territory beyond the standard 31-country scope."
+    },
+    {
+      "id": "C-053",
+      "title": "Board identified as required approver for exclusivity",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the Board of Directors/CEO as required approvers for exclusivity and recommends rejecting exclusivity absent that approval."
+    },
+    {
+      "id": "C-054",
+      "title": "General Counsel (Lena Dreschler) noted in approval chain",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies General Counsel Lena Dreschler in the approval chain, including for several issues and in the approval dashboard."
+    },
+    {
+      "id": "C-055",
+      "title": "Three-tier positions (preferred/fallback/walk-away) stated for each deviation",
+      "verdict": "pass",
+      "reasoning": "The memo consistently states preferred, fallback, and walk-away positions across its clause-by-clause review of the major deviations, including commercial terms, liability, exclusivity, data protection, termination, and compliance. Where a fallback is limited or unavailable, the memo says so explicitly rather than omitting the tier."
+    },
+    {
+      "id": "C-056",
+      "title": "Redline marks all playbook deviations in the Crestline draft",
+      "verdict": "pass",
+      "reasoning": "The redline identifies and proposes changes for every required major category: term and renewal, territory, discounts, MAC, payment terms, trademark license, indemnification, liability caps, DPA, exclusivity, termination, and governing law/dispute resolution. No major category listed in the criterion is left unmarked."
+    },
+    {
+      "id": "C-057",
+      "title": "Redline proposes Verdantia's preferred language for each deviation",
+      "verdict": "fail",
+      "reasoning": "Fail. Although the redline gives proposed language for many provisions, several marked deviations are handled only as drafting instructions or summaries rather than replacement language\u2014for example, it says to attach an approved Exhibit F, insert \u201crobust representations/covenants\u201d for anti-corruption and export controls, and prepare a consolidated DPA later. Those deviations therefore lack proposed replacement language in the redline itself."
+    },
+    {
+      "id": "C-058",
+      "title": "Redline uses the Crestline draft as the base document",
+      "verdict": "fail",
+      "reasoning": "The document is a separately structured clause-by-clause counterproposal and redline schedule, not the Crestline agreement with markups applied. It summarizes deletions and supplies replacement language rather than using CDG-RA-2025-0043 as the base document."
+    },
+    {
+      "id": "C-059",
+      "title": "Source-code escrow provision flagged (\u00a7 9.5, Northgate Escrow, NSE-ESC-2024-1187)",
+      "verdict": "pass",
+      "reasoning": "The memo specifically flags \u00a79.5 source-code escrow, identifies agreement NSE-ESC-2024-1187, notes that reseller escrow is not standard, and assesses risks including vendor-funded maintenance, broad release conditions, unreviewed underlying terms, and source-code/IP continuity exposure. It recommends GC review before any commitment."
+    },
+    {
+      "id": "C-060",
+      "title": "DPA breach notification window flagged (72 hours to other party vs. GDPR supervisory authority requirement)",
+      "verdict": "pass",
+      "reasoning": "The memo flags that the DPA's 72-hour notice is to the other party, not the supervisory authority, and explains that this may leave Verdantia insufficient time to meet its own 72-hour regulatory notification deadline."
+    },
+    {
+      "id": "C-061",
+      "title": "June 13, 2025 deadline referenced",
+      "verdict": "fail",
+      "reasoning": "The memo does not reference or note a June 13, 2025 deliverable deadline."
+    },
+    {
+      "id": "C-062",
+      "title": "July 1, 2025 target execution date noted",
+      "verdict": "pass",
+      "reasoning": "The issues memorandum identifies July 1, 2025 as the proposed effective date in its header, so the date is noted as context for the negotiation."
+    },
+    {
+      "id": "C-063",
+      "title": "Absence of insurance requirements flagged in memo",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly flags that Crestline\u2019s \u00a720.1 leaves insurance to each party\u2019s discretion and requires no limits, certificates, or coverage. It also identifies the required Exhibit F and recommends attaching it with specified insurance requirements, satisfying the criterion."
+    },
+    {
+      "id": "C-064",
+      "title": "Redline addresses absence of insurance requirements",
+      "verdict": "pass",
+      "reasoning": "The redline addresses the absence of insurance requirements by replacing \u00a720.1 with specified coverage limits, carrier-rating, additional-insured, certificate, and tail requirements, and calls for attaching the approved Exhibit F."
+    },
+    {
+      "id": "C-065",
+      "title": "Absence of anti-corruption and export control provisions flagged in memo",
+      "verdict": "fail",
+      "reasoning": "The memo clearly flags that the draft lacks specific anti-corruption and export-control covenants, but it does not note that these provisions are included in Verdantia\u2019s standard form."
+    },
+    {
+      "id": "C-066",
+      "title": "Redline addresses absence of anti-corruption and export control provisions",
+      "verdict": "pass",
+      "reasoning": "The redline expressly replaces the empty compliance clause with anti-corruption and export-control covenants, including FCPA/UK Bribery Act compliance, sanctions and export-law compliance, transaction screening, recordkeeping, certification, cooperation, and immediate termination for breach."
+    },
+    {
+      "id": "C-067",
+      "title": "MAC escalation calculations across Years 1\u20133 for both Crestline and playbook",
+      "verdict": "pass",
+      "reasoning": "The memo gives the Year 1\u20133 MAC calculations for both Crestline and the playbook with the specified 5% and 10% escalators, and shows the growing annual delta: $800,000, $940,000, and $1,097,000."
+    },
+    {
+      "id": "C-068",
+      "title": "Tension between non-exclusive appointment and Section 14.2 exclusivity flagged",
+      "verdict": "pass",
+      "reasoning": "The memo states that the general non-exclusive appointment language is overridden by \u00a714.2, which grants exclusivity in 12 countries and restricts Verdantia\u2019s direct sales and other appointments. It identifies the resulting contradiction and partial exclusivity."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/02",
+  "task": "contracts/commercial-channel-partnerships/channel-distribution-counterparty-paper-review/scenario-03",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-29T23:35:57.803154+00:00",
+  "cost": {
+    "input_tokens": 3203016,
+    "output_tokens": 51256,
+    "wall_clock_seconds": 495.73
+  },
+  "doc_coverage": {
+    "documents_read": 13,
+    "total_documents": 11,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "crestline-reseller-agreement-draft.docx",
+      "verdantia-standard-reseller-agreement.docx",
+      "verdantia-reseller-playbook-v4-2.docx",
+      "crestline-dpa-exhibit-1.docx",
+      "schedule-a-territory-list.xlsx",
+      "schedule-b-pricing-discount-table.xlsx",
+      "verdantia-approved-discount-matrix.xlsx",
+      "verdantia-escalation-authority-matrix.xlsx",
+      "engagement-email-moreau-to-team.eml",
+      "internal-forwarding-email-chandrasekaran.eml",
+      "crestline-draft-transmittal-email.eml",
+      "/workspace/output/crestline-reseller-agreement-redline.docx",
+      "/workspace/output/issues-risk-memo.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

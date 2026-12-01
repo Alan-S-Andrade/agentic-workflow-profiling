@@ -1,0 +1,499 @@
+                                                RESTRICTIVE COVENANT AGREEMENT | SILVERLEAF
+
+
+
+       RESTRICTIVE COVENANT AGREEMENT
+                          Founder-Side Draft for Discussion
+                       DATED AS OF MAY 1, 2025 (THE CLOSING DATE)
+
+  DRAFT — SUBJECT TO REVIEW AGAINST THE COMPLETE MIPA, THE EXECUTED TERM SHEET,
+   AND THE NEW EMPLOYMENT AGREEMENT. NOT FOR SIGNATURE UNTIL ALL BRACKETED /
+               OPEN ITEMS AND CROSS-DOCUMENT ISSUES ARE RESOLVED.
+
+This Restrictive Covenant Agreement (this “Agreement”) is entered into as of May 1, 2025
+(the “Effective Date”), by and among Hargrove Capital Partners LLC, a Delaware limited
+liability company (“Buyer”), Silverleaf Environmental Solutions LLC, a North Carolina
+limited liability company (the “Company”), and Dr. Marcus W. Ellingham, an individual
+residing in Charlotte, North Carolina (“Founder”). Buyer, the Company, and Founder are
+each a “Party” and collectively the “Parties.”
+
+RECITALS
+A. Buyer, the Company, and Founder are parties to that certain Membership Interest
+Purchase Agreement dated March 14, 2025 (as amended in writing, the “MIPA”), pursuant
+to which Buyer is acquiring all of the membership interests of the Company at the Closing.
+B. The Company provides environmental remediation, environmental consulting, PFAS
+contamination assessment and remediation, brownfield redevelopment, and related
+environmental regulatory compliance consulting services (the “Business”). The Company
+has developed goodwill, client relationships, technical know-how, and a regional reputation
+in connection with the Business.
+C. At the Closing, Founder is expected to enter into a new employment agreement with
+the Company under which he will serve as President for a three-year term, with the
+compensation and other terms provided therein (the “New Employment Agreement”).
+D. This Agreement is intended to implement the restrictive covenant arrangements
+contemplated by Section 7.2(d) of the MIPA and the restrictive covenant term sheet dated
+February 28, 2025 (the “Term Sheet”). This founder-side draft proposes clarifications and
+exceptions for negotiation; no proposed term that materially departs from the MIPA or
+Term Sheet is agreed unless approved in writing as required by those documents.
+E. Blue Ridge Geotechnical Testing LLC (“Blue Ridge”), in which Founder owns 55% and
+his brother Owen Ellingham owns 45%, is a pre-existing business not included in the sale
+under the MIPA. Founder has disclosed its business and vendor relationship with the
+Company. This draft proposes an express, limited carve-out for Blue Ridge, subject to
+protections for the Company’s client relationships, workforce, confidential information, and
+legitimate competitive interests.
+NOW, THEREFORE, in consideration of the foregoing, the transactions contemplated by
+the MIPA, the post-Closing employment and other consideration described below, and
+other good and valuable consideration, the receipt and sufficiency of which are
+acknowledged, the Parties agree as follows:
+
+
+
+
+                                DRAFT — CONFIDENTIAL   |   1
+                                                  RESTRICTIVE COVENANT AGREEMENT | SILVERLEAF
+
+
+1. DEFINITIONS AND CONSTRUCTION
+1.1 “Affiliate.” With respect to a Person, any other Person that directly or indirectly
+controls, is controlled by, or is under common control with that Person. “Control” means
+the power to direct management or policies, whether through ownership, contract, or
+otherwise. For purposes of Sections 3.3 and 3.4, a “Company Affiliate” means only an
+Affiliate of the Company that conducts the Business and whose relevant personnel or
+clients are within the scope of the applicable definition; it does not include every portfolio
+company of Buyer merely because Buyer or a fund managed by Buyer has an investment in
+that company.
+1.2 “Confidential Information.” Has the meaning in Section 4.1.
+1.3 “Employment Period.” Means the period during which Founder is employed by the
+Company under the New Employment Agreement, beginning on the Effective Date and
+scheduled to end April 30, 2028, unless employment ends earlier in accordance with that
+agreement.
+1.4 “Protected Client.” Means a Person that (a) was a client or customer of the Company
+for Business services at any time during the 24 months immediately preceding the
+Termination Date, or (b) was a Qualified Prospect during that 24-month period. A
+Protected Client includes only the contracting or purchasing entity, and an Affiliate of that
+entity only to the extent the Company was actively pursuing a specific Business
+engagement with that Affiliate and Founder had material business contact with it or
+received its non-public engagement information.
+1.5 “Qualified Prospect.” Means a specifically identifiable Person with respect to which,
+during the 24 months immediately preceding the Termination Date, the Company (a)
+submitted a formal written proposal or bid for identified Business services, (b) entered into
+a written letter of intent or written exclusivity arrangement for a Business engagement, or
+(c) conducted documented, substantive written negotiations concerning a specific Business
+engagement, and as to which Founder had material personal involvement or received non-
+public information. A conference attendee, general networking contact, CRM entry, public
+RFP notice, or entity appearing on a generalized pipeline list without one of clauses (a)–(c)
+is not, by itself, a Qualified Prospect.
+1.6 “Restricted Business.” Means the Business and, for purposes of the activity
+restrictions, the provision of (a) environmental remediation services; (b) environmental
+consulting services; (c) PFAS contamination assessment or remediation; (d) brownfield
+redevelopment services; (e) geotechnical testing; and (f) another service line only to the
+extent that the service is materially competitive with a service actually provided by the
+Company as of the Closing Date. The catch-all in clause (f) does not prohibit participation
+in the environmental sector generally or services that are not materially competitive with
+the Company’s then-current service lines. “Geotechnical testing” does not, by itself,
+include stand-alone laboratory testing conducted by Blue Ridge within the scope of Section
+3.2.
+1.7 “Restricted Territory.” Means the States of North Carolina, South Carolina, Georgia,
+Virginia, Tennessee, Florida, and Alabama, and any other state in which, as of the Closing
+Date, the Company is conducting Business or has an active client receiving Business
+services. For this purpose, a proposal or prospective client alone is not an active client.
+The Parties acknowledge that Alabama is included in the Term Sheet notwithstanding the
+Investment Memorandum’s statement that, as of March 2025, the Company had no active
+Alabama project or client and had only submitted an unawarded proposal to the Mobile
+Bay Industrial Corridor Authority. The scope of this definition is subject to the written
+agreement of the Parties in light of that disclosure.
+
+                                 DRAFT — CONFIDENTIAL   |   2
+                                                 RESTRICTIVE COVENANT AGREEMENT | SILVERLEAF
+
+
+1.8 “Termination Date.” Means the date Founder’s employment with the Company
+actually ends, whether by expiration of the Employment Period or earlier termination for
+any reason.
+1.9 “Covered Personnel.” Means collectively each employee or independent contractor
+of the Company or a Company Affiliate engaged in the Business who, during the 12 months
+preceding the Termination Date, (a) had material business contact with Founder in
+connection with the Business, or (b) about whom Founder received material non-public
+personnel or engagement information in the course of employment. Each such individual is
+a “Covered Person.” Covered Personnel excludes any person who is not then employed or
+engaged by the Company or relevant Company Affiliate, and excludes a Blue Ridge
+employee or contractor not engaged by the Company.
+1.10 Interpretation. “Person” includes an individual, entity, governmental body, or other
+organization. “Including” means “including without limitation.” References to the MIPA or
+another agreement mean that agreement as amended in a writing signed by the parties
+thereto. If a provision of this Agreement is ambiguous, it shall be interpreted according to
+its ordinary meaning in context and not against a Party solely because that Party or its
+counsel prepared it.
+
+2. CONSIDERATION; ACKNOWLEDGMENT
+2.1 Consideration. The Parties acknowledge that Founder’s covenants are given in
+connection with the sale of the Membership Interests and the goodwill acquired under the
+MIPA, for which the Purchase Price is $52,500,000, and in connection with Founder’s post-
+Closing employment at an annual base salary of $350,000 and a target annual bonus of
+40% of base salary, together with the 5% profits interest described in the New
+Employment Agreement. The Purchase Price is payable and subject to the escrow and
+other terms of the MIPA; nothing in this Agreement changes the Purchase Price, the
+$5,000,000 indemnity escrow, or the allocation of consideration under the MIPA.
+2.2 No double counting; consideration preserved. The consideration described in
+Section 2.1 is in addition to the Garden Leave Payment (if applicable) under Section 6. No
+payment or benefit under the MIPA, the New Employment Agreement, or this Agreement
+shall be treated as a setoff against the Garden Leave Payment, except for required tax
+withholding.
+2.3 Acknowledgment. Founder acknowledges that the restrictions are intended to
+protect goodwill and legitimate business interests acquired in the transaction, subject to
+the express limits, exceptions, and procedures in this Agreement. No acknowledgment in
+this Agreement is a stipulation that any restriction is reasonable or enforceable in every
+circumstance or jurisdiction.
+
+3. RESTRICTIVE COVENANTS
+3.1 Non-competition. During the Employment Period and for four (4) years following the
+Termination Date (the “Non-Competition Period”), Founder shall not, directly or indirectly,
+within the Restricted Territory, own, operate, manage, control, or provide services to a
+Person in connection with the Restricted Business in a capacity in which Founder would
+perform, direct, or materially assist Restricted Business activities. Founder shall not use an
+ownership, employment, consulting, advisory, or other arrangement to evade this Section.
+This Section does not prohibit a role with a diversified business if Founder’s actual duties
+are confined to a business line and activities that are not Restricted Business, Founder has
+no material involvement in Restricted Business, and the employer provides reasonable
+written safeguards against access to Company Confidential Information.
+
+
+                                 DRAFT — CONFIDENTIAL   |   3
+                                               RESTRICTIVE COVENANT AGREEMENT | SILVERLEAF
+
+
+3.2 Express permitted activities. Notwithstanding Section 3.1, and subject to Sections
+3.3, 3.4, and 4, the following are not, standing alone, a breach of this Agreement:
+  Blue Ridge. Founder’s continued ownership, management, and operation of Blue Ridge
+   as a separate, non-acquired business, limited to the laboratory geotechnical and
+   environmental testing services Blue Ridge was providing in the ordinary course as of
+   the Closing Date, consistent with its pre-transaction business disclosed to Buyer
+   (including soil analysis, groundwater testing, materials testing, and environmental
+   sampling analysis). This exception does not authorize Blue Ridge or Founder to provide
+   environmental consulting, environmental remediation, PFAS assessment or
+   remediation, brownfield redevelopment, or other Restricted Business services; use
+   Company Confidential Information; divert a Company project or Protected Client; or
+   solicit Covered Personnel. It does not protect a service line added after the Signing
+   Date for the purpose of evading this Agreement. During the Employment Period,
+   Founder’s Blue Ridge management time remains subject to the New Employment
+   Agreement and, unless that agreement expressly provides otherwise, the existing limit
+   of an average of ten (10) hours per week measured over a rolling four-week period.
+  Blue Ridge as vendor. Blue Ridge may continue to provide laboratory testing or
+   geotechnical testing services to the Company under a written, arm’s-length vendor
+   arrangement, subject to applicable conflict-of-interest, approval, disclosure, and
+   procurement policies, and without Founder using his position to obtain preferential
+   treatment or non-public competitor information. This Agreement does not itself require
+   the Company to purchase services from Blue Ridge or guarantee any volume of work.
+  SERA. Founder’s continued service on the board of directors of the Southeastern
+   Environmental Remediation Association (“SERA”), including customary participation in
+   industry advocacy, regulatory policy, professional development, board, committee, and
+   association activities, even though SERA’s membership may include competitors.
+   Founder shall not use or disclose Confidential Information, act for a competitor in a
+   competitive engagement, or use the role to divert a Company opportunity.
+  Teaching. Founder’s adjunct teaching at the University of North Carolina at Charlotte
+   (“UNC Charlotte”) in the Environmental Engineering program, limited during the
+   Employment Period to no more than one course per academic semester absent the
+   Company’s written consent, together with customary preparation, grading, office
+   hours, student advising, and academic activities. Such activities may continue after
+   employment ends.
+  Passive investments. (i) Ownership, solely as a passive investment, of not more than
+   five percent (5%) of the outstanding securities of any class of a publicly traded
+   company, without participation in management or operations; and (ii) investment as a
+   limited partner or other non-controlling investor in a pooled investment fund, provided
+   Founder does not control or manage a portfolio company or provide services to it in
+   connection with Restricted Business.
+  General professional activity. Speaking, writing, teaching, serving on nonprofit or
+   professional association boards, and participating in regulatory or academic work, in
+   each case without using or disclosing Confidential Information or providing Restricted
+   Business services to a competitor.
+
+
+
+
+                               DRAFT — CONFIDENTIAL   |   4
+                                                  RESTRICTIVE COVENANT AGREEMENT | SILVERLEAF
+
+
+3.3 Non-solicitation of personnel. During the Employment Period and for three (3)
+years after the Termination Date, Founder shall not, directly or indirectly, specifically and
+knowingly solicit or recruit a Covered Person to terminate or materially reduce that
+person’s employment or engagement with the Company or relevant Company Affiliate for
+the purpose of hiring or engaging that person in a competing business. Founder shall not
+direct another Person to do what this Section prohibits. “Solicit or recruit” requires
+targeted, affirmative outreach; it does not include (a) a general, non-targeted
+advertisement or search-firm engagement not directed at Covered Personnel, (b)
+considering or hiring a person who independently responds to such general advertising or
+approaches Founder without prior prohibited solicitation, (c) hiring a person whose service
+with the Company ended at least six (6) months before the first recruiting contact, or (d) a
+person’s provision of non-exclusive services to multiple clients in the ordinary course,
+including the shared contractor market described in the Investment Memorandum.
+Nothing in this Section prohibits Blue Ridge from continuing to use its existing employees
+or independent contractors or from engaging a contractor who independently remains
+available to other clients.
+3.4 Non-solicitation of clients. During the Employment Period and for four (4) years
+after the Termination Date, Founder shall not, directly or indirectly, on behalf of a
+competing business, knowingly and specifically solicit a Protected Client to obtain
+Restricted Business services from Founder or another Person in a manner intended to
+divert a specific Company engagement or relationship. Founder shall not knowingly use
+Company Confidential Information to target a Protected Client. The following do not,
+without more, violate this Section: (a) general advertising or public responses to a broadly
+issued request for proposals not directed specifically to a Protected Client; (b)
+communications made on behalf of the Company or in the ordinary course of Founder’s
+Company duties; (c) a Protected Client’s unsolicited approach, provided Founder does not
+use Confidential Information or induce the client to terminate or materially reduce a
+Company engagement; or (d) Blue Ridge’s continuation of a bona fide, pre-existing or
+ordinary-course relationship to provide only laboratory or geotechnical testing services
+permitted under Section 3.2, provided the engagement is not a Company project diverted
+by Founder and is handled in accordance with applicable conflict procedures.
+3.5 No restriction on general competition outside defined scope. Nothing in Sections
+3.1, 3.3, or 3.4 prohibits Founder from engaging in a lawful occupation or business outside
+the express geographic, service, client, personnel, and time limitations stated in this
+Agreement, or from using general knowledge, skill, and experience retained in unaided
+memory, provided Founder does not use or disclose Confidential Information or Trade
+Secrets.
+
+4. CONFIDENTIALITY
+4.1 Definition. “Confidential Information” means non-public information relating to the
+Company, the Business, Buyer’s post-Closing ownership of the Company, or their clients or
+vendors that derives actual or potential economic value from not being generally known
+and that Founder received or accessed through his ownership or employment, including
+client and prospect information, pricing, cost data, project files, proposals, technical data,
+remediation protocols, testing and assessment methods, financial information, employee
+information, vendor terms, business plans, and strategic plans. “Trade Secret” means a
+trade secret protected under applicable law.
+
+
+
+
+                                 DRAFT — CONFIDENTIAL   |   5
+                                                 RESTRICTIVE COVENANT AGREEMENT | SILVERLEAF
+
+
+4.2 Non-use and non-disclosure. Founder shall not, during or after the Employment
+Period, use Confidential Information except in performing authorized duties for the
+Company, or disclose it to any Person, except as permitted under this Agreement. Founder
+shall use reasonable care to safeguard Confidential Information and shall promptly notify
+the Company of a known unauthorized disclosure by him.
+4.3 Exclusions. Confidential Information does not include information Founder
+establishes by contemporaneous records (a) is or becomes generally available to the public
+other than through a breach of a confidentiality duty; (b) was lawfully known to Founder
+without restriction before receipt from the Company; (c) is lawfully received from a third
+party not, to Founder’s knowledge, under a duty to the Company; or (d) is independently
+developed without use of or reference to Confidential Information.
+4.4 Duration. The obligations in this Section continue for so long as information remains
+a Trade Secret, with respect to Trade Secrets, and for five (5) years after the Termination
+Date with respect to other Confidential Information. This Section does not restrict
+Founder’s rights under applicable law to report possible violations, communicate with or
+participate in investigations by governmental agencies, make legally protected disclosures,
+or exercise other non-waivable rights.
+4.5 Required disclosure. If Founder is legally compelled to disclose Confidential
+Information, he may disclose only the portion legally required and, to the extent legally
+permitted, shall give the Company prompt written notice and reasonable cooperation (at
+the Company’s expense) to seek confidential treatment or a protective order. This Section
+does not require advance notice where prohibited by law or an agency.
+4.6 Return of materials. At the Company’s reasonable written request or when
+employment ends, Founder shall return or securely destroy Company materials containing
+Confidential Information, subject to one archival copy retained by his counsel solely for
+legal-compliance purposes and routine electronic back-up copies not reasonably accessible
+in the ordinary course, each of which remains subject to this Agreement.
+4.7 Trade secret immunity notice. Pursuant to 18 U.S.C. § 1833(b), Founder will not be
+held criminally or civilly liable under federal or state trade secret law for disclosure of a
+trade secret (a) made in confidence, directly or indirectly, to a federal, state, or local
+government official or an attorney solely to report or investigate a suspected violation of
+law, or (b) made in a complaint or other document filed under seal in a lawsuit or
+proceeding. An individual bringing a retaliation lawsuit for reporting a suspected violation
+of law may disclose the trade secret to the individual’s attorney and use it in the court
+proceeding if any document containing the trade secret is filed under seal and the trade
+secret is not disclosed except pursuant to court order.
+
+5. NON-DISPARAGEMENT
+5.1 Mutual covenant. Founder shall not make a knowingly false statement of fact about
+Buyer or the Company, or their respective current officers, directors, managers, or
+employees, with the specific intent to materially harm their business or professional
+reputation. Buyer and the Company shall not make a knowingly false statement of fact
+about Founder with the specific intent to materially harm his business or professional
+reputation. Buyer and the Company shall instruct their respective chief executive officers
+and senior officers with direct knowledge of this Agreement to comply with this Section.
+
+
+
+
+                                 DRAFT — CONFIDENTIAL   |   6
+                                                  RESTRICTIVE COVENANT AGREEMENT | SILVERLEAF
+
+
+5.2 Permitted statements. Nothing in this Section prohibits truthful testimony or
+statements required by law, regulation, subpoena, court order, or governmental process;
+good-faith communications with counsel, tax or financial advisors, immediate family, or a
+prospective employer who agrees to keep the communication confidential; statements
+reasonably necessary to enforce or defend rights under an agreement; or communications
+protected by law, including reports to governmental agencies and participation in
+investigations. Nothing restricts truthful statements about workplace conduct or other
+matters that cannot lawfully be restricted.
+5.3 Duration. This Section survives indefinitely, subject to Section 5.2 and applicable law.
+
+6. GARDEN LEAVE PAYMENT
+6.1 Payment. If the post-termination non-competition restriction in Section 3.1 applies
+following the Termination Date, the Company shall pay Founder a lump sum equal to six
+(6) months of Founder’s annual base salary rate in effect immediately before the
+Termination Date (the “Garden Leave Payment”). At the $350,000 annual base salary
+contemplated at Closing, the Garden Leave Payment is $175,000. The Company shall pay
+the Garden Leave Payment within thirty (30) days after the Termination Date, subject only
+to required tax withholding. The obligation is automatic and does not depend on a lawsuit,
+demand, court order, or other affirmative judicial enforcement. Buyer hereby guarantees
+the Company’s payment obligation under this Section.
+6.2 Waiver of non-compete. The Company may elect not to apply Section 3.1 after
+employment ends only by delivering to Founder a written, irrevocable waiver no later than
+the Termination Date. If the Company gives that waiver, no Garden Leave Payment is due
+and Section 3.1 will not apply after the Termination Date. If the Company does not give the
+waiver, the restriction applies and the Garden Leave Payment is due as provided in Section
+6.1.
+6.3 Late payment. If the Company fails to pay the Garden Leave Payment when due,
+Founder shall give written notice and the Company shall have ten (10) business days to
+cure. If not cured, Founder may seek the unpaid amount and any other remedies available
+at law or in equity; the post-termination restriction shall be suspended during the period
+the payment remains unpaid after the cure period. The Garden Leave Payment is separate
+from any severance under the New Employment Agreement and shall not be reduced by
+other compensation.
+
+7. ENFORCEMENT
+7.1 Equitable relief. A Party may seek temporary, preliminary, or permanent injunctive
+relief or specific performance for an actual or threatened breach where available under
+applicable law, in addition to other remedies. The Parties acknowledge that a breach may
+cause harm not readily measured in money, but no stipulation in this Agreement dispenses
+with the court’s obligation to apply the applicable legal standards or limits Founder’s right
+to contest the requested relief, the existence of a breach, or the scope of relief. Any waiver
+of bond or security applies only to the extent permitted by law and determined by the
+court.
+7.2 Reformation; severability. If a court of competent jurisdiction determines that a
+restriction in this Agreement is unenforceable as written, the court may, to the extent
+permitted by applicable law, modify that restriction only to the minimum extent necessary
+to make it enforceable. If a provision cannot be so modified, it shall be severed, and the
+remaining provisions shall continue in effect. No Party represents that a court will reform a
+restriction or that reformation is available in every jurisdiction.
+
+
+                                 DRAFT — CONFIDENTIAL    |   7
+                                                  RESTRICTIVE COVENANT AGREEMENT | SILVERLEAF
+
+
+7.3 Tolling. Only the specific post-termination period for the covenant that a court of
+competent jurisdiction finally determines Founder materially breached shall be extended
+by the period during which the breach continued, and only to the extent necessary to
+provide the non-breaching Party the unexpired portion of that covenant. No tolling shall
+extend a period for a covenant not breached or cause an otherwise expired restriction to
+revive. The court retains discretion to determine whether tolling is permitted and
+appropriate.
+7.4 No waiver of defenses. Nothing in this Agreement is an admission that an actual or
+threatened breach has occurred, an agreement that injunctive relief will issue, or a waiver
+of any defense, claim, or remedy available to any Party.
+
+8. GENERAL PROVISIONS
+8.1 Relationship to other agreements. As of the Effective Date, this Agreement governs
+the Parties’ post-Closing rights and obligations concerning restrictive covenants,
+confidentiality, and non-disparagement addressed herein. To the extent legally effective,
+Sections 8 and 9 of the Employment Agreement dated January 1, 2022, between the
+Company and Founder (the “Existing Employment Agreement”) are amended and
+superseded solely with respect to conduct occurring on or after the Effective Date, and
+shall not be applied cumulatively with this Agreement. The New Employment Agreement
+should expressly confirm this treatment. This Section does not release any claim based on
+conduct before the Effective Date or alter any other provision of the Existing Employment
+Agreement or New Employment Agreement. If this Agreement conflicts with the MIPA, the
+MIPA controls as to the sale transaction and purchase price; as to the subject matter of the
+covenants, this Agreement controls only to the extent the MIPA permits and the Parties
+have approved the applicable term in writing.
+8.2 Term Sheet. Upon execution by all Parties, this Agreement is intended to replace the
+Term Sheet as the definitive agreement on the subject matter hereof. The Parties
+acknowledge that the MIPA requires an agreement consistent with the Term Sheet and
+that any material deviation from the Term Sheet must be approved in a writing by the
+persons whose approval is required under the MIPA and Term Sheet. No recital or
+integration provision in this Agreement waives that requirement.
+8.3 Governing law; forum. This Agreement is governed by the laws of the State of
+Georgia, without giving effect to conflict-of-law rules that would apply another
+jurisdiction’s law. Each Party irrevocably submits to the exclusive jurisdiction of the state
+courts sitting in Fulton County, Georgia, and the United States District Court for the
+Northern District of Georgia, Atlanta Division, for any action arising out of or relating to
+this Agreement, and waives objections to venue or inconvenient forum, subject to
+applicable law.
+8.4 Jury waiver. EACH PARTY KNOWINGLY AND VOLUNTARILY WAIVES, TO THE
+EXTENT PERMITTED BY LAW, ANY RIGHT TO TRIAL BY JURY IN ANY ACTION ARISING
+OUT OF OR RELATING TO THIS AGREEMENT. EACH PARTY ACKNOWLEDGES THAT IT
+HAS HAD THE OPPORTUNITY TO CONSULT COUNSEL REGARDING THIS WAIVER.
+8.5 Assignment. Buyer may assign its rights under this Agreement to a successor to the
+Company or a purchaser of all or substantially all of the Company’s assets or Business,
+without Founder’s consent, provided the assignee assumes in writing the applicable
+obligations under this Agreement. The Company may not assign its payment obligations
+under Section 6 without Buyer’s continuing guarantee. Founder may not assign his
+personal obligations under this Agreement. This Agreement binds and benefits the Parties
+and their permitted successors and assigns.
+
+
+                                 DRAFT — CONFIDENTIAL    |   8
+                                                 RESTRICTIVE COVENANT AGREEMENT | SILVERLEAF
+
+
+8.6 Notices. Notices under this Agreement must be in writing and delivered by personal
+delivery, nationally recognized overnight courier, or certified or registered mail, return
+receipt requested, to the addresses stated below (or a replacement address notified in
+writing). A notice is effective on receipt. Email alone is not formal notice, except that a
+Party may also send a courtesy copy by email.
+If to Buyer: Hargrove Capital Partners LLC, 200 Peachtree Center Avenue NE, Suite 3100,
+Atlanta, Georgia 30303, Attention: Managing Partner.
+If to the Company: Silverleaf Environmental Solutions LLC, 4510 Rea Road, Suite 200,
+Charlotte, North Carolina 28277, Attention: Chief Executive Officer.
+If to Founder: Dr. Marcus W. Ellingham, [Founder’s notice address to be completed], with
+a copy (which shall not constitute notice) to Kincaid Holbrook LLP, 227 West Trade Street,
+Suite 1600, Charlotte, North Carolina 28202, Attention: Steven J. Forster, or such other
+address as Founder designates in writing.
+8.7 Entire agreement; amendments. This Agreement, the MIPA, and the New
+Employment Agreement, together with their respective exhibits and schedules, constitute
+the entire agreement of the Parties concerning the subject matter hereof, subject to the
+specific allocation of subject matter in Section 8.1. This Agreement supersedes prior
+negotiations concerning its subject matter, including the Term Sheet upon its execution,
+subject to Section 8.2. Any amendment or waiver must be in a writing signed by all Parties
+and, if it amends or waives a provision of the MIPA or Term Sheet, by all additional
+persons whose signatures are required under those documents.
+8.8 No third-party beneficiaries. Except for permitted successors and assigns under
+Section 8.5 and Buyer’s express guarantee in Section 6, this Agreement confers no rights
+or remedies on any Person other than the Parties.
+8.9 Counterparts; electronic signatures. This Agreement may be executed in
+counterparts, each of which is an original and all of which together constitute one
+agreement. Signatures delivered electronically or by PDF are effective as originals to the
+extent permitted by law.
+8.10 Further assurances. Each Party shall execute reasonable additional documents and
+take reasonable actions necessary to carry out this Agreement, provided that no such
+document or action materially expands a restriction or obligation without a written
+amendment under Section 8.7.
+8.11 Independent counsel. Each Party acknowledges that it has had the opportunity to
+consult independent legal counsel of its choosing concerning this Agreement. Founder
+acknowledges that Buyer’s counsel does not represent Founder.
+IN WITNESS WHEREOF, the Parties have executed this Restrictive Covenant Agreement
+as of the Effective Date.
+
+ BUYER                                         COMPANY
+ HARGROVE CAPITAL PARTNERS LLC,                SILVERLEAF ENVIRONMENTAL
+ a Delaware limited liability company          SOLUTIONS LLC,
+                                               a North Carolina limited liability company
+ By: ______________________________
+ Name: Elaine K. Woodruff                      By: ______________________________
+ Title: Managing Partner                       Name: ____________________________
+ Date: ____________________________            Title: _____________________________
+                                               Date: ____________________________
+
+ FOUNDER
+
+
+                                DRAFT — CONFIDENTIAL    |   9
+                                             RESTRICTIVE COVENANT AGREEMENT | SILVERLEAF
+
+
+
+
+____________________________________
+Dr. Marcus W. Ellingham, individually
+Date: _____________________________
+
+
+
+
+                             DRAFT — CONFIDENTIAL   |   10
+

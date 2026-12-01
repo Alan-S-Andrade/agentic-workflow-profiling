@@ -1,0 +1,766 @@
+                       BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+
+
+DRAFTING MEMORANDUM
+Baobab Capital Partners Fund II, LP — Master Fund LPA
+To: Priya Naidoo, Partner, Maputo & Crane LLP
+From: Drafting team
+Date: [●] 2025
+Re: Fund II Master Fund LPA — key changes, new provisions, inconsistencies and open issues
+Status: Confidential — draft for discussion; not legal advice or a final diligence memorandum
+
+1. Executive summary
+The attached master LPA is a substantive first draft based on the Fund I precedent (BCPF1-
+LPA-2019-FINAL), the July 2025 Fund II term sheet, Pinnacle Development Finance Corporation’s
+mandatory requirements, the Cayman feeder memorandum and the July 16–18 partner instructions.
+It retains the Fund I’s basic Mauritius limited partnership framework and European waterfall, but
+materially revises the economics, governance, investment controls and compliance architecture. It
+also introduces the Master Fund provisions required for a Cayman feeder that did not exist for Fund
+I.
+
+The most consequential drafting decisions are: (i) a five-year Investment Period and ten-year Fund
+Term measured from the actual First Close; (ii) a post-Investment Period fee of 1.75% of actual
+funded Invested Capital, without a reduction for ordinary fair-value write-downs; (iii) 15% single-
+company and 30% country concentration caps; (iv) a 30% carry escrow and joint-and-several
+personal clawback guarantee; (v) a five-member Advisory Committee with DFI and family-office
+categories, binding excuse determinations, and a vacancy fallback; (vi) detailed Pinnacle anti-
+corruption, ESG, sanctions and impact covenants in the LPA itself; (vii) look-through Feeder Vehicle
+voting and aggregate commitment mechanics; and (viii) Mauritius law with ICC arbitration seated
+in London rather than Mauritius court jurisdiction.
+
+The draft is not ready for execution. The items in Sections 4–7 below should be resolved with the
+client, Pinnacle, the administrator, the escrow bank and Cayman counsel before finalization. The
+LPA is accompanied by no Feeder Fund LPA; the recommendations for Cliffside Walkers are set out
+in Section 8.
+
+2. Principal changes from Fund I precedent
+ Topic                               Fund I precedent                      Fund II draft / source
+ GP                                  Baobab Capital Management             Baobab Capital GP II Ltd. is GP;
+                                     Ltd. was GP                           Baobab Capital Management
+                                                                           Ltd. is Investment Manager.
+                                                                           Confirm licence, authority and
+                                                                           contracting arrangements.
+ Structure                           Single Mauritius LP, no feeder        Mauritius Master Fund plus
+                                                                           Cayman exempted limited
+                                                                           partnership Feeder Vehicle. New
+                                                                           feeder recognition, aggregate
+                                                                           commitment and pass-through
+                                                                           voting provisions.
+ Size / closings                     $175M aggregate; final close          $400M target; $450M hard cap;
+                                     March 15, 2019                        $200M minimum first close; target
+                                                                           Sept. 30, 2025; final close
+                                                                           deadline Mar. 31, 2027. Indicative
+                                                                           Schedule A is expressly non-
+                                                                           operative.
+ Investment strategy                 Broad sub-Saharan Africa, growth      Mid-market growth equity and
+                                     equity                                buyouts; EV target $30M–$250M;
+                                                                           target 12–18 portfolio companies;
+
+                           Draft — subject to open issues and legal review | Page 1
+                       BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+Topic                                Fund I precedent                      Fund II draft / source
+                                                                           focus on financial services,
+                                                                           healthcare, agribusiness, logistics
+                                                                           and technology-enabled services.
+Investment period / term             Five years from March 15, 2019;       Five years from actual First Close;
+                                     ten-year term; both extensions at     ten-year term; first one-year
+                                     GP discretion                         extension at GP discretion, second
+                                                                           with Advisory Committee consent;
+                                                                           wind-down not to exceed two
+                                                                           years, subject to legal/asset
+                                                                           realization exceptions.
+Management fee                       Flat 2.0% of commitments              2.0% of Aggregate Commitments
+                                     throughout                            during Investment Period; 1.75%
+                                                                           of Invested Capital thereafter.
+                                                                           Formula uses drawn and deployed
+                                                                           investment capital, excludes
+                                                                           undrawn follow-on commitments
+                                                                           and ordinary fair-value write-
+                                                                           downs. Quarter-based step-down
+                                                                           mechanics added.
+Fee offsets / expenses               100% offset of transaction-like       80% offset, 20% retained by GP;
+                                     fees; $500K organization cap          $1.5M aggregate organizational
+                                                                           cap includes Master and Feeder
+                                                                           formation costs. Broken-deal,
+                                                                           insurance, hedging and
+                                                                           compliance costs expressly
+                                                                           allocated as Fund Expenses.
+Concentration limits                 20% per investment ($35M on           15% per company (15% of
+                                     $175M), referenced in investment      commitments; $60M at $400M
+                                     restriction and IC procedure          target) and 30% per country. Draft
+                                                                           includes the 15%/$60M test in
+                                                                           both Article VIII and Investment
+                                                                           Committee procedures, as
+                                                                           instructed. Advisory Committee
+                                                                           approval may authorize a
+                                                                           concentration exception only.
+Prohibited investments               Tobacco, weapons, gambling            Full IFC Exclusion List
+                                                                           incorporated by reference plus
+                                                                           coal, palm oil except valid RSPO
+                                                                           certification, speculative real
+                                                                           estate; no waiver of prohibited
+                                                                           activity restrictions.
+Preferred return / carry             8%, 20% carry, whole-fund, full       Economic waterfall retained,
+                                     catch-up                              clarified as European/whole-fund;
+                                                                           GP Commitment does not
+                                                                           generate carry. New 30% carry
+                                                                           escrow.
+Clawback                             GP and Amara jointly liable;          GP, Amara and Simon jointly and
+                                     assumed 30% tax; 3 years              severally liable; after-tax
+                                                                           calculation based on highest
+                                                                           combined marginal rate in
+                                                                           relevant Key Person jurisdictions;
+                                                                           30% escrow; 3-year survival. No
+                                                                           interim escrow release in this
+                                                                           draft.
+Key Persons                          Amara only; event was cessation       Amara and Simon; event is either
+                                     of employment                         ceasing active involvement, with
+                                                                           substantially-all-time and
+                                                                           IC/quarterly reporting
+                                                                           participation tests; automatic
+                                                                           suspension; 120-day resolution
+
+                           Draft — subject to open issues and legal review | Page 2
+                      BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+ Topic                                Fund I precedent                      Fund II draft / source
+                                                                            window; >50% by commitment
+                                                                            value.
+ Advisory Committee                   Three members; $10M threshold;        Five members; DFI and family
+                                      annual meeting; non-binding           office category seats; remaining
+                                      excuse decision                       seats from LPs with at least $15M;
+                                                                            quorum 3; semi-annual meetings;
+                                                                            conflict, related-party, exception,
+                                                                            in-kind, second-extension and
+                                                                            excuse matters assigned for
+                                                                            approval. Excuse decision binding.
+                                                                            Vacancy fallback remains to
+                                                                            confirm.
+ GP removal                           Cause removal only, 75%; no-fault     75% for Cause and 80% no-fault,
+                                      absent                                by value, excluding GP
+                                                                            Commitment; Feeder Vehicle look-
+                                                                            through. Consequences for
+                                                                            carry/escrow and successor
+                                                                            transition added.
+ ESG / impact / sanctions             Generic anti-corruption               Detailed operative anti-corruption,
+                                      representation; no formal ESG         IFC Performance Standards, EHS
+                                                                            Guidelines, ESAP, TCFD
+                                                                            reporting, Pinnacle DIF and OPIM
+                                                                            impact reporting, sanctions
+                                                                            screening and local-law covenants
+                                                                            in LPA proper.
+ FX / repatriation                    No provisions                         Currency hedging authority and
+                                                                            limits; exchange-control diligence
+                                                                            and approvals; disclosure of
+                                                                            repatriation delays. Fund I’s 183-
+                                                                            day Nigeria and 42-day Nigeria
+                                                                            examples informed the provisions.
+ Borrowing                            No explicit subscription facility     Subscription credit facility capped
+                                                                            at 25% of uncalled commitments
+                                                                            and 180 days per borrowing.
+ Transfer                             GP consent in sole discretion         Consent not unreasonably
+                                                                            withheld, affiliate and DFI transfer
+                                                                            rights, $5M minimum, 30-day
+                                                                            ROFO for ordinary third-party
+                                                                            transfers.
+ Reporting                            Quarterly / annual financials; IPEV   Financial reporting retained; new
+                                                                            quarterly hedge report, annual
+                                                                            ESG/TCFD, semiannual Pinnacle
+                                                                            DIF and annual OPIM report, plus
+                                                                            repatriation-risk updates.
+ Dispute resolution                   Mauritius court jurisdiction          Mauritius governing law; ICC
+                                                                            arbitration, London seat, three
+                                                                            arbitrators, English. Cross-vehicle
+                                                                            coordination remains open.
+
+The full Fund I provision requiring IC confirmation of the 20% concentration test was not merely
+replaced by a global search: Section 10.3 of the draft separately requires the IC to document
+compliance with the 15% company cap, 30% country cap and target-size $60M illustration before
+approval.
+
+
+
+
+                            Draft — subject to open issues and legal review | Page 3
+                   BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+
+3. New master-fund provisions
+3.1 Master/feeder mechanics
+
+The Master LPA treats the Feeder Vehicle as a single Master Fund Limited Partner whose
+commitment represents aggregate underlying feeder subscriptions; it prohibits double counting. It
+provides for fifteen Business Days’ Master Fund call notice, commitment-weighted fractional/split
+voting for all reserved matters, a five-Business-Day Feeder pass-through distribution expectation,
+aggregate cap calculations and no second management fee at feeder level. The Cayman
+memorandum identifies these mechanics as wholly new compared with Fund I.
+
+The Feeder Vehicle’s obligations to the Master should not be conditional on collection from its
+underlying investors. The Cayman memorandum’s suggestion that the Feeder Vehicle should not be
+in Master default if it makes reasonable efforts to cure is not incorporated: the Master needs an
+enforceable call obligation, while investor defaults should remain a Feeder-level risk. If the
+commercial parties intend an extra cure buffer, it must be reconciled with call timing and the
+default remedies.
+
+3.2 Development finance standards
+
+The draft incorporates Pinnacle’s requirements as substantive covenants rather than side-letter-
+only promises or generic compliance representations. It adds the OECD Anti-Bribery Convention,
+FCPA principles, UK Bribery Act principles and UNCAC; diligence and contractual flow-downs;
+annual training and required portfolio-company annual certification; a confidential whistleblower
+channel; ten-Business-Day notice of material allegations to Pinnacle/LPAC; independent
+investigation and remediation; all eight IFC Performance Standards, applicable EHS guidelines and
+ESAP monitoring; TCFD-aligned annual ESG reporting; Pinnacle DIF semiannual reporting; OPIM
+annual reporting with independent verification; Pinnacle’s impact-assessment access; annual
+sanctions screening of companies, ≥10% beneficial owners and key management; and pre-
+investment local-law/repatriation assessment.
+
+3.3 Currency, concentration and borrowing
+
+The draft adds 30% country concentration, clarifies that concentration calculations use Master
+Fund Aggregate Commitments including the Feeder Vehicle once, caps subscription borrowings at
+25% of uncalled commitments for no more than 180 days per borrowing, and authorizes non-
+speculative hedging with a 50% Invested Capital notional cap. Local-law provisions permit
+intermediate holding vehicles subject to disclosure, tax leakage and Mauritius substance
+safeguards.
+
+3.4 Governance and remedies
+
+New governance includes no-fault removal, second-extension LPAC consent, binding excuse
+decisions, five-member category composition, look-through votes, Key Person replacement
+proposals and quarterly fee administration mechanics. GP removal consequences are separated for
+Cause and no-fault. Transfer rights, DFI transfer rights and an MFN process are also expanded.
+
+4. Key inconsistencies and open commercial issues
+The draft adopts the approach stated in the last column below where possible; the issue should be
+confirmed, not assumed resolved.
+
+                                                                         Recommended resolution /
+ Issue                             Source tension / risk                 action
+ GP Commitment vs fee base         Term sheet calculates $8M annual      Decide whether the fee base
+                                   fee as 2% × $400M, including the      includes GP Commitment; specify
+                                   $8M GP Commitment in the fund-        how the GP’s investor-level
+                                   size calculation. It also says the    exemption operates (waive its pro
+                                   GP Commitment is not subject to       rata fee allocation, increase other
+                                   Management Fee or carry. If fees      Partners’ fee burden, or use a non-
+
+                         Draft — subject to open issues and legal review | Page 4
+                  BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+                                                                        Recommended resolution /
+Issue                             Source tension / risk                 action
+                                  are a Partnership expense funded      GP base). Draft presently
+                                  pro rata, the GP may indirectly       preserves the explicit $8M target
+                                  bear part of the fee; excluding the   calculation, while flagging the GP
+                                  GP from fee base would produce        exemption for confirmation. Align
+                                  $7.84M at a $392M non-GP base.        subscription documents,
+                                                                        administrator model and
+                                                                        reporting.
+GP carry on GP Commitment         Term sheet says GP Commitment         Confirm allocation and waterfall
+                                  is exempt from carry, but the GP      methodology to prevent carry
+                                  Commitment is a Partner and the       being attributed to GP
+                                  GP receives 20% carry in another      Commitment itself. Draft states
+                                  capacity.                             the GP Commitment does not
+                                                                        generate carry and receives
+                                                                        return of capital/preferred return.
+Management fee step-down /        Term sheet makes step-down            Confirm whether a temporary
+Key Person suspension             occur upon early termination after    suspension keeps the 2%
+                                  no reinstatement within 120 days.     commitment fee, with step-down
+                                  July 18 partner note says effective   only after permanent termination,
+                                  first day of quarter following the    or whether a step-down is
+                                  “KP Event or termination date,”       triggered at the event date subject
+                                  which could suggest step-down at      to a true-up if reinstated. Draft
+                                  event even if reinstated.             uses permanent termination, with
+                                                                        quarter-based effective date; if
+                                                                        permanent termination follows a
+                                                                        KP Event, it references the
+                                                                        quarter after the event.
+                                                                        Coordinate exact formula with
+                                                                        Ebène Corporate Administrators
+                                                                        Ltd. and amend administration
+                                                                        agreement.
+Invested Capital calculation      Term sheet defines remaining          Confirm cost-basis accounting and
+                                  invested capital; partner directs     allocation for partial realizations,
+                                  include only funded amounts and       write-offs (only permanent write-
+                                  not reduce for ordinary fair-value    off to zero in draft), recycled
+                                  write-downs. Partial exits,           proceeds and portfolio-company
+                                  repayments, conversions,              restructuring. Adopt written
+                                  restructurings and permanent          policy, quarterly schedule and
+                                  write-offs may cause calculation      administrator sign-off.
+                                  disputes.
+Key Person vote denominator       Term sheet/partner note says          Confirm whether KP vote
+                                  >50% of aggregate commitments         denominator excludes GP
+                                  by value; GP Commitment               Commitment. Draft excludes GP
+                                  treatment is not expressly stated     Commitment and counts feeder
+                                  for KP votes. Removal clauses         look-through. Confirm which LPs
+                                  expressly exclude GP                  are “entitled to vote,” treatment of
+                                  Commitment.                           defaults/abstentions and required
+                                                                        notice/voting mechanics in both
+                                                                        LPAs.
+Investment-period 15% follow-     Term sheet states 15% of “total       Define cap as the aggregate
+on cap                            commitments” but not whether          amount of follow-on investment
+                                  based on target/actual/hard cap,      capital funded post-period, with
+                                  gross follow-on deployment,           treatment of binding obligations
+                                  binding commitments, recycled         and recycled capital specified in
+                                  proceeds, prior approved follow-      drafting. Draft leaves details for
+                                  ons or capital calls.                 confirmation and reporting.
+                                                                        Consider separate allowance for
+                                                                        legal commitments made during
+                                                                        Investment Period.
+Fund term / wind-down             Two extensions take the expected      Confirm that scheduled dissolution
+                                  expiry to Sept. 30, 2037; wind-       begins at Term expiry and the
+
+                        Draft — subject to open issues and legal review | Page 5
+                  BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+                                                                         Recommended resolution /
+Issue                             Source tension / risk                  action
+                                  down may then last two years. It is    two-year wind-down period runs
+                                  unclear whether wind-down is           after expiry, and define
+                                  inside or after the Term and           exceptional extension for illiquid
+                                  whether extension consent can be       assets/claims. Draft permits
+                                  withheld while an asset remains        limited extension for legal/asset
+                                  illiquid.                              realization necessity with
+                                                                         reporting, which goes beyond a
+                                                                         strict two-year term-sheet cap.
+Subsequent close equalization     Term sheet uses “prime rate            Confirm the benchmark, fallback,
+                                  published by Savannah Trust Bank       day-count convention, whether
+                                  + 2%” and requires equalization        equalization covers all prior
+                                  for prior investments; allocation of   drawdowns or only investment
+                                  interest and fee/expense               funding, treatment of distributions
+                                  equalization is not stated. Prime      and whether new LP equalization
+                                  benchmark may not exist or be          goes to earlier investors or Fund.
+                                  published.                             Draft flags this.
+Advisory Committee vacancy        Term sheet proposes independent        Client to select one model. Draft
+                                  representative after 90-day            uses partner-note waiver/observer
+                                  vacancy, subject to ratification.      and flags conflict. Confirm
+                                  Partner note proposes temporary        whether quorum must include DFI
+                                  waiver after 90 days, 4                at all times, whether observer can
+                                  members/quorum 3 and observer          vote, category appointment
+                                  from relevant category.                process and whether non-DFI
+                                                                         family office seat follows same
+                                                                         fallback.
+Advisory Committee eligibility    Term sheet specifies three LPs at      Confirm how a feeder LP is
+and independence                  $15M+, plus DFI/family office          appointed, who holds and
+                                  category seats; feeder investors       exercises the seat,
+                                  may serve, but only the Feeder         disclosure/recusal arrangements,
+                                  Vehicle is Master LP.                  and whether a family office may
+                                                                         also count among the other three.
+                                                                         Confirm how category status is
+                                                                         established and maintained.
+AC authority                      Term sheet says approve conflicts,     Draft makes conflicts, related-
+                                  deviations and excuse matters;         party matters, concentration
+                                  Pinnacle expects review/approval       exceptions, in-kind distributions,
+                                  of deviations from restrictions and    excuse requests, second extension
+                                  ESG policy. Partner directs            and follow-ons during KP
+                                  binding excuse decisions.              suspension approval matters.
+                                                                         Confirm whether LPAC may
+                                                                         approve deviations from any ESG
+                                                                         requirements; draft does not
+                                                                         permit waiver of prohibited
+                                                                         sectors/IFC exclusions or
+                                                                         applicable law.
+GP removal economics              Term sheet states Cause GP             Confirm carry measurement at
+                                  forfeits unpaid carry on unrealized    removal and whether removed GP
+                                  investments; no-fault GP retains       remains in waterfall or has a
+                                  carry on investments made by           crystallized carry share; allocate
+                                  removal. It does not fully define      future follow-on carry; define
+                                  treatment of realized but              valuation and escrow release.
+                                  undistributed proceeds, later          Draft has high-level formulation
+                                  follow-ons, management fee,            only. Reconcile with transfer of
+                                  escrow release, successor fee or       management and successor rights.
+                                  valuation.
+Clawback tax methodology          Term sheet calls for highest           Confirm a conservative,
+                                  combined marginal tax rate in Key      objectively verifiable tax
+                                  Persons’ jurisdictions; exact          convention with independent tax
+                                  residence, tax rate, deductions,       accountant and true-up. Draft uses
+                                  tax credits,                           highest relevant combined
+
+                        Draft — subject to open issues and legal review | Page 6
+                     BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+                                                                            Recommended resolution /
+Issue                                Source tension / risk                  action
+                                     indemnification/recovery and           marginal rate and true-up if taxes
+                                     proof are unclear. Earlier Fund I      recovered. Confirm whether the
+                                     uses assumed 30%.                      relevant rate is assessed
+                                                                            separately per individual and who
+                                                                            certifies.
+Escrow release / interim             Term sheet requires release only       Draft adopts no interim release,
+releases                             on final liquidation plus auditor      and auditor confirmation or
+                                     confirmation. Partner email says       GP/LPAC agreement. Obtain client
+                                     auditor or mutual agreement with       decision on any partial release and
+                                     LPAC. GP has requested rolling         whether NAV-based exposure is
+                                     release after 1.5x capital returned;   acceptable; if allowed, define
+                                     earlier email floated 75%              reserves, taxes, security, clawback
+                                     realizations.                          true-up and LPAC approval.
+                                                                            Request Savannah Trust Bank’s
+                                                                            standard escrow form.
+Escrow and GP removal                No-fault removal allows release        Reconcile whether removal
+                                     where no obligation exists “at the     permits any release before final
+                                     time of removal”; final escrow         liquidation. Draft subjects release
+                                     clause requires final liquidation.     to Section 7.4/final liquidation in
+                                                                            general and only allows removal
+                                                                            release when auditor confirms no
+                                                                            then-existing obligation. Confirm
+                                                                            whether removal should be a
+                                                                            separate release trigger.
+Escrow guarantee                     Terms say personal guarantees          Obtain direct Cayman/Mauritius
+                                     joint and several, but individuals’    and relevant residence law advice,
+                                     enforceability, residence,             signed guarantee, legal capacity
+                                     execution formalities, tax and         evidence and service/notice
+                                     security are not confirmed.            provisions. Confirm guarantee
+                                                                            survives only 3 years after final
+                                                                            distribution and any
+                                                                            limitation/extension for claims
+                                                                            asserted before expiry.
+IFC Exclusion List                   Full IFC list incorporated “as         Confirm dynamic vs version-at-
+incorporation                        amended from time to time.”            First-Close incorporation,
+                                     Dynamic incorporation can change       treatment of legacy holdings if list
+                                     deal eligibility after commitment;     changes, and exact list version.
+                                     attached appendix is only a            Obtain copy and attach or clearly
+                                     summary.                               identify URL/version. Confirm that
+                                                                            no local law/impact standard is
+                                                                            inadvertently imported by
+                                                                            reference.
+Climate/impact deliverables          Pinnacle DIF is to be provided         Obtain Pinnacle DIF early; define
+                                     after First Close, independent         reporting periods, metrics and
+                                     verification is required, and the      data availability; agree costs,
+                                     term sheet says semiannual             verifier and scope; consolidate
+                                     reports to Pinnacle (others on GP      reports where possible without
+                                     discretion). Annual ESG and            omitting required content.
+                                     impact reports have overlapping        Confirm whether semiannual
+                                     120-day deadline.                      impact reports should be available
+                                                                            to all LPs, particularly non-
+                                                                            Pinnacle investors, and apply
+                                                                            confidentiality controls.
+Anti-corruption and sanctions        Notice to Pinnacle within 10           Define “immediate” operationally,
+notice                               business days and “immediate”          preserve legally required
+                                     notice for positive sanctions          reporting, identify Pinnacle
+                                     screening; applicable law/privilege    contacts, protect whistleblower
+                                     may restrict disclosure.               identity and legal privilege, and
+                                                                            ensure portfolio company
+                                                                            agreements permit monitoring,
+
+                           Draft — subject to open issues and legal review | Page 7
+                  BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+                                                                         Recommended resolution /
+Issue                              Source tension / risk                 action
+                                                                         information flow, annual
+                                                                         certifications and remediation.
+Exchange-control obligations       Draft includes commercially           Obtain jurisdiction-specific local
+                                   reasonable efforts, disclosure and    counsel review before each
+                                   risk reports, but no guarantee of     investment; do not promise
+                                   repatriation. Local statutes and      regulatory approval or fixed
+                                   regulatory references in the term     timelines. Confirm quarterly
+                                   sheet may change. Fund I              repatriation report format,
+                                   experienced 183-day Nigerian          currency rate source and
+                                   repatriation delay and 42-day         distribution standard. Update the
+                                   partial-exit delay.                   term-sheet references to current
+                                                                         law.
+Hedging counterparties             Term sheet names Crestline            Confirm ratings sources and
+                                   Rating Agency and Beacon Credit       downgrade consequences; add
+                                   Ratings; existence/recognition and    recognized global equivalents;
+                                   availability are unverified. 50%      define notional netting,
+                                   cap uses Invested Capital, which      instruments, collateral and
+                                   may be zero or volatile.              measurement date. Consider an
+                                                                         absolute cap or alternative base if
+                                                                         Invested Capital is low.
+No-fault / Cause voting rules      75%/80% thresholds exclude GP         Confirm aggregation denominator
+                                   commitment; feeder votes must         includes all other commitments
+                                   pass through. Cause definition        including feeder, treatment of
+                                   includes regulatory finding but       abstentions and defaulting LPs,
+                                   lacks details about finality.         effective removal date, notice and
+                                                                         successor appointment process.
+                                                                         Define “final regulatory finding”
+                                                                         consistently with available appeal
+                                                                         rights.
+Organizational expense cap         Fund II cap is $1.5M and includes     Confirm if cap is all-in, whether
+and allocations                    Feeder formation, compared with       separately incurred Cayman fund
+                                   $500K in Fund I. Feeder has           expenses/ongoing feeder costs are
+                                   separate Cayman counsel,              included, allocation to the Feeder
+                                   registration, CIMA, AML and tax       Vehicle, and whether 100% of set-
+                                   costs.                                up costs can be charged to
+                                                                         Master. Ensure no double
+                                                                         recovery and present actual
+                                                                         budget.
+Fee offsets                        Fund I offsets 100%; Fund II          Confirm offset categories,
+                                   proposes 80%, leaving 20% with        treatment of
+                                   GP. “Other fees” broad; fee offset    broken-deal/transaction fees,
+                                   entity and attribution unclear.       offsets against post-period fees,
+                                                                         affiliate receipts and any fees
+                                                                         attributable to co-investors.
+                                                                         Require quarterly disclosure.
+Drawdown/default terms             Fund I has 10 Business Days’          Confirm call timing (particularly
+                                   notice and 50% forfeiture;            after a default), default cure
+                                   Cayman counsel recommends 15-         period, remedies,
+                                   day master notice. Draft uses 15      forfeiture/dilution, interest, and
+                                   days and eliminates automatic         allocation. Cayman feeder needs
+                                   forfeiture, requiring LPAC            15 days to downstream call and
+                                   approval.                             remit; coordinate its LPA. Confirm
+                                                                         treatment of an underlying feeder
+                                                                         LP default.
+Tax and treaty statements          Cayman memo suggests feeder           Obtain Mauritius and Cayman tax
+                                   investors indirectly receive treaty   advice on classification,
+                                   benefits; this cannot be presumed     substance, tax treaty entitlement,
+                                   from the source materials.            withholding and feeder look-
+                                   Master/Feeder tax transparency        through; avoid marketing or LPA
+
+
+                         Draft — subject to open issues and legal review | Page 8
+                   BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+                                                                         Recommended resolution /
+Issue                              Source tension / risk                 action
+                                   and U.S. classification are not       promises. Confirm FATCA/CRS
+                                   established.                          responsibilities and tax reporting
+                                                                         packages.
+Data access / confidentiality      Pinnacle has ad hoc                   Agree a controlled disclosure
+                                   information/impact rights and         protocol, data-room access,
+                                   government transparency               redaction, cybersecurity, data-
+                                   obligations; other LPs’               protection, privilege and notice
+                                   confidentiality and portfolio         procedures. Confirm that
+                                   company restrictions may conflict.    Pinnacle’s rights are specifically
+                                                                         granted in the LPA and not
+                                                                         contingent solely on side letter.
+Governing law / arbitration /      Fund I used Mauritius courts.         Jointly resolve with Cliffside
+cross-vehicle disputes             Fund II terms switch to ICC           Walkers whether identical ICC
+                                   arbitration in London; Cayman         clauses, consolidation/joinder,
+                                   LPA will be Cayman law and            “follow the Master” mechanism or
+                                   dispute terms are undetermined.       inter-vehicle protocol is needed.
+                                   Feeder LPs lack privity with          Confirm tribunal constitution,
+                                   Master.                               emergency relief, confidentiality,
+                                                                         costs and enforceability in
+                                                                         Mauritius/Cayman.
+Master/Feeder operational          Draft relies on Feeder Vehicle as a   Prepare a mechanics matrix
+design                             single Master LP but no Feeder        covering calls, default, excuse,
+                                   LPA/inter-vehicle agreement exists    distributions, votes, reporting,
+                                   yet.                                  transfers, expenses, taxes,
+                                                                         withholding, information sharing
+                                                                         and dissolution, then reconcile
+                                                                         definitions and deadlines across
+                                                                         both LPAs.
+
+5. Drafting choices and points requiring confirmation
+  1. Schedule A uses indicative term-sheet capitalization only, expressly not accepted
+     commitments. The final schedule must list legal names and actual accepted commitments at
+     each Closing. Target investor lists and “other LP” aggregates cannot be treated as binding
+     subscriptions.
+  2. First Close/Final Close dates are expected dates, not actual facts. The First Close date
+     should be inserted at acceptance; all anniversary dates run from the actual date unless the
+     parties specifically agree fixed dates. The fixed March 31, 2027 deadline is the term-sheet
+     date based on a September 30, 2025 first close.
+  3. Currency and fee examples use USD and $400M target. The percentage cap controls if
+     Aggregate Commitments are below/above target (up to Hard Cap); $60M is illustrative at
+     target size.
+  4. Investment restrictions cannot be waived for prohibited activities or law. Concentration
+     deviations require prior Advisory Committee approval. Confirm whether AC approval is the
+     intended sole exception route and whether concentration tests apply at cost, aggregate
+     commitment date or post-closing.
+  5. Waterfall reflects the Fund I whole-fund waterfall and Fund II stated 8%/20%/100% catch-
+     up. Auditor/administrator should validate the pref calculation, return-of-capital ordering,
+     escrow treatment and GP commitment treatment with worked examples before execution.
+  6. Fund term and wind-down draft language allows limited exception for legal/asset
+     realization needs beyond two years; this is deliberately flagged because the term sheet
+     states a two-year wind-down maximum.
+  7. Draft includes Pinnacle-specific notice/reporting rights and material DFI covenants
+     directly in the LPA, consistent with Pinnacle’s condition that they not be side-letter-only.
+     Confirm whether the final LPA should expressly name Pinnacle or define a broader eligible
+     DFI category for successor/transfer situations.
+
+
+                         Draft — subject to open issues and legal review | Page 9
+                   BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+
+6. Administrator, service-provider and document coordination
+      Ebène Corporate Administrators Ltd.: Confirm quarterly advance fee calculation,
+       effective step-down date and treatment of suspension/reinstatement; Invested Capital cost-
+       basis roll-forward; equalization interest; feeder commitment aggregation; quarterly
+       FX/hedging schedule; and IPEV/ESG/impact reporting calendar. Mirror the agreed fee
+       formula in the administration agreement.
+      Iroko Audit & Advisory LLP: Confirm annual audit deadlines, valuation review,
+       escrow/clawback calculation and whether the firm can provide the OPIM independent
+       verification statement without impairing auditor independence.
+      Savannah Trust Bank: Request and review the standard escrow agreement; align account
+       control, 30% deposits, beneficial ownership of interest, permitted investments, release
+       certificate, clawback payment waterfall, GP removal and insolvency provisions. Include the
+       separate escrow agreement in the deliverables tracker.
+      Baobab Capital GP II Ltd. / Baobab Capital Management Ltd.: Confirm corporate
+       authority, Category 1 GBL status, investment management agreement, fee payee, fee
+       offsets, expense allocation, personnel/Key Person obligations, indemnification and successor
+       arrangements.
+      Pinnacle: Circulate the LPA for required legal/investment approval; obtain the Pinnacle
+       DIF; agree ESG/impact reporting template and Pinnacle contacts; confirm timing for
+       reports, investigations and impact assessments; and confirm the legal opinion required for
+       valid formation and enforceability.
+      Offering/subscription package: Reconcile LPA, subscription agreement, side-letter/MFN
+       process, PPM, investment management agreement, compliance policies, and schedules;
+       ensure feeder legal documents do not create different economics or voting rules.
+
+7. Recommended next steps / execution checklist
+   1. Resolve the high-priority commercial items in the first six rows of Section 4 (fee base and GP
+      exemption; KP voting denominator; Invested Capital; 15% post-period follow-on cap; wind-
+      down; equalization benchmark).
+   2. Confirm the Advisory Committee vacancy model and category-seat process with client;
+      confirm binding scope of approvals and recusal/quorum rules.
+   3. Resolve clawback/escrow release mechanics and obtain Savannah Trust Bank’s form;
+      document guarantee execution requirements.
+   4. Obtain external review of Mauritius law/formation, FSC licensing, ICC clause enforceability,
+      security over commitments and local investment laws; obtain Cayman advice on Feeder
+      interaction, CIMA and arbitration.
+   5. Finalize Pinnacle LPA covenants and reporting rights; obtain the Pinnacle DIF and current
+      IFC Exclusion List; confirm OPIM verification scope and cost.
+   6. Validate all economics using worked examples (capital call, post-period fee base, partial
+      realization, full and partial return of capital, GP carry, escrow deposit, clawback, default and
+      subsequent closing equalization).
+   7. Complete operational schedules, investor roster, key person notice contacts, reporting
+      dates, legal entity details and signatures. Confirm actual First Close and first fund-year
+      period.
+
+8. Instructions / recommendations for Cliffside Walkers — Cayman Feeder
+LPA
+The Feeder LPA should be consistent with, but not identical to, the Master LPA. We recommend
+that Cayman counsel prepare it with the following required mechanics and report any inconsistency
+before finalizing either LPA:
+
+
+
+
+                        Draft — subject to open issues and legal review | Page 10
+                   BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+8.1 Vehicle, GP and scope
+      Form Baobab Capital Partners Fund II (Cayman) SPC as a Cayman exempted limited
+       partnership under the Cayman Islands Exempted Limited Partnerships Act (as revised), with
+       the “SPC” suffix expressly not denoting a segregated portfolio company.
+      Confirm whether Baobab Capital GP II Ltd. can serve as Feeder GP, required
+       registration/foreign-company status, Cayman registered office/agent (Coral Bay Corporate
+       Services Ltd.) and any need for a separate Cayman GP.
+      Limit purpose to aggregating feeder commitments and investing substantially all assets into
+       the Master Fund. No independent portfolio investments.
+      Prepare CIMA private fund analysis/registration and filing calendar (memo indicates likely
+       registration within 21 days of accepting commitments); address Cayman AML/KYC,
+       beneficial owner, FATCA/CRS, tax undertaking and audited accounts.
+
+8.2 Mirror economics; no second fee layer
+      Mirror the Master Fund’s 2.0% commitment-based management fee during the Investment
+       Period, 1.75% of Invested Capital thereafter, 8% compounded Preferred Return, 20% carry
+       and 100% GP catch-up, computed at Master Fund level. Do not impose an additional
+       management fee, carried interest or profit share at Feeder level. Charge only separately
+       allocated Feeder-level operating expenses if approved and transparently disclosed; avoid
+       double charging.
+      Match First Close-based five-year Investment Period, ten-year Fund Term, extensions, Key
+       Person event, post-period follow-on cap, waterfall and clawback/escrow effect. State that the
+       Master Fund carries the only 30% carry escrow.
+      Confirm pass-through of distributions to Feeder LPs within five Business Days after receipt,
+       subject to withholding, legal restrictions, reserves reasonably required for feeder liabilities
+       and the feeder waterfall/accounting method.
+
+8.3 Capital calls/defaults/excuses
+      Master GP’s drawdown notice to Feeder should provide at least 15 Business Days before
+       Feeder funding date. Feeder LPA must permit timely downstream notices and receipt of
+       funds; a 10-day investor notice plus 5-day remittance buffer is an alternative if the Master
+       call date is designed accordingly.
+      Feeder is responsible for funding its full Master commitment notwithstanding its investor
+       defaults. Establish feeder-level default remedies and a mechanism to bridge/reallocate a
+       default without transferring the default to the Master Fund.
+      Mirror Master Fund excuse rights, deadlines, consequences, and binding LPAC
+       determination. Feeder should solicit instructions early enough to meet the Master’s
+       excuse/vote deadlines and must not cast an unexcused vote or fund an excused investment
+       contrary to the final decision.
+      Set out call equalization, new closing interest, FX, withholding and expenses consistently
+       with the Master LPA.
+
+8.4 Pass-through voting and governance
+      Define Pass-Through Voting Matters to include all Master reserved matters: Key Person
+       Event resolution/reinstatement/replacement; early Investment Period termination; for-Cause
+       and no-fault removal (75%/80%); successor GP; amendments requiring LP consent; second
+       Term extension; concentration waivers; other Master LP consents and any material
+       economic change.
+      On receipt of a Master notice, circulate voting materials to feeder LPs promptly with a
+       deadline that precedes the Master deadline. Cast Master-level vote by commitment-
+       weighted instructions, permitting fractional split votes. Non-responses should be
+       abstentions; provide certification of the aggregation and preserve audit trail. Make clear
+       each feeder investor’s commitment counts only through the Feeder commitment at Master
+       level and is not directly counted again.
+
+
+
+                        Draft — subject to open issues and legal review | Page 11
+                   BAOBAB CAPITAL PARTNERS FUND II | CONFIDENTIAL — DRAFT FOR DISCUSSION
+
+
+      Specify who appoints a Feeder LP representative to the Master LPAC; feeder investors may
+       be eligible, but only Feeder is Master LP. Coordinate category-seat designation for family
+       office/DFI and who holds the appointment/recusal rights.
+      Ensure thresholds use commitment value, not headcount, and match Master denominator
+       including/excluding GP Commitment as finally agreed.
+
+8.5 Reporting, confidentiality and compliance
+      Provide feeder LPs with the same Master Fund financial/portfolio reporting received by
+       direct LPs (quarterly unaudited within 60 days; annual audited within 120 days; IPEV
+       valuation and hedge schedule), plus feeder financial statements and Cayman-required
+       reports.
+      Flow through annual ESG/TCFD, semiannual impact (Pinnacle DIF), annual OPIM, sanctions,
+       material anti-corruption allegations and exchange-control reports consistently with
+       confidentiality and data-protection requirements.
+      Give the Feeder authority and obligation to share feeder LP information with Master
+       GP/administrator for look-through votes, KYC/AML, sanctions screening, reporting, tax and
+       legal compliance. Address Pinnacle/DFI transparency rights and portfolio company
+       confidentiality.
+      Mirror transfer restrictions and $5M minimum where appropriate; feeder investor transfer
+       should not be a Master Fund transfer or trigger consent at Master level if Feeder remains
+       liable and eligible.
+
+8.6 Governing law, dispute resolution and inter-vehicle coordination
+      Governing law should be Cayman Islands law. Master clause is Mauritius law with ICC
+       arbitration seated in London (three arbitrators, English). The Feeder term sheet is silent on
+       dispute resolution, while Cayman counsel identifies cross-vehicle jurisdictional gaps and
+       suggests identical ICC clauses, consolidation/joinder, “follow the Master” provisions or an
+       inter-vehicle protocol.
+      Before adopting a dispute clause, obtain joint Mauritius/Cayman/ICC advice on: (i) whether
+       feeder LPA should use ICC arbitration seated London on identical terms; (ii)
+       consolidation/joinder and parties’ consent; (iii) disputes between feeder investors and feeder
+       GP versus Master decisions; (iv) privity of feeder LPs to Master decisions and voting; and (v)
+       interim relief, enforcement and costs. Do not assume feeder LPs have direct contractual
+       privity with the Master Fund.
+      Prepare an inter-vehicle agreement or operating protocol covering call notices, funding
+       dates, distributions, voting, data sharing, default, excuse, withholding, tax, expenses,
+       recordkeeping and dispute notices. Ensure no inconsistent legal obligations or circular
+       cross-defaults.
+
+9. Source materials reviewed
+      Baobab Capital Partners Fund I, LP Limited Partnership Agreement, Ref. BCPF1-LPA-2019-
+       FINAL (March 15, 2019).
+      Baobab Capital Partners Fund II Summary of Principal Terms and Conditions (July 2025).
+      Pinnacle Development Finance Corporation, Mandatory LPA Provisions and Investment
+       Requirements (July 15, 2025).
+      Cliffside Walkers memorandum, Recommended Feeder Fund Structure and Key Drafting
+       Considerations (July 28, 2025).
+      Internal partner comments email chain dated July 16–18, 2025.
+      Fund I financial summary workbook, including portfolio and cash-flow summaries (used for
+       precedent context and repatriation examples).
+
+This memorandum is a drafting aid only. It does not replace Mauritius, Cayman, tax, regulatory,
+sanctions, ESG or local investment-jurisdiction advice.
+
+
+
+
+                        Draft — subject to open issues and legal review | Page 12
+

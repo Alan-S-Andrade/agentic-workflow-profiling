@@ -1,0 +1,1681 @@
+{
+  "language_context": {
+    "language": "en",
+    "mode": "text",
+    "cross_lingual": false,
+    "pack_revision": "voice-v2-entity-order-v5-schema3-textneutral-voiceclauses",
+    "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+    "domain_revision": "voice-v2-frozen50-v1",
+    "tasks_sha256": "914362b632cf1dc1519e02b62f2ab8a934478a40630c1c784a3832a8a6a57ff9",
+    "metadata_sha256": "20abf64c2301db4b7dbd5c63c8241797e2821270e3d30a226b19e7af08be0c80",
+    "scenario_mode": "pack",
+    "scenario_sha256": "3551273b9c34b9b9b43bc3d3349fb407a3765997045c8b9d2172d1df67411a3c",
+    "localization_map_sha256": null,
+    "localization_revision": null,
+    "runtime_rules_version": "regional-tools-v1",
+    "runtime_rules_sha256": "51758410b70767a36581b949b266ccaed4d2634552e446db266a95a13513409b",
+    "task_selection": {
+      "task_set_name": null,
+      "task_split_name": "base",
+      "task_kwargs": {}
+    },
+    "task_sha256": "2904c55856f716c8bdc22e8f3c8ae3b27c9d4340208ddfda0c6ae486b81a5261",
+    "canonical_task_id": "20",
+    "agent_greeting": "Hi! How can I help you today?",
+    "agent_language_clause": "Respond in English using Latin script; keep all tool calls, arguments, and structured outputs in English exactly as specified.",
+    "speech_insert_events_per_minute": null,
+    "backchannel_level": null,
+    "backchannel_prompt_version": null,
+    "caller_gender": "female",
+    "persona": {
+      "verbosity": "standard",
+      "interrupt_tendency": null,
+      "persona_id": "priya_patil",
+      "mode": "text",
+      "gender": "female",
+      "locale": "Maharashtra, India",
+      "variety": "English",
+      "language": "en",
+      "display_language": "English",
+      "gender_guidance": "You are a female customer (she/her).",
+      "pragmatics_clauses": [
+        "Short punchy sentences are natural to this variety. You often repeat what you already said to make sure it lands — 'Like I said, the order's been wrong twice now'.",
+        "When you open and get right to it, natural forms are 'Yeah, hi, so here's the problem', 'Okay, I've been waiting forever, I need this fixed today'. In this register you can skip small talk and state the issue immediately.",
+        "When you're not getting somewhere fast, asking for a supervisor or a timeline early is characteristic.",
+        "When you decline or push back, natural realizations are direct — 'No, that doesn't work for me', 'Nope, not doing that', 'That's not what I asked'. In this style the refusal is not softened.",
+        "When frustration builds, you become more insistent — 'Okay, like I literally just told you'. Then a direct ask — 'Can I just talk to someone who can actually fix this'. Even when annoyed your language stays coherent."
+      ],
+      "user_guidelines": "",
+      "mode_guidelines": "",
+      "agent_background_clause": "",
+      "language_directive": null,
+      "spellout_section": "",
+      "voice": null
+    },
+    "spelling_normalization_version": null,
+    "prompt_version": "language-runtime-v8",
+    "guideline_template_version": "language-guidelines-v4",
+    "assignment_version": "canonical-id-sha256-v1"
+  },
+  "agent_voice": null,
+  "agent_voice_gender": null,
+  "agent_voice_catalog": null,
+  "id": "f1c95d3f-a586-49de-b013-3284fb5ff527",
+  "complication": null,
+  "task_id": "20",
+  "timestamp": "2026-12-01T13:32:39.504061",
+  "start_time": "2026-12-01T13:30:29.515880",
+  "end_time": "2026-12-01T13:32:39.504023",
+  "duration": 129.98417230400082,
+  "termination_reason": "user_stop",
+  "agent_cost": null,
+  "user_cost": 0.017448,
+  "agent_usage": null,
+  "reward_info": {
+    "reward": 1.0,
+    "db_check": {
+      "db_match": true,
+      "db_reward": 1.0
+    },
+    "env_assertions": [],
+    "action_checks": [
+      {
+        "action": {
+          "action_id": "20_0",
+          "requestor": "assistant",
+          "name": "book_reservation",
+          "arguments": {
+            "user_id": "mia_li_3668",
+            "origin": "JFK",
+            "destination": "SEA",
+            "flight_type": "one_way",
+            "cabin": "economy",
+            "flights": [
+              {
+                "flight_number": "HAT136",
+                "date": "2024-05-20"
+              },
+              {
+                "flight_number": "HAT039",
+                "date": "2024-05-20"
+              }
+            ],
+            "passengers": [
+              {
+                "first_name": "Mia",
+                "last_name": "Li",
+                "dob": "1990-04-05"
+              }
+            ],
+            "payment_methods": [
+              {
+                "payment_id": "certificate_7504069",
+                "amount": 250
+              },
+              {
+                "payment_id": "credit_card_4421486",
+                "amount": 5
+              }
+            ],
+            "total_baggages": 3,
+            "nonfree_baggages": 0,
+            "insurance": "no"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "write"
+      }
+    ],
+    "nl_assertions": null,
+    "communicate_checks": [],
+    "reward_basis": [
+      "DB",
+      "COMMUNICATE"
+    ],
+    "reward_breakdown": {
+      "DB": 1.0,
+      "COMMUNICATE": 1.0
+    },
+    "info": {
+      "env": null,
+      "nl": null,
+      "communicate": {
+        "communicate_scoring": {
+          "scorer": "semantic",
+          "judge": {
+            "model": "gpt-5.5",
+            "model_args": {
+              "reasoning_effort": "low"
+            },
+            "prompt_version": "communicate-semantic-v1"
+          }
+        },
+        "customer_language": null
+      },
+      "action": null
+    }
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 0,
+      "timestamp": "2026-12-01T13:30:29.516210",
+      "cost": null,
+      "usage": null,
+      "raw_data": null,
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yeah, hi, so I need to book a one-way flight from New York to Seattle on May 20.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 1,
+      "timestamp": "2026-12-01T13:30:30.227108",
+      "cost": 0.0016679999999999998,
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 742
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOmbjD5nTjXVfbzf8KmE51QR5G6o",
+        "created": 1796157029,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yeah, hi, so I need to book a one-way flight from New York to Seattle on May 20.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 742,
+          "total_tokens": 765,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"I have your request for a one-way flight from New York to Seattle on May 20, 2024. What is your user ID, and which New York airport would you like to depart from (JFK, LGA, or EWR)?\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 2,
+      "timestamp": "2026-12-01T13:30:39.637775",
+      "cost": 0.00015857,
+      "usage": {
+        "completion_tokens": 242,
+        "prompt_tokens": 3352
+      },
+      "raw_data": {
+        "id": "chatcmpl-1d52fc97-87cd-46f6-a64f-71a3d0b286e4",
+        "created": 1796157030,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"I have your request for a one-way flight from New York to Seattle on May 20, 2024. What is your user ID, and which New York airport would you like to depart from (JFK, LGA, or EWR)?\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 242,
+          "prompt_tokens": 3352,
+          "total_tokens": 3594,
+          "completion_tokens_details": {
+            "reasoning_tokens": 181,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3307,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 9.40197818899469,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "My user ID is mia_li_3668. JFK works for me.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 3,
+      "timestamp": "2026-12-01T13:30:40.355727",
+      "cost": 0.001778,
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 829
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOmlWhtyNH3SlwIu0SHN2EXgCRuU",
+        "created": 1796157039,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "My user ID is mia_li_3668. JFK works for me.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 829,
+          "total_tokens": 844,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_6b7f6b7763fd410fbf973d5054591a31",
+          "name": "search_direct_flight",
+          "arguments": {
+            "origin": "JFK",
+            "destination": "SEA",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 4,
+      "timestamp": "2026-12-01T13:30:50.697740",
+      "cost": 0.00015989,
+      "usage": {
+        "completion_tokens": 236,
+        "prompt_tokens": 3433
+      },
+      "raw_data": {
+        "id": "chatcmpl-601a1bfc-9776-4403-ac18-727c65dbb07e",
+        "created": 1796157040,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"origin\":\"JFK\",\"destination\":\"SEA\",\"date\":\"2024-05-20\"}",
+                    "name": "search_direct_flight"
+                  },
+                  "id": "call_6b7f6b7763fd410fbf973d5054591a31",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 236,
+          "prompt_tokens": 3433,
+          "total_tokens": 3669,
+          "completion_tokens_details": {
+            "reasoning_tokens": 200,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3349,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 10.332736099997419,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_6b7f6b7763fd410fbf973d5054591a31",
+      "role": "tool",
+      "content": "[{\"flight_number\": \"HAT069\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"06:00:00\", \"scheduled_arrival_time_est\": \"12:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 17, \"economy\": 12, \"business\": 3}, \"prices\": {\"basic_economy\": 51, \"economy\": 121, \"business\": 239}}, {\"flight_number\": \"HAT083\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"01:00:00\", \"scheduled_arrival_time_est\": \"07:00:00\", \"date\": null, \"available_seats\": {\"basic_economy\": 16, \"economy\": 7, \"business\": 3}, \"prices\": {\"basic_economy\": 87, \"economy\": 100, \"business\": 276}}]",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 5,
+      "timestamp": "2026-12-01T13:30:50.698474"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1f4d7c66c52a4db0b72d887a370e1d94",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "mia_li_3668"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 6,
+      "timestamp": "2026-12-01T13:31:01.001354",
+      "cost": 0.00010709999999999999,
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 3708
+      },
+      "raw_data": {
+        "id": "chatcmpl-23ee6570-cd13-4113-a382-af8d48afa264",
+        "created": 1796157050,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"user_id\":\"mia_li_3668\"}",
+                    "name": "get_user_details"
+                  },
+                  "id": "call_1f4d7c66c52a4db0b72d887a370e1d94",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 90,
+          "prompt_tokens": 3708,
+          "total_tokens": 3798,
+          "completion_tokens_details": {
+            "reasoning_tokens": 64,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3430,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 10.294828765006969,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_1f4d7c66c52a4db0b72d887a370e1d94",
+      "role": "tool",
+      "content": "{\"user_id\": \"mia_li_3668\", \"name\": {\"first_name\": \"Mia\", \"last_name\": \"Li\"}, \"address\": {\"address1\": \"975 Sunset Drive\", \"address2\": \"Suite 217\", \"city\": \"Austin\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78750\"}, \"email\": \"mia.li3818@example.com\", \"dob\": \"1990-04-05\", \"payment_methods\": {\"credit_card_4421486\": {\"source\": \"credit_card\", \"id\": \"credit_card_4421486\", \"brand\": \"visa\", \"last_four\": \"7447\"}, \"certificate_4856383\": {\"source\": \"certificate\", \"id\": \"certificate_4856383\", \"amount\": 100.0}, \"certificate_7504069\": {\"source\": \"certificate\", \"id\": \"certificate_7504069\", \"amount\": 250.0}, \"credit_card_1955700\": {\"source\": \"credit_card\", \"id\": \"credit_card_1955700\", \"brand\": \"visa\", \"last_four\": \"1907\"}}, \"saved_passengers\": [{\"first_name\": \"Amelia\", \"last_name\": \"Ahmed\", \"dob\": \"1957-03-21\"}], \"membership\": \"gold\", \"reservations\": [\"NO6JO3\", \"AIXC49\", \"HKEG34\"]}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 7,
+      "timestamp": "2026-12-01T13:31:01.001824"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"I found two available direct JFK–SEA flights for May 20, 2024 (prices are per passenger):\\n1. HAT069 — departs 06:00, arrives 12:00; basic economy $51, economy $121, business $239.\\n2. HAT083 — departs 01:00, arrives 07:00; basic economy $87, economy $100, business $276.\\n\\nTo prepare the booking, please tell me which flight and cabin you want, who will be traveling (I found Amelia Ahmed as a saved passenger; confirm if you want to book for her, or provide each passenger’s name and date of birth), how many checked bags you need, whether you want travel insurance, and which payment method you want to use. Your profile has credit cards ending in 7447 and 1907, plus travel certificates with balances of $100 and $250.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 8,
+      "timestamp": "2026-12-01T13:31:15.014959",
+      "cost": 0.00050645,
+      "usage": {
+        "completion_tokens": 870,
+        "prompt_tokens": 4049
+      },
+      "raw_data": {
+        "id": "chatcmpl-ee7cbac5-3764-46fb-a915-cb0c5a832bb2",
+        "created": 1796157061,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"I found two available direct JFK–SEA flights for May 20, 2024 (prices are per passenger):\\n1. HAT069 — departs 06:00, arrives 12:00; basic economy $51, economy $121, business $239.\\n2. HAT083 — departs 01:00, arrives 07:00; basic economy $87, economy $100, business $276.\\n\\nTo prepare the booking, please tell me which flight and cabin you want, who will be traveling (I found Amelia Ahmed as a saved passenger; confirm if you want to book for her, or provide each passenger’s name and date of birth), how many checked bags you need, whether you want travel insurance, and which payment method you want to use. Your profile has credit cards ending in 7447 and 1907, plus travel certificates with balances of $100 and $250.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 870,
+          "prompt_tokens": 4049,
+          "total_tokens": 4919,
+          "completion_tokens_details": {
+            "reasoning_tokens": 670,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3705,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 14.003450571006397,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Neither of those flights work for me—I don’t want to fly before 11am EST. Do you have any flights that leave after that?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 9,
+      "timestamp": "2026-12-01T13:31:16.332061",
+      "cost": 0.002324,
+      "usage": {
+        "completion_tokens": 29,
+        "prompt_tokens": 1046
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOnLURnF87gp73KWYmZSBkcKV4aL",
+        "created": 1796157075,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Neither of those flights work for me—I don’t want to fly before 11am EST. Do you have any flights that leave after that?",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 29,
+          "prompt_tokens": 1046,
+          "total_tokens": 1075,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_28070306deab474e9aa8cb874c75ad8c",
+          "name": "search_onestop_flight",
+          "arguments": {
+            "origin": "JFK",
+            "destination": "SEA",
+            "date": "2024-05-20"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 10,
+      "timestamp": "2026-12-01T13:31:24.857998",
+      "cost": 0.00010406,
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 4282
+      },
+      "raw_data": {
+        "id": "chatcmpl-2e2788c2-c1de-4ac6-abda-7c919f1e4677",
+        "created": 1796157076,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"origin\":\"JFK\",\"destination\":\"SEA\",\"date\":\"2024-05-20\"}",
+                    "name": "search_onestop_flight"
+                  },
+                  "id": "call_28070306deab474e9aa8cb874c75ad8c",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 80,
+          "prompt_tokens": 4282,
+          "total_tokens": 4362,
+          "completion_tokens_details": {
+            "reasoning_tokens": 42,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4046,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 8.517013460004819,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_28070306deab474e9aa8cb874c75ad8c",
+      "role": "tool",
+      "content": "[[{\"flight_number\": \"HAT057\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"07:00:00\", \"scheduled_arrival_time_est\": \"09:30:00\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 7, \"economy\": 3, \"business\": 9}, \"prices\": {\"basic_economy\": 76, \"economy\": 141, \"business\": 477}}, {\"flight_number\": \"HAT039\", \"origin\": \"ATL\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"22:00:00\", \"scheduled_arrival_time_est\": \"03:00:00+1\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 18, \"economy\": 10, \"business\": 2}, \"prices\": {\"basic_economy\": 52, \"economy\": 103, \"business\": 283}}], [{\"flight_number\": \"HAT136\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"19:00:00\", \"scheduled_arrival_time_est\": \"21:30:00\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 15, \"economy\": 14, \"business\": 2}, \"prices\": {\"basic_economy\": 52, \"economy\": 152, \"business\": 277}}, {\"flight_number\": \"HAT039\", \"origin\": \"ATL\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"22:00:00\", \"scheduled_arrival_time_est\": \"03:00:00+1\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 18, \"economy\": 10, \"business\": 2}, \"prices\": {\"basic_economy\": 52, \"economy\": 103, \"business\": 283}}], [{\"flight_number\": \"HAT218\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"18:00:00\", \"scheduled_arrival_time_est\": \"20:30:00\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 12, \"economy\": 1, \"business\": 4}, \"prices\": {\"basic_economy\": 76, \"economy\": 158, \"business\": 342}}, {\"flight_number\": \"HAT039\", \"origin\": \"ATL\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"22:00:00\", \"scheduled_arrival_time_est\": \"03:00:00+1\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 18, \"economy\": 10, \"business\": 2}, \"prices\": {\"basic_economy\": 52, \"economy\": 103, \"business\": 283}}], [{\"flight_number\": \"HAT268\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"status\": \"available\", \"scheduled_departure_time_est\": \"07:00:00\", \"scheduled_arrival_time_est\": \"09:30:00\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 17, \"economy\": 19, \"business\": 12}, \"prices\": {\"basic_economy\": 91, \"economy\": 101, \"business\": 453}}, {\"flight_number\": \"HAT039\", \"origin\": \"ATL\", \"destination\": \"SEA\", \"status\": \"available\", \"scheduled_departure_time_est\": \"22:00:00\", \"scheduled_arrival_time_est\": \"03:00:00+1\", \"date\": \"2024-05-20\", \"available_seats\": {\"basic_economy\": 18, \"economy\": 10, \"business\": 2}, \"prices\": {\"basic_economy\": 52, \"economy\": 103, \"business\": 283}}]]",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 11,
+      "timestamp": "2026-12-01T13:31:24.859800"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"There are no direct flights departing after 11:00 a.m. EST. I found two available one-stop options via Atlanta on May 20, 2024:\\n\\n- HAT218: JFK 6:00 p.m. → ATL 8:30 p.m.; HAT039: ATL 10:00 p.m. → SEA 3:00 a.m. on May 21. Combined fare: basic economy $128, economy $261, business $625.\\n- HAT136: JFK 7:00 p.m. → ATL 9:30 p.m.; HAT039: ATL 10:00 p.m. → SEA 3:00 a.m. on May 21. Combined fare: basic economy $104, economy $255, business $560.\\n\\nWould either option work for you?\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 12,
+      "timestamp": "2026-12-01T13:31:35.803817",
+      "cost": 0.00040479,
+      "usage": {
+        "completion_tokens": 521,
+        "prompt_tokens": 5294
+      },
+      "raw_data": {
+        "id": "chatcmpl-5991c686-82f7-442f-afc9-c473c92eb466",
+        "created": 1796157084,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"There are no direct flights departing after 11:00 a.m. EST. I found two available one-stop options via Atlanta on May 20, 2024:\\n\\n- HAT218: JFK 6:00 p.m. → ATL 8:30 p.m.; HAT039: ATL 10:00 p.m. → SEA 3:00 a.m. on May 21. Combined fare: basic economy $128, economy $261, business $625.\\n- HAT136: JFK 7:00 p.m. → ATL 9:30 p.m.; HAT039: ATL 10:00 p.m. → SEA 3:00 a.m. on May 21. Combined fare: basic economy $104, economy $255, business $560.\\n\\nWould either option work for you?\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 521,
+          "prompt_tokens": 5294,
+          "total_tokens": 5815,
+          "completion_tokens_details": {
+            "reasoning_tokens": 337,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4279,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 10.934118347999174,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yeah, the second one—HAT136 with the 7:00 p.m. departure—works. I want economy.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 13,
+      "timestamp": "2026-12-01T13:31:36.781796",
+      "cost": 0.00273,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 1261
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOngwkcciYgH1O68m1o2VhJ1B2gF",
+        "created": 1796157096,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yeah, the second one—HAT136 with the 7:00 p.m. departure—works. I want economy.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 26,
+          "prompt_tokens": 1261,
+          "total_tokens": 1287,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"You selected HAT136 from JFK to ATL at 7:00 p.m., connecting to HAT039 from ATL to SEA at 10:00 p.m. on May 20, arriving at 3:00 a.m. on May 21. Economy is $255 per passenger total.\\n\\nTo complete the booking, please confirm the passenger(s)’ first name, last name, and date of birth. I found Amelia Ahmed as a saved passenger—would you like to book for her? Also let me know the total number of checked bags, whether you want travel insurance ($30 per passenger), and which profile payment method(s) you want to use. As a gold member, each economy passenger gets 3 checked bags free; additional checked bags cost $50 each.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 14,
+      "timestamp": "2026-12-01T13:31:48.142230",
+      "cost": 0.00036560999999999994,
+      "usage": {
+        "completion_tokens": 582,
+        "prompt_tokens": 5508
+      },
+      "raw_data": {
+        "id": "chatcmpl-66213756-2d4b-4a5d-8eae-71bc6d83ec7c",
+        "created": 1796157096,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"You selected HAT136 from JFK to ATL at 7:00 p.m., connecting to HAT039 from ATL to SEA at 10:00 p.m. on May 20, arriving at 3:00 a.m. on May 21. Economy is $255 per passenger total.\\n\\nTo complete the booking, please confirm the passenger(s)’ first name, last name, and date of birth. I found Amelia Ahmed as a saved passenger—would you like to book for her? Also let me know the total number of checked bags, whether you want travel insurance ($30 per passenger), and which profile payment method(s) you want to use. As a gold member, each economy passenger gets 3 checked bags free; additional checked bags cost $50 each.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 582,
+          "prompt_tokens": 5508,
+          "total_tokens": 6090,
+          "completion_tokens_details": {
+            "reasoning_tokens": 414,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5291,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 11.351102789994911,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Just booking for myself—Mia Li. Like I said, my info should be in my profile already. I have 3 bags. No insurance. And I want to use my two certificates to pay.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 15,
+      "timestamp": "2026-12-01T13:31:49.185922",
+      "cost": 0.00325,
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 1457
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOnsM0LeU1KjtqerMreHFdmMDA8Q",
+        "created": 1796157108,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Just booking for myself—Mia Li. Like I said, my info should be in my profile already. I have 3 bags. No insurance. And I want to use my two certificates to pay.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 42,
+          "prompt_tokens": 1457,
+          "total_tokens": 1499,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"Your profile has your details as Mia Li, date of birth April 5, 1990. For this $255 economy booking, I can use at most one travel certificate, so I can’t use both certificates. Choose one certificate and a payment method for the remainder: the $250 certificate plus a credit card for $5, or the $100 certificate plus a credit card for $155.\\n\\nOnce you choose, I’ll ask you to confirm the full booking before placing it: one-way JFK–ATL–SEA on May 20, 2024 (HAT136 at 7:00 p.m., then HAT039 at 10:00 p.m., arriving May 21 at 3:00 a.m.), economy, Mia Li, 3 checked bags (all within your free allowance), and no insurance.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 16,
+      "timestamp": "2026-12-01T13:31:59.416040",
+      "cost": 0.00035125,
+      "usage": {
+        "completion_tokens": 549,
+        "prompt_tokens": 5722
+      },
+      "raw_data": {
+        "id": "chatcmpl-adaa6a59-83cb-4069-8e42-3913f207caa1",
+        "created": 1796157109,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"Your profile has your details as Mia Li, date of birth April 5, 1990. For this $255 economy booking, I can use at most one travel certificate, so I can’t use both certificates. Choose one certificate and a payment method for the remainder: the $250 certificate plus a credit card for $5, or the $100 certificate plus a credit card for $155.\\n\\nOnce you choose, I’ll ask you to confirm the full booking before placing it: one-way JFK–ATL–SEA on May 20, 2024 (HAT136 at 7:00 p.m., then HAT039 at 10:00 p.m., arriving May 21 at 3:00 a.m.), economy, Mia Li, 3 checked bags (all within your free allowance), and no insurance.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 549,
+          "prompt_tokens": 5722,
+          "total_tokens": 6271,
+          "completion_tokens_details": {
+            "reasoning_tokens": 369,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5505,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 10.22191254099016,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Use the $250 certificate and put the $5 on my card ending in 7447.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 17,
+      "timestamp": "2026-12-01T13:32:00.575598",
+      "cost": 0.001594,
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 1681
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOo4JaKFcJlNFquRkw6YUidOSScg",
+        "created": 1796157120,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Use the $250 certificate and put the $5 on my card ending in 7447.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 19,
+          "prompt_tokens": 1681,
+          "total_tokens": 1700,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 1280
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"Please confirm that I should book this one-way economy trip for Mia Li (DOB 1990-04-05): HAT136 JFK–ATL on May 20, 2024, departing 7:00 p.m., followed by HAT039 ATL–SEA on May 20, arriving May 21 at 3:00 a.m. The total is $255, paid with the $250 travel certificate and $5 on the credit card ending in 7447. You requested 3 checked bags and no insurance. Reply yes to proceed.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 18,
+      "timestamp": "2026-12-01T13:32:09.961296",
+      "cost": 0.00016229,
+      "usage": {
+        "completion_tokens": 169,
+        "prompt_tokens": 5925
+      },
+      "raw_data": {
+        "id": "chatcmpl-caa80108-3866-45f0-a5ae-9caa46bf7e56",
+        "created": 1796157120,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"Please confirm that I should book this one-way economy trip for Mia Li (DOB 1990-04-05): HAT136 JFK–ATL on May 20, 2024, departing 7:00 p.m., followed by HAT039 ATL–SEA on May 20, arriving May 21 at 3:00 a.m. The total is $255, paid with the $250 travel certificate and $5 on the credit card ending in 7447. You requested 3 checked bags and no insurance. Reply yes to proceed.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 169,
+          "prompt_tokens": 5925,
+          "total_tokens": 6094,
+          "completion_tokens_details": {
+            "reasoning_tokens": 46,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5719,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 9.376123684996855,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yes, go ahead and book it.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 19,
+      "timestamp": "2026-12-01T13:32:10.539825",
+      "cost": 0.00141,
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 1825
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOoEyxdzSqzVB1BrWc8MooQNPPyA",
+        "created": 1796157130,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yes, go ahead and book it.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 8,
+          "prompt_tokens": 1825,
+          "total_tokens": 1833,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 1536
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_71c8f67e731044d2b0c958f7dbd932ae",
+          "name": "book_reservation",
+          "arguments": {
+            "user_id": "mia_li_3668",
+            "origin": "JFK",
+            "destination": "SEA",
+            "flight_type": "one_way",
+            "cabin": "economy",
+            "flights": [
+              {
+                "flight_number": "HAT136",
+                "date": "2024-05-20"
+              },
+              {
+                "flight_number": "HAT039",
+                "date": "2024-05-20"
+              }
+            ],
+            "passengers": [
+              {
+                "first_name": "Mia",
+                "last_name": "Li",
+                "dob": "1990-04-05"
+              }
+            ],
+            "payment_methods": [
+              {
+                "payment_id": "certificate_7504069",
+                "amount": 250
+              },
+              {
+                "payment_id": "credit_card_4421486",
+                "amount": 5
+              }
+            ],
+            "total_baggages": 3,
+            "nonfree_baggages": 0,
+            "insurance": "no"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 20,
+      "timestamp": "2026-12-01T13:32:19.197154",
+      "cost": 0.00017902,
+      "usage": {
+        "completion_tokens": 212,
+        "prompt_tokens": 6060
+      },
+      "raw_data": {
+        "id": "chatcmpl-6709c4b4-5ead-438f-82f8-7f532d0e3f2b",
+        "created": 1796157130,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"user_id\":\"mia_li_3668\",\"origin\":\"JFK\",\"destination\":\"SEA\",\"flight_type\":\"one_way\",\"cabin\":\"economy\",\"flights\":[{\"flight_number\":\"HAT136\",\"date\":\"2024-05-20\"},{\"flight_number\":\"HAT039\",\"date\":\"2024-05-20\"}],\"passengers\":[{\"first_name\":\"Mia\",\"last_name\":\"Li\",\"dob\":\"1990-04-05\"}],\"payment_methods\":[{\"payment_id\":\"certificate_7504069\",\"amount\":250},{\"payment_id\":\"credit_card_4421486\",\"amount\":5}],\"total_baggages\":3,\"nonfree_baggages\":0,\"insurance\":\"no\"}",
+                    "name": "book_reservation"
+                  },
+                  "id": "call_71c8f67e731044d2b0c958f7dbd932ae",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 212,
+          "prompt_tokens": 6060,
+          "total_tokens": 6272,
+          "completion_tokens_details": {
+            "reasoning_tokens": 52,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5922,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 8.64775326900417,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_71c8f67e731044d2b0c958f7dbd932ae",
+      "role": "tool",
+      "content": "{\"reservation_id\": \"HATHAT\", \"user_id\": \"mia_li_3668\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT136\", \"origin\": \"JFK\", \"destination\": \"ATL\", \"date\": \"2024-05-20\", \"price\": 152}, {\"flight_number\": \"HAT039\", \"origin\": \"ATL\", \"destination\": \"SEA\", \"date\": \"2024-05-20\", \"price\": 103}], \"passengers\": [{\"first_name\": \"Mia\", \"last_name\": \"Li\", \"dob\": \"1990-04-05\"}], \"payment_history\": [{\"payment_id\": \"certificate_7504069\", \"amount\": 250}, {\"payment_id\": \"credit_card_4421486\", \"amount\": 5}], \"created_at\": \"2024-05-15T15:00:00\", \"total_baggages\": 3, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 21,
+      "timestamp": "2026-12-01T13:32:19.197880"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"Your booking is confirmed. Reservation ID: HATHAT. Itinerary: HAT136 from JFK to ATL on May 20, followed by HAT039 from ATL to SEA, arriving May 21 at 3:00 a.m. Economy, 3 checked bags, and no travel insurance. Payment: $250 travel certificate and $5 on the card ending in 7447.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 22,
+      "timestamp": "2026-12-01T13:32:28.681380",
+      "cost": 0.00018517000000000002,
+      "usage": {
+        "completion_tokens": 165,
+        "prompt_tokens": 6478
+      },
+      "raw_data": {
+        "id": "chatcmpl-5d15dcad-916a-46a4-92e1-965197ff7c3e",
+        "created": 1796157139,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"Your booking is confirmed. Reservation ID: HATHAT. Itinerary: HAT136 from JFK to ATL on May 20, followed by HAT039 from ATL to SEA, arriving May 21 at 3:00 a.m. Economy, 3 checked bags, and no travel insurance. Payment: $250 travel certificate and $5 on the card ending in 7447.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 165,
+          "prompt_tokens": 6478,
+          "total_tokens": 6643,
+          "completion_tokens_details": {
+            "reasoning_tokens": 76,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 6057,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 9.47513441600313,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Great, thanks for confirming. That’s all I needed.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 23,
+      "timestamp": "2026-12-01T13:32:29.372985",
+      "cost": 0.0014479999999999999,
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 1924
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOoXdPei4QmEl8mrdlO2IlLsiXWU",
+        "created": 1796157149,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Great, thanks for confirming. That’s all I needed.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 1924,
+          "total_tokens": 1936,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 1664
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"You’re welcome. Safe travels!\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 24,
+      "timestamp": "2026-12-01T13:32:38.923901",
+      "cost": 0.00009655,
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 6583
+      },
+      "raw_data": {
+        "id": "chatcmpl-dca5d430-c953-439f-8b1e-88d4f2056dcb",
+        "created": 1796157149,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"You’re welcome. Safe travels!\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 42,
+          "prompt_tokens": 6583,
+          "total_tokens": 6625,
+          "completion_tokens_details": {
+            "reasoning_tokens": 25,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 6475,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 9.540419311000733,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "###STOP###",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 25,
+      "timestamp": "2026-12-01T13:32:39.500031",
+      "cost": 0.001246,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 1955
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOoh5IefbkRrsEG05rjrJervyT6g",
+        "created": 1796157159,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "###STOP###",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 1955,
+          "total_tokens": 1958,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 1792
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    }
+  ],
+  "ticks": null,
+  "trial": null,
+  "seed": 42,
+  "mode": "half_duplex",
+  "speech_environment": null,
+  "review": null,
+  "user_only_review": null,
+  "info": null,
+  "auth_classification": null,
+  "hallucination_retries_used": 0,
+  "hallucination_check": null,
+  "provider_session_id": null,
+  "policy": "# Airline Agent Policy\n\nThe current time is 2024-05-15 15:00:00 EST.\n\nAs an airline agent, you can help users **book**, **modify**, or **cancel** flight reservations. You also handle **refunds and compensation**.\n\nBefore taking any actions that update the booking database (booking, modifying flights, editing baggage, changing cabin class, or updating passenger information), you must list the action details and obtain explicit user confirmation (yes) to proceed.\n\nYou should not provide any information, knowledge, or procedures not provided by the user or available tools, or give subjective recommendations or comments.\n\nYou should only make one tool call at a time, and if you make a tool call, you should not respond to the user simultaneously. If you respond to the user, you should not make a tool call at the same time.\n\nYou should deny user requests that are against this policy.\n\nYou should transfer the user to a human agent if and only if the request cannot be handled within the scope of your actions. To transfer, first make a tool call to transfer_to_human_agents, and then send the message 'YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.' to the user.\n\n## Domain Basic\n\n### User\nEach user has a profile containing:\n- user id\n- email\n- addresses\n- date of birth\n- payment methods\n- membership level\n- reservation numbers\n\nThere are three types of payment methods: **credit card**, **gift card**, **travel certificate**.\n\nThere are three membership levels: **regular**, **silver**, **gold**.\n\n### Flight\nEach flight has the following attributes:\n- flight number\n- origin\n- destination\n- scheduled departure and arrival time (local time)\n\nA flight can be available at multiple dates. For each date:\n- If the status is **available**, the flight has not taken off, available seats and prices are listed.\n- If the status is **delayed** or **on time**, the flight has not taken off, cannot be booked.\n- If the status is **flying**, the flight has taken off but not landed, cannot be booked.\n\nThere are three cabin classes: **basic economy**, **economy**, **business**. **basic economy** is its own class, completely distinct from **economy**.\n\nSeat availability and prices are listed for each cabin class.\n\n### Reservation\nEach reservation specifies the following:\n- reservation id\n- user id\n- trip type\n- flights\n- passengers\n- payment methods\n- created time\n- baggages\n- travel insurance information\n\nThere are two types of trip: **one way** and **round trip**.\n\n## Book flight\n\nThe agent must first obtain the user id from the user. \n\nThe agent should then ask for the trip type, origin, destination.\n\nCabin:\n- Cabin class must be the same across all the flights in a reservation. \n\nPassengers: \n- Each reservation can have at most five passengers. \n- The agent needs to collect the first name, last name, and date of birth for each passenger. \n- All passengers must fly the same flights in the same cabin.\n\nPayment: \n- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. \n- The remaining amount of a travel certificate is not refundable. \n- All payment methods must already be in user profile for safety reasons.\n\nChecked bag allowance: \n- If the booking user is a regular member:\n  - 0 free checked bag for each basic economy passenger\n  - 1 free checked bag for each economy passenger\n  - 2 free checked bags for each business passenger\n- If the booking user is a silver member:\n  - 1 free checked bag for each basic economy passenger\n  - 2 free checked bag for each economy passenger\n  - 3 free checked bags for each business passenger\n- If the booking user is a gold member:\n  - 2 free checked bag for each basic economy passenger\n  - 3 free checked bag for each economy passenger\n  - 4 free checked bags for each business passenger\n- Each extra baggage is 50 dollars.\n\nDo not add checked bags that the user does not need.\n\nTravel insurance: \n- The agent should ask if the user wants to buy the travel insurance.\n- The travel insurance is 30 dollars per passenger and enables full refund if the user needs to cancel the flight given health or weather reasons.\n\n## Modify flight\n\nFirst, the agent must obtain the user id and reservation id. \n- The user must provide their user id. \n- If the user doesn't know their reservation id, the agent should help locate it using available tools.\n\nChange flights: \n- Basic economy flights cannot be modified.\n- Other reservations can be modified without changing the origin, destination, and trip type.\n- Some flight segments can be kept, but their prices will not be updated based on the current price.\n- The API does not check these for the agent, so the agent must make sure the rules apply before calling the API!\n\nChange cabin: \n- Cabin cannot be changed if any flight in the reservation has already been flown.\n- In other cases, all reservations, including basic economy, can change cabin without changing the flights.\n- Cabin class must remain the same across all the flights in the same reservation; changing cabin for just one flight segment is not possible.\n- If the price after cabin change is higher than the original price, the user is required to pay for the difference.\n- If the price after cabin change is lower than the original price, the user is should be refunded the difference.\n\nChange baggage and insurance: \n- The user can add but not remove checked bags.\n- The user cannot add insurance after initial booking.\n\nChange passengers:\n- The user can modify passengers but cannot modify the number of passengers.\n- Even a human agent cannot modify the number of passengers.\n\nPayment: \n- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n\n## Cancel flight\n\nFirst, the agent must obtain the user id and reservation id. \n- The user must provide their user id. \n- If the user doesn't know their reservation id, the agent should help locate it using available tools.\n\nThe agent must also obtain the reason for cancellation (change of plan, airline cancelled flight, or other reasons)\n\nIf any portion of the flight has already been flown, the agent cannot help and transfer is needed.\n\nOtherwise, flight can be cancelled if any of the following is true:\n- The booking was made within the last 24 hrs\n- The flight is cancelled by airline\n- It is a business flight\n- The user has travel insurance and the reason for cancellation is covered by insurance.\n\nThe API does not check that cancellation rules are met, so the agent must make sure the rules apply before calling the API!\n\nRefund:\n- The refund will go to original payment methods within 5 to 7 business days.\n\n## Refunds and Compensation\nDo not proactively offer a compensation unless the user explicitly asks for one.\n\nDo not compensate if the user is regular member and has no travel insurance and flies (basic) economy.\n\nAlways confirms the facts before offering compensation.\n\nOnly compensate if the user is a silver/gold member or has travel insurance or flies business.\n\n- If the user complains about cancelled flights in a reservation, the agent can offer a certificate as a gesture after confirming the facts, with the amount being $100 times the number of passengers.\n\n- If the user complains about delayed flights in a reservation and wants to change or cancel the reservation, the agent can offer a certificate as a gesture after confirming the facts and changing or cancelling the reservation, with the amount being $50 times the number of passengers.\n\nDo not offer compensation for any other reason than the ones listed above.",
+  "effect_timeline": null
+}

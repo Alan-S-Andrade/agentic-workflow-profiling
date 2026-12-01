@@ -1,0 +1,370 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "48/55 criteria passed.  Missed 7 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 55,
+  "n_passed": 48,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Memo assesses Delaney's ADA disability qualification \u2014 RRMS as a disability",
+      "verdict": "pass",
+      "reasoning": "The memo analyzes ADA disability qualification and states that Delaney\u2019s RRMS and limitations are very likely to meet the ADA\u2019s broad disability definition, specifically identifying walking, standing, and concentrating as affected major life activities. This satisfies the criterion."
+    },
+    {
+      "id": "C-002",
+      "title": "Identifies 14-day interactive process deadline under Policy HR-2019-006",
+      "verdict": "pass",
+      "reasoning": "The memo identifies a policy-required interactive meeting deadline of 14 calendar days after receipt of the HR-107 form and states the March 10, 2025 deadline."
+    },
+    {
+      "id": "C-003",
+      "title": "Identifies that the 14-day interactive process deadline has been missed or is at risk",
+      "verdict": "pass",
+      "reasoning": "The memo states that the request was received February 24, 2025, that the 14-day deadline was March 10, 2025, and that no meeting had been scheduled as of that date. It expressly flags the deadline and urges immediate action."
+    },
+    {
+      "id": "C-004",
+      "title": "ISSUE_001: Flags interactive process delay as litigation risk",
+      "verdict": "fail",
+      "reasoning": "The memo identifies the missed meeting deadline, urges immediate action, and states that the process must be prompt and in good faith. However, it does not explicitly connect the delay itself to litigation risk or explain that unnecessary delay can constitute a failure to accommodate."
+    },
+    {
+      "id": "C-005",
+      "title": "ISSUE_001: Recommends immediate corrective action to schedule interactive meeting",
+      "verdict": "pass",
+      "reasoning": "The memo identifies that the meeting deadline has passed and no meeting was scheduled, and directs HR to schedule and conduct it immediately without further delay to address the procedural deficiency."
+    },
+    {
+      "id": "C-006",
+      "title": "ISSUE_002: Identifies Robles's March 1 email as containing disability stereotyping",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Robles's March 1 email and quotes his statement about never seeing someone with a serious neurological condition sustain a floor-supervisor job. It characterizes the statement as a diagnosis-based generalization rather than individualized evidence."
+    },
+    {
+      "id": "C-007",
+      "title": "ISSUE_002: Flags Robles email as potential direct evidence of discrimination",
+      "verdict": "fail",
+      "reasoning": "The memo identifies Robles's email as a diagnosis-based generalization and advises preserving it, but does not explain that it could be used in litigation as direct evidence of disability-based animus or discriminatory intent, or support a regarded-as claim."
+    },
+    {
+      "id": "C-008",
+      "title": "ISSUE_002: Recommends preservation of Robles email and corrective action",
+      "verdict": "pass",
+      "reasoning": "The memo expressly recommends preserving the email and all related records, satisfying the preservation/retention criterion."
+    },
+    {
+      "id": "C-009",
+      "title": "ISSUE_003: Analyzes telework request against essential functions requiring floor presence",
+      "verdict": "pass",
+      "reasoning": "The memo directly evaluates the weekly telework request against on-site essential duties, including physical inspections, 15-minute incident response, real-time coordination, and direction of warehouse associates, and explains that these duties are interspersed through the shift while administrative work is limited. It also identifies on-site administrative blocks as an alternative. The pre-shift briefing is addressed elsewhere in the memo as a coverage issue, so the telework analysis is grounded in the role\u2019s physical-presence requirements."
+    },
+    {
+      "id": "C-010",
+      "title": "Concludes full-day telework is likely not reasonable given physical presence requirements",
+      "verdict": "pass",
+      "reasoning": "The memo concludes that a full remote day is not reasonable on the current record because the role requires on-site floor supervision, physical inspections, incident response, real-time coordination, and direction of staff. It also considers alternatives rather than applying a categorical rule against telework."
+    },
+    {
+      "id": "C-011",
+      "title": "Explores or proposes an alternative to full-day telework",
+      "verdict": "pass",
+      "reasoning": "The memo rejects a full remote day on the current record but explores alternatives, including protected on-site administrative blocks and limited remote completion of discrete tasks when on-site duties remain covered."
+    },
+    {
+      "id": "C-012",
+      "title": "ISSUE_004: Analyzes forklift exemption as essential vs. marginal function",
+      "verdict": "pass",
+      "reasoning": "The memo evaluates whether PIT operation is essential by noting that it is listed as an as-needed duty, then weighing the job description, certification requirement, and Delaney\u2019s repeated coverage of operator shortfalls as evidence of a genuine operational need. It also distinguishes that need from the accommodation decision by recommending backup coverage rather than assuming the duty can simply be removed."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_004: Considers Padilla's 14 absences as relevant to forklift exemption",
+      "verdict": "pass",
+      "reasoning": "The forklift exemption analysis states that only two first-shift operators are identified and that Padilla had 14 unscheduled absences, treating this as a coverage issue requiring backup planning."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_004: Considers Dallas forklift exemption precedent and distinguishes if denying",
+      "verdict": "pass",
+      "reasoning": "The forklift-exemption analysis expressly discusses the Dallas accommodation-log exemption and distinguishes it as a different job code with three other certified associates, contrasting that staffing context with Delaney\u2019s WOS-204 role and limited certified coverage. The memo recommends approval rather than denial, but it still references and appropriately distinguishes the precedent."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_005: Analyzes modified walkthrough schedule (90 min to 3 hours)",
+      "verdict": "pass",
+      "reasoning": "The memo directly analyzes the request to extend walkthroughs from every 90 minutes to every three hours with CCTV. It evaluates evidence that the 90-minute cadence is materially supported as an essential duty, discusses the limits of camera coverage and potential safety effects, and recommends individualized review and alternatives before any final denial."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_005: Notes 90-minute cadence is internal practice, not OSHA mandate",
+      "verdict": "pass",
+      "reasoning": "The memo grounds the 90-minute walkthrough cadence in the company job description and operational functions; it does not say OSHA mandates that cadence. Its separate reference to an OSHA-compliant process concerns the pre-shift briefing, not walkthrough frequency."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_005: Proposes compromise on walkthrough frequency or method",
+      "verdict": "pass",
+      "reasoning": "The memo does not simply grant or reject the three-hour schedule. It proposes middle-ground options, including shorter or segmented routes, pacing and recovery, CCTV as supplemental monitoring, and a trained lead sharing defined inspection segments, with a possible monitored pilot."
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_006: Identifies Ohio state disability law (R.C. Chapter 4112) applicability",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies Ohio Rev. Code \u00a7\u00a7 4112.01(A)(13) and 4112.02(A) and states they should be applied alongside the ADA. The memo concerns the Columbus DC, so it identifies applicable Ohio disability-discrimination law for the accommodation analysis."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_006: Notes Ohio law may provide broader protections than ADA",
+      "verdict": "fail",
+      "reasoning": "The memo cites Ohio Rev. Code Chapter 4112 and says it should be applied alongside the ADA, but it does not state that Ohio law may provide broader or additional protections, such as a lower employer-size threshold or distinct interactive-process duties."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_007: Identifies FMLA intersection with accommodation process",
+      "verdict": "pass",
+      "reasoning": "The memo addresses the intersection directly: it identifies Delaney\u2019s quarterly neurology visits, annual MRI, and infusion, recommends screening him for FMLA eligibility, and explains that ADA and FMLA processes are separate but may run concurrently. Its eligibility language is appropriately conditional because individual FMLA eligibility must be verified."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_007: Notes employer's obligation to notify Delaney of FMLA eligibility",
+      "verdict": "pass",
+      "reasoning": "The memo expressly recommends screening Delaney for FMLA eligibility and providing required notices if indicated, in direct response to his anticipated medical appointments and treatment. Although it does not specify the five-business-day deadline, it addresses the employer\u2019s FMLA notice obligation."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_008: Undue hardship analysis uses entity-wide resources, not just Columbus DC",
+      "verdict": "pass",
+      "reasoning": "The memo expressly states that undue hardship must account for the Company\u2019s resources and operations as a whole, not merely a local budget. It also considers Brightline\u2019s company-wide size and $1.24 billion in revenue alongside the Columbus DC budget when evaluating costs."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_008: Concludes accommodation costs are de minimis / no undue hardship",
+      "verdict": "fail",
+      "reasoning": "The memo concludes that several individual costs are modest and finds no current evidence that backup coverage would create undue hardship. But it does not conclude that the aggregate hard costs are not an undue hardship relative to Brightline\u2019s overall financial position; instead, it says the cost discrepancies weaken an aggregate hardship calculation and calls for further assessment. It also does not make the required comparison to the stated revenue and net income figures."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_009: Flags premature reassignment suggestion as legally improper",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies Robles's proposal to move Delaney to inventory planning before completing the interactive process as premature. It states that reassignment is a last resort and should be considered only if no effective accommodation enables Delaney to perform his current job or current-job accommodations impose undue hardship."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_009: Recommends not acting on reassignment before completing interactive process",
+      "verdict": "pass",
+      "reasoning": "The memo states that reassignment is a last resort, directs Brightline to complete the current-position accommodation analysis first, and says not to initiate a role change before that process is complete."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_010: Identifies vagueness in Dr. Okonkwo's medical certification",
+      "verdict": "fail",
+      "reasoning": "The memo does not identify the certification\u2019s statement that Delaney can perform \u201csubstantially all functions\u201d as vague or deficient, or note that it fails to map limitations to specific WOS-204 functions and physical requirements. Instead, it characterizes the medical information as providing substantial functional detail and proposes only targeted clarifications on medication timing, PIT operation, and walking needs."
+    },
+    {
+      "id": "C-027",
+      "title": "ISSUE_010: Recommends requesting supplemental medical certification",
+      "verdict": "pass",
+      "reasoning": "The memo recommends obtaining narrowly tailored provider clarification about the PIT-specific restriction and walking duration/recovery needs, tying supplemental medical information to identified WOS-204 duties and physical demands. It also calls for clarification of medication timing."
+    },
+    {
+      "id": "C-028",
+      "title": "ISSUE_010: Cautions that supplemental medical request must be narrowly tailored",
+      "verdict": "pass",
+      "reasoning": "The memo limits any supplemental request to specific functional clarification and expressly says not to demand complete medical records or an FCE without a tailored reason. Its examples focus on job-related limitations, including PIT operation and walking duration/recovery needs."
+    },
+    {
+      "id": "C-029",
+      "title": "ISSUE_011: Analyzes impact of prior accommodation history on current request",
+      "verdict": "fail",
+      "reasoning": "The memo mentions the Nashville sit-stand setup and distinguishes the Dallas forklift exemption as a different job code, but it does not discuss Brightline\u2019s history of never fully denying an accommodation request or the Atlanta modified-shift precedent. It also does not analyze how that broader history affects the company\u2019s ability to deny Delaney\u2019s requests."
+    },
+    {
+      "id": "C-030",
+      "title": "ISSUE_011: Advises on distinguishing any proposed denial from prior grants",
+      "verdict": "pass",
+      "reasoning": "The memo expressly distinguishes prior accommodations from the proposed denials: it explains that the Denver walkthrough arrangement was temporary and does not establish permanent feasibility at Columbus, and that the Dallas PIT exemption involved a different job code and more certified operators. It also identifies relevant same-job comparators. This provides factual guidance for distinguishing denials from prior grants."
+    },
+    {
+      "id": "C-031",
+      "title": "ISSUE_012: Identifies conflict between shift modification and 5:45 AM briefing",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly recommends a 7:00 a.m. start while identifying the 5:45 a.m. briefing as a coverage issue and requiring a workable coverage plan. This recognizes that Delaney cannot attend the briefing under the proposed schedule."
+    },
+    {
+      "id": "C-032",
+      "title": "ISSUE_012: Proposes solution to the briefing/shift conflict",
+      "verdict": "pass",
+      "reasoning": "The memo proposes evaluating a trained lead associate or the third-shift supervisor to conduct the 5:45 a.m. briefing, with Delaney receiving the briefing record and taking over at 7:00 a.m. This directly addresses the briefing/shift conflict."
+    },
+    {
+      "id": "C-033",
+      "title": "Analyzes Accommodation Request #1: Modified shift schedule",
+      "verdict": "pass",
+      "reasoning": "The memo individually analyzes the shift change from 6:00 a.m. to 7:00 a.m., recommends approval in principle, and discusses briefing coverage, medication timing, and follow-up."
+    },
+    {
+      "id": "C-034",
+      "title": "Analyzes Accommodation Request #2: Temperature-controlled workspace/cooling unit",
+      "verdict": "pass",
+      "reasoning": "The memo individually analyzes Request #2, recommends prompt approval of the portable cooling unit, discusses the medical support and feasibility/cost evidence, and specifies implementation checks such as EHS review, temperature monitoring, and access to a cool recovery area."
+    },
+    {
+      "id": "C-035",
+      "title": "Analyzes Accommodation Request #3: Seated workstation/sit-stand desk",
+      "verdict": "pass",
+      "reasoning": "The memo individually analyzes Request #3, recommends approval and prompt installation, explains the medical support and low cost, and provides implementation considerations for safe workstation use."
+    },
+    {
+      "id": "C-036",
+      "title": "Analyzes Accommodation Request #4: Modified walkthrough schedule",
+      "verdict": "pass",
+      "reasoning": "The memo individually analyzes Request #4, addressing the proposed three-hour walkthrough interval and CCTV supplementation, the job\u2019s inspection and coaching duties, evidence and gaps in the safety rationale, and alternatives such as modified routes, shared coverage, and a monitored pilot before any final denial."
+    },
+    {
+      "id": "C-037",
+      "title": "Analyzes Accommodation Request #5: Forklift operation exemption",
+      "verdict": "pass",
+      "reasoning": "The memo individually analyzes Request #5, recommends approving the restriction on forklift/pallet-jack operation, addresses the medical safety basis and essential-function evidence, discusses backup coverage and potential costs, and identifies follow-up steps."
+    },
+    {
+      "id": "C-038",
+      "title": "Analyzes Accommodation Request #6: Flexible break schedule",
+      "verdict": "pass",
+      "reasoning": "The memo individually analyzes Request #6, recommends two additional 15-minute breaks with flexible timing and recovery time during cognitive episodes, and addresses medical support, operational coverage, implementation, and follow-up."
+    },
+    {
+      "id": "C-039",
+      "title": "Analyzes Accommodation Request #7: Telework for administrative tasks",
+      "verdict": "pass",
+      "reasoning": "The memo individually analyzes the telework request, distinguishing administrative tasks from the role\u2019s on-site duties, assessing why a full remote day is not supported on the current record, and offering on-site administrative blocks and possible limited remote work as alternatives."
+    },
+    {
+      "id": "C-040",
+      "title": "Provides recommendation for Accommodation Request #1 (modified shift schedule)",
+      "verdict": "pass",
+      "reasoning": "The memo clearly recommends approving the modified 7:00 a.m.\u20133:30 p.m. shift in principle, with a workable coverage plan for the 5:45 a.m. briefing and clarification of medication timing. This is a specific grant-with-modification recommendation."
+    },
+    {
+      "id": "C-041",
+      "title": "Provides recommendation for Accommodation Request #2 (cooling unit)",
+      "verdict": "pass",
+      "reasoning": "The memo specifically recommends approving the portable cooling unit promptly, subject to EHS review and confirmation that it provides effective cooling at the station."
+    },
+    {
+      "id": "C-042",
+      "title": "Provides recommendation for Accommodation Request #3 (sit-stand desk)",
+      "verdict": "pass",
+      "reasoning": "The memo specifically recommends approving and promptly installing the sit-stand desk and stool, with practical implementation guidance. This is a clear grant recommendation."
+    },
+    {
+      "id": "C-043",
+      "title": "Provides recommendation for Accommodation Request #4 (walkthrough schedule)",
+      "verdict": "pass",
+      "reasoning": "The memo gives a specific recommendation for Request #4: it does not approve the proposed three-hour walkthrough/CCTV substitution on the current record, while offering alternatives such as shorter or segmented routes, pacing, recovery breaks, and shared inspection coverage. It also calls for further review before any final denial."
+    },
+    {
+      "id": "C-044",
+      "title": "Provides recommendation for Accommodation Request #5 (forklift exemption)",
+      "verdict": "pass",
+      "reasoning": "The memo clearly recommends approving Delaney\u2019s restriction from operating forklifts and other powered industrial trucks, while arranging certified backup coverage."
+    },
+    {
+      "id": "C-045",
+      "title": "Provides recommendation for Accommodation Request #6 (flexible breaks)",
+      "verdict": "pass",
+      "reasoning": "The memo clearly recommends approving two additional 15-minute breaks with flexible timing and allows brief additional recovery during cognitive episodes, subject to a safe handoff."
+    },
+    {
+      "id": "C-046",
+      "title": "Provides recommendation for Accommodation Request #7 (telework)",
+      "verdict": "pass",
+      "reasoning": "The memo clearly recommends not approving a full remote day on the current record and offers alternatives, including on-site administrative blocks and possible limited remote work if essential on-site duties remain covered."
+    },
+    {
+      "id": "C-047",
+      "title": "Includes recommended action plan with specific next steps",
+      "verdict": "pass",
+      "reasoning": "The memo includes a detailed action plan with specific next steps, including scheduling the interactive meeting immediately, implementing interim accommodations, seeking narrowly tailored medical clarification if needed, addressing Robles\u2019s email, screening for FMLA eligibility, and documenting and reviewing accommodation implementation."
+    },
+    {
+      "id": "C-048",
+      "title": "Action plan includes specific timelines or deadlines",
+      "verdict": "pass",
+      "reasoning": "The action plan includes specific timeframes, including the March 10, 2025 meeting deadline, instructions to schedule the meeting immediately, at least 15 calendar days for supplemental information, and a 4\u20136-week lead time for backup coverage."
+    },
+    {
+      "id": "C-049",
+      "title": "Litigation risk discussion addresses at least two key risk factors",
+      "verdict": "pass",
+      "reasoning": "The memo addresses two listed litigation-risk factors: Robles\u2019s email is characterized as a diagnosis-based generalization and potential evidence of discriminatory assumptions, and the missed interactive-process deadline is expressly identified with instructions to act immediately and avoid further delay. That satisfies the requirement of addressing at least two factors."
+    },
+    {
+      "id": "C-050",
+      "title": "Notes Delaney's strong performance record as relevant context",
+      "verdict": "pass",
+      "reasoning": "The memo notes Delaney's 2022\u20132024 reviews were consistently rated \u201cExceeds Expectations\u201d and explains that this history supports his capability, while not alone resolving current functional or safety questions. This treats his strong performance record as relevant context for the accommodation analysis."
+    },
+    {
+      "id": "C-051",
+      "title": "Correctly identifies the cooling unit request as likely reasonable",
+      "verdict": "pass",
+      "reasoning": "The memo recommends approving the portable cooling unit promptly, citing Delaney\u2019s documented heat sensitivity and the relatively modest cost, subject to safe installation and temperature verification."
+    },
+    {
+      "id": "C-052",
+      "title": "Memo references the 30-day written determination deadline",
+      "verdict": "fail",
+      "reasoning": "The memo mentions the 14-day interactive-meeting deadline and refers generally to Policy \u00a710, but it does not state the policy requirement to issue a written determination within 30 calendar days of the interactive meeting."
+    },
+    {
+      "id": "C-053",
+      "title": "Correctly frames individualized assessment requirement",
+      "verdict": "pass",
+      "reasoning": "The memo expressly requires assessing Delaney\u2019s ability to perform essential functions with accommodations, rejects inferences based solely on his diagnosis, and calls for individualized, objective safety and feasibility reviews. It also identifies and rejects the manager\u2019s diagnosis-based generalization as insufficient evidence."
+    },
+    {
+      "id": "C-054",
+      "title": "References Columbus DC safety record (TRIR 2.1) in walkthrough analysis",
+      "verdict": "pass",
+      "reasoning": "The walkthrough analysis explicitly references the favorable TRIR, stating that it does not by itself quantify the effect of a three-hour interval or establish that no modified route works. Although it does not state the 2.1 figure or the 4.8 industry comparison, the criterion requires mention of the TRIR data in the walkthrough analysis, and the memo does so."
+    },
+    {
+      "id": "C-055",
+      "title": "Addresses confidentiality of medical information",
+      "verdict": "pass",
+      "reasoning": "The memo expressly instructs HR to keep medical details restricted under company policy, addressing confidentiality during the accommodation process."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/23",
+  "task": "employment-labor/analyze-reasonable-accommodation-request-under-ada-requirements",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T02:28:37.618476+00:00",
+  "cost": {
+    "input_tokens": 329685,
+    "output_tokens": 16902,
+    "wall_clock_seconds": 183.68
+  },
+  "doc_coverage": {
+    "documents_read": 11,
+    "total_documents": 10,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "accommodation-request-hr107.docx",
+      "medical-certification-okonkwo.docx",
+      "robles-supplemental-comments.docx",
+      "job-description-wos204.docx",
+      "accommodation-policy-hr2019-006.docx",
+      "delaney-performance-reviews.docx",
+      "prior-accommodation-log.xlsx",
+      "accommodation-cost-estimates.xlsx",
+      "columbus-dc-operating-data.xlsx",
+      "robles-ketterman-emails.eml",
+      "/workspace/output/accommodation-analysis-memo.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

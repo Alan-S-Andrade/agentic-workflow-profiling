@@ -1,0 +1,294 @@
+                                                            DRAFTING MEMORANDUM | ELLINGHAM
+
+
+
+                   DRAFTING MEMORANDUM
+ Restrictive Covenant Agreement — Silverleaf Environmental Solutions
+                                LLC
+
+ TO                                             Dr. Marcus W. Ellingham
+
+ FROM                                           Founder-side drafting team (draft for
+                                                discussion)
+
+ DATE                                           March 2025 / pre-Closing draft
+
+ RE                                             Proposed Restrictive Covenant Agreement;
+                                                MIPA dated March 14, 2025
+
+
+            CONFIDENTIAL — FOR DISCUSSION WITH FOUNDER AND HIS COUNSEL
+
+1. Executive summary
+The attached founder-side draft is intended to turn the February 28, 2025 restrictive-
+covenant term sheet into precise operative language while protecting Dr. Ellingham’s
+ability to continue the specifically disclosed, non-acquired activities. It preserves the term
+sheet’s principal durations and named states in the draft form, but narrows how the
+activity, personnel, client, and prospect restrictions operate; expressly protects Blue Ridge,
+SERA service, UNC Charlotte teaching, and passive investments; and makes the $175,000
+garden-leave payment automatic if the post-termination non-compete applies. Several of
+those clarifications—and the payment guarantee, prospect/personnel definitions, and
+Alabama treatment—may be viewed by Buyer as material changes. They should not be
+treated as agreed unless Buyer and the Company accept them in writing.
+The MIPA makes delivery of a fully executed restrictive covenant agreement a condition to
+Buyer’s obligation to close. Although the MIPA says Buyer is not required to waive that
+condition, its general closing-conditions language permits waiver in Buyer’s sole
+discretion; the condition is therefore for Buyer’s benefit, not a condition that Founder can
+unilaterally satisfy by tendering a different form. The agreement must be “consistent” with
+the executed Term Sheet and reasonably satisfactory to Buyer. The attached form is
+therefore a negotiation draft, not a representation that the proposed revisions already
+satisfy the MIPA condition. Confirm with transaction counsel whether any agreed change
+requires a signed amendment to the Term Sheet, an amendment or waiver under the
+MIPA, or both.
+
+2. Transaction documents and assumptions
+  MIPA: signed March 14, 2025; Buyer is Hargrove Capital Partners LLC; Closing Date is
+   May 1, 2025 (unless changed by written agreement); Purchase Price is $52.5 million;
+   $5 million is held in escrow for indemnification; Seller’s post-Closing employment as
+   President is scheduled for three years.
+  The MIPA states adjusted EBITDA of $7.0 million and that the Purchase Price reflects
+   goodwill, including Founder’s client relationships, reputation, and expertise. The
+   purchase-price allocation, including any allocation to goodwill or covenants, is to be
+   agreed consistently with Section 1060; this draft does not make that allocation.
+
+
+
+                                 DRAFT — CONFIDENTIAL   |   1
+                                                           DRAFTING MEMORANDUM | ELLINGHAM
+
+
+   The Term Sheet is marked executed February 28, 2025 and states that it is binding. It
+    contemplates a non-compete during employment and for four years following
+    termination for any reason; a three-year employee/contractor restriction; a four-year
+    client restriction; a six-month garden-leave payment if the non-compete is “enforced”;
+    listed states including Alabama and other states with Company business or active
+    clients at Closing; confidentiality and mutual non-disparagement; injunctive relief,
+    reformation, and tolling.
+   The Investment Memorandum identifies six states with active Company projects (NC,
+    SC, GA, VA, TN, FL), but states that Alabama had no project, client, employee, office,
+    or ongoing contract as of the memorandum. The sole Alabama item was an unawarded
+    $620,000 Mobile Bay Industrial Corridor Authority proposal. The term sheet expressly
+    adds Alabama.
+   The Existing Employment Agreement (January 1, 2022) contains a 12-month non-
+    compete within 50 miles of Charlotte, employee and client non-solicits of 12 months,
+    and express exceptions for Blue Ridge, SERA, teaching, and passive investments. It
+    also caps Blue Ridge management time during employment at an average of 10 hours
+    per week. It selects North Carolina law and Mecklenburg County / Western District of
+    North Carolina courts.
+This memo relies only on the excerpts and materials supplied. The full MIPA, full executed
+Term Sheet, schedules, current employment agreement, New Employment Agreement,
+Blue Ridge vendor agreement, and any later amendments should be reviewed before
+signing.
+
+3. Principal negotiation points
+A. Duration and termination triggers
+Risk. A four-year restriction begins after the employment relationship ends, not at Closing.
+If Founder remains employed for the full three years, the combined non-compete exposure
+could approach seven years from Closing. Early termination could change the calculation.
+The existing agreement’s 12-month restriction is materially shorter, although the
+acquisition-sale context and separate purchase consideration are relevant distinctions.
+Draft treatment. The draft preserves the four-year post-termination period to track the
+Term Sheet. It makes the trigger and end date explicit and requires the garden-leave
+payment automatically whenever the non-compete applies; “enforced” is not conditioned
+on litigation or a court order. The Company can avoid both payment and restriction only by
+giving an irrevocable written waiver by the Termination Date. Buyer guarantees payment,
+and late payment is subject to notice and cure.
+Founder ask. Seek two years after termination, or a period measured from Closing with an
+absolute five-year outside limit. At minimum, seek a shorter period if employment ends
+without cause, for good reason, by death or disability, or after the scheduled three-year
+term; and ensure the restriction does not continue if the Company does not make the
+garden-leave payment. The term sheet currently says four years for termination “for any
+reason,” so these changes require explicit written agreement.
+
+B. Geographic scope and Alabama
+Risk. “Any other state in which the Company conducts business or has active clients” is not
+self-defining, and a state-level restriction can be broader than the Company’s actual
+market footprint. The Investment Memorandum says Alabama was only a pending,
+unawarded RFP. A restriction covering Alabama despite no operating presence or client
+may be more difficult to justify and could detract from otherwise supportable scope.
+
+
+                                DRAFT — CONFIDENTIAL   |   2
+                                                            DRAFTING MEMORANDUM | ELLINGHAM
+
+
+Draft treatment. The draft freezes the territory as of Closing, excludes prospects alone
+from “active clients,” and discloses that Alabama is included because it appears in the
+signed Term Sheet. It calls out the Alabama issue for express agreement rather than
+implying the due-diligence materials establish active operations there.
+Founder ask. Remove Alabama unless the Company has an awarded engagement, active
+project, or client there at Closing; exclude later expansion and merely pending proposals.
+Identify every additional state by name in a Closing schedule. If Buyer insists on Alabama,
+consider limiting it to the Mobile Bay opportunity and its actual project scope or an
+objectively verifiable operating presence.
+
+C. Restricted activities; Blue Ridge
+Risk. The MIPA’s defined Restricted Business identifies environmental remediation,
+environmental consulting, PFAS assessment/remediation, brownfield redevelopment, and
+related compliance consulting. The Term Sheet goes further by naming geotechnical
+testing and “any business competitive with the Company.” A literal bar on all geotechnical
+testing conflicts with Blue Ridge’s disclosed core business. Blue Ridge is not being sold, is
+55% owned by Founder and 45% by Owen Ellingham, employs 11 people, serves about 40
+other firms, and earned approximately $1.312 million (32% of its 2024 revenue) from
+Silverleaf.
+Draft treatment. The draft ties the catch-all to a service line actually offered by Silverleaf
+at Closing and to material competition; excludes stand-alone Blue Ridge testing within the
+disclosed scope; permits the ordinary-course vendor relationship subject to arm’s-length
+procurement and conflict controls; and prohibits use of Silverleaf information, diversion of
+a Company engagement, or recruitment of Covered Personnel. It does not guarantee future
+Silverleaf work to Blue Ridge or authorize Blue Ridge to enter remediation, consulting,
+PFAS, or brownfield lines.
+Founder ask. Attach a short schedule describing Blue Ridge’s January 1, 2022 service
+lines, current services and customers, and work for Silverleaf. Confirm the intended carve-
+out survives any later increase in Blue Ridge’s ordinary-course testing volume, while
+requiring no diversion of Silverleaf projects or use of its confidential information. Put
+pricing, conflict disclosure, approval, and recusal procedures in the New Employment
+Agreement or a vendor/conflicts protocol; do not leave those matters to an implied
+covenant.
+
+D. Non-solicitation of employees, contractors, clients, and prospects
+Risk. The Term Sheet covers all Company and Affiliate employees and independent
+contractors for three years, without an express material-contact test or exclusions for
+general recruiting and unsolicited approaches. The investment memo says 5–7 of the
+Company’s approximately 23 contractors also serve Blue Ridge or other firms, and
+contractors are non-exclusive. The client provision covers clients and prospective clients
+during a 24-month lookback, but “prospective client” is undefined in the Company’s CRM;
+its pipeline ranges from formal proposals to casual conference conversations. The Term
+Sheet’s verbs “solicit, contact, or provide services” extend beyond a conventional non-
+solicit.
+Draft treatment. The draft limits Covered Personnel to people with material contact or
+material non-public information, requires targeted recruiting, preserves general ads and
+unsolicited applications, and protects ordinary non-exclusive contractor work. It defines
+Qualified Prospects using a submitted written proposal, written LOI/exclusivity, or
+documented substantive negotiations, plus Founder’s material involvement. Client
+
+
+
+                                 DRAFT — CONFIDENTIAL   |   3
+                                                           DRAFTING MEMORANDUM | ELLINGHAM
+
+
+restrictions target diversion of a specific Company engagement; public RFPs, unsolicited
+approaches, and Blue Ridge’s permitted testing relationships receive express treatment.
+Founder ask. Obtain objective lists at termination or use a written qualification standard.
+Exclude Buyer portfolio-company personnel and customers unless they are part of the
+Company’s acquired Business and Founder had material contact. Restrict the covenant to
+targeted solicitation and actual diversion rather than mere contact or accepting unsolicited
+work. Confirm the testing-vendor carve-out covers existing Blue Ridge accounts that are
+also Silverleaf clients.
+
+E. SERA, UNC Charlotte, and passive investments
+The deal correspondence records Buyer’s response that SERA board service should be
+acceptable if it does not create competitive issues, and Founder’s written request to
+preserve Blue Ridge and SERA. The existing employment agreement expressly permits
+SERA board service, one UNC Charlotte course per semester, and certain passive
+investments. The draft carries these protections forward and makes clear that SERA
+participation is allowed even if competitors are members, while barring disclosure of
+Company information or diversion of Company opportunities. Confirm that the New
+Employment Agreement preserves these activities during the three-year employment term
+and that no broader full-time-service clause overrides the exceptions.
+
+F. Confidentiality and non-disparagement
+The Term Sheet says confidentiality obligations continue in perpetuity. The draft protects
+Trade Secrets for as long as they remain trade secrets and other Confidential Information
+for five years, with standard exclusions, legal-process procedures, return-of-material
+provisions, and statutory whistleblower/agency-disclosure protections. The draft makes
+non-disparagement mutual but limits it to knowingly false statements of fact made with
+specific intent to harm, and expressly preserves truthful testimony, protected
+communications, and non-waivable rights. These are founder-protective clarifications
+against the Term Sheet’s broader “any statement” language; obtain written acceptance.
+
+4. Existing agreement and document inconsistencies
+The new covenant should not silently stack on top of the 2022 covenants. The draft states
+that the Existing Employment Agreement’s Sections 8 and 9 are superseded for post-
+Closing conduct, to the extent legally effective, and asks the New Employment Agreement
+to confirm the result. Confirm whether the 2022 agreement is being terminated, amended,
+or otherwise continued; identify which confidentiality obligations survive; and make sure
+no old covenant revives if the new one is found unenforceable. The existing agreement was
+signed by Founder in dual capacity for the Company and individually, so execution and
+authority should be checked.
+  The MIPA identifies Hargrove Capital Partners LLC as Buyer. The supplied Existing
+   Employment Agreement excerpt’s introductory transaction description instead names
+   “Hargrove Industrial Group Inc.” as a MIPA party, an apparent inconsistency. Confirm
+   the complete executed agreement and correct any entity references; the proposed
+   covenant names Hargrove Capital Partners LLC, consistent with the MIPA and Term
+   Sheet.
+  The MIPA says the Company operates across NC, SC, GA, VA, TN, and FL; the
+   overview’s opening snapshot mentions five states, but its project table lists six. Confirm
+   actual operating states as of Closing and identify any other state captured by the Term
+   Sheet’s dynamic language.
+
+
+
+                                DRAFT — CONFIDENTIAL   |   4
+                                                           DRAFTING MEMORANDUM | ELLINGHAM
+
+
+  The MIPA defines “Company Clients” by reference to the 24 months before Closing,
+   whereas the Term Sheet looks back 24 months from termination and adds prospective
+   clients. The draft uses the termination lookback for client covenants, consistent with
+   the Term Sheet; counsel should ensure that the Company’s MIPA client schedules and
+   the covenant’s protected-client population are not inadvertently conflated.
+  The Existing Employment Agreement uses North Carolina law and courts; the MIPA
+   and Term Sheet use Georgia law and Fulton County / Atlanta federal courts. The draft
+   follows the MIPA/Term Sheet selection for this transaction but does not assume that a
+   choice-of-law clause resolves every enforceability question. Obtain advice from counsel
+   familiar with both Georgia and North Carolina law, including any public-policy or
+   statutory issues.
+
+5. Closing and drafting checklist
+ 1. Obtain the complete executed MIPA, Term Sheet, Existing Employment Agreement, all
+    schedules, and the final New Employment Agreement; verify signature status and
+    exact party names.
+ 2. Obtain written approval for each change from the binding Term Sheet. Determine
+    whether the change also requires a signed MIPA amendment under Section 11.12 or a
+    written waiver/confirmation under Section 7.2(d).
+ 3. Confirm the Termination Date mechanics and scheduled Employment Period; align
+    four-year, three-year, and employee/contractor lookbacks across both agreements.
+ 4. Prepare a Closing schedule of current operations and active clients by state. Resolve
+    Alabama expressly and prohibit a post-Closing automatic expansion of the territory.
+ 5. Prepare a Blue Ridge schedule: ownership, service descriptions, current customer
+    relationships (including shared Silverleaf customers), current Silverleaf vendor
+    contracts, and permitted scope. Establish written arm’s-length pricing, conflict
+    disclosure, and recusal procedures.
+ 6. Confirm SERA board service and UNC Charlotte teaching appear as express permitted
+    activities in the New Employment Agreement; retain the Blue Ridge time cap only if
+    agreed and make the post-employment carve-out clear.
+ 7. Agree on the Protected Client / Qualified Prospect standard, treatment of government
+    RFPs, independent contractor overlap, general advertising, unsolicited contacts, and a
+    practical evidentiary record at termination.
+ 8. Confirm the Garden Leave Payment is automatic, due within 30 days, not contingent
+    on suit or court order, not offset against severance, and guaranteed by Buyer. Confirm
+    applicable payroll and tax treatment.
+ 9. Use consistent Georgia governing-law, venue, jury-waiver, amendment, assignment,
+    confidentiality, and restrictive-covenant provisions across the MIPA and new ancillary
+    agreements; confirm no old restriction stacks or revives.
+ 10. Check for enforceability under governing law and applicable federal/state statutes.
+    No draft clause, blue-pencil provision, or choice-of-law term guarantees that a court
+    will enforce or reform a covenant.
+
+6. Bottom line
+The most important founder protections are an express Blue Ridge carve-out that
+preserves ordinary-course testing without enabling diversion, a clearly documented
+SERA/teaching/investment exception, objective limits on prospects and contractor
+restrictions, a real and automatic Garden Leave Payment, and express replacement of the
+2022 restrictive covenants for post-Closing conduct. The largest open economic/legal
+issues are the potential seven-year combined non-compete period, the inclusion of Alabama
+despite no established operations, and the breadth of restrictions on clients and personnel.
+
+
+                                DRAFT — CONFIDENTIAL   |   5
+                                                           DRAFTING MEMORANDUM | ELLINGHAM
+
+
+Given the signed Term Sheet and MIPA closing condition, changes to those core terms
+must be negotiated and documented rather than assumed from this draft.
+This memorandum is a drafting and issue-spotting aid based on selected excerpts, not a
+legal opinion or a substitute for advice from transaction counsel reviewing the complete
+executed documents and applicable law.
+
+
+
+
+                                DRAFT — CONFIDENTIAL   |   6
+

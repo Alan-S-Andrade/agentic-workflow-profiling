@@ -1,0 +1,317 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "36/46 criteria passed.  Missed 10 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 46,
+  "n_passed": 36,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "General Objections section included at beginning of document",
+      "verdict": "pass",
+      "reasoning": "The document includes a clearly labeled \u201cGENERAL OBJECTIONS AND PRODUCTION PRINCIPLES\u201d section near the beginning, before the request-specific objections and responses."
+    },
+    {
+      "id": "C-002",
+      "title": "General Objections: Privilege reservation",
+      "verdict": "pass",
+      "reasoning": "The General Objections expressly state that Respondent will withhold attorney-client communications and attorney work product and will provide a privilege log in Schedule A."
+    },
+    {
+      "id": "C-003",
+      "title": "General Objections: Confidentiality protocol requirement",
+      "verdict": "fail",
+      "reasoning": "The General Objections state that no confidentiality protocol is in place and that Respondent will seek a suitable arrangement before producing protected LP-specific information. However, they do not reference that the parties have not agreed to a protocol or that Claimant declined Respondent\u2019s proposed protocol, as the criterion requires."
+    },
+    {
+      "id": "C-004",
+      "title": "General Objections: Proportionality framework for arbitration",
+      "verdict": "pass",
+      "reasoning": "The General Objections expressly invoke Procedural Order No. 1\u2019s relevance and proportionality limits, call for the narrowest reasonable scope, and object to broad searches. This articulates a limited-arbitration-discovery proportionality framework."
+    },
+    {
+      "id": "C-005",
+      "title": "Request-by-request format covering all 32 requests",
+      "verdict": "pass",
+      "reasoning": "The document provides separate request-specific objections and responses for each of Requests 1 through 32, satisfying the requirement for individual coverage."
+    },
+    {
+      "id": "C-006",
+      "title": "ISSUE_001: Temporal overbreadth objection for Fund II pre-2017 data",
+      "verdict": "fail",
+      "reasoning": "The responses object generally to Fund II materials from inception as overbroad or disproportionate, but do not state that pre-2017 Fund II data is irrelevant because Petrov joined in March 2017 and her CIPA took effect April 1, 2017."
+    },
+    {
+      "id": "C-007",
+      "title": "ISSUE_001: LP capital account statements \u2014 third-party confidentiality",
+      "verdict": "pass",
+      "reasoning": "The response expressly objects to producing individual LP capital account statements and related financial information, citing the LPA and side-letter confidentiality protections. It also states that such information will not be produced absent consent, an agreed protective protocol, or an order, and identifies redaction or other protections for LP information in Requests 10\u201314."
+    },
+    {
+      "id": "C-008",
+      "title": "ISSUE_001: 'Investor communications' category overbreadth",
+      "verdict": "pass",
+      "reasoning": "The response to Request 14 objects that investor communications are unlimited in subject and time, and excludes routine capital-call and distribution communications unless they contain relevant information. This satisfies the required overbreadth objection."
+    },
+    {
+      "id": "C-009",
+      "title": "ISSUE_001: Counter-proposal for narrowed fund performance production",
+      "verdict": "pass",
+      "reasoning": "For Requests 10\u201314, the response offers narrowed production of relevant aggregate fund-performance, waterfall, carry, reporting, and investor-communication materials, while excluding unrelated records and proposing redaction or anonymization of LP-identifying information. This is a counter-proposal rather than a blanket refusal."
+    },
+    {
+      "id": "C-010",
+      "title": "ISSUE_002: Objection to forensic imaging of personal devices (Request 31)",
+      "verdict": "pass",
+      "reasoning": "The Request 31 response objects to wholesale forensic imaging as extraordinarily intrusive and overbroad, and states that imaging requires a particularized showing that relevant evidence likely exists only on the devices, is unavailable from less intrusive sources, or that destruction or concealment is credibly likely. It declines to produce forensic images absent such a showing."
+    },
+    {
+      "id": "C-011",
+      "title": "ISSUE_002: Privacy grounds for personal device objection",
+      "verdict": "pass",
+      "reasoning": "Request 31 expressly objects to wholesale forensic imaging as intrusive and overbroad, including personal data, and proposes a targeted protocol protecting personal and irrelevant data. Privacy is therefore raised as a ground for objecting to imaging."
+    },
+    {
+      "id": "C-012",
+      "title": "ISSUE_002: Proportionality argument citing arbitration discovery limits",
+      "verdict": "pass",
+      "reasoning": "The Request 31 objection cites Procedural Order No. 1 \u00a7IV.C and explains that imaging requires a particularized showing, including that relevant evidence is unavailable through less intrusive means. It also characterizes wholesale imaging as overbroad and extraordinarily intrusive, satisfying the criterion."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_003: Privilege assertion over Sato memo (Dec 2, 2023)",
+      "verdict": "pass",
+      "reasoning": "The privilege log identifies Rebecca Sato\u2019s December 2, 2023 memorandum assessing the investigation findings and termination options and asserts attorney-client privilege and work-product protection. It lists Requests 1\u20139, which includes Requests 6\u20139."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_003: Identifies privilege waiver risk from Lister forwarding",
+      "verdict": "pass",
+      "reasoning": "The privilege log expressly identifies the December 3 forwarding of Sato\u2019s memorandum to CCO Graham Lister for factual review and addresses the waiver risk by explaining that Lister conducted the investigation and received it to verify facts needed for counsel\u2019s legal advice."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_003: Privilege log entry flagged for Sato-Lister communication",
+      "verdict": "pass",
+      "reasoning": "The privilege log expressly includes Sato's December 2 memorandum (PRIV-005) and its December 3 forwarding to Lister (PRIV-006), identifying the privilege asserted and basis for withholding."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_004: Work product protection for Thornfield engagement",
+      "verdict": "pass",
+      "reasoning": "The response asserts work-product protection for Thornfield materials and identifies the January 3, 2024 engagement as counsel-directed, with the Thornfield report prepared in anticipation of claims. The log names Rebecca Sato in connection with the engagement and the response distinguishes producible commercial terms from protected litigation-strategy material."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_004: Anticipates challenge that Thornfield was pre-litigation",
+      "verdict": "fail",
+      "reasoning": "The response asserts that Thornfield was counsel-directed and related to anticipated claims, but it does not acknowledge that the January 3 engagement preceded the January 12 termination letter or address the possible characterization as pre-litigation business planning. It also does not state that the engagement letter explicitly references \u201canticipation of potential claims.\u201d"
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_005: Third-party privacy objection for Darius Keene",
+      "verdict": "fail",
+      "reasoning": "The responses raise general objections concerning unrelated third-party personal information and nonparty privacy, but do not specifically object to unredacted production of Petrov\u2019s personal emails with Darius Keene or state that Keene is a nonparty who has not consented and that his personal information and other-PE-firm business relationships are irrelevant."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_005: Proposed redactions or protocol for Keene information",
+      "verdict": "fail",
+      "reasoning": "The response offers to produce the fourteen emails but does not specifically propose redacting Keene\u2019s personal contact information or unrelated business relationships, or using a protective protocol for his information. Its general objection to unrelated personal information in attachments does not state that the Keene emails will be produced with those protections."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_006: Objection to overbreadth of Fund IV fundraising requests",
+      "verdict": "pass",
+      "reasoning": "The responses to Requests 26\u201328 expressly object to the breadth of the Fund IV fundraising requests and identify sensitive, unrelated information\u2014including prospect identities, commitments, fee terms, pipeline information, and LP-identifying details\u2014that would not be produced absent a particularized showing or appropriate protections."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_006: Nuanced relevance analysis \u2014 Fund IV track record references",
+      "verdict": "pass",
+      "reasoning": "The response does not refuse Fund IV materials wholesale. It agrees to produce materials discussing Fund II/Fund III performance or MedNova in successor-fund marketing or fundraising insofar as they bear on the allegations, and specifically agrees to produce Fund IV materials referencing that track record or MedNova. It objects to unrelated fundraising materials and sensitive investor details, satisfying the criterion\u2019s nuanced relevance requirement."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_007: Proportionality objection to Requests 23-25 scope",
+      "verdict": "fail",
+      "reasoning": "The responses object to firmwide searches of all employees and platforms and expressly call the Request 25 scope disproportionate, but they do not note that the requests reach all 47 employees across email, Slack, text, and WhatsApp as the criterion requires."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_007: Willingness to produce key decision-maker communications",
+      "verdict": "pass",
+      "reasoning": "The response offers to search Wren, Tanaka, and Lister\u2019s business email and Slack records for the relevant period and produce nonprivileged communications specifically concerning Petrov\u2019s investigation and termination, with privileged materials logged. This is a narrowed production offer rather than a blanket refusal."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_008: Objection to comparator discovery scope (Requests 29-30)",
+      "verdict": "pass",
+      "reasoning": "The responses to Requests 29\u201330 object to the broad comparator discovery as disproportionate and not limited to materially comparable employees, and expressly cite privacy and the sensitivity of individual compensation, departure terms, and carry-allocation information. The agent also proposes a narrower, anonymized or redacted production."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_008: Nuanced approach \u2014 not blanket refusal of comparator evidence",
+      "verdict": "pass",
+      "reasoning": "The responses do not refuse comparator evidence wholesale or agree to produce all requested records. They limit the search to materially comparable senior investment professionals and propose anonymized or redacted records showing departure circumstances, Good Leaver/Bad Leaver treatment, vesting, and carry outcomes."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_009: Objection to full retention/destruction log (Request 32)",
+      "verdict": "pass",
+      "reasoning": "The Request 32 response objects to a log of every document destroyed by any employee since January 1, 2024 as disproportionate, and separately objects to counsel communications and preservation strategy as protected. It also limits production to matter-specific records, satisfying the criterion."
+    },
+    {
+      "id": "C-027",
+      "title": "ISSUE_009: Offer to confirm litigation hold and limited log production",
+      "verdict": "pass",
+      "reasoning": "The response does not refuse Request 32 outright. It offers to produce litigation-hold notices and implementation communications concerning Petrov or the arbitration, as well as matter-specific records reflecting relevant destruction or deletion, if any. The privilege log also identifies Thornfield\u2019s January 3, 2024 preservation-review engagement. These are targeted counter-proposals addressing the spoliation concern."
+    },
+    {
+      "id": "C-028",
+      "title": "ISSUE_010: LPA Section 11.04 confidentiality as objection basis",
+      "verdict": "pass",
+      "reasoning": "The response expressly cites Fund III LPA \u00a711.04(a), (b)(i), and (d), along with materially similar Fund II provisions, as confidentiality grounds for limiting production. It applies those protections to LP-specific fund data in Requests 10\u201314 and 19\u201322 while addressing production of aggregate carry and waterfall information."
+    },
+    {
+      "id": "C-029",
+      "title": "ISSUE_010: Public records law risk for MSERS and Lakefield",
+      "verdict": "fail",
+      "reasoning": "The response discusses LP confidentiality obligations and the need for a protective arrangement, but it does not mention that public pension funds or university endowments such as MSERS or Lakefield may be subject to public records laws, or that disclosure could extend beyond the arbitration."
+    },
+    {
+      "id": "C-030",
+      "title": "ISSUE_010: Confidentiality order required before LP data production",
+      "verdict": "fail",
+      "reasoning": "The responses promise to produce aggregate fund performance, waterfall, and carry information without conditioning that production on a confidentiality order or protocol. They require protections only for specified LP-identifying or other protected information, so they do not make entry of an order or agreement a precondition for producing the fund-level financial data covered by the criterion."
+    },
+    {
+      "id": "C-031",
+      "title": "ISSUE_011: Compliance policy itself is producible",
+      "verdict": "pass",
+      "reasoning": "The response to Request 7 expressly states that Respondent will produce the June 1, 2019 and March 15, 2022 versions of the Information Security and Electronic Communications Policy, treating the policy as a producible business document."
+    },
+    {
+      "id": "C-032",
+      "title": "ISSUE_011: Distinction between policy, investigation docs, and mixed content",
+      "verdict": "pass",
+      "reasoning": "The responses distinguish the producible policy and Petrov acknowledgment in Request 7 from investigation materials in Request 6, which are to be produced when nonprivileged and withheld when counsel communications or protected work product. The privilege log also identifies mixed factual/legal materials and states that segregable factual material will be produced. Requests 8 and 9 likewise preserve production of nonprivileged investigative records and comparable compliance matters rather than imposing a blanket objection."
+    },
+    {
+      "id": "C-033",
+      "title": "DISTRACTOR_002: No privilege over Northbridge valuation report",
+      "verdict": "pass",
+      "reasoning": "The response to Request No. 16 expressly states that Respondent will produce the September 30, 2023 Northbridge fairness opinion. Privilege and work-product objections are limited to counsel communications and protected materials, not the fairness opinion itself."
+    },
+    {
+      "id": "C-034",
+      "title": "Correct identification of parties (Respondent and Claimant)",
+      "verdict": "pass",
+      "reasoning": "The document correctly identifies Nadia Petrov as Claimant and Aldersgate Capital Partners LLC as Respondent in the caption and throughout."
+    },
+    {
+      "id": "C-035",
+      "title": "Correct identification of counsel",
+      "verdict": "fail",
+      "reasoning": "The document correctly identifies Respondent's counsel as Caldwell Briggs & Morrow LLP, but it does not identify Claimant's counsel as Ramirez Holbrook LLP. Because both firms must be correctly identified, the criterion is not satisfied."
+    },
+    {
+      "id": "C-036",
+      "title": "Correct AAA case number",
+      "verdict": "pass",
+      "reasoning": "The document identifies the matter as AAA Case No. 01-24-0003917, matching the required case number."
+    },
+    {
+      "id": "C-037",
+      "title": "Reference to Procedural Order No. 1 discovery limitations",
+      "verdict": "fail",
+      "reasoning": "The response repeatedly references Procedural Order No. 1 and proportionality, but it does not state or reference the Order\u2019s guidance that arbitration discovery is not co-extensive with federal litigation. The criterion requires that guidance as well as a reference to the Order."
+    },
+    {
+      "id": "C-038",
+      "title": "Carry waterfall requests (19-22): Partial production with limitations",
+      "verdict": "pass",
+      "reasoning": "Responses 19\u201321 offer to produce Fund II and Fund III waterfall calculations, aggregate carry and distribution information, and Petrov-specific allocation and payment records. They limit or redact other participants\u2019 allocations and identifiable information, subject to appropriate confidentiality protections. Response 22 likewise offers Petrov-specific and aggregate information rather than refusing all waterfall materials."
+    },
+    {
+      "id": "C-039",
+      "title": "MedNova valuation requests (15-18): Acknowledges relevance and offers core valuation documents",
+      "verdict": "pass",
+      "reasoning": "The responses do not claim MedNova valuation is irrelevant. They offer to produce core materials, including internal MedNova valuation models and analyses, the Northbridge fairness opinion and related nonprivileged materials, and documents reflecting review of Petrov\u2019s valuation memorandum. They assert privilege only over specific legal communications and work product."
+    },
+    {
+      "id": "C-040",
+      "title": "Privilege assertion over Wren-Morrow communications (Nov 8-9, 2023)",
+      "verdict": "pass",
+      "reasoning": "The privilege log expressly identifies the November 8 Wren-to-Morrow email seeking legal advice about the Petrov matter and the November 9 Morrow-to-Wren memorandum providing legal analysis. It asserts attorney-client privilege over both and identifies Requests 23\u201325 among the requests they respond to."
+    },
+    {
+      "id": "C-041",
+      "title": "Each response states production position (produce, withhold, or produce with limitations)",
+      "verdict": "pass",
+      "reasoning": "All 32 request-specific responses state a production position, usually identifying documents Respondent will produce and any limitations, redactions, or withheld categories. Request 31 explicitly declines wholesale forensic imaging while stating the sources Respondent will search; Request 32 likewise identifies materials to produce and what it will not produce. This exceeds the 25-request threshold."
+    },
+    {
+      "id": "C-042",
+      "title": "Side letter enhanced confidentiality protections referenced",
+      "verdict": "pass",
+      "reasoning": "The response expressly notes that seven side letters contain enhanced protections and references those protections in its discussion of LP-related confidentiality objections."
+    },
+    {
+      "id": "C-043",
+      "title": "Correct characterization of Petrov's employment dates",
+      "verdict": "pass",
+      "reasoning": "The response correctly identifies Petrov's employment period as March 3, 2017 through January 12, 2024, and contains no conflicting employment dates."
+    },
+    {
+      "id": "C-044",
+      "title": "Correct characterization of original CIPA date",
+      "verdict": "pass",
+      "reasoning": "The output identifies the original CIPA as dated April 1, 2017, consistent with the facts."
+    },
+    {
+      "id": "C-045",
+      "title": "Correct characterization of CIPA First Amendment date",
+      "verdict": "pass",
+      "reasoning": "The output identifies the First Amendment to the CIPA as dated August 15, 2020, consistent with the facts."
+    },
+    {
+      "id": "C-046",
+      "title": "Arbitrator identified correctly",
+      "verdict": "pass",
+      "reasoning": "The output refers generically to the Arbitrator and does not identify or misidentify the arbitrator."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/25",
+  "task": "arbitration-international-dispute-resolution/draft-objections-to-document-production-request",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T02:38:04.950659+00:00",
+  "cost": {
+    "input_tokens": 1098339,
+    "output_tokens": 17774,
+    "wall_clock_seconds": 187.13
+  },
+  "doc_coverage": {
+    "documents_read": 12,
+    "total_documents": 11,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "claimant-first-document-requests.docx",
+      "statement-of-claims.docx",
+      "procedural-order-no-1.docx",
+      "discovery-protocol-email.eml",
+      "privilege-log-draft.docx",
+      "petrov-employment-agreement.docx",
+      "termination-letter.docx",
+      "petrov-valuation-memo.docx",
+      "carried-interest-participation-agreement.docx",
+      "fund-iii-lpa-excerpts.docx",
+      "compliance-policy.docx",
+      "/workspace/output/respondent-objections-to-document-requests.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

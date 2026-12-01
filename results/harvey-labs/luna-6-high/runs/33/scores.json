@@ -1,0 +1,361 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "39/54 criteria passed.  Missed 15 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 54,
+  "n_passed": 39,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Authorized Common Stock correctly stated as 50,000,000 shares",
+      "verdict": "pass",
+      "reasoning": "The memo correctly states that Terravox has 50 million authorized Common shares."
+    },
+    {
+      "id": "C-002",
+      "title": "Authorized Preferred Stock classes correctly stated",
+      "verdict": "fail",
+      "reasoning": "The memo does not state the authorized share counts for Series A, Series B, or Series C Preferred. Its references to outstanding shares and liquidation preferences do not satisfy the criterion."
+    },
+    {
+      "id": "C-003",
+      "title": "Total authorized shares correctly stated as 72,000,000",
+      "verdict": "fail",
+      "reasoning": "The memo mentions 50 million authorized Common shares, but it does not state the total authorized shares or give authorized share-class figures that sum to 72,000,000. The criterion treats a missing total as a failure."
+    },
+    {
+      "id": "C-004",
+      "title": "Outstanding share counts by class correctly stated",
+      "verdict": "fail",
+      "reasoning": "The memo identifies 7.8 million Series C shares and gives the 3.5 million and 5.2 million preferred holdings in aggregate context, but it does not state the approximately 17.4 million outstanding Common shares or clearly identify the 3.5 million and 5.2 million counts as Series A and Series B, respectively. It therefore omits required class-level outstanding share counts."
+    },
+    {
+      "id": "C-005",
+      "title": "Fully diluted share count correctly stated as approximately 33,900,000",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the capitalization as approximately 33.9 million fully diluted shares, including in the executive summary and drag-along analysis. This satisfies the criterion."
+    },
+    {
+      "id": "C-006",
+      "title": "Board composition accurately described with seven directors",
+      "verdict": "fail",
+      "reasoning": "The memo describes the seven board seats by role, and identifies Okafor, Trask, Lau, and Garrett elsewhere, but it does not identify Ellery as CEO/Chairman, Chandrasekaran as Founder designee, or Kleinhans as Ridgeline designee. It therefore does not provide the specified board composition."
+    },
+    {
+      "id": "C-007",
+      "title": "Liquidation preference per-share amounts and totals for each series correctly stated",
+      "verdict": "fail",
+      "reasoning": "The memo states Series C at $18.50 per share and gives the aggregate preferences for all three series, but it omits the per-share amounts for Series B ($9.25) and Series A ($4.00). The criterion treats omission of any per-share amount as a failure."
+    },
+    {
+      "id": "C-008",
+      "title": "Aggregate liquidation preference approximately $206,400,000",
+      "verdict": "fail",
+      "reasoning": "The memo states the Series C, B, and A liquidation preferences separately ($144.3 million, $48.1 million, and $14.0 million), which sum to approximately $206.4 million, but it never states the aggregate figure. The criterion treats omission of the aggregate figure as a failure."
+    },
+    {
+      "id": "C-009",
+      "title": "Liquidation preferences identified as 1x non-participating",
+      "verdict": "fail",
+      "reasoning": "The memo states that preferred shares receive their preference with \u201cno participation after preference,\u201d identifying the non-participating feature. However, it never identifies the preferences as 1x, so it does not satisfy the full criterion."
+    },
+    {
+      "id": "C-010",
+      "title": "ISSUE_001: Series C separate class vote identified as critical",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the Restated Certificate requirement for approval by at least 66\u2154% of outstanding Series C as a separate class for a Liquidation Event, applies it to the proposed cash-out reverse triangular merger, and flags it as critical."
+    },
+    {
+      "id": "C-011",
+      "title": "ISSUE_001: Stonemill holds 100% of Series C giving effective veto",
+      "verdict": "pass",
+      "reasoning": "The memo states that Stonemill holds all 7.8 million Series C shares and explains that the charter requires approval by at least 66\u2154% of outstanding Series C for the merger. It identifies Stonemill as the sole holder capable of providing that consent and describes the resulting class-level veto, while noting a possible but unresolved drag-along route."
+    },
+    {
+      "id": "C-012",
+      "title": "Trask's absence from April 17, 2024 Board meeting noted",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly states that Julian Trask was absent from the April 17, 2024 Board meeting, including in the Board minutes review and fiduciary-process discussion."
+    },
+    {
+      "id": "C-013",
+      "title": "Trask's objection to Hargrove engagement noted",
+      "verdict": "pass",
+      "reasoning": "The memo notes that Julian Trask objected after the April 17 Hargrove engagement, including that he emailed an objection on April 19."
+    },
+    {
+      "id": "C-014",
+      "title": "Trask's objection connected to Stonemill veto/hold-up risk",
+      "verdict": "pass",
+      "reasoning": "The memo connects Trask\u2019s objection\u2014citing the lack of Stonemill input\u2014to Stonemill\u2019s reserved rights and its sole Series C consent leverage. It also identifies Stonemill\u2019s potential use of that consent as bargaining leverage, linking the objection to potential opposition and hold-up risk."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_001: Majority all-Preferred consent also required for Liquidation Event",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the Restated Certificate\u2019s separate all-Preferred protective vote: a majority of outstanding Preferred voting together on an as-converted basis, requiring more than 8,250,000 of 16,500,000 shares. It also distinguishes this requirement from the Series C class vote."
+    },
+    {
+      "id": "C-016",
+      "title": "Drag-along prong (a): majority of Common Stock on as-converted basis",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the drag-along\u2019s first prong as a majority of the outstanding Common Stock calculated on an as-converted basis, and discusses the associated denominator ambiguity."
+    },
+    {
+      "id": "C-017",
+      "title": "Drag-along prong (b): majority of Preferred Stock on as-converted basis",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the drag-along Preferred prong as requiring a majority of Preferred on an as-converted basis and calculates it using the aggregate 16.5 million Preferred shares, combining Series A, B, and C holdings for one threshold. This reflects a single-class vote."
+    },
+    {
+      "id": "C-018",
+      "title": "Drag-along prong (c): at least two of three Investor Stockholders",
+      "verdict": "pass",
+      "reasoning": "The memo states that the drag-along requires at least two of the three Investor Stockholders and identifies Ridgeline, Northbridge, and Stonemill as those investors. It also correctly notes that Ridgeline and Northbridge can satisfy this prong without Stonemill."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_002: Analysis of whether drag-along can be triggered without Stonemill",
+      "verdict": "pass",
+      "reasoning": "The memo analyzes all three drag-along prongs without Stonemill: Ridgeline and Northbridge satisfy the two-of-three investor prong and hold 8.7 million of 16.5 million Preferred shares (about 52.7%). It also states that, using the 33.9 million as-converted/fully diluted figure, the majority threshold is more than 16.95 million, while founders plus Ridgeline and Northbridge hold 16.0 million, leaving a 0.95 million shortfall requiring additional holder support. It appropriately flags the denominator as needing verification."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_003: Unauthorized equity plan amendment identified",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the July 19, 2023 Board-approved increase in the plan reserve from 8.0 million to 9.5 million shares and states that the record does not show stockholder approval. It also recommends determining whether approval was required under the plan, charter, contracts, or applicable rules."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_003: Impact on equity awards granted from increased pool",
+      "verdict": "fail",
+      "reasoning": "The memo notes the 1.5 million-share reserve increase, the absence of a stockholder-approval record, and that plan or contractual terms may require approval. But it does not flag that options or RSUs granted from the increased pool may consequently be invalidly issued or affect the capitalization table; its award-enforceability comment concerns the CFO's conflict instead."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_003: Recommendation to obtain evidence or ratifying stockholder approval",
+      "verdict": "fail",
+      "reasoning": "The memo notes that stockholder approval for the equity-plan reserve increase may have been required and recommends requesting any approval records and counsel\u2019s analysis. It does not recommend that Buyer require evidence of approval or, if approval was not obtained, require the Company to obtain ratifying stockholder approval before closing."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_004: $12M term loan potentially unauthorized under protective provisions",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the $12 million Clearfield term loan approved October 11, 2023 as exceeding the Restated Certificate\u2019s $5 million indebtedness threshold requiring majority-Preferred consent, and notes that the minutes show only Board approval with no preferred-holder consent recorded."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_004: Recommendation to confirm or obtain Preferred consent for debt",
+      "verdict": "pass",
+      "reasoning": "The memo recommends confirming whether the required Preferred consent was obtained, including requesting the contemporaneous consent record. It also addresses the no-consent scenario by recommending a counsel-led ratification or cure analysis before closing."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_005: SensorLink LOI auto-renewal risk identified",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the SensorLink LOI\u2019s automatic 90-day exclusivity renewal unless written termination notice was provided at least 15 days before expiration, notes that the CEO could not confirm notice was sent, and states exclusivity likely renewed through approximately December 7, 2024."
+    },
+    {
+      "id": "C-026",
+      "title": "SensorLink exclusivity flagged as potential impediment to Hargrove deal",
+      "verdict": "pass",
+      "reasoning": "The memo flags that SensorLink exclusivity may still be live if it auto-renewed, states this could restrict Terravox from pursuing Hargrove, and advises against signing a conflicting Hargrove exclusivity or definitive arrangement until resolved."
+    },
+    {
+      "id": "C-027",
+      "title": "Recommendation to confirm SensorLink exclusivity termination",
+      "verdict": "pass",
+      "reasoning": "The memo expressly recommends obtaining the SensorLink LOI, amendments, termination notice and delivery evidence, confirming whether termination was effective, and seeking a written termination or release before proceeding with Hargrove exclusivity or definitive documentation."
+    },
+    {
+      "id": "C-028",
+      "title": "ISSUE_006: Inconsistent Liquidation Event / Deemed Liquidation Event definitions",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies that the RRA uses an undefined \u201cDeemed Liquidation Event\u201d as a termination trigger, does not cross-reference the Restated Certificate\u2019s \u201cLiquidation Event,\u201d and creates ambiguity about whether the proposed reverse merger terminates the RRA. It recommends an express termination and waiver."
+    },
+    {
+      "id": "C-029",
+      "title": "ISSUE_006: Risk that registration rights may survive the merger",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies that the RRA\u2019s \u201cDeemed Liquidation Event\u201d trigger is undefined and not expressly tied to the charter\u2019s \u201cLiquidation Event,\u201d warns that registration rights may not terminate at the merger and could remain in force, and recommends an express closing termination and waiver to address the resulting post-closing exposure."
+    },
+    {
+      "id": "C-030",
+      "title": "ISSUE_007: Stonemill board observer right and potential survival",
+      "verdict": "fail",
+      "reasoning": "The memo identifies Stonemill\u2019s observer right and analyzes the Voting Agreement\u2019s termination trigger, including that Terravox survives the reverse triangular merger. But it concludes that the Sale of the Company definition captures the transaction and that observer rights end at closing; it does not raise the possibility that the right could arguably survive."
+    },
+    {
+      "id": "C-031",
+      "title": "Okafor conflict of interest on Special Committee identified",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies Sandra Okafor as Northbridge's Board designee and a member of the Special Committee, notes Northbridge's $48.1 million Series B liquidation preference and financial interest, and flags a material question about the committee's independence and disinterestedness."
+    },
+    {
+      "id": "C-032",
+      "title": "Special Committee should consist of disinterested/independent directors",
+      "verdict": "fail",
+      "reasoning": "The memo flags Okafor\u2019s potential lack of independence and recommends reviewing or reconstituting the committee, but it does not state that a properly constituted special committee under Delaware law should consist solely of disinterested, independent directors."
+    },
+    {
+      "id": "C-033",
+      "title": "ISSUE_008: Revlon duties or enhanced scrutiny in sale of control",
+      "verdict": "fail",
+      "reasoning": "The memo discusses a sale-of-control process and says the Board should pursue a value-maximizing process, and it flags concerns about the Special Committee\u2019s independence. But it does not expressly reference enhanced scrutiny or Revlon duties, or explain that the committee\u2019s composition could undermine business-judgment-rule protections, as the criterion requires."
+    },
+    {
+      "id": "C-034",
+      "title": "ISSUE_009: Need to review equity plan and award agreements for CoC acceleration",
+      "verdict": "pass",
+      "reasoning": "The memo states that the 2021 Equity Incentive Plan and award agreements were not provided, identifies Malhotra's options and Yeung's RSUs, and says the documents are needed to determine whether the merger is a change in control and whether unvested awards accelerate on a single- or double-trigger basis."
+    },
+    {
+      "id": "C-035",
+      "title": "Financial impact of equity acceleration on deal economics noted",
+      "verdict": "pass",
+      "reasoning": "The memo identifies uncertainty about whether unvested awards accelerate in the transaction, notes that the aggregate dollar cost is unknown, and recommends obtaining an award-level schedule and calculating the economics. This satisfies the criterion."
+    },
+    {
+      "id": "C-036",
+      "title": "ISSUE_010: Drag-along cannot override charter-level Series C protective provision",
+      "verdict": "pass",
+      "reasoning": "The memo expressly concludes that the drag-along does not nullify or override the charter\u2019s Series C consent requirement: the charter vote remains a condition to the merger. It treats the drag/proxy only as a possible means of casting the required affirmative vote, not as a substitute for the separate class vote. This satisfies the criterion\u2019s substantive requirement that the charter provision prevail and the Series C vote be independently satisfied."
+    },
+    {
+      "id": "C-037",
+      "title": "ISSUE_011: Bylaws 66\u2154% amendment threshold noted",
+      "verdict": "fail",
+      "reasoning": "The memo discusses Bylaws provisions on merger approval, quorum, and other governance matters, but does not identify the 66\u2154% threshold (or Board authority) for amending the Bylaws or discuss whether pre-closing amendments may be needed and the implications of that threshold."
+    },
+    {
+      "id": "C-038",
+      "title": "ISSUE_012: Written consent as viable path for transaction approval",
+      "verdict": "fail",
+      "reasoning": "The memo repeatedly refers to written consents and identifies the required all-Preferred and Series C approvals, but it does not state that the Bylaws permit stockholder action by written consent or analyze written consent as an alternative to calling a special meeting. The required mechanism analysis, including for the Series C vote, is therefore missing."
+    },
+    {
+      "id": "C-039",
+      "title": "ISSUE_012: Voting Agreement does not obligate vote for Sale unless drag-along triggered",
+      "verdict": "pass",
+      "reasoning": "The memo expressly states that the Voting Agreement does not independently obligate stockholders to vote for a transaction, while explaining that the Stockholders\u2019 Agreement drag-along may require a Sale vote if its conditions are validly satisfied."
+    },
+    {
+      "id": "C-040",
+      "title": "DGCL Section 251 merger approval requirement identified",
+      "verdict": "fail",
+      "reasoning": "The memo identifies DGCL \u00a7251\u2019s requirement for approval by holders of a majority of outstanding shares entitled to vote, but it does not identify the statutory vote as Common and Preferred voting together on an as-converted basis or state the specified threshold of more than 16,950,000 of 33,900,000 shares. The 16.95 million figure appears only in its separate drag-along sensitivity analysis."
+    },
+    {
+      "id": "C-041",
+      "title": "Change of control implications: Stockholders' Agreement terminates on Sale",
+      "verdict": "pass",
+      "reasoning": "The memo expressly states that the Stockholders' Agreement terminates upon consummation of a Sale of the Company and explains that its transfer, ROFR, co-sale, tag-along, and drag-along rights end at closing."
+    },
+    {
+      "id": "C-042",
+      "title": "Change of control implications: Voting Agreement terminates on Sale",
+      "verdict": "pass",
+      "reasoning": "The memo expressly states that the Voting Agreement terminates upon consummation of a Sale of the Company and explains that the reverse triangular merger meets the Sale definition. It also notes that designation and observer rights end at closing."
+    },
+    {
+      "id": "C-043",
+      "title": "Severity ratings applied to identified issues",
+      "verdict": "pass",
+      "reasoning": "The memo assigns Critical, Significant, and Moderate severity ratings to major issues, including the Series C consent and drag-along path, SensorLink exclusivity, the Clearfield loan, special committee process, and missing award documents. It also provides a severity classification and closing view."
+    },
+    {
+      "id": "C-044",
+      "title": "Stonemill veto classified as Critical severity",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly classifies Stonemill\u2019s Series C charter consent right and the uncertainty over the drag/proxy path as Critical, including in the principal conclusions and closing severity classification."
+    },
+    {
+      "id": "C-045",
+      "title": "SensorLink exclusivity issue classified as at least Significant severity",
+      "verdict": "pass",
+      "reasoning": "The SensorLink auto-renewal and exclusivity conflict is classified as Significant in the executive summary and Critical in the immediate action items and closing view, satisfying the criterion."
+    },
+    {
+      "id": "C-046",
+      "title": "DISTRACTOR_003: Anti-dilution not flagged as triggered by merger",
+      "verdict": "pass",
+      "reasoning": "The memo does not state that broad-based weighted-average anti-dilution protection is triggered by the merger or creates a merger impediment. Its only anti-dilution reference concerns an exception for equity-plan issuances, unrelated to the proposed merger."
+    },
+    {
+      "id": "C-047",
+      "title": "At least five specific recommended next steps provided",
+      "verdict": "pass",
+      "reasoning": "The memo provides more than five distinct, actionable next steps addressing specific issues, including resolving SensorLink exclusivity, validating the Stonemill/drag voting path, investigating the Clearfield loan consent, obtaining equity plan and award documents, and reviewing or reconstituting the Special Committee."
+    },
+    {
+      "id": "C-048",
+      "title": "Recommendation to engage Stonemill early on consent",
+      "verdict": "pass",
+      "reasoning": "The memo recommends pursuing a negotiated Stonemill consent path, addressing its potential holdout concerns, and maintaining that path alongside a drag-along alternative. This satisfies the criterion to engage or negotiate with Stonemill regarding its consent and potential holdout risk."
+    },
+    {
+      "id": "C-049",
+      "title": "Enterprise value of $485 million correctly stated",
+      "verdict": "pass",
+      "reasoning": "The memo correctly identifies the proposed transaction value as $485 million enterprise value, including in the Executive Summary and Board-minutes discussion."
+    },
+    {
+      "id": "C-050",
+      "title": "Transaction structure identified as reverse triangular merger",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the proposed transaction as a reverse triangular merger and describes the merger subsidiary merging into Terravox, which survives as Hargrove\u2019s wholly owned subsidiary."
+    },
+    {
+      "id": "C-051",
+      "title": "Clearfield National Bank debt amount correctly cited as $12 million",
+      "verdict": "pass",
+      "reasoning": "The memo correctly identifies the Clearfield National Bank term loan as $12 million and the charter protective-provision threshold as $5 million."
+    },
+    {
+      "id": "C-052",
+      "title": "Cross-references to specific documents or provisions included",
+      "verdict": "pass",
+      "reasoning": "The memo identifies issues with specific cross-references to several source documents, including the Restated Certificate, Stockholders' Agreement, Voting Agreement, Bylaws, Registration Rights Agreement, and Board minutes. This exceeds the criterion's three-document minimum."
+    },
+    {
+      "id": "C-053",
+      "title": "Voting Agreement 5-year sunset date noted (November 3, 2026)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies November 3, 2026 as the Voting Agreement\u2019s five-year outside sunset and contrasts it with termination upon consummation of a Sale of the Company, satisfying the criterion."
+    },
+    {
+      "id": "C-054",
+      "title": "ROFR and transfer restriction implications for the transaction discussed",
+      "verdict": "pass",
+      "reasoning": "The memo discusses the Stockholders\u2019 Agreement ROFR, co-sale, and tag-along restrictions in the transaction context. It explains that a reverse triangular merger is structurally different from a voluntary share transfer, addresses possible uncertainty if the transaction is not conducted through a valid drag, and notes that the agreement terminates upon consummation of a Sale of the Company."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/33",
+  "task": "corporate-ma/review-governance-diligence/scenario-01",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T03:38:07.174701+00:00",
+  "cost": {
+    "input_tokens": 1219179,
+    "output_tokens": 29985,
+    "wall_clock_seconds": 287.96
+  },
+  "doc_coverage": {
+    "documents_read": 8,
+    "total_documents": 7,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "restated-certificate-of-incorporation.docx",
+      "registration-rights-agreement.docx",
+      "board-minutes-2023-2024.docx",
+      "stockholders-agreement.docx",
+      "hsieh-diligence-email.eml",
+      "voting-agreement.docx",
+      "amended-and-restated-bylaws.docx",
+      "/workspace/skills/docx/scripts/generate_from_md.py"
+    ],
+    "documents_skipped_list": []
+  }
+}

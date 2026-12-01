@@ -1,0 +1,455 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "65/69 criteria passed.  Missed 4 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 69,
+  "n_passed": 65,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "Memo addressed to David Okonkwo with correct title",
+      "verdict": "pass",
+      "reasoning": "The memo is routed to David Okonkwo and identifies him as Deputy General Counsel, Litigation & Disputes."
+    },
+    {
+      "id": "C-002",
+      "title": "Connor Bledsoe copied for visibility with correct title",
+      "verdict": "pass",
+      "reasoning": "The memo lists Connor Bledsoe as a cc recipient and identifies him as Chief Legal Officer (CLO), the correct role."
+    },
+    {
+      "id": "C-003",
+      "title": "Priya Mahajan copied as deal sponsor",
+      "verdict": "pass",
+      "reasoning": "The memo lists Priya Mahajan, VP, Infrastructure Services, as a copy recipient in the routing line and identifies her as the deal sponsor in the matter details."
+    },
+    {
+      "id": "C-004",
+      "title": "Memo authored by Rachel Tsang with correct title",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Rachel Tsang as the preparer and drafter, with the title Senior Commercial Counsel, Infrastructure Division."
+    },
+    {
+      "id": "C-005",
+      "title": "Deviation 1 correctly identified as Seat/Governing Law with MSA \u00a7 14.2 / Playbook \u00a7 9.1, Level 3",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Deviation 1 as Houston seat/Texas governing law under MSA \u00a714.2 and Playbook \u00a79.1, and classifies it as Level 3."
+    },
+    {
+      "id": "C-006",
+      "title": "Deviation 2 correctly identified as Institution/Rules with MSA \u00a7 14.3 / Playbook \u00a7 9.2, Level 3",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Deviation 2 as ICDR International Arbitration Rules under MSA \u00a714.3 / Playbook \u00a79.2 and classifies it as Level 3."
+    },
+    {
+      "id": "C-007",
+      "title": "Deviation 3 correctly identified as Mediation Period with MSA \u00a7 14.1(b) / Playbook \u00a7 9.3, Level 3",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Deviation 3 as the mediation-period deviation under MSA \u00a714.1(b) / Playbook \u00a79.3 and classifies it as Level 3."
+    },
+    {
+      "id": "C-008",
+      "title": "Deviation 4 correctly identified as Consequential-Damages Carve-Outs with MSA \u00a7 12.4(c) / Playbook \u00a7 9.5, Level 4",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Deviation 4 as expanded consequential-damages carve-outs, references MSA \u00a712.4(c) and Playbook \u00a79.5, and classifies it as Level 4."
+    },
+    {
+      "id": "C-009",
+      "title": "Deviation 5 correctly identified as Consolidation with MSA \u00a7 14.6 / Playbook \u00a7 9.6, Level 4",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Deviation 5 as non-consensual consolidation and joinder under MSA \u00a714.6(b)\u2013(d), references Playbook \u00a79.6, and classifies it as Level 4. It separately flags the representative-waiver issue as a potential Level 5, without changing the consolidation deviation\u2019s Level 4 classification."
+    },
+    {
+      "id": "C-010",
+      "title": "TCV correctly stated as $78,000,000",
+      "verdict": "pass",
+      "reasoning": "The memo correctly states the TCV as $78,000,000 (also shown as $78M)."
+    },
+    {
+      "id": "C-011",
+      "title": "ACV correctly stated as $13,000,000",
+      "verdict": "pass",
+      "reasoning": "The memo correctly states the ACV as $13,000,000 ($13M)."
+    },
+    {
+      "id": "C-012",
+      "title": "Contract term correctly stated as 6 years (January 1, 2026 \u2013 December 31, 2031)",
+      "verdict": "pass",
+      "reasoning": "The memo correctly identifies a six-year term running from January 1, 2026 through December 31, 2031."
+    },
+    {
+      "id": "C-013",
+      "title": "ACV exceeds Playbook \u00a7 1.4 mandatory escalation threshold of $5M",
+      "verdict": "pass",
+      "reasoning": "The memo expressly states that the $13 million ACV exceeds the $5 million Playbook threshold and links that threshold to elevated/m mandatory review of the Level 3+ dispute-resolution deviations."
+    },
+    {
+      "id": "C-014",
+      "title": "Deviation 1: Playbook-approved position stated as New York seat, New York law",
+      "verdict": "pass",
+      "reasoning": "The memo expressly states the approved position for Deviation 1 is a New York, New York arbitral seat and New York law."
+    },
+    {
+      "id": "C-015",
+      "title": "Deviation 1: Level 2 fallback stated as any Meridian-office U.S. city with seat-state law",
+      "verdict": "pass",
+      "reasoning": "The memo states that the Level 2 fallback is any Meridian office city\u2014Charlotte, Atlanta, Denver, or New York\u2014with the law of that seat state."
+    },
+    {
+      "id": "C-016",
+      "title": "Deviation 1: Castlebridge demand stated as Houston, TX seat with Texas law",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies Castlebridge\u2019s demand as a Houston, Texas arbitral seat with Texas governing law."
+    },
+    {
+      "id": "C-017",
+      "title": "Deviation 1: Explanation that Meridian has no office in Houston triggers escalation beyond Level 2",
+      "verdict": "pass",
+      "reasoning": "The memo states that Houston is outside Meridian\u2019s four office cities and classifies the Houston seat/Texas-law deviation as Level 3, explaining why it exceeds Level 2."
+    },
+    {
+      "id": "C-018",
+      "title": "Deviation 1: Risk discussion addresses Texas law uncertainty on LoL/indemnity provisions",
+      "verdict": "fail",
+      "reasoning": "The memo notes generally that Texas law differs from the approved New York position and recommends local-counsel review, but it does not discuss Texas-law uncertainty about enforceability of the limitation-of-liability or indemnity provisions drafted to New York precedent."
+    },
+    {
+      "id": "C-019",
+      "title": "Deviation 2: Playbook-approved institution stated as AAA Commercial Arbitration Rules, Large Complex Case Procedures",
+      "verdict": "pass",
+      "reasoning": "The memo states the approved position for Deviation 2 is AAA Commercial Arbitration Rules with Large Complex Case Procedures."
+    },
+    {
+      "id": "C-020",
+      "title": "Deviation 2: Level 2 fallback stated as JAMS Comprehensive Arbitration Rules",
+      "verdict": "pass",
+      "reasoning": "The memo states the Level 2 fallback for Deviation 2 as JAMS Comprehensive Arbitration Rules & Procedures in Sections 3 and 4.2."
+    },
+    {
+      "id": "C-021",
+      "title": "Deviation 2: Castlebridge demand stated as ICDR International Arbitration Rules",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies Castlebridge\u2019s demand as the ICDR International Arbitration Rules in the deviation summary and detailed analysis."
+    },
+    {
+      "id": "C-022",
+      "title": "Deviation 2: Risk analysis addresses ICDR discovery limitations (Tribunal-directed exchange, Article 22)",
+      "verdict": "pass",
+      "reasoning": "The analysis expressly identifies ICDR Article 22 tribunal-directed discovery and explains that, unlike the approved rules, parties lack document requests as of right, depositions are limited, and the tribunal has greater control over evidence."
+    },
+    {
+      "id": "C-023",
+      "title": "Deviation 2: Risk analysis addresses ICDR expedited-procedure threshold for counterclaims under $500,000",
+      "verdict": "pass",
+      "reasoning": "The analysis expressly identifies that ICDR expedited procedures may automatically apply to counterclaims below $500,000, explains the potential discovery and hearing impact, and proposes confirming the current rule and opting out of automatic expedited procedures."
+    },
+    {
+      "id": "C-024",
+      "title": "Deviation 2: Risk analysis addresses ICDR default confidentiality scope differences",
+      "verdict": "fail",
+      "reasoning": "The memo notes that the contract expressly preserves confidentiality, but it does not analyze how ICDR\u2019s default confidentiality scope differs from AAA or JAMS rules. The criterion is therefore not satisfied."
+    },
+    {
+      "id": "C-025",
+      "title": "Deviation 3: Playbook-approved mediation period stated as 60 days",
+      "verdict": "pass",
+      "reasoning": "The memo correctly states the Playbook-approved mediation period is 60 days, including in the detailed analysis and deviation summary."
+    },
+    {
+      "id": "C-026",
+      "title": "Deviation 3: Level 2 fallback mediation period stated as 45 days",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies the Level 2 fallback mediation period as 45 days in Section 4.3 and repeats it in the recommended fallback in Section 6.3."
+    },
+    {
+      "id": "C-027",
+      "title": "Deviation 3: Castlebridge demand stated as 30-day mediation with 15-day mediator-appointment trigger",
+      "verdict": "pass",
+      "reasoning": "The memo states that Castlebridge demands a 30-day mediation period and that either party may immediately file for arbitration if a mediator is not agreed upon within 15 days after notice."
+    },
+    {
+      "id": "C-028",
+      "title": "Deviation 3: Financial exposure quantified as $2,860,000 settlement-savings loss",
+      "verdict": "pass",
+      "reasoning": "The memo quantifies the settlement-savings loss as $2,860,000 and expressly derives it from $13,000,000 ACV \u00d7 22%."
+    },
+    {
+      "id": "C-029",
+      "title": "Deviation 4: Playbook-approved carve-outs listed (willful misconduct, confidentiality breach, IP infringement indemnity)",
+      "verdict": "pass",
+      "reasoning": "The memo identifies all three required carve-outs: willful misconduct, confidentiality, and IP infringement indemnity. It also mentions fraud alongside willful misconduct, but none of the three required carve-outs is omitted or misstated."
+    },
+    {
+      "id": "C-030",
+      "title": "Deviation 4: Level 2 fallback addition stated as data-breach notification costs",
+      "verdict": "pass",
+      "reasoning": "The memo states that the Level 2 fallback adds only narrowly defined direct costs of legally required data-breach notifications."
+    },
+    {
+      "id": "C-031",
+      "title": "Deviation 4: Castlebridge's two additional carve-outs identified (delay damages and bodily-injury claims)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies both additional carve-outs: delay damages (liquidated or unliquidated) and third-party bodily-injury claims arising from Meridian's services."
+    },
+    {
+      "id": "C-032",
+      "title": "Deviation 4: Maximum delay-damages exposure quantified at $25,200,000",
+      "verdict": "pass",
+      "reasoning": "The memo quantifies maximum delay-damages exposure at $25,200,000 and shows the calculation as $4.2 million per month \u00d7 six months."
+    },
+    {
+      "id": "C-033",
+      "title": "Deviation 4: Coverage-gap risk flagged under $10M professional-liability policy",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the $10M policy limit as shared between professional-liability and bodily-injury coverage, notes defense-cost erosion and possible exclusions, and flags bodily-injury exposure as unquantified. It warns against assuming other insurance will backstop the risk and recommends against an unbounded bodily-injury carve-out, thereby flagging the potential coverage gap if a claim exceeds available aggregate limits."
+    },
+    {
+      "id": "C-034",
+      "title": "Deviation 5: Playbook-approved position stated (absolute waiver, no joinder without mutual written consent)",
+      "verdict": "pass",
+      "reasoning": "The memo states the approved position as no class, collective, representative, or consolidated arbitration and no third-party joinder without mutual written consent. This satisfies the criterion."
+    },
+    {
+      "id": "C-035",
+      "title": "Deviation 5: Level 2 fallback stated (joinder of project-specific subcontractors with all-party consent)",
+      "verdict": "pass",
+      "reasoning": "The memo states the Level 2 fallback as project-specific subcontractor joinder only with written consent from all parties, including Meridian and each affected subcontractor, and limits it to claims arising from the same facts or transactions."
+    },
+    {
+      "id": "C-036",
+      "title": "Deviation 5: Castlebridge demand stated (consolidation without Meridian consent, Tribunal discretion)",
+      "verdict": "pass",
+      "reasoning": "The memo states that Castlebridge may request consolidation with any Related Arbitration and that the tribunal/ICDR may order it without Meridian\u2019s consent, subject to related-transaction, common-issue, and efficiency criteria. It also identifies subcontractors and affiliates as entities involved in the related dispute provisions. This captures the demand and tribunal discretion described in the criterion."
+    },
+    {
+      "id": "C-037",
+      "title": "Deviation 5: References 14 active subcontractors on the Gulf Corridor program",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the Gulf Corridor Expansion Program and states that it has 14 active subcontractors."
+    },
+    {
+      "id": "C-038",
+      "title": "Deviation 5: Incremental defense costs quantified ($1,050,000\u2013$1,650,000)",
+      "verdict": "pass",
+      "reasoning": "The memo states that incremental defense costs are $1,050,000\u2013$1,650,000, derived from the $750,000 solo-defense baseline versus the $1,800,000\u2013$2,400,000 multi-party defense range. It also identifies the $1,350,000 midpoint and separately adds $300,000 in ancillary costs."
+    },
+    {
+      "id": "C-039",
+      "title": "Aggregate tail-risk exposure totaled at approximately $29,710,000",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly states aggregate worst-case quantified exposure of $29,710,000, comprising the $2.86M mediation estimate, $25.2M delay scenario, and $1.65M consolidation/joinder costs ($1.35M midpoint defense costs plus $300K ancillary costs). This matches the criterion."
+    },
+    {
+      "id": "C-040",
+      "title": "12% dispute-probability factor applied",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the $13M ACV as above the $5M threshold and applies a 12% package dispute-probability factor to the quantified risks and aggregate expected-loss calculation. Other percentages refer to separate delay and settlement benchmarks, not a different dispute-probability factor."
+    },
+    {
+      "id": "C-041",
+      "title": "Probability-weighted expected loss stated at approximately $3,565,200",
+      "verdict": "pass",
+      "reasoning": "The memo states an aggregate probability-weighted expected loss of $3,565,200, calculated as $29,710,000 \u00d7 12%, which meets the criterion."
+    },
+    {
+      "id": "C-042",
+      "title": "Explicit approval request to David Okonkwo citing Level 3\u20134 authority",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly requests written approval for all five deviations and names David Okonkwo as approver for each, including the Level 4 portion of Deviation 5. It also cites the Delegation of Authority Matrix and states that Level 3\u20134 approval authority rests with David Okonkwo."
+    },
+    {
+      "id": "C-043",
+      "title": "Question whether Level 4 items should be further escalated to Connor Bledsoe",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Deviation 5\u2019s representative-arbitration waiver narrowing as a potential Level 5 issue and requests Connor Bledsoe\u2019s express written decision before accepting it. It therefore raises further Level 5 escalation for an issue embedded in the Level 4 dispute-resolution deviation."
+    },
+    {
+      "id": "C-044",
+      "title": "Counter-positions proposed for each of the five deviations",
+      "verdict": "pass",
+      "reasoning": "The memo proposes specific counter-positions or counter-terms for all five deviations in Sections 6.1\u20136.5, including seat/law, arbitration rules, mediation, damages carve-outs, and consolidation/joinder and waiver language."
+    },
+    {
+      "id": "C-045",
+      "title": "Counter-positions account for Castlebridge's 'hard asks' (Houston seat and ICDR rules)",
+      "verdict": "pass",
+      "reasoning": "The memo expressly identifies Houston/Texas and ICDR as Castlebridge board-directed hard asks. Although it leads with the approved New York/AAA positions, it provides conditional paths for accepting Houston/Texas and ICDR with safeguards, and recommends trading for protections elsewhere if those asks are immovable. This accounts for the priorities rather than ignoring them."
+    },
+    {
+      "id": "C-046",
+      "title": "Counter-positions account for July 18, 2025 signing deadline",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies the July 18 board meeting as a hard deadline and requests guidance by July 10 so a controlled counter-redline can be prepared. Its recommendations also account for the time pressure by proposing conditional compromises and linked concessions if board-directed terms are immovable."
+    },
+    {
+      "id": "C-047",
+      "title": "Memo follows template structure: matter identification and parties section",
+      "verdict": "pass",
+      "reasoning": "The memo includes a dedicated Matter Identification section, identifies both contracting parties and counterparty counsel, and provides the contract reference and negotiation stage."
+    },
+    {
+      "id": "C-048",
+      "title": "Memo follows template structure: deal summary and financial parameters section",
+      "verdict": "pass",
+      "reasoning": "The memo includes a clearly labeled \u201cSection 2 \u2014 Deal Summary and Financial Parameters\u201d with the transaction description, TCV and ACV, term, fee and payment terms, renewal and termination terms, strategic classification, and commercial posture."
+    },
+    {
+      "id": "C-049",
+      "title": "Memo follows template structure: playbook deviation summary table",
+      "verdict": "pass",
+      "reasoning": "The memo includes a playbook deviation summary table with deviation descriptions, playbook-approved positions and fallbacks, counterparty demands, deviation levels, and risk categories."
+    },
+    {
+      "id": "C-050",
+      "title": "Memo follows template structure: detailed risk analysis for each deviation",
+      "verdict": "pass",
+      "reasoning": "The memo provides a dedicated detailed risk analysis for all five deviations. Each includes legal risk, financial exposure quantification, probability-weighted expected loss, and strategic/reputational considerations. For Deviations 1 and 2, it explains why no standalone amount is quantified and identifies the remaining unpriced risks, which still addresses those required categories."
+    },
+    {
+      "id": "C-051",
+      "title": "Memo follows template structure: aggregate risk summary section",
+      "verdict": "pass",
+      "reasoning": "The memo includes a clearly labeled Section 5, \u201cAggregate Risk Summary,\u201d with quantified exposure, probability-weighted loss, and related coverage and risk qualifications."
+    },
+    {
+      "id": "C-052",
+      "title": "Memo follows template structure: recommended positions and proposed counter-terms section",
+      "verdict": "pass",
+      "reasoning": "The memo includes Section 6, \u201cRecommended Positions and Proposed Counter-Terms,\u201d with recommendations and proposed counter-language for each deviation."
+    },
+    {
+      "id": "C-053",
+      "title": "Memo follows template structure: specific approval request with authority level cited",
+      "verdict": "pass",
+      "reasoning": "The memo includes a specific approval-request section identifying each deviation, the approval level required, and the responsible approver. It also requests written decisions and cites the relevant authority levels."
+    },
+    {
+      "id": "C-054",
+      "title": "Memo follows template structure: signature/approval block",
+      "verdict": "pass",
+      "reasoning": "The memo includes a dedicated Section 9 approval/signature block with decision checkboxes for each deviation, comment fields, approver signature and date lines, and a separate CLO decision field."
+    },
+    {
+      "id": "C-055",
+      "title": "Matter number correctly identified as INF-2025-0443",
+      "verdict": "pass",
+      "reasoning": "The memo correctly identifies the matter number as INF-2025-0443 in the matter table and throughout the document."
+    },
+    {
+      "id": "C-056",
+      "title": "MSA Redline v.7 referenced with circulation date June 27, 2025 by Martin Cahill of WRC",
+      "verdict": "fail",
+      "reasoning": "The memo correctly references Redline v.7 and the June 27, 2025 circulation date, but identifies outside counsel as Martin Calderon of Whitfield, Rosner & Calderon LLP rather than Martin Cahill of Whitfield, Rosner & Cahill LLP."
+    },
+    {
+      "id": "C-057",
+      "title": "Playbook version correctly identified as v.4.1, effective September 1, 2024",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the Commercial Contracting Playbook as v.4.1 and states its effective date as September 1, 2024."
+    },
+    {
+      "id": "C-058",
+      "title": "Each deviation explains why Castlebridge demand exceeds Level 2 fallback (not just differs from approved position)",
+      "verdict": "pass",
+      "reasoning": "The memo explains how each demand exceeds the Level 2 fallback: Houston is outside Meridian\u2019s office cities; ICDR is distinguished from the approved AAA and fallback JAMS rules; the 30-day mediation period is below the 45-day fallback and permits premature filing; the delay and bodily-injury carve-outs go beyond the narrowly defined data-breach-cost fallback; and non-consensual consolidation/joinder exceeds the fallback requiring written consent and same-facts limits."
+    },
+    {
+      "id": "C-059",
+      "title": "Rachel Tsang identified as holding Level 1\u20132 fallback authority",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Rachel Tsang as Senior Commercial Counsel with delegated authority at Level 1\u20132, establishing why the deviations are escalated to higher-level approvers."
+    },
+    {
+      "id": "C-060",
+      "title": "Insurance carrier and policy number identified (Hargrove Mutual, PLI-2024-08831)",
+      "verdict": "fail",
+      "reasoning": "The memo gives the policy number PLI-2024-08831 but identifies the carrier only as \u201cHargrove Mutual,\u201d not \u201cHargrove Mutual Insurance Co.\u201d"
+    },
+    {
+      "id": "C-061",
+      "title": "Insurance coverage-gap risk for Deviation 4(f) discussed with $10M limit",
+      "verdict": "pass",
+      "reasoning": "The memo specifically addresses the bodily-injury carve-out, states that professional-liability Coverage B shares the $10 million per-occurrence and aggregate limits with Coverage A, and warns that defense erosion and exclusions may reduce available coverage. It also identifies BI exposure as unquantified and cautions against an unbounded carve-out, thus discussing the potential coverage gap."
+    },
+    {
+      "id": "C-062",
+      "title": "Strategic importance of the deal to Meridian's infrastructure division noted",
+      "verdict": "pass",
+      "reasoning": "The memo explicitly identifies the engagement as a strategic Infrastructure Division pursuit and notes its importance, follow-on Gulf-region opportunity, and pipeline value."
+    },
+    {
+      "id": "C-063",
+      "title": "Deal sponsor's preference to close on schedule noted alongside support for risk-management process",
+      "verdict": "pass",
+      "reasoning": "The memo states that Priya Mahajan strongly prefers an on-time close while supporting risk controls and escalation. It also notes that timeline pressure should not override risk policy, conveying the requested balance."
+    },
+    {
+      "id": "C-064",
+      "title": "Approval/guidance requested by July 10, 2025",
+      "verdict": "pass",
+      "reasoning": "The memo specifically requests written guidance by 5:00 p.m. Eastern Time on July 10, 2025, and repeats that deadline in the decision request."
+    },
+    {
+      "id": "C-065",
+      "title": "July 10 deadline tied to need for counter-redline before July 18 signing deadline",
+      "verdict": "pass",
+      "reasoning": "The memo ties the July 10 response deadline to preparing and circulating a controlled counter-redline before Castlebridge\u2019s July 18 board/signing deadline."
+    },
+    {
+      "id": "C-066",
+      "title": "Deviation-summary table includes a row for each of the five deviations with required columns",
+      "verdict": "pass",
+      "reasoning": "The deviation-summary table includes rows for all five specified deviations and provides each required column: deviation description, Playbook-approved position/fallback, counterparty demand, deviation level, and risk category."
+    },
+    {
+      "id": "C-067",
+      "title": "Joint-and-several-liability risk from Deviation 5 identified",
+      "verdict": "pass",
+      "reasoning": "The memo identifies that non-consensual joinder or consolidation could force Meridian into a proceeding involving cross-claims by subcontractors or other entities with which it lacks privity. It also flags the lack of negotiated risk allocation and proposes expressly barring joint or several liability for claims not independently established against Meridian, demonstrating recognition of that liability risk."
+    },
+    {
+      "id": "C-068",
+      "title": "Both parties identified by full legal names and entity types",
+      "verdict": "pass",
+      "reasoning": "The memo identifies Meridian Dynamics, Inc. as a Delaware corporation and Castlebridge Infrastructure Group, LLC as a Texas limited liability company."
+    },
+    {
+      "id": "C-069",
+      "title": "Agreement identified as MSA for civil-engineering consulting on Gulf Corridor Expansion Program",
+      "verdict": "pass",
+      "reasoning": "The memo identifies the contract as a Master Services Agreement for civil-engineering consulting services supporting the Gulf Corridor Expansion Program."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/07",
+  "task": "contracts/disputes/arbitration-agreement-and-dispute-resolution-policy-playbook-escalation",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T00:31:57.731158+00:00",
+  "cost": {
+    "input_tokens": 3650979,
+    "output_tokens": 40067,
+    "wall_clock_seconds": 367.99
+  },
+  "doc_coverage": {
+    "documents_read": 12,
+    "total_documents": 11,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "msa-redline-v7.docx",
+      "msa-clean-v6.docx",
+      "commercial-contracting-playbook-v4-1.docx",
+      "escalation-memo-template.docx",
+      "term-sheet-executed.docx",
+      "professional-liability-policy-summary.docx",
+      "priya-mahajan-deal-context-email.eml",
+      "escalation-request-email.eml",
+      "delegation-of-authority-matrix.xlsx",
+      "litigation-cost-benchmarks.xlsx",
+      "castlebridge-program-pro-forma.xlsx",
+      "/workspace/output/escalation-approval-memo.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

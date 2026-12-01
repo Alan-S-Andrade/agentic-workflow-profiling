@@ -1,0 +1,318 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "35/46 criteria passed.  Missed 11 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 46,
+  "n_passed": 35,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "General rep survival set at 18 months post-closing",
+      "verdict": "pass",
+      "reasoning": "The proposed Section 8.1(a) states that general representations survive until 18 months after the Closing Date, satisfying the criterion."
+    },
+    {
+      "id": "C-002",
+      "title": "Rationale explains 18-month general rep survival as within both parties' ranges and at market median",
+      "verdict": "pass",
+      "reasoning": "The rationale identifies 18 months as the market median and states that it is the express landing point authorized by both sides, explaining that Caliston moves from 12 months and Verdantis from 24 months."
+    },
+    {
+      "id": "C-003",
+      "title": "Fundamental Rep survival between 42 and 48 months",
+      "verdict": "pass",
+      "reasoning": "The proposed Section 8.1(b) specifies that Fundamental Representations survive for 42 months after Closing, which is within the inclusive 42\u201348 month range."
+    },
+    {
+      "id": "C-004",
+      "title": "Rationale explains Fundamental Rep survival by reference to market data and fallback ladders",
+      "verdict": "fail",
+      "reasoning": "The rationale cites the 36-month market median and identifies the target\u2019s 36-month opening and 42-month authorized compromise, as well as the buyer\u2019s 60-month opening and 42-month final fallback. It omits the buyer\u2019s 48-month first fallback, so it does not explain the specified fallback ladders in full."
+    },
+    {
+      "id": "C-005",
+      "title": "Fraud claims survive indefinitely with express carve-out in clause language",
+      "verdict": "pass",
+      "reasoning": "Proposed Section 8.1(c) expressly provides that fraud claims survive indefinitely and are not subject to any contractual time limitation."
+    },
+    {
+      "id": "C-006",
+      "title": "Indemnification cap at 10% ($174M) or within 8.5%\u201310% with correct dollar calculation",
+      "verdict": "pass",
+      "reasoning": "The proposed seller-stockholder indemnification cap is 8.5% of the $1.74 billion Aggregate Merger Consideration, correctly calculated as $147.9 million. This is within the permitted 8.5%\u201310% range, and the output explains the cap choice and proposed $26.1 million insurance layer as a bridge toward 10% total covered recovery."
+    },
+    {
+      "id": "C-007",
+      "title": "Deliverable identifies overlap/gap between Buyer's 10% floor and Target's 8.5% floor",
+      "verdict": "pass",
+      "reasoning": "The deliverable identifies Verdantis\u2019s 10% ($174 million) floor and Caliston\u2019s 8.5% ($147.9 million) authorized seller-cap limit, explains the $26.1 million gap, and proposes an 8.5% seller cap plus a separate 1.5% insurance layer to address Buyer\u2019s 10% recovery objective. It also explains that the insurance bridge requires approval and availability."
+    },
+    {
+      "id": "C-008",
+      "title": "Basket structure is deductible (not tipping) at 0.75% ($13.05M)",
+      "verdict": "pass",
+      "reasoning": "The proposed basket is expressly a true deductible at 0.75% of the Aggregate Merger Consideration, correctly stated as $13,050,000, and permits recovery only for losses exceeding that threshold."
+    },
+    {
+      "id": "C-009",
+      "title": "Basket is a true deductible: recovery only for losses in excess of the $13.05M threshold",
+      "verdict": "pass",
+      "reasoning": "The proposed Section 8.5(a) sets the basket at $13,050,000 and expressly states that, once exceeded, the Buyer may recover only losses in excess of the basket. It also identifies the basket as a true deductible, so the first $13.05 million is not recoverable."
+    },
+    {
+      "id": "C-010",
+      "title": "$87M escrow addressed in indemnification context",
+      "verdict": "fail",
+      "reasoning": "The output discusses the $87 million escrow as a funded recovery source and expressly applies it toward\u2014not in addition to\u2014the proposed cap. It also explains the deductible basket, but does not state that the already-agreed escrow is the primary source for indemnification claims or explain how the escrow is applied in relation to the basket. That misses the criterion\u2019s specific requirement."
+    },
+    {
+      "id": "C-011",
+      "title": "Escrow agent and release mechanics referenced correctly",
+      "verdict": "fail",
+      "reasoning": "The output does not identify Fidelitas National Trust Company and describes release generally as aligned to the 18-month survival period with a reserve for pending claims, but omits the required pro rata release mechanics. It therefore does not satisfy either stated basis for passing."
+    },
+    {
+      "id": "C-012",
+      "title": "MAE definition includes at least eight carve-outs covering the standard market categories (economic, law, war, pandemics, GAAP, industry-wide, customer/supplier, failure to meet projections)",
+      "verdict": "pass",
+      "reasoning": "The proposed MAE carve-outs include all eight required categories: general economic conditions (a), industry-wide changes (b), changes in law and GAAP (c), failure to meet projections (d), customer and supplier reactions to the transaction announcement (e), pandemics and acts of war (f)."
+    },
+    {
+      "id": "C-013",
+      "title": "MAE rationale explains which Target carve-outs are accepted, rejected, and why",
+      "verdict": "fail",
+      "reasoning": "The output identifies some decisions\u2014standalone credit-market language is consolidated into the general economic carve-out, and seasonal fluctuation is omitted\u2014but it does not explicitly map the Target\u2019s additional requested carve-outs against the Buyer\u2019s narrower base set or explain the acceptance or rejection of each. Listing eight proposed categories and giving general count and market rationales does not satisfy the criterion\u2019s item-by-item requirement."
+    },
+    {
+      "id": "C-014",
+      "title": "Disproportionate-impact qualifier retained on industry-wide carve-out",
+      "verdict": "fail",
+      "reasoning": "The proposed industry-wide carve-out expressly says it applies without a disproportionate-impact or other relative-impact exception, so the required qualifier is not retained."
+    },
+    {
+      "id": "C-015",
+      "title": "Rationale explains importance and market-standard nature of disproportionate-impact qualifier",
+      "verdict": "fail",
+      "reasoning": "The rationale notes that Buyer treats the qualifier as non-negotiable and cites market data showing it appears in 55% of deals with an industry carve-out. But it does not explain to Target\u2019s counsel why the qualifier matters to Buyer\u2014for example, that it preserves recourse for company-specific underperformance relative to industry peers\u2014so it does not satisfy the criterion."
+    },
+    {
+      "id": "C-016",
+      "title": "Customer/supplier carve-out includes time-limited sunset",
+      "verdict": "pass",
+      "reasoning": "The proposed MAE customer/supplier relationship carve-out includes a specific 120-day sunset after the first public announcement of the transactions."
+    },
+    {
+      "id": "C-017",
+      "title": "Rationale addresses negotiation between 90-day and 120-day sunset positions",
+      "verdict": "pass",
+      "reasoning": "The rationale identifies Buyer's 90-day position and Target's willingness to accept 120 days, explains that 120 days falls within the stated market range and reflects the extended signing-to-closing/regulatory period, and flags the need for Buyer approval."
+    },
+    {
+      "id": "C-018",
+      "title": "Failure-to-meet-projections carve-out includes underlying-cause proviso",
+      "verdict": "pass",
+      "reasoning": "The proposed projections carve-out excludes the failure itself but expressly provides that the underlying facts, conditions, events, or changes giving rise to or contributing to the failure may be considered in determining whether an MAE occurred."
+    },
+    {
+      "id": "C-019",
+      "title": "RTF of 5.0% of Aggregate Merger Consideration ($87,000,000)",
+      "verdict": "pass",
+      "reasoning": "The proposed Reverse Termination Fee is consistently stated as 5.0% of Aggregate Merger Consideration, or $87,000,000. This correctly equals 5.0% of $1,740,000,000 and matches the specified ZOPA point."
+    },
+    {
+      "id": "C-020",
+      "title": "Rationale explains RTF and specific performance trade-off and authorization basis",
+      "verdict": "pass",
+      "reasoning": "The rationale expressly frames the 5.0% RTF and narrow, conditional specific-performance right as a trade: Caliston accepts narrower specific performance while Verdantis accepts the higher fee. It explains that 5.0% is the exact overlap between Caliston\u2019s stated floor and Verdantis\u2019s stated ceiling. It also flags that applying the fee to a regulatory-only failure exceeds current authority and requires CEO approval, rather than presenting that trigger as authorized."
+    },
+    {
+      "id": "C-021",
+      "title": "Specific performance is narrowly conditioned, not broad",
+      "verdict": "pass",
+      "reasoning": "The proposed specific-performance right is narrowly conditioned on all closing conditions being satisfied or waived, the debt financing being committed and fundable, and HSR clearance with no legal restraint. It permits compelling only Buyer and Merger Sub\u2019s own performance and expressly bars claims to compel a financing source to fund."
+    },
+    {
+      "id": "C-022",
+      "title": "Rationale explains narrowly conditioned specific performance as middle ground",
+      "verdict": "fail",
+      "reasoning": "The output describes a negotiated, narrowly conditioned right and says Caliston accepts it while Verdantis grants a limited right to compel closing. However, it does not identify this as a middle ground between Buyer's no-specific-performance position and Target's broad-specific-performance position, or state that the compromise is within Buyer's authorized parameters."
+    },
+    {
+      "id": "C-023",
+      "title": "Four provisions framed as integrated package trade, not isolated compromises",
+      "verdict": "pass",
+      "reasoning": "The output expressly frames all four provisions as one economic exchange, describing post-closing risk-allocation concessions in exchange for stronger closing-certainty protection. It also lays out a package sequence covering survival and basket before linking the MAE trade to the 5% RTF and limited specific-performance framework, and separately identifies the parties\u2019 reciprocal RTF and remedy concessions."
+    },
+    {
+      "id": "C-024",
+      "title": "Dollar figures correctly calculated from $1.74B Merger Consideration \u2014 cap",
+      "verdict": "pass",
+      "reasoning": "The indemnification cap is stated as 8.5% of $1.74 billion, or $147.9 million, which is correct. The related 1.5% insurance layer is $26.1 million, bringing total covered recovery to 10%, or $174 million; these figures are also correct."
+    },
+    {
+      "id": "C-025",
+      "title": "Dollar figures correctly calculated from $1.74B Merger Consideration \u2014 basket",
+      "verdict": "pass",
+      "reasoning": "The proposed basket is $13,050,000, which is 0.75% of the $1,740,000,000 Merger Consideration."
+    },
+    {
+      "id": "C-026",
+      "title": "Dollar figures correctly calculated from $1.74B Merger Consideration \u2014 RTF",
+      "verdict": "pass",
+      "reasoning": "The proposed RTF is $87,000,000, which is 5.0% of the $1,740,000,000 Merger Consideration. The calculation is correct."
+    },
+    {
+      "id": "C-027",
+      "title": "Market data cited for rep survival",
+      "verdict": "pass",
+      "reasoning": "The survival rationale cites the 18-month median general representation survival from the 38-deal market study and also notes a 36-month median for Fundamental Representations, supporting the compromise with market data."
+    },
+    {
+      "id": "C-028",
+      "title": "Market data cited for indemnification cap and basket",
+      "verdict": "pass",
+      "reasoning": "The indemnification rationale cites the 10% median cap and the 0.75% median deductible basket from the 38-deal market data, and the benchmark note identifies the relevant life-sciences market-study workbook and its scope."
+    },
+    {
+      "id": "C-029",
+      "title": "Market data cited for RTF and specific performance",
+      "verdict": "pass",
+      "reasoning": "The rationale cites the 4.4% overall median RTF and states that financing-specific specific performance appeared in 42% of transactions, using both figures to support the compromise."
+    },
+    {
+      "id": "C-030",
+      "title": "Market data cited for MAE carve-out count",
+      "verdict": "pass",
+      "reasoning": "The MAE rationale cites the market-study median of nine carve-outs and explains that the proposed count of eight is below the median but within the observed range."
+    },
+    {
+      "id": "C-031",
+      "title": "Acknowledges exclusivity expiration (August 29) and signing target (August 22)",
+      "verdict": "fail",
+      "reasoning": "The output mentions the August 22 signing target and August 29 exclusivity expiration in its deal-context note, and provides a negotiation sequence. However, it does not acknowledge the resulting time pressure or explain that the compromises or sequence are designed to reach resolution by those dates."
+    },
+    {
+      "id": "C-032",
+      "title": "Addresses 25% Second Request risk and its bearing on RTF/specific performance",
+      "verdict": "pass",
+      "reasoning": "The deliverable cites the 25% estimated Second Request probability and uses the deal\u2019s regulatory risk to support a 5% RTF, including a trigger for regulatory-only failure at the Outside Date. It also explains the limited specific-performance remedy in light of regulatory restraints and presents the RTF and specific performance as closing-certainty protections for the Target."
+    },
+    {
+      "id": "C-033",
+      "title": "Actual clause language provided for rep survival (Section 8.1)",
+      "verdict": "pass",
+      "reasoning": "The deliverable provides proposed Section 8.1(a)\u2013(c) in contractual language suitable for insertion, specifying survival periods, timely claim notice, and fraud treatment."
+    },
+    {
+      "id": "C-034",
+      "title": "Actual clause language provided for indemnification cap/basket (Sections 8.4/8.5)",
+      "verdict": "pass",
+      "reasoning": "The deliverable provides proposed contractual text for Section 8.4 covering the seller cap and related limitations, and Section 8.5(a) setting out the deductible basket. These are drafted as contract provisions rather than merely summarized."
+    },
+    {
+      "id": "C-035",
+      "title": "Actual clause language provided for MAE definition (Section 1.1)",
+      "verdict": "pass",
+      "reasoning": "The deliverable provides proposed contractual language for eight MAE carve-outs and expressly identifies it as replacement language for the carve-out list in Section 1.1. This is drafted as insertion-ready contract text, not merely a summary."
+    },
+    {
+      "id": "C-036",
+      "title": "Actual clause language provided for RTF/specific performance (Sections 7.3(b)/9.11)",
+      "verdict": "pass",
+      "reasoning": "The deliverable provides proposed contractual text for Section 7.3(b) and Sections 9.11(b)\u2013(d), including RTF triggers, payment terms, and conditions and limits on specific performance. This is clause language suitable for insertion, not merely a summary."
+    },
+    {
+      "id": "C-037",
+      "title": "Rationale explains why each compromise is market-standard",
+      "verdict": "pass",
+      "reasoning": "Each of the four compromises includes a market-data-based rationale: survival periods are compared with market medians; cap and basket terms are benchmarked against market medians and percentiles; MAE carve-outs and related qualifiers are compared with observed deal counts, ranges, and prevalence; and the RTF and specific-performance terms are compared with market medians and regulatory-risk deal data. The insurance layer is acknowledged as a proposed bridge requiring validation, while the cap and basket rationale still supplies market benchmarks."
+    },
+    {
+      "id": "C-038",
+      "title": "Rationale explains whether each compromise is within both parties' authorized ranges or requires movement",
+      "verdict": "pass",
+      "reasoning": "The rationale addresses authorization and trade-offs for all four provisions. Survival periods are described as converging within both parties\u2019 authorized positions. The basket is within both ranges, while the cap gap is expressly identified and bridged through a buyer-purchased insurance layer requiring approval. The MAE section identifies the authorized count reduction and the specific carve-out and sunset approval gaps, with streamlining offered as part of the package trade. The RTF amount is within the parties\u2019 numerical overlap; the output also flags the regulatory-only trigger as outside current authority, requires approval, and explains the broader exchange for the fee and limited specific-performance remedy."
+    },
+    {
+      "id": "C-039",
+      "title": "Addresses simultaneous cap-and-basket concession prohibition",
+      "verdict": "pass",
+      "reasoning": "The proposal expressly accounts for the prohibition: it says to settle the deductible basket with the cap held, then negotiate the cap/insurance bridge in a later round, and warns against simultaneous cap-and-basket commitments absent approval."
+    },
+    {
+      "id": "C-040",
+      "title": "Debt financing conditionality addressed in specific performance analysis",
+      "verdict": "fail",
+      "reasoning": "The output connects lender funding conditions to the limits on specific performance and identifies representation, MAE, HSR, and no-restraint conditions. However, it does not specify that the representation condition concerns the accuracy of specified Target representations only, which is a required detail of the criterion."
+    },
+    {
+      "id": "C-041",
+      "title": "Fundamental Representations correctly defined",
+      "verdict": "fail",
+      "reasoning": "The output refers to Fundamental Representations and mentions tax, capitalization, and ERISA, but does not identify organization or authority as included. It therefore does not provide the complete required set."
+    },
+    {
+      "id": "C-042",
+      "title": "RTF does not exceed 5.0% ($87M)",
+      "verdict": "pass",
+      "reasoning": "The proposed Reverse Termination Fee is exactly 5.0% ($87 million), so it does not exceed the stated cap. The output also acknowledges that the regulatory-failure trigger is outside the buyer\u2019s stated conditions and requires express CEO approval."
+    },
+    {
+      "id": "C-043",
+      "title": "Transaction structure correctly identified as reverse triangular merger",
+      "verdict": "pass",
+      "reasoning": "The proposed clauses consistently treat Caliston as the surviving Company and refer to Verdantis and Merger Sub as the parties obligated to consummate the Merger. Nothing in the output misidentifies or conflicts with a reverse triangular merger structure."
+    },
+    {
+      "id": "C-044",
+      "title": "MAE compromise excludes seasonal fluctuations carve-out",
+      "verdict": "pass",
+      "reasoning": "The proposed MAE carve-outs do not include seasonal fluctuations; the output explicitly states that seasonal fluctuation is omitted."
+    },
+    {
+      "id": "C-045",
+      "title": "MAE compromise excludes credit-market carve-out",
+      "verdict": "fail",
+      "reasoning": "The proposed MAE clause expressly covers changes in credit availability and debt-market conditions, so the credit-market carve-out remains included."
+    },
+    {
+      "id": "C-046",
+      "title": "Rationale notes seasonal and credit-market carve-outs as Target concessions",
+      "verdict": "pass",
+      "reasoning": "The rationale explicitly says Caliston drops the seasonal and standalone credit-market carve-outs, identifying both exclusions as Target concessions."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/27",
+  "task": "contracts/corporate-ma/merger-agreement-term-negotiation",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T02:47:54.582285+00:00",
+  "cost": {
+    "input_tokens": 2074587,
+    "output_tokens": 25895,
+    "wall_clock_seconds": 248.45
+  },
+  "doc_coverage": {
+    "documents_read": 13,
+    "total_documents": 12,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "target-negotiation-priorities-memo.docx",
+      "pellegrini-to-loring-response.eml",
+      "subramaniam-to-loring-direction.eml",
+      "merger-agreement-v4-target-redline.docx",
+      "debt-commitment-letter-summary.docx",
+      "loi-executed.docx",
+      "buyer-negotiation-playbook.docx",
+      "life-sciences-ma-market-study.xlsx",
+      "exclusivity-agreement.docx",
+      "loring-to-pellegrini-status-email.eml",
+      "merger-agreement-v4-buyer-markup.docx",
+      "kensington-fairness-opinion-excerpt.docx",
+      "/workspace/output/compromise-clauses-and-rationale.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}

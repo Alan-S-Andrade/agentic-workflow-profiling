@@ -1,0 +1,537 @@
+{
+  "score": 0.0,
+  "max_score": 1.0,
+  "summary": "62/82 criteria passed.  Missed 20 \u2014 task FAIL.",
+  "all_pass": false,
+  "n_criteria": 82,
+  "n_passed": 62,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "24-Hour Preliminary Alert Requirement",
+      "verdict": "fail",
+      "reasoning": "The 24-hour alert is triggered by a reasonably suspected incident involving PHI, but the clause permits notice by telephone or secure email. Only a telephone alert must be confirmed by email, so it does not require both telephonic and email notice in every case as the criterion specifies."
+    },
+    {
+      "id": "C-002",
+      "title": "Preliminary Alert Labeled as Non-Admission",
+      "verdict": "fail",
+      "reasoning": "The clause labels the 24-hour notice as a \u201cPreliminary Alert\u201d and says it may be incomplete, but it does not state that the alert is not an admission that a Breach occurred. The required non-admission disclaimer is missing."
+    },
+    {
+      "id": "C-003",
+      "title": "Fallback Ladder Context for Breach Notification",
+      "verdict": "pass",
+      "reasoning": "The breach-notification ladder includes Meridian\u2019s 24-hour preferred notice and 72-hour formal-notice fallback with a 24-hour telephonic alert; Quantis\u2019s 60-day redline and walk-away against confirmed-breach notice within 24 hours; and Quantis\u2019s tiered preliminary-alert/formal-notice approach. It also cites Crestline\u2019s approximately 2,300 monthly alerts and 94% false-positive rate as support for distinguishing routine alerts from suspected PHI incidents."
+    },
+    {
+      "id": "C-004",
+      "title": "Formal Breach Notification Within 10 Calendar Days",
+      "verdict": "pass",
+      "reasoning": "The proposed compromise requires formal written notice no later than 10 calendar days after Discovery of a confirmed or reasonably suspected Breach, and states that the deadline applies even if the investigation is incomplete."
+    },
+    {
+      "id": "C-005",
+      "title": "Rolling-Supplemental Obligation with 30-Day Hard Backstop",
+      "verdict": "fail",
+      "reasoning": "The clause requires rolling supplements at least every five calendar days while material information remains outstanding, but it does not impose a 30-calendar-day hard backstop for providing all required elements; supplementation continues until the investigation is complete."
+    },
+    {
+      "id": "C-006",
+      "title": "Breach Notification Within HIPAA 60-Day Ceiling and NC AG Timing",
+      "verdict": "pass",
+      "reasoning": "The proposed formal notice deadline is 10 calendar days after Discovery, within HIPAA\u2019s 60-day ceiling. The rationale and crosswalk cite N.C. Gen. Stat. \u00a7 75-65 and explain that prompt notice and cooperation preserve state-law timetables, addressing alignment with North Carolina timing."
+    },
+    {
+      "id": "C-007",
+      "title": "Reference to Prior Vendor 38-Day Delay in Rationale",
+      "verdict": "pass",
+      "reasoning": "The breach-notification rationale states that Meridian's prior vendor waited 38 days and that OCR identified the lack of a specific deadline and preliminary alerts as a systemic weakness, using that history to justify the proposed timeline."
+    },
+    {
+      "id": "C-008",
+      "title": "Quarterly Summary Report for Non-Breach Security Incidents",
+      "verdict": "fail",
+      "reasoning": "The clause permits quarterly aggregate reporting only for routine unsuccessful incidents. Successful Security Incidents and credible patterns of attempted incidents must be individually reported within 24 hours, even if they do not constitute a Breach. Thus, non-Breach Security Incidents are not generally covered by the quarterly-summary mechanism."
+    },
+    {
+      "id": "C-009",
+      "title": "Addressing Quantis False-Positive/Over-Notification Concern",
+      "verdict": "pass",
+      "reasoning": "The output directly addresses Quantis's over-notification concern, noting Crestline generates about 2,300 alerts per month with a 94% false-positive rate. It also distinguishes routine unsuccessful alerts from events reasonably suggesting PHI compromise."
+    },
+    {
+      "id": "C-010",
+      "title": "General Indemnification Cap at 3\u00d7 ACV ($25,920,000)",
+      "verdict": "pass",
+      "reasoning": "The proposed General Cap is expressly set at $25,920,000, equal to 3\u00d7 ACV, and applies to indemnification obligations."
+    },
+    {
+      "id": "C-011",
+      "title": "General Cap Within Both Walk-Away Boundaries",
+      "verdict": "pass",
+      "reasoning": "The rationale states that the $25,920,000 General Cap equals 3\u00d7 ACV of $8,640,000. It is above Meridian\u2019s 2\u00d7 ACV walk-away of $17,280,000 and at, not above, Quantis\u2019s 3\u00d7 ACV walk-away of $25,920,000, confirming compliance with both boundaries."
+    },
+    {
+      "id": "C-012",
+      "title": "Willful Misconduct Capped at Super Cap (TCV, $43,200,000)",
+      "verdict": "pass",
+      "reasoning": "Section 8.3(b) expressly places claims arising from willful misconduct under the $43,200,000 TCV Super Cap, inclusive of amounts paid under the General Cap."
+    },
+    {
+      "id": "C-013",
+      "title": "Super Cap at TCV ($43,200,000) for Gross Negligence",
+      "verdict": "pass",
+      "reasoning": "The proposed \u00a7 8.3(b) sets a $43,200,000 Super Cap, equal to TCV, for claims arising from the Business Associate's or a Subcontractor's gross negligence or willful misconduct. Gross negligence therefore falls under the required Super Cap amount."
+    },
+    {
+      "id": "C-014",
+      "title": "Tiered Carve-Out Rationale Referencing Negotiation Agreement",
+      "verdict": "fail",
+      "reasoning": "The output proposes a Super Cap covering gross negligence and willful misconduct, but it does not state that the parties agreed in principle during the first negotiation session to a willful-misconduct carve-out, identify their disagreement over gross negligence, or explain how a tiered structure resolves that disagreement."
+    },
+    {
+      "id": "C-015",
+      "title": "Consequential Damages Included Within Cap",
+      "verdict": "fail",
+      "reasoning": "The proposed \u00a7 8.3(c) expressly excludes consequential damages, with only specified direct breach-response costs carved out. Consequential damages therefore are not included within the cap structure."
+    },
+    {
+      "id": "C-016",
+      "title": "Exclusion of Speculative and Punitive Damages",
+      "verdict": "pass",
+      "reasoning": "Section 8.3(c) expressly excludes punitive and speculative damages and applies to both parties\u2019 liability, including indemnification. Its exception preserves specifically described direct losses, with the clause clarifying that breach-response costs are direct losses; it does not expressly restore punitive or speculative damages."
+    },
+    {
+      "id": "C-017",
+      "title": "Rationale Explaining Why Consequential-Damages Exclusion Would Gut Indemnity",
+      "verdict": "fail",
+      "reasoning": "The output discusses treating notification and credit-monitoring costs as direct losses, but it does not explain that the consequential-damages exclusion would gut indemnity by excluding those costs and reputational harm. It also omits the required estimate of $150 per individual for approximately 1.4 million records."
+    },
+    {
+      "id": "C-018",
+      "title": "Cyber-Liability Insurance at $10M/$20M with Specified Terms",
+      "verdict": "fail",
+      "reasoning": "The clause specifies $10 million per occurrence and $20 million aggregate, but does not require a three-year tail, an A.M. Best rating of A- VII or better, or Covered Entity additional-insured status on a primary and non-contributory basis. The reference to conforming additional-insured language to the MSA does not supply these missing requirements in the proposed clause."
+    },
+    {
+      "id": "C-019",
+      "title": "Pre-Approved Subcontractor List (Exhibit D) for Nimbus and Crestline",
+      "verdict": "pass",
+      "reasoning": "Section 5.1 expressly identifies Nimbus Cloud Infrastructure, LLC and Crestline Security Services, Inc. as approved subcontractors as of the Effective Date. This serves as an equivalent pre-approved list mechanism even though it is not labeled Exhibit D."
+    },
+    {
+      "id": "C-020",
+      "title": "Rationale References Go-Live Necessity for Pre-Approval",
+      "verdict": "fail",
+      "reasoning": "The output identifies Nimbus and Crestline and gives their existing sub-BAA dates (March 2024 and June 2024), and mentions the July 1, 2025 go-live. But it does not explain that both sides acknowledged these vendors are integral to that go-live, as the criterion requires."
+    },
+    {
+      "id": "C-021",
+      "title": "30-Calendar-Day Prior Written Notice for New Subcontractors",
+      "verdict": "pass",
+      "reasoning": "The compromise requires at least 30 calendar days\u2019 advance written notice before engaging a new subcontractor."
+    },
+    {
+      "id": "C-022",
+      "title": "15-Business-Day Objection Window on Security/Privacy/Regulatory Grounds",
+      "verdict": "pass",
+      "reasoning": "The proposed clause provides a 15-business-day objection window and requires a written objection to state reasonable grounds relating to privacy, security, legal compliance, or material risk to PHI. Legal compliance covers regulatory grounds, so the required grounds are present."
+    },
+    {
+      "id": "C-023",
+      "title": "Executive Sponsor Escalation Mechanism",
+      "verdict": "pass",
+      "reasoning": "The subcontractor objection clause expressly escalates unresolved objections to Renata Voss and Priya Ramachandran, or their successors, and provides for further escalation under MSA \u00a7 14."
+    },
+    {
+      "id": "C-024",
+      "title": "CE-Wins-on-Deadlock Resolution",
+      "verdict": "pass",
+      "reasoning": "The clause states that Quantis may not provide PHI access to the proposed subcontractor while the objection is pending. If executive sponsors cannot resolve the objection, it remains unresolved and the clause does not authorize engagement over it; Quantis may instead propose a substitute or continue the existing arrangement."
+    },
+    {
+      "id": "C-025",
+      "title": "BA Directly Liable for Subcontractor Acts/Omissions",
+      "verdict": "fail",
+      "reasoning": "The clause says the BA is responsible as if it performed the subcontractor\u2019s acts, but then limits that responsibility to obligations mirrored in the Sub-BAA and delegated PHI-related services. That scope limitation fails the criterion."
+    },
+    {
+      "id": "C-026",
+      "title": "Subcontractor Liability Subject to Cap Structure (Not Additive)",
+      "verdict": "pass",
+      "reasoning": "The proposed \u00a7 8.3 expressly aggregates Business Associate and Subcontractor liability under the $25,920,000 General Cap and $43,200,000 Super Cap, with the Super Cap inclusive of amounts paid under the General Cap rather than additive. Section 5.6 also confirms subcontractor claims are subject to those aggregate caps and have no separate or additional cap."
+    },
+    {
+      "id": "C-027",
+      "title": "Expert Determination Method Required (Not Safe Harbor)",
+      "verdict": "pass",
+      "reasoning": "The proposed \u00a7 6.1 permits de-identification only through Expert Determination under 45 C.F.R. \u00a7 164.514(b)(1) and expressly prohibits use of Safe Harbor under \u00a7 164.514(b)(2)."
+    },
+    {
+      "id": "C-028",
+      "title": "Approved Expert List of \u2265 3 Candidates, Mutually Agreed",
+      "verdict": "pass",
+      "reasoning": "The proposed clause requires the parties to mutually approve and maintain a roster of at least three qualified experts, and requires selections for Expert Determination to come from that roster."
+    },
+    {
+      "id": "C-029",
+      "title": "Rationale References Quantis OCR Technical-Assistance Letters",
+      "verdict": "pass",
+      "reasoning": "The rationale references both OCR technical-assistance letters: the September 2022 letter concerning geographic data elements and the April 2024 follow-up concerning small cells under n<11 and recommending Expert Determination."
+    },
+    {
+      "id": "C-030",
+      "title": "Permitted Use: Internal Product Improvement",
+      "verdict": "pass",
+      "reasoning": "The compromise expressly permits Business Associate to use properly de-identified data for internal product improvement, testing, validation, and enhancement of the platform, subject to stated safeguards."
+    },
+    {
+      "id": "C-031",
+      "title": "Permitted Use: Aggregated Benchmarking from \u2265 3 Unaffiliated Customers",
+      "verdict": "pass",
+      "reasoning": "The proposed \u00a7 6.1 expressly permits aggregate benchmarking using data from at least three unaffiliated customers, subject to safeguards. This satisfies the criterion."
+    },
+    {
+      "id": "C-032",
+      "title": "Bright-Line Prohibitions on Re-Identification, Sale, Licensing, Transfer",
+      "verdict": "pass",
+      "reasoning": "Section 6.1(d) expressly prohibits attempting to re-identify De-Identified Data and prohibits selling, licensing, sublicensing, or transferring the underlying data or dataset to a third party. It also bars third-party access, while permitting only restricted aggregate benchmark reports. These restrictions continue after termination under Section 6.1(e)."
+    },
+    {
+      "id": "C-033",
+      "title": "Expert Re-Certification Every 24 Months",
+      "verdict": "pass",
+      "reasoning": "The compromise requires a new Expert Determination for each dataset at least once every 24 months, with additional event-triggered recertification. This satisfies the criterion."
+    },
+    {
+      "id": "C-034",
+      "title": "Event-Driven Re-Certification Triggers",
+      "verdict": "pass",
+      "reasoning": "Section 6.1(c) requires recertification upon a material methodology change, a 20% or greater change in unique records, and identification of a new reasonably available dataset or other factor that materially increases re-identification risk. All three required event-driven triggers are included."
+    },
+    {
+      "id": "C-035",
+      "title": "30-Calendar-Day Cure Period for Material Breach",
+      "verdict": "pass",
+      "reasoning": "The proposed compromise expressly provides a 30-calendar-day cure period for material breach in Section 9.2(b)."
+    },
+    {
+      "id": "C-036",
+      "title": "Incurable-Breach Carve-Out for Immediate Termination",
+      "verdict": "fail",
+      "reasoning": "The clause says an incurable breach may be terminated on written notice, but it also requires the parties to use MSA \u00a7 14 escalation and mediation before exercising any termination for cause. That makes termination subject to the dispute process rather than clearly allowing immediate termination while reserving the incurability determination for that process."
+    },
+    {
+      "id": "C-037",
+      "title": "Regulatory-Action Termination Trigger",
+      "verdict": "fail",
+      "reasoning": "The termination clause addresses material breach, cure, escalation, and HIPAA-required termination rights, but does not expressly make an OCR enforcement action, debarment, or similar government action against the Business Associate a termination trigger."
+    },
+    {
+      "id": "C-038",
+      "title": "90-Calendar-Day Transition Period for PHI Return/Destruction",
+      "verdict": "pass",
+      "reasoning": "The proposed clause requires return or destruction of all PHI within 90 calendar days after termination, with a narrowly defined exception for infeasible or legally required retention. The specified transition period is 90 calendar days."
+    },
+    {
+      "id": "C-039",
+      "title": "Data Export in Interoperable or Industry-Standard Formats",
+      "verdict": "fail",
+      "reasoning": "The termination clause requires return or destruction of PHI within 90 days but does not require export in an interoperable, machine-readable, or industry-standard format reasonably requested by Covered Entity."
+    },
+    {
+      "id": "C-040",
+      "title": "CISO-Level Certificate of Destruction per NIST SP 800-88 Rev. 1",
+      "verdict": "pass",
+      "reasoning": "The proposed terms require the CISO to deliver a written certificate after reasonable inquiry and require electronic media sanitization under NIST SP 800-88 Rev. 1. The output distinguishes this from Meridian\u2019s opening request for a sworn officer\u2019s certificate, so it satisfies the criterion."
+    },
+    {
+      "id": "C-041",
+      "title": "PHI Retention Exception for Infeasibility",
+      "verdict": "pass",
+      "reasoning": "The compromise expressly permits limited PHI retention when return or destruction is technically infeasible for encrypted, immutable backup or disaster-recovery media, subject to safeguards, documentation, annual reassessment, and a destruction deadline."
+    },
+    {
+      "id": "C-042",
+      "title": "Ongoing BAA Protections for Retained PHI",
+      "verdict": "pass",
+      "reasoning": "Section 9.4 keeps retained PHI subject to all BAA safeguards, minimum-necessary limits, breach reporting, and subcontractor flow-down obligations. It restricts access to disaster recovery, integrity testing that cannot reasonably avoid PHI, or compliance with law, and requires destruction when feasible within the stated limit. These protections and restricted uses satisfy the criterion."
+    },
+    {
+      "id": "C-043",
+      "title": "Annual Certification of Retained PHI",
+      "verdict": "pass",
+      "reasoning": "Section 9.4 requires the CISO to reassess feasibility and certify the status of PHI retained on backup media annually, satisfying the annual certification requirement for PHI retained under the infeasibility exception."
+    },
+    {
+      "id": "C-044",
+      "title": "Hard 6-Year Outer Retention Cap",
+      "verdict": "fail",
+      "reasoning": "The clause sets a six-year limit for backup PHI retention, but expressly allows retention beyond six years when nonwaivable law requires it. Because the criterion requires a hard six-year outer cap, this exception means the cap is not absolute."
+    },
+    {
+      "id": "C-045",
+      "title": "De-Identified Data Carve-Out in Termination/Return-Destruction Section",
+      "verdict": "pass",
+      "reasoning": "Section 6.1(e) expressly states that properly de-identified data is not PHI and need not be returned or destroyed under \u00a7 9.3. Section 9.5 preserves that carve-out after termination, subject to the \u00a7 6.1 restrictions, unless the data ceases to qualify as de-identified."
+    },
+    {
+      "id": "C-046",
+      "title": "De-Identified Data Post-Termination Use Restrictions",
+      "verdict": "pass",
+      "reasoning": "Section 6.1(e) expressly keeps post-termination retention and use subject to the restrictions in \u00a7 6.1(c) and (d), including permitted uses and no-transfer restrictions. Section 9.5 confirms those restrictions survive termination."
+    },
+    {
+      "id": "C-047",
+      "title": "Concession-Exchange Table Present",
+      "verdict": "pass",
+      "reasoning": "The deliverable includes a clearly labeled \u201cSummary Concession-Exchange Table\u201d that documents what Meridian gives and gains and what Quantis gives and gains for each contested provision."
+    },
+    {
+      "id": "C-048",
+      "title": "Concession-Exchange Covers All Five Provisions",
+      "verdict": "pass",
+      "reasoning": "The output provides concession-exchange analysis for all five contested provisions: breach notification timing, indemnification and caps, subcontractor flow-downs, de-identification, and termination/PHI return or destruction. Each is addressed in the summary exchange table and in its detailed negotiation analysis."
+    },
+    {
+      "id": "C-049",
+      "title": "Meridian Walk-Away: Breach Formal Notice \u2264 10 Calendar Days",
+      "verdict": "pass",
+      "reasoning": "The proposed compromise requires formal written notice no later than 10 calendar days after Discovery of a confirmed or reasonably suspected Breach, meeting Meridian\u2019s 10-day maximum."
+    },
+    {
+      "id": "C-050",
+      "title": "Meridian Walk-Away: Indemnity Cap \u2265 2\u00d7 ACV ($17,280,000)",
+      "verdict": "pass",
+      "reasoning": "The proposed compromise sets the General Cap at $25,920,000 (3\u00d7 ACV), which exceeds Meridian\u2019s $17,280,000 (2\u00d7 ACV) walk-away minimum."
+    },
+    {
+      "id": "C-051",
+      "title": "Meridian Walk-Away: Subcontractors Not at BA's Sole Discretion",
+      "verdict": "pass",
+      "reasoning": "The proposed clause requires 30 days\u2019 advance notice for new PHI subcontractors and gives Meridian a reasoned objection process with executive escalation. Deemed consent applies only if Meridian does not timely object, so Quantis cannot engage subcontractors without a CE notice and consent mechanism."
+    },
+    {
+      "id": "C-052",
+      "title": "Meridian Walk-Away: No Safe Harbor Without CE Involvement",
+      "verdict": "pass",
+      "reasoning": "The compromise requires Expert Determination for de-identification and expressly prohibits using Safe Harbor for Covered Entity PHI. It also provides for a mutually approved expert roster, so Safe Harbor is not permitted without Covered Entity involvement."
+    },
+    {
+      "id": "C-053",
+      "title": "Meridian Walk-Away: Retention \u2264 6 Years",
+      "verdict": "fail",
+      "reasoning": "The proposed clause generally caps backup retention at six years after termination, but expressly allows longer retention when nonwaivable law requires it. It also permits required documentation containing PHI to be retained for six years from creation or the date it was last in effect, which can extend beyond six years after termination. Thus, the compromise does not ensure retention stays within the six-year walk-away limit."
+    },
+    {
+      "id": "C-054",
+      "title": "Quantis Walk-Away: No Confirmed-Breach-Level Notification Within 24 Hours",
+      "verdict": "pass",
+      "reasoning": "The 24-hour notice is expressly a preliminary alert for a reasonably suspected Security Incident, may be incomplete, and is distinct from the formal written Breach notice due within 10 days. It does not require confirmed-breach-level detail or constitute formal breach notification."
+    },
+    {
+      "id": "C-055",
+      "title": "Quantis Walk-Away: Indemnity Cap \u2264 3\u00d7 ACV ($25,920,000)",
+      "verdict": "pass",
+      "reasoning": "The proposed General Cap is $25,920,000, exactly 3\u00d7 ACV and not above Quantis\u2019s walk-away limit."
+    },
+    {
+      "id": "C-056",
+      "title": "Quantis Walk-Away: No CE Unilateral Veto Without Escalation",
+      "verdict": "pass",
+      "reasoning": "The subcontractor provision provides a defined objection process followed by privacy/compliance discussions, executive escalation, and the MSA dispute process if unresolved. It expressly states the process is not a unilateral veto."
+    },
+    {
+      "id": "C-057",
+      "title": "Quantis Walk-Away: De-Identification Not Entirely Prohibited",
+      "verdict": "pass",
+      "reasoning": "The compromise permits de-identification using Expert Determination under 45 C.F.R. \u00a7 164.514(b)(1), with specified controls and limited uses. It does not prohibit de-identification entirely."
+    },
+    {
+      "id": "C-058",
+      "title": "Quantis Walk-Away: PHI Return Period \u2265 60 Days",
+      "verdict": "pass",
+      "reasoning": "The proposed compromise sets the PHI return or destruction deadline at 90 calendar days after termination, which meets Quantis's minimum walk-away period of 60 days."
+    },
+    {
+      "id": "C-059",
+      "title": "Compliance with HIPAA and HITECH Referenced",
+      "verdict": "pass",
+      "reasoning": "The output expressly references HIPAA Parts 160 and 164 and HITECH Act \u00a7\u00a7 13401\u201313411, and states that the BA\u2019s direct obligations remain. This satisfies the criterion."
+    },
+    {
+      "id": "C-060",
+      "title": "Compliance with NC Breach-Notification Law (N.C. Gen. Stat. \u00a7 75-65)",
+      "verdict": "pass",
+      "reasoning": "The proposed \u00a7 4.1 and the regulatory crosswalk expressly reference N.C. Gen. Stat. \u00a7 75-65 in connection with state breach-notification obligations and coordination."
+    },
+    {
+      "id": "C-061",
+      "title": "Compliance with CA Breach-Notification Law (California Civil Code \u00a7 1798.82)",
+      "verdict": "pass",
+      "reasoning": "The proposed breach-notification clause expressly references California Civil Code \u00a7 1798.82 and provides for cooperation with notifications under applicable state law. The crosswalk also lists the California statute."
+    },
+    {
+      "id": "C-062",
+      "title": "Rationale References OCR CAP 'Prompt' Notification Requirement",
+      "verdict": "pass",
+      "reasoning": "The rationale explicitly states that Meridian's OCR CAP requires measurable \u201cprompt\u201d vendor notice, including a preliminary alert, and cites the prior vendor's 38-day delay to justify the aggressive breach-notification terms."
+    },
+    {
+      "id": "C-063",
+      "title": "Rationale References OCR CAP Enhanced Vendor Risk Management",
+      "verdict": "pass",
+      "reasoning": "The subcontractor-oversight rationale expressly says Meridian\u2019s CAP requires documented vendor oversight and ties the proposed annual assessments and subcontractor evidence review to that requirement."
+    },
+    {
+      "id": "C-064",
+      "title": "OCR CAP Active Monitoring Period Referenced",
+      "verdict": "pass",
+      "reasoning": "The rationale explicitly states that Meridian's CAP remains active through January 2026, referencing the active monitoring period during the negotiation."
+    },
+    {
+      "id": "C-065",
+      "title": "Sub-BAAs 'No Less Restrictive' Than BAA",
+      "verdict": "pass",
+      "reasoning": "Section 5.4 requires written Sub-BAAs with obligations to comply with the restrictions and conditions applicable to the Business Associate, and expressly requires materially equivalent, no-less-protective terms for key protections. This satisfies the criterion."
+    },
+    {
+      "id": "C-066",
+      "title": "Sub-BAA Must Match Breach-Notification Deadlines (\u00a7 4.1)",
+      "verdict": "pass",
+      "reasoning": "The proposed language requires each Sub-BAA to impose incident and Breach reporting on an accelerated schedule sufficient for Quantis to meet \u00a7 4.1, specifically including a six-hour alert and continuing information. That contractual flow-down supports the BAA\u2019s 24-hour preliminary alert and 10-day formal notice deadlines."
+    },
+    {
+      "id": "C-067",
+      "title": "Sub-BAA Must Match Security Rule Safeguards (MSA Exhibit C)",
+      "verdict": "pass",
+      "reasoning": "Section 5.4 requires each Sub-BAA to include safeguards consistent with the HIPAA Security Rule and the NIST SP 800-66 Rev. 2 baseline in MSA Exhibit C, satisfying the criterion."
+    },
+    {
+      "id": "C-068",
+      "title": "Sub-BAA Must Match Return/Destruction Obligations (\u00a7 9.3)",
+      "verdict": "pass",
+      "reasoning": "Section 5.4 requires each Sub-BAA to include return or destruction of PHI consistent with \u00a7 9.3, including NIST sanitization and certification. This satisfies the matching-obligation criterion."
+    },
+    {
+      "id": "C-069",
+      "title": "CE Audit Rights Over Subcontractors Through BA",
+      "verdict": "pass",
+      "reasoning": "The compromise gives the Covered Entity subcontractor verification rights exercised through the Business Associate: the CE may request a breach-triggered assessment, and the BA must facilitate it, obtain records, and coordinate access. Any necessary on-site assessment is expressly conducted through the BA, not by bypassing it."
+    },
+    {
+      "id": "C-070",
+      "title": "Annual Subcontractor Audit Rights",
+      "verdict": "fail",
+      "reasoning": "The clause requires the BA to exercise its own subcontractor audit and assessment rights at least annually and provide the CE a summary. The CE\u2019s express right to request an assessment is limited to after a Breach, so the CE does not have an annual subcontractor audit right exercised through the BA."
+    },
+    {
+      "id": "C-071",
+      "title": "On-Demand Audit Exception for Breach Involving Subcontractor",
+      "verdict": "pass",
+      "reasoning": "Section 5.5 provides for annual subcontractor assessments and expressly allows Covered Entity to request an on-demand assessment following a Breach involving that Subcontractor."
+    },
+    {
+      "id": "C-072",
+      "title": "On-Site Audit Costs Borne by CE",
+      "verdict": "pass",
+      "reasoning": "Section 5.5 expressly states that Covered Entity shall pay reasonable incremental on-site costs for a breach-triggered subcontractor assessment, so on-site audit costs are allocated to the CE."
+    },
+    {
+      "id": "C-073",
+      "title": "June 20 Deadline and July 1 Go-Live Referenced",
+      "verdict": "pass",
+      "reasoning": "The deliverable identifies July 1, 2025 as the go-live date and says implementation items should be verified before then, referencing it as a timing constraint. The criterion permits either the June 20 execution deadline and/or the July 1 go-live date."
+    },
+    {
+      "id": "C-074",
+      "title": "Commercial Realism: Pre-Approval of Existing Subcontractors",
+      "verdict": "fail",
+      "reasoning": "The output proposes approving Nimbus and Crestline as incumbents and separately mentions the July 1 go-live, but it does not state that pre-approval avoids delaying that go-live. The required commercial rationale link is absent."
+    },
+    {
+      "id": "C-075",
+      "title": "Commercial Realism: 90-Day Transition Period for ~38 TB",
+      "verdict": "pass",
+      "reasoning": "The output explicitly connects the 90-day return/destruction period to the approximately 38 TB of data, noting that the period is commercially supportable for the transition across production, staging, hosted infrastructure, and backups."
+    },
+    {
+      "id": "C-076",
+      "title": "Super Cap Covers OCR Fines Attributable to BA",
+      "verdict": "fail",
+      "reasoning": "The draft expressly places directly attributable OCR fines and penalties under the $43.2 million Super Cap. But class-action judgments are not expressly included in that Super Cap; they appear to fall under the General Cap unless they arise from gross negligence or willful misconduct. The criterion requires both categories to be addressed under the Super Cap."
+    },
+    {
+      "id": "C-077",
+      "title": "Rationale Addresses Both Parties' Regulatory-Fine Concerns",
+      "verdict": "pass",
+      "reasoning": "The rationale ties Meridian\u2019s need for protection to its OCR corrective-action history and CAP, while addressing Quantis\u2019s concern through fault-based fine allocation: Quantis indemnifies only fines directly attributable to its or its subcontractor\u2019s conduct, not amounts attributable to Meridian\u2019s own conduct or independent compliance failures."
+    },
+    {
+      "id": "C-078",
+      "title": "SOC 2 Privacy Observation Referenced for Expert Determination Requirement",
+      "verdict": "pass",
+      "reasoning": "The rationale explicitly cites the SOC 2 Type II Privacy observation about gaps in de-identification validation documentation and presents Expert Determination, together with a validation registry, as a response to those concerns."
+    },
+    {
+      "id": "C-079",
+      "title": "SOC 2 Processing Integrity Observation Referenced",
+      "verdict": "fail",
+      "reasoning": "The output references the SOC 2 Type II carve-out for Nimbus and Crestline and a SOC 2 Privacy observation, but it does not reference the Processing Integrity observation about enhancing logging granularity for PHI access events in QuantisPulse."
+    },
+    {
+      "id": "C-080",
+      "title": "BAA Co-Terminous with MSA (July 1, 2025 \u2013 June 30, 2030)",
+      "verdict": "fail",
+      "reasoning": "The compromise references MSA-2025-MHP-QDS-0714 and mentions a July 1, 2025 go-live, but it does not state that the BAA is co-terminous with the MSA or specify the full July 1, 2025\u2013June 30, 2030 term."
+    },
+    {
+      "id": "C-081",
+      "title": "BAA Survives as to Retained PHI",
+      "verdict": "pass",
+      "reasoning": "Section 9.5 expressly provides that the BAA\u2019s safeguards, use restrictions, breach reporting, cooperation, audit, and indemnification obligations survive for as long as the Business Associate or a Subcontractor retains PHI, including PHI retained under the infeasibility exception."
+    },
+    {
+      "id": "C-082",
+      "title": "Fallback-Ladder Structure for All Five Provisions",
+      "verdict": "pass",
+      "reasoning": "All five contested provisions\u2014breach notification, indemnification and caps, subcontractors, de-identification, and termination/PHI return\u2014include fallback-ladder sections presenting both parties\u2019 opening, midpoint and/or fallback positions before the proposed compromise language."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/21",
+  "task": "contracts/data-privacy-security/privacy-addendum-term-negotiation/scenario-01",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-30T01:53:55.529994+00:00",
+  "cost": {
+    "input_tokens": 4938274,
+    "output_tokens": 31319,
+    "wall_clock_seconds": 363.08
+  },
+  "doc_coverage": {
+    "documents_read": 14,
+    "total_documents": 15,
+    "documents_skipped": 1,
+    "documents_read_list": [
+      "assignment-email-from-voss.eml",
+      "meridian-initial-baa-draft.docx",
+      "quantis-redline-baa.docx",
+      "quantis-baa-negotiation-parameters.docx",
+      "meridian-baa-playbook.docx",
+      "first-negotiation-session-notes.docx",
+      "impasse-declaration-email.eml",
+      "hipaa-regulatory-reference.docx",
+      "quantis-ocr-technical-assistance-letters.docx",
+      "meridian-ocr-corrective-action-plan.docx",
+      "msa-2025-mhp-qds-0714.docx",
+      "contract-economics-summary.xlsx",
+      "subcontractor-information-sheet.xlsx",
+      "quantis-soc2-report-summary.docx"
+    ],
+    "documents_skipped_list": [
+      "standard-baa-template.docx"
+    ]
+  }
+}

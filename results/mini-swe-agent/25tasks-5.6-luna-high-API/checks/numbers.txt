@@ -1,0 +1,12 @@
+### SWE-bench
+traces 25, exits {'Submitted': 25}, LLM calls 382, tool calls 636, task time median 71 s, total 1991 s
+tokens: prompt 7037243, cached 6402863 (91%), output 151521 (reasoning 62400); cost at list price $0.44
+network-looking commands per instance (count, apparently successful): {'django__django-12193': (1, 0), 'django__django-13012': (1, 0), 'django__django-14631': (1, 0), 'django__django-15930': (1, 0), 'pylint-dev__pylint-4551': (1, 0), 'pytest-dev__pytest-5262': (1, 0), 'sphinx-doc__sphinx-7440': (1, 0), 'sphinx-doc__sphinx-9281': (1, 0), 'sympy__sympy-20916': (1, 1)}
+run_args: {"['--rm', '--network=none']"}
+run window: 2026-12-01T06:23:41Z - 2026-12-01T06:58:43Z exit 0
+### DABstep
+traces 25, LLM calls 216 (errors 1), code actions 209, steps median 8, task time median 50 s, total 2406 s
+calls closed at a stop sequence: 172; usage from backend 43, estimated 172 (reasoning of those unknown); prompt 3059824, output 108584
+cost at list price, estimated calls without reasoning: ~$0.61
+network-looking code actions: none
+answers: 25 | run window: 2026-12-01T06:58:43Z - 2026-12-01T07:39:01Z exit 0

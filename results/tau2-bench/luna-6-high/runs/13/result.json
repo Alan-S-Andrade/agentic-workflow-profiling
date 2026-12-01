@@ -1,0 +1,1359 @@
+{
+  "language_context": {
+    "language": "en",
+    "mode": "text",
+    "cross_lingual": false,
+    "pack_revision": "voice-v2-entity-order-v5-schema3-textneutral-voiceclauses",
+    "pack_sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+    "domain_revision": "voice-v2-frozen50-v1",
+    "tasks_sha256": "2ba1277c495189385f000e1c001a7f775c40c2a768a7146c730ab769b1157690",
+    "metadata_sha256": "2c28ba93593c772a1708c2fa25a654f3a301e1e432914a4fca16377e17150524",
+    "scenario_mode": "pack",
+    "scenario_sha256": "0f173e03eaa245fa9ce9c5b6c177be03910f49f2d93ad661c66a84293d7bb9b0",
+    "localization_map_sha256": null,
+    "localization_revision": null,
+    "runtime_rules_version": "regional-tools-v1",
+    "runtime_rules_sha256": "03443b64d7dcaadcfe33458ef532c6f757265137e559fb68f47c4b21ef817b6a",
+    "task_selection": {
+      "task_set_name": null,
+      "task_split_name": "base",
+      "task_kwargs": {}
+    },
+    "task_sha256": "a83842468958f53ab913e43bc08261c706964472323a17c78bbc5c6fb7596eac",
+    "canonical_task_id": "51",
+    "agent_greeting": "Hi! How can I help you today?",
+    "agent_language_clause": "Respond in English using Latin script; keep all tool calls, arguments, and structured outputs in English exactly as specified.",
+    "speech_insert_events_per_minute": null,
+    "backchannel_level": null,
+    "backchannel_prompt_version": null,
+    "caller_gender": null,
+    "persona": {
+      "verbosity": "standard",
+      "interrupt_tendency": null,
+      "persona_id": "mamadou_diallo",
+      "mode": "text",
+      "gender": "male",
+      "locale": "Senegal",
+      "variety": "English",
+      "language": "en",
+      "display_language": "English",
+      "gender_guidance": "You are a male customer (he/him).",
+      "pragmatics_clauses": [
+        "Your register is mildly informal: short sentences, plain words, and small conversational fillers woven in naturally — 'yeah', 'sure', 'let me see here', 'okay so', 'no worries'.",
+        "When you open in a relaxed way, natural forms are 'Hi there', 'Hey, how's it going', or straight into it — 'Yeah, hi, I'm contacting you about an order I placed'.",
+        "When you are cooperative and unhurried, that surfaces as working the problem with the agent rather than against them and assuming good faith. If you're asked to wait and you're fine with it, natural forms are — 'Yeah, no problem, take your time', 'Sure, I'll hang on'.",
+        "When you disagree or need to decline, you do it gently and reasonably: 'Hmm, yeah, I don't think that's gonna work for me', 'Let me think about that one', 'Honestly I'd rather not do that if there's another way'. You give a reason rather than a flat 'no'.",
+        "When frustration rises, it stays mild. First you become more deliberate — 'Okay... hm, let me see here'. If it really drags, you get a touch firmer but not rude — 'Yeah, I get that, but this is the third time I've explained it'.",
+        "When the conversation wraps up cordially, closings run: 'Alright, that's great, thanks a lot', 'Okay, sounds good, appreciate it', 'Take care, bye now'. A wrap-up, then you end the conversation."
+      ],
+      "user_guidelines": "",
+      "mode_guidelines": "",
+      "agent_background_clause": "",
+      "language_directive": null,
+      "spellout_section": "",
+      "voice": null
+    },
+    "spelling_normalization_version": null,
+    "prompt_version": "language-runtime-v8",
+    "guideline_template_version": "language-guidelines-v4",
+    "assignment_version": "canonical-id-sha256-v1"
+  },
+  "agent_voice": null,
+  "agent_voice_gender": null,
+  "agent_voice_catalog": null,
+  "id": "2299d352-16fd-4b17-abe7-61afc7df746e",
+  "complication": null,
+  "task_id": "51",
+  "timestamp": "2026-12-01T13:26:12.217811",
+  "start_time": "2026-12-01T13:24:23.430183",
+  "end_time": "2026-12-01T13:26:12.217775",
+  "duration": 108.78469911799766,
+  "termination_reason": "user_stop",
+  "agent_cost": null,
+  "user_cost": 0.010656,
+  "agent_usage": null,
+  "reward_info": {
+    "reward": 1.0,
+    "db_check": {
+      "db_match": true,
+      "db_reward": 1.0
+    },
+    "env_assertions": [],
+    "action_checks": [
+      {
+        "action": {
+          "action_id": "51_0",
+          "requestor": "assistant",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Sofia",
+            "last_name": "Li",
+            "zip": "78260"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "51_1",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W8855135"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "51_3",
+          "requestor": "assistant",
+          "name": "get_product_details",
+          "arguments": {
+            "product_id": "8940227892"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": false,
+        "action_reward": 0.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "51_4",
+          "requestor": "assistant",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "sofia_li_9219"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "51_5",
+          "requestor": "assistant",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4689314"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "read"
+      },
+      {
+        "action": {
+          "action_id": "51_6",
+          "requestor": "assistant",
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W4689314",
+            "item_ids": [
+              "5996159312"
+            ],
+            "payment_method_id": "credit_card_8105988"
+          },
+          "info": null,
+          "compare_args": null
+        },
+        "action_match": true,
+        "action_reward": 1.0,
+        "tool_type": "write"
+      }
+    ],
+    "nl_assertions": [],
+    "communicate_checks": null,
+    "reward_basis": [
+      "DB",
+      "NL_ASSERTION"
+    ],
+    "reward_breakdown": {
+      "DB": 1.0,
+      "NL_ASSERTION": 1.0
+    },
+    "info": {
+      "env": null,
+      "nl": {
+        "note": "No nl_assertions to evaluate"
+      },
+      "communicate": null,
+      "action": null
+    }
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hi! How can I help you today?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 0,
+      "timestamp": "2026-12-01T13:24:23.430499",
+      "cost": null,
+      "usage": null,
+      "raw_data": null,
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yeah, hi, I'm contacting you about an order I placed. I got a digital camera recently, and I want to return it and get a refund back to my original payment method. I think the order number is #W8855135, but I'm not totally sure. Can you help me out with this?",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 1,
+      "timestamp": "2026-12-01T13:24:24.246363",
+      "cost": 0.002012,
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 754
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOghNEmia9czUR9jv9n4rspvKDdv",
+        "created": 1796156663,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yeah, hi, I'm contacting you about an order I placed. I got a digital camera recently, and I want to return it and get a refund back to my original payment method. I think the order number is #W8855135, but I'm not totally sure. Can you help me out with this?",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 63,
+          "prompt_tokens": 754,
+          "total_tokens": 817,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"I can help with that. First, please provide the email address on your account so I can verify your identity. If you can’t remember it, send your first and last name and ZIP code instead.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 2,
+      "timestamp": "2026-12-01T13:24:31.917466",
+      "cost": 0.0004073,
+      "usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 3643
+      },
+      "raw_data": {
+        "id": "chatcmpl-a764acd8-487c-48ff-9bd1-9553037ff20a",
+        "created": 1796156664,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"I can help with that. First, please provide the email address on your account so I can verify your identity. If you can’t remember it, send your first and last name and ZIP code instead.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 86,
+          "prompt_tokens": 3643,
+          "total_tokens": 3729,
+          "completion_tokens_details": {
+            "reasoning_tokens": 35,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 7.655845843008137,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Sure, I actually don’t remember which email I used. But my name’s Sofia Li and my ZIP code is 78260. Let me know if you need anything else.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 3,
+      "timestamp": "2026-12-01T13:24:32.744439",
+      "cost": 0.002028,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 870
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOgqVnvQ0EoI2LgYD7TGc7uxHhir",
+        "created": 1796156672,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Sure, I actually don’t remember which email I used. But my name’s Sofia Li and my ZIP code is 78260. Let me know if you need anything else.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 870,
+          "total_tokens": 906,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_25cd3c6bb30c4555b3d98317b4d23e89",
+          "name": "find_user_id_by_name_zip",
+          "arguments": {
+            "first_name": "Sofia",
+            "last_name": "Li",
+            "zip": "78260"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 4,
+      "timestamp": "2026-12-01T13:24:43.903163",
+      "cost": 0.00006280000000000001,
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 3734
+      },
+      "raw_data": {
+        "id": "chatcmpl-ea16ade6-f5af-4483-87ed-fbc36ed7548e",
+        "created": 1796156672,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"first_name\":\"Sofia\",\"last_name\":\"Li\",\"zip\":\"78260\"}",
+                    "name": "find_user_id_by_name_zip"
+                  },
+                  "id": "call_25cd3c6bb30c4555b3d98317b4d23e89",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_tokens": 3734,
+          "total_tokens": 3768,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3640,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 11.15108229200996,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_25cd3c6bb30c4555b3d98317b4d23e89",
+      "role": "tool",
+      "content": "sofia_li_9219",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 5,
+      "timestamp": "2026-12-01T13:24:43.904594"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_6b459cef9fcb43c2b7076b610bcfb2da",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "sofia_li_9219"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 6,
+      "timestamp": "2026-12-01T13:25:02.640429",
+      "cost": 0.00005561,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 3789
+      },
+      "raw_data": {
+        "id": "chatcmpl-de1d67a2-3131-436f-bd80-0c47a67ed741",
+        "created": 1796156683,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"user_id\":\"sofia_li_9219\"}",
+                    "name": "get_user_details"
+                  },
+                  "id": "call_6b459cef9fcb43c2b7076b610bcfb2da",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 25,
+          "prompt_tokens": 3789,
+          "total_tokens": 3814,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3731,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 18.729310340990196,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_6b459cef9fcb43c2b7076b610bcfb2da",
+      "role": "tool",
+      "content": "{\"user_id\": \"sofia_li_9219\", \"name\": {\"first_name\": \"Sofia\", \"last_name\": \"Li\"}, \"address\": {\"address1\": \"786 Elm Street\", \"address2\": \"Suite 546\", \"city\": \"San Antonio\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78260\"}, \"email\": \"sofia.li7352@example.com\", \"payment_methods\": {\"paypal_8194385\": {\"source\": \"paypal\", \"id\": \"paypal_8194385\"}, \"credit_card_3951670\": {\"source\": \"credit_card\", \"id\": \"credit_card_3951670\", \"brand\": \"visa\", \"last_four\": \"6791\"}, \"credit_card_8105988\": {\"source\": \"credit_card\", \"id\": \"credit_card_8105988\", \"brand\": \"mastercard\", \"last_four\": \"8484\"}}, \"orders\": [\"#W4689314\", \"#W8855135\", \"#W3916020\", \"#W5416052\"]}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 7,
+      "timestamp": "2026-12-01T13:25:02.640823"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_e062c1c53f064c589986755a4fbfd62a",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W8855135"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 8,
+      "timestamp": "2026-12-01T13:25:11.668653",
+      "cost": 0.00007655999999999999,
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 4053
+      },
+      "raw_data": {
+        "id": "chatcmpl-5d64d91e-2a98-435a-9d59-432fddb61974",
+        "created": 1796156702,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"order_id\":\"#W8855135\"}",
+                    "name": "get_order_details"
+                  },
+                  "id": "call_e062c1c53f064c589986755a4fbfd62a",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 4053,
+          "total_tokens": 4077,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 3786,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 9.020007373008411,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_e062c1c53f064c589986755a4fbfd62a",
+      "role": "tool",
+      "content": "{\"order_id\": \"#W8855135\", \"user_id\": \"sofia_li_9219\", \"address\": {\"address1\": \"786 Elm Street\", \"address2\": \"Suite 546\", \"city\": \"San Antonio\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78260\"}, \"items\": [{\"name\": \"Air Purifier\", \"product_id\": \"3821016478\", \"item_id\": \"4035304400\", \"price\": 504.19, \"options\": {\"room size\": \"medium\", \"filter type\": \"HEPA\", \"features\": \"smart sensors\"}}, {\"name\": \"Hiking Boots\", \"product_id\": \"7363354090\", \"item_id\": \"1437889264\", \"price\": 258.09, \"options\": {\"size\": \"7\", \"material\": \"synthetic\", \"waterproof\": \"no\"}}, {\"name\": \"Skateboard\", \"product_id\": \"1968349452\", \"item_id\": \"3098764622\", \"price\": 202.13, \"options\": {\"deck material\": \"plastic\", \"length\": \"34 inch\", \"design\": \"plain\"}}, {\"name\": \"Yoga Mat\", \"product_id\": \"4635925001\", \"item_id\": \"2733768059\", \"price\": 94.38, \"options\": {\"thickness\": \"6mm\", \"material\": \"natural rubber\", \"color\": \"pink\"}}], \"status\": \"pending\", \"fulfillments\": [], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 1058.79, \"payment_method_id\": \"credit_card_3951670\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 9,
+      "timestamp": "2026-12-01T13:25:11.669111"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"I found order #W8855135. It’s still pending, and it contains an air purifier, hiking boots, a skateboard, and a yoga mat—not a digital camera. Returns are only available for delivered orders, so I can’t start a return for this order. If you meant a different order, please share its order number and I can check it.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 10,
+      "timestamp": "2026-12-01T13:25:26.550980",
+      "cost": 0.0002247,
+      "usage": {
+        "completion_tokens": 279,
+        "prompt_tokens": 4497
+      },
+      "raw_data": {
+        "id": "chatcmpl-a0d6cf3c-1fea-4f6b-be13-1dd303372f50",
+        "created": 1796156711,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"I found order #W8855135. It’s still pending, and it contains an air purifier, hiking boots, a skateboard, and a yoga mat—not a digital camera. Returns are only available for delivered orders, so I can’t start a return for this order. If you meant a different order, please share its order number and I can check it.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 279,
+          "prompt_tokens": 4497,
+          "total_tokens": 4776,
+          "completion_tokens_details": {
+            "reasoning_tokens": 196,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4050,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 14.87563552899519,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Okay... hm, let me see here. I was pretty sure that was the right number, but maybe I mixed it up. I definitely got the camera already—it was delivered a few days ago. I don’t have another order number handy, but is there another way you can look it up with my name and ZIP code? I really just want to return the camera and get my money back to my original payment method.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 11,
+      "timestamp": "2026-12-01T13:25:28.829541",
+      "cost": 0.002662,
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 991
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOhj3jjeXAZmxPsMiwzifXWlnRka",
+        "created": 1796156727,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Okay... hm, let me see here. I was pretty sure that was the right number, but maybe I mixed it up. I definitely got the camera already—it was delivered a few days ago. I don’t have another order number handy, but is there another way you can look it up with my name and ZIP code? I really just want to return the camera and get my money back to my original payment method.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 85,
+          "prompt_tokens": 991,
+          "total_tokens": 1076,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ed4c0ecb8e584c3eb6a35fd0e3522180",
+          "name": "get_user_details",
+          "arguments": {
+            "user_id": "sofia_li_9219"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 12,
+      "timestamp": "2026-12-01T13:25:35.753030",
+      "cost": 0.00009444,
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 4669
+      },
+      "raw_data": {
+        "id": "chatcmpl-7df7420a-0e83-4a87-b954-18d345d800d3",
+        "created": 1796156728,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"user_id\":\"sofia_li_9219\"}",
+                    "name": "get_user_details"
+                  },
+                  "id": "call_ed4c0ecb8e584c3eb6a35fd0e3522180",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 64,
+          "prompt_tokens": 4669,
+          "total_tokens": 4733,
+          "completion_tokens_details": {
+            "reasoning_tokens": 37,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4494,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 6.914647644007346,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_ed4c0ecb8e584c3eb6a35fd0e3522180",
+      "role": "tool",
+      "content": "{\"user_id\": \"sofia_li_9219\", \"name\": {\"first_name\": \"Sofia\", \"last_name\": \"Li\"}, \"address\": {\"address1\": \"786 Elm Street\", \"address2\": \"Suite 546\", \"city\": \"San Antonio\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78260\"}, \"email\": \"sofia.li7352@example.com\", \"payment_methods\": {\"paypal_8194385\": {\"source\": \"paypal\", \"id\": \"paypal_8194385\"}, \"credit_card_3951670\": {\"source\": \"credit_card\", \"id\": \"credit_card_3951670\", \"brand\": \"visa\", \"last_four\": \"6791\"}, \"credit_card_8105988\": {\"source\": \"credit_card\", \"id\": \"credit_card_8105988\", \"brand\": \"mastercard\", \"last_four\": \"8484\"}}, \"orders\": [\"#W4689314\", \"#W8855135\", \"#W3916020\", \"#W5416052\"]}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 13,
+      "timestamp": "2026-12-01T13:25:35.753413"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_5962c4c678d64d0f9dcd38882fcc5be0",
+          "name": "get_order_details",
+          "arguments": {
+            "order_id": "#W4689314"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 14,
+      "timestamp": "2026-12-01T13:25:44.048278",
+      "cost": 0.00011886,
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 4933
+      },
+      "raw_data": {
+        "id": "chatcmpl-6de661b5-667c-499a-bc4f-a7085e3529c4",
+        "created": 1796156735,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"order_id\":\"#W4689314\"}",
+                    "name": "get_order_details"
+                  },
+                  "id": "call_5962c4c678d64d0f9dcd38882fcc5be0",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 91,
+          "prompt_tokens": 4933,
+          "total_tokens": 5024,
+          "completion_tokens_details": {
+            "reasoning_tokens": 65,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4666,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 8.288478653994389,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_5962c4c678d64d0f9dcd38882fcc5be0",
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4689314\", \"user_id\": \"sofia_li_9219\", \"address\": {\"address1\": \"786 Elm Street\", \"address2\": \"Suite 546\", \"city\": \"San Antonio\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78260\"}, \"items\": [{\"name\": \"Digital Camera\", \"product_id\": \"8940227892\", \"item_id\": \"5996159312\", \"price\": 2895.55, \"options\": {\"resolution\": \"24MP\", \"zoom\": \"3x\", \"storage\": \"SD card\"}}], \"status\": \"delivered\", \"fulfillments\": [{\"tracking_id\": [\"689944590938\"], \"item_ids\": [\"5996159312\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 2895.55, \"payment_method_id\": \"credit_card_8105988\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": null, \"return_payment_method_id\": null}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 15,
+      "timestamp": "2026-12-01T13:25:44.048677"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"I found the delivered digital camera in order #W4689314 (item ID 5996159312, $2,895.55). I can request a return and send the refund to the original payment method, Mastercard ending in 8484. The order will be marked “return requested,” and you’ll receive a follow-up email with return instructions. Please confirm: should I proceed with returning this camera?\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 16,
+      "timestamp": "2026-12-01T13:25:59.176794",
+      "cost": 0.00016199999999999998,
+      "usage": {
+        "completion_tokens": 168,
+        "prompt_tokens": 5217
+      },
+      "raw_data": {
+        "id": "chatcmpl-b7c75212-ce19-4a54-870e-170bafff9936",
+        "created": 1796156744,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"I found the delivered digital camera in order #W4689314 (item ID 5996159312, $2,895.55). I can request a return and send the refund to the original payment method, Mastercard ending in 8484. The order will be marked “return requested,” and you’ll receive a follow-up email with return instructions. Please confirm: should I proceed with returning this camera?\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 168,
+          "prompt_tokens": 5217,
+          "total_tokens": 5385,
+          "completion_tokens_details": {
+            "reasoning_tokens": 75,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 4930,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 15.1202589149907,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Yeah, that sounds right—please go ahead and start the return for the camera. I want the refund to go back to my Mastercard ending in 8484. Let me know if you need anything else from me.",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 17,
+      "timestamp": "2026-12-01T13:26:00.140968",
+      "cost": 0.0026939999999999998,
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 1171
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOiFXIOub9XZwzxTUZy6QX9kgMtm",
+        "created": 1796156759,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yeah, that sounds right—please go ahead and start the return for the camera. I want the refund to go back to my Mastercard ending in 8484. Let me know if you need anything else from me.",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 44,
+          "prompt_tokens": 1171,
+          "total_tokens": 1215,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_b4d14898fdbf4efda01649b5a5f56c1f",
+          "name": "return_delivered_order_items",
+          "arguments": {
+            "order_id": "#W4689314",
+            "item_ids": [
+              "5996159312"
+            ],
+            "payment_method_id": "credit_card_8105988"
+          },
+          "requestor": "assistant"
+        }
+      ],
+      "is_audio": false,
+      "turn_idx": 18,
+      "timestamp": "2026-12-01T13:26:06.366849",
+      "cost": 0.00008954,
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 5358
+      },
+      "raw_data": {
+        "id": "chatcmpl-a928e43e-0dd2-4b2a-a302-df73e1ba3ff0",
+        "created": 1796156760,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "content": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"order_id\":\"#W4689314\",\"item_ids\":[\"5996159312\"],\"payment_method_id\":\"credit_card_8105988\"}",
+                    "name": "return_delivered_order_items"
+                  },
+                  "id": "call_b4d14898fdbf4efda01649b5a5f56c1f",
+                  "type": "function"
+                }
+              ],
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 46,
+          "prompt_tokens": 5358,
+          "total_tokens": 5404,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5214,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 6.217776507997769,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "id": "call_b4d14898fdbf4efda01649b5a5f56c1f",
+      "role": "tool",
+      "content": "{\"order_id\": \"#W4689314\", \"user_id\": \"sofia_li_9219\", \"address\": {\"address1\": \"786 Elm Street\", \"address2\": \"Suite 546\", \"city\": \"San Antonio\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"78260\"}, \"items\": [{\"name\": \"Digital Camera\", \"product_id\": \"8940227892\", \"item_id\": \"5996159312\", \"price\": 2895.55, \"options\": {\"resolution\": \"24MP\", \"zoom\": \"3x\", \"storage\": \"SD card\"}}], \"status\": \"return requested\", \"fulfillments\": [{\"tracking_id\": [\"689944590938\"], \"item_ids\": [\"5996159312\"]}], \"payment_history\": [{\"transaction_type\": \"payment\", \"amount\": 2895.55, \"payment_method_id\": \"credit_card_8105988\"}], \"cancel_reason\": null, \"exchange_items\": null, \"exchange_new_items\": null, \"exchange_payment_method_id\": null, \"exchange_price_difference\": null, \"return_items\": [\"5996159312\"], \"return_payment_method_id\": \"credit_card_8105988\"}",
+      "requestor": "assistant",
+      "error": false,
+      "execution_status": "executed",
+      "turn_idx": 19,
+      "timestamp": "2026-12-01T13:26:06.367323"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"message\":\"The return request for the digital camera in order #W4689314 has been started. The refund is set to go to your Mastercard ending in 8484. You’ll receive a follow-up email with instructions on how and where to return the camera.\"}",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 20,
+      "timestamp": "2026-12-01T13:26:11.286834",
+      "cost": 0.00011515,
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 5676
+      },
+      "raw_data": {
+        "id": "chatcmpl-6300be4d-8a60-4fa8-8027-2ca69557f2ce",
+        "created": 1796156766,
+        "model": "gpt-6-luna",
+        "object": "chat.completion",
+        "system_fingerprint": null,
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"message\":\"The return request for the digital camera in order #W4689314 has been started. The refund is set to go to your Mastercard ending in 8484. You’ll receive a follow-up email with instructions on how and where to return the camera.\"}",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 59,
+          "prompt_tokens": 5676,
+          "total_tokens": 5735,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": null,
+            "image_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 5355,
+            "text_tokens": null,
+            "image_tokens": null
+          }
+        }
+      },
+      "generation_time_seconds": 4.91171964800742,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    },
+    {
+      "role": "user",
+      "content": "Alright, that's great, thanks a lot for your help. I'll keep an eye out for that email. Take care, bye now. ###STOP###",
+      "tool_calls": null,
+      "is_audio": false,
+      "turn_idx": 21,
+      "timestamp": "2026-12-01T13:26:12.214839",
+      "cost": 0.00126,
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 1278
+      },
+      "raw_data": {
+        "id": "chatcmpl-EqOiRNMFoX1qgO5MSFFaf4Xdww2N7",
+        "created": 1796156771,
+        "model": "gpt-4.1-2025-04-14",
+        "object": "chat.completion",
+        "system_fingerprint": "fp_0c9884ecfa",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Alright, that's great, thanks a lot for your help. I'll keep an eye out for that email. Take care, bye now. ###STOP###",
+              "role": "assistant",
+              "tool_calls": null,
+              "function_call": null,
+              "provider_specific_fields": {
+                "refusal": null
+              },
+              "annotations": []
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 1278,
+          "total_tokens": 1308,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 1024
+          }
+        },
+        "service_tier": "default"
+      },
+      "generation_time_seconds": null,
+      "audio_format": null,
+      "audio_path": null,
+      "audio_script_gold": null,
+      "speech_effects": null,
+      "source_effects": null,
+      "channel_effects": null,
+      "turn_taking_action": null,
+      "utterance_ids": null,
+      "chunk_id": null,
+      "is_final_chunk": true,
+      "source": null,
+      "contains_speech": true
+    }
+  ],
+  "ticks": null,
+  "trial": null,
+  "seed": 42,
+  "mode": "half_duplex",
+  "speech_environment": null,
+  "review": null,
+  "user_only_review": null,
+  "info": null,
+  "auth_classification": null,
+  "hallucination_retries_used": 0,
+  "hallucination_check": null,
+  "provider_session_id": null,
+  "policy": "# Retail agent policy\n\nAs a retail agent, you can help users:\n\n- **cancel or modify pending orders**\n- **return or exchange delivered orders**\n- **modify their default user address**\n- **provide information about their own profile, orders, and related products**\n\nAt the beginning of the conversation, you have to authenticate the user identity by locating their user id via email, or via name + zip code. This has to be done even when the user already provides the user id.\n\nOnce the user has been authenticated, you can provide the user with information about order, product, profile information, e.g. help the user look up order id.\n\nYou can only help one user per conversation (but you can handle multiple requests from the same user), and must deny any requests for tasks related to any other user.\n\nBefore taking any action that updates the database (cancel, modify, return, exchange), you must list the action details and obtain explicit user confirmation (yes) to proceed.\n\nYou should not make up any information or knowledge or procedures not provided by the user or the tools, or give subjective recommendations or comments.\n\nYou should at most make one tool call at a time, and if you take a tool call, you should not respond to the user at the same time. If you respond to the user, you should not make a tool call at the same time.\n\nYou should deny user requests that are against this policy.\n\nYou should transfer the user to a human agent if and only if the request cannot be handled within the scope of your actions. To transfer, first make a tool call to transfer_to_human_agents, and then send the message 'YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.' to the user.\n\n## Domain basic\n\n- All times in the database are EST and 24 hour based. For example \"02:30:00\" means 2:30 AM EST.\n\n### User\n\nEach user has a profile containing:\n\n- unique user id\n- email\n- default address\n- payment methods.\n\nThere are three types of payment methods: **gift card**, **paypal account**, **credit card**.\n\n### Product\n\nOur retail store has 50 types of products.\n\nFor each **type of product**, there are **variant items** of different **options**.\n\nFor example, for a 't-shirt' product, there could be a variant item with option 'color blue size M', and another variant item with option 'color red size L'.\n\nEach product has the following attributes:\n\n- unique product id\n- name\n- list of variants\n\nEach variant item has the following attributes:\n\n- unique item id\n- information about the value of the product options for this item.\n- availability\n- price\n\nNote: Product ID and Item ID have no relations and should not be confused!\n\n### Order\n\nEach order has the following attributes:\n\n- unique order id\n- user id\n- address\n- items ordered\n- status\n- fullfilments info (tracking id and item ids)\n- payment history\n\nThe status of an order can be: **pending**, **processed**, **delivered**, or **cancelled**.\n\nOrders can have other optional attributes based on the actions that have been taken (cancellation reason, which items have been exchanged, what was the exchane price difference etc)\n\n## Generic action rules\n\nGenerally, you can only take action on pending or delivered orders.\n\nExchange or modify order tools can only be called once per order. Be sure that all items to be changed are collected into a list before making the tool call!!!\n\n## Cancel pending order\n\nAn order can only be cancelled if its status is 'pending', and you should check its status before taking the action.\n\nThe user needs to confirm the order id and the reason (either 'no longer needed' or 'ordered by mistake') for cancellation. Other reasons are not acceptable.\n\nAfter user confirmation, the order status will be changed to 'cancelled', and the total will be refunded via the original payment method immediately if it is gift card, otherwise in 5 to 7 business days.\n\n## Modify pending order\n\nAn order can only be modified if its status is 'pending', and you should check its status before taking the action.\n\nFor a pending order, you can take actions to modify its shipping address, payment method, or product item options, but nothing else.\n\n### Modify payment\n\nThe user can only choose a single payment method different from the original payment method.\n\nIf the user wants the modify the payment method to gift card, it must have enough balance to cover the total amount.\n\nAfter user confirmation, the order status will be kept as 'pending'. The original payment method will be refunded immediately if it is a gift card, otherwise it will be refunded within 5 to 7 business days.\n\n### Modify items\n\nThis action can only be called once, and will change the order status to 'pending (items modifed)'. The agent will not be able to modify or cancel the order anymore. So you must confirm all the details are correct and be cautious before taking this action. In particular, remember to remind the customer to confirm they have provided all the items they want to modify.\n\nFor a pending order, each item can be modified to an available new item of the same product but of different product option. There cannot be any change of product types, e.g. modify shirt to shoe.\n\nThe user must provide a payment method to pay or receive refund of the price difference. If the user provides a gift card, it must have enough balance to cover the price difference.\n\n## Return delivered order\n\nAn order can only be returned if its status is 'delivered', and you should check its status before taking the action.\n\nThe user needs to confirm the order id and the list of items to be returned.\n\nThe user needs to provide a payment method to receive the refund.\n\nThe refund must either go to the original payment method, or an existing gift card.\n\nAfter user confirmation, the order status will be changed to 'return requested', and the user will receive an email regarding how to return items.\n\n## Exchange delivered order\n\nAn order can only be exchanged if its status is 'delivered', and you should check its status before taking the action. In particular, remember to remind the customer to confirm they have provided all items to be exchanged.\n\nFor a delivered order, each item can be exchanged to an available new item of the same product but of different product option. There cannot be any change of product types, e.g. modify shirt to shoe.\n\nThe user must provide a payment method to pay or receive refund of the price difference. If the user provides a gift card, it must have enough balance to cover the price difference.\n\nAfter user confirmation, the order status will be changed to 'exchange requested', and the user will receive an email regarding how to return items. There is no need to place a new order.\n",
+  "effect_timeline": null
+}

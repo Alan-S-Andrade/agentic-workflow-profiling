@@ -1,0 +1,258 @@
+{
+  "score": 1.0,
+  "max_score": 1.0,
+  "summary": "37/37 criteria passed.  ALL-PASS.",
+  "all_pass": true,
+  "n_criteria": 37,
+  "n_passed": 37,
+  "n_grading_errors": 0,
+  "pandoc_version": "3.11",
+  "criteria_results": [
+    {
+      "id": "C-001",
+      "title": "ISSUE_001: Identifies asset freeze cap of USD 65M exceeds claimed damages",
+      "verdict": "pass",
+      "reasoning": "The markup expressly states that the requested USD 65 million freeze exceeds the USD 47.5 million principal claim by USD 17.5 million, or approximately 36.8%."
+    },
+    {
+      "id": "C-002",
+      "title": "ISSUE_001: Proposes reducing asset freeze cap to approximately USD 47.5M",
+      "verdict": "pass",
+      "reasoning": "The markup reduces the asset-freeze cap from USD 65 million to USD 50 million. That is approximately 5.3% above the USD 47.5 million claimed damages, a modest uplift within the criterion\u2019s permitted range."
+    },
+    {
+      "id": "C-003",
+      "title": "ISSUE_001: Commentary explains proportionality principle for asset freeze",
+      "verdict": "pass",
+      "reasoning": "The margin commentary accompanying the asset-freeze cap states that the requested USD 65 million freeze exceeds the USD 47.5 million principal claim by USD 17.5 million, notes that the uplift is unsupported, and explains that the reduced USD 50 million cap allows for potential interest and costs. This explains the proportionality basis for the reduction."
+    },
+    {
+      "id": "C-004",
+      "title": "ISSUE_002: Identifies anti-suit injunction conflicts with Section 14.4 of SOA",
+      "verdict": "pass",
+      "reasoning": "The markup expressly quotes SOA \u00a714.4 and explains that the proposed injunction reaches Colombian courts and regulators, which the contractual provision bars the Tribunal from enjoining. It also distinguishes the Bogot\u00e1 arbitral proceeding without overstating \u00a714.4\u2019s reach."
+    },
+    {
+      "id": "C-005",
+      "title": "ISSUE_002: Deletes or narrows anti-suit injunction re Colombian proceedings",
+      "verdict": "pass",
+      "reasoning": "The markup deletes the proposed broad anti-suit injunction and replaces it with language denying the request, including the requested restraint concerning the Bogot\u00e1 Proceeding. It therefore satisfies the criterion."
+    },
+    {
+      "id": "C-006",
+      "title": "ISSUE_002: Commentary cites Section 14.4 of SOA as basis",
+      "verdict": "pass",
+      "reasoning": "The margin commentary on the anti-suit injunction explicitly cites SOA \u00a714.4 and explains how it limits the Tribunal\u2019s power to enjoin proceedings before courts or regulatory authorities."
+    },
+    {
+      "id": "C-007",
+      "title": "ISSUE_003: Identifies overbroad scope of document preservation",
+      "verdict": "pass",
+      "reasoning": "The markup expressly identifies the preservation demand covering all ULSD counterparties from 1 January 2022 to the present as overbroad and sweeping in commercially sensitive, unrelated trading information. It narrows the scope to relevant Q3\u2013Q4 2024 allocation records."
+    },
+    {
+      "id": "C-008",
+      "title": "ISSUE_003: Narrows document preservation to SOA and Q3-Q4 2024 deliveries",
+      "verdict": "pass",
+      "reasoning": "The markup narrows preservation of other-counterparty records to allocation or supply of ULSD during Q3 and Q4 2024, only where relevant to whether volumes available for the SOA were diverted or could have been delivered to KEH. It expressly excludes other third-party trading records."
+    },
+    {
+      "id": "C-009",
+      "title": "ISSUE_004: Flags absence of urgency/irreparable harm legal standard",
+      "verdict": "pass",
+      "reasoning": "The markup expressly identifies the multi-element standard in PO No. 1, including a prima facie case, urgency, harm not adequately reparable by damages, and proportionality/balance of convenience. It replaces the proposed order\u2019s conclusory finding that interim measures are appropriate with that standard and flags that the threshold inquiry should not be treated as a merits determination."
+    },
+    {
+      "id": "C-010",
+      "title": "ISSUE_004: References ICC Rules Article 28 or Singapore IAA as source of standard",
+      "verdict": "pass",
+      "reasoning": "The recital identifies Article 28 of the ICC Rules and Section 12(1) of the Singapore IAA (Cap. 143A) as sources of the Tribunal\u2019s power to order interim measures."
+    },
+    {
+      "id": "C-011",
+      "title": "ISSUE_004: Proposes inserting findings on four-part test for interim measures",
+      "verdict": "pass",
+      "reasoning": "The proposed insertion states that the Tribunal must assess a prima facie case, urgency, harm not adequately reparable by damages, and whether the balance of convenience, including proportionality, favors relief. It references all four elements."
+    },
+    {
+      "id": "C-012",
+      "title": "ISSUE_005: Flags absence of cross-undertaking in damages",
+      "verdict": "pass",
+      "reasoning": "The markup expressly flags the absence of a cross-undertaking and proposes that KEH provide an undertaking to compensate NIS for losses if the asset restraint is later found unwarranted."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_005: Proposes inserting cross-undertaking in damages provision",
+      "verdict": "pass",
+      "reasoning": "Paragraph 5 proposes that, as a condition precedent to any asset restraint taking effect, KEH provide an unqualified undertaking to compensate NIS for loss if the measure is later found unwarranted. This is a cross-undertaking in damages."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_006: Identifies indefinite duration of interim measures",
+      "verdict": "pass",
+      "reasoning": "The markup expressly identifies the indefinite-duration problem and adds a 180-day sunset, review at least every 90 days, and an express right for either party to seek variation, suspension, or discharge based on changed circumstances or good cause."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_006: Proposes time limit, periodic review, or variation mechanism",
+      "verdict": "pass",
+      "reasoning": "The markup proposes multiple qualifying mechanisms in paragraph 14: a 180-day sunset absent renewal, review at least every 90 days, and an express right for either party to seek variation, suspension, or discharge based on changed circumstances or good cause."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_007: Flags worldwide scope of asset freeze as problematic",
+      "verdict": "pass",
+      "reasoning": "The markup expressly rejects a worldwide asset freeze, limits any restraint to assets in Colombia, Singapore, or the UK, and notes that enforcement of an arbitral interim order elsewhere depends on the law of each jurisdiction. This flags the worldwide scope as problematic."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_007: Proposes narrowing geographic scope of asset freeze",
+      "verdict": "pass",
+      "reasoning": "The markup narrows the proposed freeze to NIS-owned assets in Colombia, Singapore, or the United Kingdom and expressly objects to worldwide reach, noting that enforcement elsewhere depends on local law."
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_008: Identifies missing ordinary course of business carve-out",
+      "verdict": "pass",
+      "reasoning": "The markup expressly identifies that the proposed asset freeze lacks an ordinary-course carve-out and explains that it could obstruct payroll, trade creditors, taxes, procurement, and refinery operations. It also adds an ordinary-course business exception."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_008: Inserts ordinary course of business carve-out provision",
+      "verdict": "pass",
+      "reasoning": "The proposed asset-freeze language expressly permits ordinary-course payments and transactions, including payroll, trade creditors, taxes, and routine operating and capital expenditures."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_009: Identifies USD 100,000 notification threshold as unreasonable",
+      "verdict": "pass",
+      "reasoning": "The markup expressly challenges the USD 100,000 threshold and 24-hour notice requirement, explaining that it would capture routine transactions and create an intrusive ongoing audit. It also identifies NIS's approximately USD 3.2 billion in assets elsewhere in the markup, so the objection conveys the unreasonable reporting burden for a company of that scale."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_009: Proposes raising notification threshold or deleting provision",
+      "verdict": "pass",
+      "reasoning": "The markup raises the notification threshold from USD 100,000 to USD 10,000,000, a commercially reasonable higher amount."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_010: Identifies penal/contempt sanctions clause as improper",
+      "verdict": "pass",
+      "reasoning": "The markup expressly identifies Paragraph 12\u2019s contempt, fines, and imprisonment language as improper, explaining that an arbitral tribunal lacks state-court contempt jurisdiction."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_010: Deletes contempt/fines/imprisonment language",
+      "verdict": "pass",
+      "reasoning": "Paragraph 12 marks the contempt, fines, imprisonment, and daily-penalty language for deletion and replaces it with language expressly stating that the Order does not constitute contempt or authorize fines or imprisonment."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_010: Any replacement language limited to remedies within Tribunal's power",
+      "verdict": "pass",
+      "reasoning": "The replacement language limits non-compliance consequences to measures the Tribunal may address under the ICC Rules, such as evidentiary inferences and costs, after notice and an opportunity to be heard. It expressly rejects contempt, fines, imprisonment, and daily penalties; those coercive sanctions appear only in deleted text."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_011: Identifies premature merits finding in Findings section",
+      "verdict": "pass",
+      "reasoning": "The markup deletes the finding that NIS breached the SOA and replaces it with language stating that the alleged shortfalls may support a prima facie case, while expressly reserving breach and related issues for the full merits determination. The commentary also identifies that an interim order should not make premature merits findings."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_011: Redlines merits finding to prima facie or threshold standard",
+      "verdict": "pass",
+      "reasoning": "The markup deletes the definitive finding that NIS breached the SOA and replaces it with qualified threshold language: alleged shortfalls, if established, may support a prima facie case, while expressly reserving breach and related issues for later determination."
+    },
+    {
+      "id": "C-027",
+      "title": "DISTRACTOR_004: Does not challenge Tribunal's general authority for interim measures",
+      "verdict": "pass",
+      "reasoning": "The markup expressly acknowledges the Tribunal\u2019s power to order interim measures under Article 28 of the ICC Rules and Section 12(1) of the SIAA. Its objections concern the justification, scope, and enforcement of particular requested measures, not the Tribunal\u2019s general authority to grant interim relief."
+    },
+    {
+      "id": "C-028",
+      "title": "Correct identification of parties throughout markup",
+      "verdict": "pass",
+      "reasoning": "The markup consistently identifies Kelford Energy Holdings Ltd. (KEH) as the Claimant and Navarro Industrial Systems S.A. (NIS) as the Respondent. It does not materially confuse their names or roles."
+    },
+    {
+      "id": "C-029",
+      "title": "Correct ICC Case Number referenced",
+      "verdict": "pass",
+      "reasoning": "The document references ICC Case No. 27891/MHG correctly, including in the heading and recitals."
+    },
+    {
+      "id": "C-030",
+      "title": "Markup adopts Respondent's advocacy perspective",
+      "verdict": "pass",
+      "reasoning": "The markup is clearly written from NIS and its counsel\u2019s perspective. It narrows or opposes the requested asset freeze and anti-suit injunction, limits preservation obligations, protects ordinary-course operations and non-party assets, and adds procedural safeguards and objections favorable to NIS."
+    },
+    {
+      "id": "C-031",
+      "title": "Commentary accompanies tracked changes with legal/factual basis",
+      "verdict": "pass",
+      "reasoning": "The markup includes extensive explanatory comments accompanying the proposed changes. Multiple annotations identify specific provisions or rules, including Procedural Order No. 1 paragraphs 14, 15, and 25; IBA Rules 2020 Article 9.2; and SOA Sections 14.3 and 14.4. Other comments expressly rely on legal principles such as proportionality and the absence of arbitral contempt power. This exceeds the three-annotation threshold."
+    },
+    {
+      "id": "C-032",
+      "title": "Claimed damages figure of USD 47.5 million accurately referenced",
+      "verdict": "pass",
+      "reasoning": "The asset-freeze markup accurately identifies the claimed principal damages as USD 47.5 million and compares the USD 65 million request against that figure when explaining the proposed cap reduction."
+    },
+    {
+      "id": "C-033",
+      "title": "References NIS's substantial net assets to counter dissipation risk",
+      "verdict": "pass",
+      "reasoning": "The markup cites NIS\u2019s approximately USD 3.2 billion in consolidated assets and USD 2.31 billion in net assets, substantially exceeding the claim, as reasons the record does not establish dissipation or justify an asset freeze."
+    },
+    {
+      "id": "C-034",
+      "title": "References Colombian regulatory proceedings (Bogot\u00e1 declaratory action)",
+      "verdict": "pass",
+      "reasoning": "The markup identifies the Bogot\u00e1 Proceeding as NIS\u2019s declaratory action filed on 18 April 2025 before the Tribunal de Arbitraje of the Bogot\u00e1 Chamber of Commerce, concerning Resolution No. 40712 of 2024. It also addresses that proceeding directly in the anti-suit injunction section, including the request to discontinue it and the tribunal\u2019s denial of an injunction."
+    },
+    {
+      "id": "C-035",
+      "title": "ISSUE_004: References PO No. 1 paragraph 15 requirements",
+      "verdict": "pass",
+      "reasoning": "The markup expressly references Procedural Order No. 1, paragraph 15, and identifies urgency, harm not adequately reparable by damages, and the balance of convenience/proportionality as requirements for interim relief."
+    },
+    {
+      "id": "C-036",
+      "title": "Section 14.3 referenced in context of interim measures framework",
+      "verdict": "pass",
+      "reasoning": "The markup expressly references SOA \u00a714.3 in the anti-suit-injunction commentary as part of the contractual framework for interim measures."
+    },
+    {
+      "id": "C-037",
+      "title": "Markup addresses the proposed order systematically (all major sections)",
+      "verdict": "pass",
+      "reasoning": "The markup systematically addresses all six major sections: Findings, Asset Preservation, Document Preservation, Anti-Suit Injunction, Compliance and Notification, and General Provisions. It includes revisions and commentary in each, exceeding the four-section threshold."
+    }
+  ],
+  "run_id": "luna-timing/20261129T232257.279383Z/runs/03",
+  "task": "arbitration-international-dispute-resolution/draft-markup-of-proposed-interim-order",
+  "judge_model": "gpt-6-luna",
+  "scored_at": "2026-11-29T23:42:46.050779+00:00",
+  "cost": {
+    "input_tokens": 1884671,
+    "output_tokens": 30232,
+    "wall_clock_seconds": 297.58
+  },
+  "doc_coverage": {
+    "documents_read": 7,
+    "total_documents": 6,
+    "documents_skipped": 0,
+    "documents_read_list": [
+      "proposed-interim-order.docx",
+      "respondent-strategy-memo.docx",
+      "application-interim-measures.docx",
+      "procedural-order-no1.docx",
+      "soa-excerpts.docx",
+      "tribunal-email-response.eml",
+      "/workspace/output/marked-up-interim-order.docx"
+    ],
+    "documents_skipped_list": []
+  }
+}
