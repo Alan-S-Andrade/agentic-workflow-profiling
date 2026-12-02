@@ -42,6 +42,16 @@ def write_rows(path, rows):
     temporary.replace(path)
 
 
+def topdown_core_for_cpu(cpu_id):
+    topology = Path(f"/sys/devices/system/cpu/cpu{cpu_id}/topology")
+    try:
+        socket = int((topology / "physical_package_id").read_text().strip())
+        core = int((topology / "core_id").read_text().strip())
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"cannot read topology for host CPU {cpu_id}") from exc
+    return f"S{socket}-C{core}"
+
+
 def select_sessions(trace_catalog, disk_catalogs, workloads=None, sessions=None):
     inventory = read_json(trace_catalog / "inventory.json")
     prepared = prepared_sessions(disk_catalogs)
@@ -141,11 +151,13 @@ def run_session(args, source, plan, target, adapter):
         disk = prepare_disk(source, Path(temporary), plan, adapter)
         command = [
             args.hypervisor, "--kernel", str(args.kernel), "--initramfs", str(args.initramfs),
-            "--disk", f"path={disk},image_type=raw", "--cpus", f"boot={args.cpus},max={args.cpus}",
+            "--disk", f"path={disk},image_type=raw", "--cpus", args.cpu_config,
             "--memory", f"size={args.memory_mib}M",
             "--console", "off", "--serial", f"file={target / 'serial.log'}",
             "--cmdline", "root=/dev/vda rootfstype=ext4 rw init=/results-replay/tool-cpu-init console=ttyS0 panic=1",
         ]
+        if args.pin_cpu is not None:
+            command = ["taskset", "-c", str(args.pin_cpu), *command]
         windows = []
         topdown_events_path = target / "topdown-intervals.jsonl"
         topdown_log = target / "topdown.log"
@@ -153,6 +165,7 @@ def run_session(args, source, plan, target, adapter):
             windows, topdown_records = run_vmm_topdown(
                 command, target / "serial.log", target / "vmm.log",
                 topdown_events_path, topdown_log, args.toplev, args.timeout,
+                args.topdown_core,
             )
         finally:
             for name in ("tool-cpu-summary.json", "tool-cpu.jsonl"):
@@ -161,8 +174,15 @@ def run_session(args, source, plan, target, adapter):
                     (target / name).write_text(content)
     steps = read_session(target, plan)
     tma_steps, tma_summary = summarize_topdown(plan, windows, topdown_records)
+    if args.pin_cpu is not None:
+        tma_summary["pinned_host_cpu"] = args.pin_cpu
+        tma_summary["topdown_core"] = args.topdown_core
+        tma_summary["topdown_scope"] = "selected physical core (including activity on its SMT sibling)"
+    else:
+        tma_summary["topdown_scope"] = "system wide"
     for row in steps:
         row["tma_percent"] = tma_steps.get(row["step"])
+        row["tma_window_seconds"] = tma_summary["step_window_seconds"].get(str(row["step"]), 0.0)
     write_rows(target / "steps.jsonl", steps)
     write_json(target / "topdown-summary.json", tma_summary)
     return steps, tma_summary
@@ -191,12 +211,16 @@ def append_window(windows, step, start, end):
 
 
 def run_vmm_topdown(command, serial_path, vmm_log_path, topdown_events_path,
-                    topdown_log, toplev, timeout):
+                    topdown_log, toplev, timeout, topdown_core=None):
     """Run Toplev continuously and use guest markers to select tool-step intervals."""
     topdown_command = [
         sys.executable, str(toplev), "--level", "2", "--interval", "100",
-        "--global", "--json", "--no-version", "--no-desc", "--verbose",
+        "--json", "--no-version", "--no-desc", "--verbose",
     ]
+    if topdown_core:
+        topdown_command.extend(["--core", topdown_core, "--per-core"])
+    else:
+        topdown_command.append("--global")
     topdown_log_stream = topdown_log.open("w")
     topdown_start = time.monotonic()
     topdown_records = []
@@ -241,12 +265,13 @@ def run_vmm_topdown(command, serial_path, vmm_log_path, topdown_events_path,
                 raise RuntimeError(f"toplev did not produce a first interval; see {topdown_log}")
         with serial_path.open("w") as serial_log, vmm_log_path.open("w") as log:
             vm = subprocess.Popen(command, stdout=serial_log, stderr=subprocess.STDOUT)
-            with serial_path.open("r") as serial_reader:
+            with serial_path.open("rb") as serial_reader:
                 while vm.poll() is None:
                     serial_reader.seek(serial_offset)
                     lines = serial_reader.readlines()
                     serial_offset = serial_reader.tell()
-                    for line in lines:
+                    for raw_line in lines:
+                        line = raw_line.decode("utf-8", errors="replace")
                         match = MARKER.search(line)
                         if not match:
                             continue
@@ -273,7 +298,8 @@ def run_vmm_topdown(command, serial_path, vmm_log_path, topdown_events_path,
                     except subprocess.TimeoutExpired:
                         pass
                 serial_reader.seek(serial_offset)
-                for line in serial_reader.readlines():
+                for raw_line in serial_reader.readlines():
+                    line = raw_line.decode("utf-8", errors="replace")
                     match = MARKER.search(line)
                     if match:
                         kind, step_text = match.groups()
@@ -324,6 +350,16 @@ def metric_values(events):
                 values["memory_bound"] = float(value) * 100.0
             elif normalized.endswith("corebound"):
                 values["core_bound"] = float(value) * 100.0
+    if "bad_speculation" not in values and all(
+        key in values for key in ("retiring", "frontend_bound", "backend_bound")
+    ):
+        values["bad_speculation"] = max(
+            0.0, 100.0 - values["retiring"] - values["frontend_bound"] - values["backend_bound"]
+        )
+    if "memory_bound" not in values and all(
+        key in values for key in ("backend_bound", "core_bound")
+    ):
+        values["memory_bound"] = max(0.0, values["backend_bound"] - values["core_bound"])
     return values
 
 
@@ -336,14 +372,15 @@ def parse_topdown_intervals(records):
             continue
         timestamp = float(event.get("ts", 0.0))
         grouped.setdefault(timestamp, []).append(event)
-        offsets.append(float(record["arrival_seconds"]) - timestamp / 1000.0)
+        # Toplev divides its perf interval timestamp by 1e6 for JSON output.
+        offsets.append(float(record["arrival_seconds"]) - timestamp * 1e6)
     origin = min(offsets) if offsets else 0.0
     result = []
     for timestamp, group in sorted(grouped.items()):
         values = metric_values(group)
         if len(values) == len(TOPDOWN_METRICS):
-            # Toplev's JSON timestamp is milliseconds since its perf session started.
-            end = origin + timestamp / 1000.0
+            # Restore elapsed seconds from Toplev's JSON timestamp (see scale above).
+            end = origin + timestamp * 1e6
             result.append({"start_seconds": end - 0.1, "end_seconds": end, "metrics": values})
     return result
 
@@ -351,7 +388,16 @@ def parse_topdown_intervals(records):
 def summarize_topdown(plan, windows, records):
     samples = parse_topdown_intervals(records)
     by_step = {}
+    step_window_seconds = {}
     for window in windows:
+        step_window_seconds[window["step"]] = (
+            step_window_seconds.get(window["step"], 0.0)
+            + window["end_seconds"] - window["start_seconds"]
+        )
+    eligible_steps = {step for step, duration in step_window_seconds.items() if duration >= 0.1}
+    for window in windows:
+        if window["step"] not in eligible_steps:
+            continue
         # Use only complete 100 ms intervals contained in the tool-action window.
         selected = [sample["metrics"] for sample in samples
                     if sample["start_seconds"] >= window["start_seconds"]
@@ -368,10 +414,13 @@ def summarize_topdown(plan, windows, records):
     measured = list(step_metrics.values())
     summary = {
         "session": plan["session"], "trace_id": plan["trace_id"],
-        "method": "toplev level 2; arithmetic mean of interval means per tool step, then equal-weight mean across steps",
+        "method": "toplev level 2; ignores tool steps under 100 ms; arithmetic mean of interval means per step, then equal-weight mean across measured steps",
         "steps_with_tool_actions": len({action["step"] for action in plan["actions"]}),
+        "steps_ignored_under_100ms": len({action["step"] for action in plan["actions"]}) - len(eligible_steps),
+        "steps_eligible": len(eligible_steps),
         "steps_measured": len(measured),
-        "steps_without_tma_interval": len({action["step"] for action in plan["actions"]}) - len(measured),
+        "steps_without_tma_interval": len(eligible_steps) - len(measured),
+        "step_window_seconds": {str(step): duration for step, duration in step_window_seconds.items()},
         "metrics_percent": {
             key: (sum(row[key] for row in measured) / len(measured) if measured else None)
             for key in TOPDOWN_METRICS
@@ -399,13 +448,27 @@ def main():
     parser.add_argument("--toplev", type=Path, default=Path("/home/cc/pmu-tools/toplev.py"),
                         help="pmu-tools toplev.py used for Level 1 and Level 2 metrics")
     parser.add_argument("--resume", action="store_true", help="reuse verified sessions and retry failures")
-    parser.add_argument("--cpus", type=int, default=2)
+    parser.add_argument("--cpus", type=int, help="guest vCPU count (default: 2 unpinned, 1 with --pin-cpu)")
+    parser.add_argument("--pin-cpu", type=int,
+                        help="pin the single guest vCPU to this host logical CPU and collect its physical core")
     parser.add_argument("--memory-mib", type=int, default=2048)
     parser.add_argument("--timeout", type=float, default=3600)
     args = parser.parse_args()
     args.output = args.output.resolve()
-    if min(args.cpus, args.memory_mib, args.timeout) <= 0:
+    if args.memory_mib <= 0 or args.timeout <= 0 or (args.cpus is not None and args.cpus <= 0):
         parser.error("CPU count, memory and timeout must be positive")
+    if args.pin_cpu is not None:
+        if args.pin_cpu not in os.sched_getaffinity(0):
+            parser.error(f"host CPU {args.pin_cpu} is outside this process's allowed CPU set")
+        args.cpus = args.cpus if args.cpus is not None else 1
+        if args.cpus != 1:
+            parser.error("--pin-cpu requires exactly one guest vCPU (--cpus 1)")
+        args.topdown_core = topdown_core_for_cpu(args.pin_cpu)
+        args.cpu_config = f"boot=1,max=1,affinity=[0@[{args.pin_cpu}]]"
+    else:
+        args.cpus = args.cpus if args.cpus is not None else 2
+        args.topdown_core = None
+        args.cpu_config = f"boot={args.cpus},max={args.cpus}"
     try:
         adapters = {}
         for spec in args.adapter:
@@ -437,6 +500,7 @@ def main():
         parser.error(str(exc))
     settings = {
         "cpus": args.cpus, "memory_mib": args.memory_mib,
+        "pinned_host_cpu": args.pin_cpu, "topdown_core": args.topdown_core,
         "numa_target_khz": {str(node): value for node, value in TARGET_KHZ.items()},
         "guest_sha256": hashlib.sha256(GUEST.read_bytes()).hexdigest(),
         "toplev_sha256": hashlib.sha256(args.toplev.read_bytes()).hexdigest(),
