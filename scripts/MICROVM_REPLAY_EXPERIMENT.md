@@ -107,3 +107,147 @@ Nginx may reverse-proxy `/v1/instances`, `/v1/inference`, and `/healthz` to the
 threaded Python origin, but it is not required for concurrency or session
 pinning. A stage uses each trace at most once until the trace pool is
 exhausted; higher concurrency uses seeded repeats from that pool.
+
+## Building replay disks from results
+
+From the repository root, run:
+
+```bash
+python3 scripts/build_results_microvm_replay.py
+python3 scripts/build_results_microvm_replay.py --fixtures /path/to/fixtures.json \
+  --output traces/results-replay-disks --build
+```
+
+Use a fresh output directory for each run. The inventory lists every session
+with its source-relative manifest and build status. All source logs, timings,
+and plots remain in place. The build command exits unsuccessfully if any
+session lacks a fixture or its disk fails to build.
+Use `--session SESSION_ID` to build a single session from the inventory and
+`--sudo-docker` when the Docker socket requires sudo.
+
+The fixture file maps exact session IDs from `inventory.json` to local OCI
+images and their replay configuration. For example:
+
+```json
+{
+  "tau2-bench/luna-6-high/runs/26/tools.jsonl": {
+    "image": "local/tau2-run-26:seeded",
+    "workdir": "/srv/tau2",
+    "python": "/usr/bin/python3",
+    "adapter": ["/srv/tau2/replay-tool-adapter"]
+  }
+}
+```
+
+Each image must contain its runtime, files, database seed, and local services.
+The builder exports the image filesystem and carries its OCI environment into
+the guest. A fixture may override variables using its `env` mapping. Docker
+export omits volume contents, and guest startup uses the replay init in place
+of the OCI entrypoint. Bake volume contents into the image filesystem and
+have the adapter start, wait for, and stop any required services. Use absolute
+paths in the fixture config. The default working directory is `/`. Include
+`/bin/sh`, mount utilities, and Python 3. Use a guest kernel with SysRq
+power-off support. Images with local
+network services also need `ip` to bring up loopback. The builder uses local
+Docker images, sudo, and `mkfs.ext4`.
+
+The guest starts one adapter per session and writes one tool event per line to
+its stdin. Each event has `step`, `name`, and `arguments`. The adapter replies
+with one JSON object per line and flushes stdout. Send diagnostic logs to
+stderr. Each reply must contain `cpu_seconds` measured for the live tool
+execution, including any workers or services that executed the action. The
+adapter may also report the return code and tool output. It must preserve
+tool state across requests and shut down on stdin EOF. Handle expected tool
+errors as tool results and exit unsuccessfully for replay infrastructure
+failures. For Terminal-Bench, keep one terminal alive for the whole session
+and pass through both `keystrokes` and `min_wait_seconds`.
+
+For mini-SWE-agent sessions without apparent network calls, the builder
+defaults to the associated SWE-bench image and executes Bash in `/testbed`.
+For sessions with network calls, supply a prepared image with offline
+fixtures and a tool adapter to route calls to those fixtures. For the other
+workloads, supply the corresponding stateful adapters in the runtime images.
+Missing fixture entries are reported as `needs-fixture`.
+
+Use the Cloud Hypervisor binary, kernel, and initramfs configured by
+`setup_microvm_scale_client.sh`:
+
+```bash
+source scripts/cloud-hypervisor.env
+python3 scripts/run_results_microvm_replay.py /path/to/built/disk.ext4 \
+  --output traces/results-replay-run
+```
+
+The runner boots a fresh writable copy of the disk as the guest root. It
+collects `timings.jsonl` and `summary.json` from the disk after shutdown and
+keeps the serial and VMM logs in the output directory. Build disks with
+`busybox-static` from the scale client setup. Disks built before network
+inference need to be rebuilt.
+
+The disk contains the runtime, starting state, and a session identifier.
+The host manifest beside the disk holds the recordings and tool actions.
+Each guest inference event sends a POST to `/v1/inference`. The server
+waits the recorded duration and returns the recorded response when
+available, along with the tool actions that followed it. The guest
+executes those actions and records HTTP round-trip elapsed time separately
+from the recorded inference duration. Repeated source step numbers,
+simulated user turns, and evaluation calls retain their original ordering.
+
+By default the runner starts a server on its private TAP interface. For a
+separate inference host, copy the builder output catalog (the inventory and
+manifest JSON files) to that host, then run:
+
+```bash
+python3 scripts/serve_results_microvm_inference.py /path/to/catalog \
+  --host INFERENCE_HOST_IPV4 --port 8080
+```
+
+On the client, pass
+`--inference-endpoint http://INFERENCE_HOST_IPV4:8080/v1/inference` to
+`run_results_microvm_replay.py`. The runner relays the requests from the
+private TAP to that fixed origin over TCP. Both modes require sudo for TAP
+setup and use a temporary per-guest rule when firewalld is active. A results
+catalog can serve all six workloads concurrently.
+
+## One-hour experiments
+
+Every experiment guest starts with 2 GiB of configured RAM and a 2 GiB
+admission reservation, regardless of workload. Cloud Hypervisor backs guest
+RAM as pages are touched. Pass `--catalog` multiple times if the disks were
+built into separate catalogs.
+
+```bash
+python3 scripts/results_microvm_experiment.py run \
+  --catalog traces/results-replay-disks \
+  --workload DABstep --output traces/dabstep-hour --seed 42
+```
+
+The run admits distinct sessions from the chosen workload, in randomized
+order, with independent 4–6 second gaps. Admission accounts for host RAM in
+use and the portion of active-session reservations that is still outstanding.
+The guard is 90% of the configured 186 GiB budget across both NUMA nodes.
+At the guard, new admissions pause. If system usage itself crosses the
+guard, the newest active session is stopped. Admission resumes when there
+is room for another distinct session. Once the catalog is exhausted, no
+session is repeated.
+
+Guests wait a seeded, independently sampled 3–5 minutes before each
+follow-up agent inference, after the previous agent turn's tools. The initial
+agent turn has no synthetic user wait. The session timing log records the
+sampled waits, and HTTP elapsed time excludes them. The experiment clock
+starts when admission opens, runs for one hour by default, and stops active
+guests at the cutoff. The admission log marks cutoffs, and runner output
+keeps any guest timings that were written to disk. Rebuild disks using the
+current guest driver to enable profiling and user pacing.
+
+To measure the full-session peak instead, give the full-replay profiler one
+or more builder output directories containing `inventory.json` and built
+disks. It selects one prepared session per workload and runs the sessions
+sequentially without synthetic user waits.
+
+```bash
+python3 scripts/profile_results_microvm_memory.py \
+  --catalog traces/results-replay-disks --output traces/full-session-memory --seed 42
+```
+
+The report records peak sampled VMM PSS and replay duration for each workload.
