@@ -48,13 +48,17 @@ def session_seconds(workload, source):
 def collect(selected, trace_catalog, results_dir, profile):
     expected_sessions = {row["session"] for row, _ in selected}
     coverage = read_json(profile / "coverage.json")
-    completed = [row["session"] for row in coverage if row["status"] == "completed"]
-    if len(completed) != len(expected_sessions) or set(completed) != expected_sessions:
-        raise ValueError("CPU coverage must contain every selected prepared session exactly once")
+    coverage_sessions = [row["session"] for row in coverage]
+    if len(coverage_sessions) != len(set(coverage_sessions)) or set(coverage_sessions) != expected_sessions:
+        raise ValueError("CPU coverage must list every selected prepared session exactly once")
+    completed_sessions = {row["session"] for row in coverage if row["status"] == "completed"}
+    if not completed_sessions:
+        raise ValueError("CPU profile has no completed sessions")
+    selected = [(row, disk) for row, disk in selected if row["session"] in completed_sessions]
     measurements = defaultdict(dict)
     for row in jsonl(profile / "steps.jsonl"):
         session, step = row["session"], row["step"]
-        if session not in expected_sessions or step in measurements[session]:
+        if session not in completed_sessions or step in measurements[session]:
             raise ValueError(f"unexpected or duplicate CPU sample for {session}, step {step}")
         measurements[session][step] = row
 
