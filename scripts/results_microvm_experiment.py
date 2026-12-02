@@ -2,6 +2,7 @@
 """Profile prepared replay disks and run an hour of one workload."""
 import argparse
 import json
+import os
 import random
 import subprocess
 import sys
@@ -34,6 +35,8 @@ def prepared_sessions(catalogs):
     for catalog in catalogs:
         for row in read_json(catalog / "inventory.json"):
             disk = (catalog / row["manifest"]).with_name("disk.ext4")
+            if not disk.is_file():
+                disk = disk.with_suffix(".ext4.zst")
             if row["status"] == "built" and disk.is_file():
                 workloads.setdefault(row["workload"], {}).setdefault(row["session"], disk)
     return workloads
@@ -165,9 +168,11 @@ def main():
     parser.add_argument("--cpus", type=int, default=2)
     parser.add_argument("--memory-mib", type=int, default=EXPERIMENT_VM_MEMORY_MIB,
                         help="guest memory for profiling; experiments use 2048 MiB")
-    parser.add_argument("--inference-endpoint")
+    parser.add_argument("--inference-endpoint", default=os.environ.get("RESULTS_INFERENCE_ENDPOINT"))
     parser.add_argument("--duration-seconds", type=float, default=3600)
     args = parser.parse_args()
+    if not args.inference_endpoint:
+        parser.error("set --inference-endpoint or RESULTS_INFERENCE_ENDPOINT to the results server")
     if min(args.cpus, args.memory_mib, args.duration_seconds) <= 0:
         parser.error("CPU count, memory and experiment duration must be positive")
     workloads = prepared_sessions(args.catalog)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the five unprofiled workloads offline and export per-step tool CPU."""
+"""Replay prepared results sessions offline and export per-step tool CPU."""
 import argparse
 import hashlib
 import json
@@ -14,7 +14,7 @@ from numa_cpu_frequency_policy import TARGET_KHZ, limits, policy_plan
 from results_microvm_experiment import prepared_sessions, read_json
 from run_results_microvm_replay import ROOT, materialize_disk, read_disk, run_vmm, stop_guest
 
-WORKLOADS = ("DABstep", "mini-swe-agent", "harvey-labs", "EnterpriseOps-Gym", "terminal-bench")
+WORKLOADS = ("DABstep", "mini-swe-agent", "harvey-labs", "EnterpriseOps-Gym", "terminal-bench", "tau2-bench")
 GUEST = ROOT / "results_microvm_tool_cpu_guest.py"
 
 
@@ -30,6 +30,24 @@ def write_rows(path, rows):
         for row in rows:
             stream.write(json.dumps(row) + "\n")
     temporary.replace(path)
+
+
+def select_sessions(trace_catalog, disk_catalogs, workloads=None, sessions=None):
+    inventory = read_json(trace_catalog / "inventory.json")
+    prepared = prepared_sessions(disk_catalogs)
+    candidates = [row for row in inventory if row["workload"] in (workloads or WORKLOADS)
+                  and row["session"] in prepared.get(row["workload"], {})]
+    if sessions:
+        unknown = set(sessions) - {row["session"] for row in candidates}
+        if unknown:
+            raise ValueError(f"no prepared disk for: {', '.join(sorted(unknown))}")
+        candidates = [row for row in candidates if row["session"] in sessions]
+    ids = [row["session"] for row in candidates]
+    if not ids:
+        raise ValueError("no matching prepared sessions")
+    if len(ids) != len(set(ids)) or any(Path(s).is_absolute() or ".." in Path(s).parts for s in ids):
+        raise ValueError("catalog session IDs must be distinct relative paths")
+    return [(row, prepared[row["workload"]][row["session"]]) for row in candidates]
 
 
 def make_plan(path):
@@ -160,22 +178,11 @@ def main():
             if owner in adapters or not Path(path).is_file():
                 raise ValueError(f"invalid adapter: {spec}")
             adapters[owner] = Path(path).resolve()
-        inventory = read_json(args.trace_catalog / "inventory.json")
-        known = set(WORKLOADS) | {row["session"] for row in inventory if row["workload"] in WORKLOADS}
+        selected = select_sessions(args.trace_catalog, args.disk_catalog, args.workload, args.session)
+        ids = [row["session"] for row, _ in selected]
+        known = set(WORKLOADS) | set(ids)
         if adapters.keys() - known:
             raise ValueError(f"unknown adapter selectors: {', '.join(sorted(adapters.keys() - known))}")
-        prepared = prepared_sessions(args.disk_catalog)
-        candidates = [row for row in inventory if row["workload"] in (args.workload or WORKLOADS)]
-        if args.session:
-            unknown = set(args.session) - {row["session"] for row in candidates}
-            if unknown:
-                raise ValueError(f"sessions missing from source catalog: {', '.join(sorted(unknown))}")
-            candidates = [row for row in candidates if row["session"] in args.session]
-        if not candidates:
-            raise ValueError("no matching source sessions")
-        ids = [row["session"] for row in candidates]
-        if len(ids) != len(set(ids)) or any(Path(s).is_absolute() or ".." in Path(s).parts for s in ids):
-            raise ValueError("catalog session IDs must be distinct relative paths")
     except (OSError, ValueError, KeyError) as exc:
         parser.error(str(exc))
     args.hypervisor = os.environ.get("CLOUD_HYPERVISOR_BIN", str(ROOT / ".tools/cloud-hypervisor"))
@@ -206,10 +213,10 @@ def main():
         args.output.mkdir(parents=True)
         write_json(settings_path, settings)
     signal.signal(signal.SIGTERM, stop_guest)
+    print(f"Profiling {len(selected)} prepared sessions", flush=True)
     coverage = []
-    for row in candidates:
+    for row, source in selected:
         workload, session = row["workload"], row["session"]
-        source = prepared.get(workload, {}).get(session)
         result = {"workload": workload, "session": session}
         target = args.output / "sessions" / session
         try:
@@ -224,8 +231,6 @@ def main():
                 attempt = target / verified["attempt"]
                 steps = read_session(attempt, plan)
                 result.update(status="completed", steps=len(steps), tool_calls=len(plan["actions"]))
-            elif source is None:
-                result.update(status="missing_disk", reason=row.get("requirements"))
             else:
                 attempt = target / f"attempt-{len(list(target.glob('attempt-*'))):04d}"
                 steps = run_session(args, source, plan, attempt, adapter)

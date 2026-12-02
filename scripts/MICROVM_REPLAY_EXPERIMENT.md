@@ -277,10 +277,9 @@ The report records peak sampled VMM PSS and replay duration for each workload.
 
 ## Offline tool CPU profiling
 
-`profile_results_tool_cpu.py` profiles every source session in DABstep,
-mini-SWE-agent, Harvey Labs, EnterpriseOps-Gym, and Terminal-Bench by
-default. Pass the full results inference catalog for the recorded actions
-and one or more disk catalogs for the corresponding prepared runtimes.
+`profile_results_tool_cpu.py` profiles all six workloads by default. It
+selects sessions present in the source catalog with an existing disk marked
+built. This selects 272 sessions in the consolidated disk catalog.
 
 ```bash
 python3 scripts/profile_results_tool_cpu.py \
@@ -312,8 +311,17 @@ handshake need an updated adapter. The tool-only path verifies both NUMA
 nodes are fixed at 2.4 GHz on the client.
 
 `steps.jsonl` sums CPU seconds across actions for each original step. It
-includes zero for steps with no tool actions. `coverage.json` lists missing
-disks and failed sessions. The batch exits nonzero for incomplete coverage
+includes zero for steps with no tool actions. `coverage.json` records the
+outcome of each selected session. The batch exits nonzero for incomplete coverage
 and preserves completed steps and per-session logs. Use `--resume` with the
 same settings to reuse verified sessions while retrying unfinished ones.
 Use `--workload` or `--session` to profile a subset.
+
+Plot the complete profile with the recorded inference and session timings.
+The EnterpriseOps-Gym session curve uses the sum of recorded event durations
+because its traces lack a session wall clock.
+
+```bash
+python3 scripts/plot_results_runtime_cdfs.py \
+  --profile traces/results-tool-cpu --output traces/results-runtime-cdfs
+```

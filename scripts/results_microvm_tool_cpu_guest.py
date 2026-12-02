@@ -1,20 +1,32 @@
 """Execute only recorded tool actions and measure their guest cgroup CPU use."""
 import json
 import os
+import runpy
 import select
 import subprocess
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path("/results-replay")
 CGROUP_ROOT = Path("/sys/fs/cgroup")
 TOOLS = CGROUP_ROOT / "results-tools"
+LEGACY_STREAM_IMAGES = {
+    "results-replay/dabstep:smoke",
+    "results-replay/enterprise:smoke",
+    "results-replay/cargo-flight-dispatch-adapter:smoke",
+}
+LEGACY_TOOL_GROUPS = {
+    "results-replay/enterprise:smoke": "service",
+    "results-replay/cargo-flight-dispatch-adapter:smoke": "terminal",
+}
 
 
-def tool_cpu_us():
-    if any(path.is_dir() and path != TOOLS for path in CGROUP_ROOT.iterdir()):
+def tool_cpu_us(groups):
+    if any(path.is_dir() and path not in groups for path in CGROUP_ROOT.iterdir()):
         raise RuntimeError("tool services must stay in the results-tools cgroup or its descendants")
-    return int(dict(line.split() for line in (TOOLS / "cpu.stat").read_text().splitlines())["usage_usec"])
+    return sum(int(dict(line.split() for line in (group / "cpu.stat").read_text().splitlines())["usage_usec"])
+               for group in groups if group.is_dir())
 
 
 def join_tool_group():
@@ -33,8 +45,20 @@ def adapter_reply(adapter):
     return reply
 
 
+def legacy_stream_adapter(plan, runtime, command):
+    if not command or not (
+        plan["session"].startswith(("tau2-bench/", "harvey-labs/"))
+        or runtime.get("image") in LEGACY_STREAM_IMAGES
+    ):
+        return False
+    source = Path(command[0]).read_text()
+    return ("for line in sys.stdin:" in source
+            and '"ready"' not in source and "'ready'" not in source)
+
+
 def replay(plan, runtime):
     TOOLS.mkdir()
+    groups = {TOOLS}
     env = {**os.environ, **runtime.get("env", {}), "RESULTS_TOOL_CGROUP": str(TOOLS)}
     cwd = runtime.get("workdir", "/")
     command = runtime.get("adapter")
@@ -42,6 +66,10 @@ def replay(plan, runtime):
         original = Path(command[0]).parent if command else Path(cwd)
         env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(original), cwd, env.get("PYTHONPATH")]))
         command = [runtime.get("python", "/usr/bin/python3"), str(ROOT / "tool-cpu-adapter.py")]
+    elif legacy_stream_adapter(plan, runtime, command):
+        command = [runtime.get("python", "/usr/bin/python3"), __file__, "--stream-adapter", *command]
+        if runtime.get("image") in LEGACY_TOOL_GROUPS:
+            groups.add(CGROUP_ROOT / LEGACY_TOOL_GROUPS[runtime["image"]])
     adapter = None
     actions = plan["actions"]
     try:
@@ -54,7 +82,7 @@ def replay(plan, runtime):
                 raise RuntimeError("tool adapter must send {\"ready\": true} after setup")
         with (ROOT / "tool-cpu.jsonl").open("w", buffering=1) as log:
             for action in actions:
-                before = tool_cpu_us()
+                before = tool_cpu_us(groups)
                 started = time.monotonic()
                 if adapter:
                     adapter.stdin.write(json.dumps(action) + "\n")
@@ -70,7 +98,7 @@ def replay(plan, runtime):
                         cwd=cwd, env=env, preexec_fn=join_tool_group,
                     )
                     outcome = {"returncode": completed.returncode}
-                used = tool_cpu_us() - before
+                used = tool_cpu_us(groups) - before
                 log.write(json.dumps({
                     "action": action["action"], "step": action["step"], "name": action["name"],
                     "cpu_usec": used, "cpu_seconds": used / 1e6,
@@ -102,5 +130,28 @@ def main():
     os.sync()
 
 
+def run_stream_adapter(path, arguments):
+    # These bundled adapters read stdin after initializing their replay state.
+    def ready_input(stream):
+        print(json.dumps({"ready": True}), flush=True)
+        yield from stream
+
+    sys.stdin = ready_input(sys.stdin)
+    sys.path.insert(0, str(Path(path).parent))
+    sys.argv = [path, *arguments]
+    if path == "/usr/local/bin/replay-terminal":
+        # The legacy terminal mount fails when the profiling init has mounted cgroup2.
+        source = Path(path).read_text().replace(
+            "subprocess.run(['mount', '-t', 'cgroup2', 'none', str(cgroup_root)], check=True)",
+            "assert (cgroup_root / 'cgroup.controllers').is_file()",
+        )
+        exec(compile(source, path, "exec"), {"__name__": "__main__", "__file__": path})
+    else:
+        runpy.run_path(path, run_name="__main__")
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--stream-adapter"]:
+        run_stream_adapter(sys.argv[2], sys.argv[3:])
+    else:
+        main()
