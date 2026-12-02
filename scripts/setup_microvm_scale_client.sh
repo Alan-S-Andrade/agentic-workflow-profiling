@@ -45,7 +45,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends \
   busybox-static ca-certificates curl debootstrap e2fsprogs iproute2 iptables \
-  numactl python3
+  numactl python3 zstd
 
 case "$(uname -m)" in
   x86_64|amd64)

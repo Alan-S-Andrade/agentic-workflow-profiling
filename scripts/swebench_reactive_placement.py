@@ -623,7 +623,7 @@ def main():
         parser.error(str(exc))
     policies = policy_plan()
     if any(limits(policy) != (policy["target"], policy["target"]) for policy in policies):
-        parser.error("expected fixed CPUFreq limits of 2.0 GHz on node 0 and 1.4 GHz on node 1")
+        parser.error("apply the fixed NUMA CPUFreq policy before running")
     available = os.sched_getaffinity(0)
     node_cpus = {node: scale.parse_cpu_list(
         Path(f"/sys/devices/system/node/node{node}/cpulist").read_text()) for node in (0, 1)}

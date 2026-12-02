@@ -151,8 +151,9 @@ def make_disk(image, manifest_path, disk, spare_mib, docker):
                 "mount -t proc proc /proc\n"
                 "mount -t sysfs sysfs /sys\n"
                 "mount -t devtmpfs devtmpfs /dev\n"
-                "mkdir -p /dev/pts /run\n"
+                "mkdir -p /dev/pts /dev/shm /run\n"
                 "mount -t devpts devpts /dev/pts\n"
+                "mount -t tmpfs -o mode=1777,size=64m tmpfs /dev/shm\n"
                 "if command -v ip >/dev/null; then ip link set lo up; fi\n"
                 f"{shlex.quote(python)} /results-replay/guest.py\n"
                 "sync\n"
@@ -218,13 +219,14 @@ def main():
             runtime = fixtures.get(session)
             needs_adapter = workload != "mini-swe-agent"
             if workload == "mini-swe-agent":
+                environment = next(row for row in rows(path) if row.get("event") == "run_start")
+                environment = environment["info"]["config"]["environment"]
                 commands = [action["arguments"]["command"] for action in actions if action["kind"] == "tool"]
-                needs_adapter = any(NETWORK.search(command) for command in commands)
+                network_disabled = "--network=none" in environment.get("run_args", [])
+                needs_adapter = not network_disabled and any(NETWORK.search(command) for command in commands)
                 if not runtime and not needs_adapter:
                     runtime = {}
                 if isinstance(runtime, dict):
-                    environment = next(row for row in rows(path) if row.get("event") == "run_start")
-                    environment = environment["info"]["config"]["environment"]
                     runtime = {"image": environment["image"],
                                "workdir": environment.get("cwd", "/testbed"),
                                **runtime,

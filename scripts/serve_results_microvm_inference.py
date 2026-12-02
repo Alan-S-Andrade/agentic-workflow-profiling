@@ -5,8 +5,6 @@ import json
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import ProxyHandler, Request, build_opener
 
 
 def load_workflow(path):
@@ -86,39 +84,19 @@ class InferenceServer(ThreadingHTTPServer):
         super().__init__(address, InferenceHandler)
 
 
-class InferenceRelay(InferenceHandler):
-    """Forward guest inference requests to a fixed origin from an isolated TAP."""
-
-    def do_POST(self):
-        if self.path != "/v1/inference":
-            self.send_json(404, {"error": "not found"})
-            return
-        try:
-            size = int(self.headers["Content-Length"])
-            if not 0 < size <= 65536:
-                raise ValueError
-        except (TypeError, ValueError):
-            self.send_json(400, {"error": "invalid inference body size"})
-            return
-        request = Request(self.server.endpoint, self.rfile.read(size),
-                          {"Content-Type": "application/json"})
-        try:
-            with build_opener(ProxyHandler({})).open(request, timeout=900) as response:
-                status, payload = response.status, json.load(response)
-        except HTTPError as exc:
-            status, payload = exc.code, {"error": "inference origin rejected the request"}
-        except (OSError, URLError, ValueError):
-            status, payload = 502, {"error": "inference origin unavailable"}
-        self.send_json(status, payload)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("catalog", type=Path, help="builder output directory containing inventory.json")
     parser.add_argument("--host", required=True)
     parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--workload", action="append", help="serve only this workload, repeatable")
     args = parser.parse_args()
     inventory = json.loads((args.catalog / "inventory.json").read_text())
+    if args.workload:
+        unknown = set(args.workload) - {row["workload"] for row in inventory}
+        if unknown:
+            parser.error(f"workloads missing from catalog: {', '.join(sorted(unknown))}")
+        inventory = [row for row in inventory if row["workload"] in args.workload]
     with InferenceServer((args.host, args.port), [args.catalog / row["manifest"] for row in inventory]) as server:
         print(f"Serving {len(server.workflows)} replay sessions on {args.host}:{args.port}", flush=True)
         server.serve_forever()

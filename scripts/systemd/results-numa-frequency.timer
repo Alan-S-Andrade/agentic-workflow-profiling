@@ -1,0 +1,11 @@
+[Unit]
+Description=Maintain results client NUMA CPU frequency limits
+
+[Timer]
+OnBootSec=1s
+OnUnitActiveSec=30s
+AccuracySec=1s
+Unit=results-numa-frequency.service
+
+[Install]
+WantedBy=timers.target

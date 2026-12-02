@@ -11,14 +11,52 @@ import subprocess
 import threading
 import time
 from contextlib import contextmanager
-from http.server import ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
-
-from serve_results_microvm_inference import InferenceRelay, InferenceServer
-from swebench_microvm_scale_experiment import sudo
+from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parent
+
+
+class InferenceRelay(BaseHTTPRequestHandler):
+    """Forward HTTP from the guest TAP to the distinct inference server."""
+
+    def do_POST(self):
+        if self.path != "/v1/inference":
+            self.send_error(404)
+            return
+        try:
+            size = int(self.headers["Content-Length"])
+            if not 0 < size <= 65536:
+                raise ValueError
+        except (TypeError, ValueError):
+            self.send_error(400, "Invalid inference body size")
+            return
+        request = Request(self.server.endpoint, self.rfile.read(size),
+                          {"Content-Type": "application/json"})
+        try:
+            with build_opener(ProxyHandler({})).open(request, timeout=900) as response:
+                status, payload = response.status, response.read()
+        except HTTPError as exc:
+            with exc:
+                status, payload = exc.code, exc.read()
+        except (OSError, ValueError):
+            self.send_error(502, "Inference server unavailable")
+            return
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def log_message(self, format, *args):
+        pass
+
+
+def sudo(*args, **kwargs):
+    return subprocess.run(["sudo", "-n", *args], check=True, text=True, **kwargs)
 
 
 def read_disk(disk, name):
@@ -26,6 +64,15 @@ def read_disk(disk, name):
         ["debugfs", "-R", f"cat /results-replay/{name}", str(disk)],
         stderr=subprocess.DEVNULL, text=True,
     )
+
+
+def materialize_disk(source, target):
+    """Create a private writable raw disk from a raw or zstd-packed catalog disk."""
+    if source.name.endswith(".ext4.zst"):
+        subprocess.run(["zstd", "-q", "-d", "--sparse", str(source), "-o", str(target)], check=True)
+    else:
+        subprocess.run(["cp", "--reflink=auto", "--sparse=always", "--", str(source), str(target)],
+                       check=True)
 
 
 def stop_guest(_signum, _frame):
@@ -75,7 +122,7 @@ def unused_subnet():
 
 
 @contextmanager
-def inference_network(manifest_path, remote):
+def inference_network(remote):
     tap = f"rvmt{os.getpid()}"[:15]
     server = server_thread = firewall_rule = None
     tap_created = False
@@ -88,11 +135,8 @@ def inference_network(manifest_path, remote):
             tap_created = True
             sudo("ip", "addr", "add", f"{gateway}/{subnet.prefixlen}", "dev", tap)
             sudo("ip", "link", "set", tap, "up")
-        if remote:
-            server = ThreadingHTTPServer((gateway, 0), InferenceRelay)
-            server.endpoint = remote
-        else:
-            server = InferenceServer((gateway, 0), [manifest_path])
+        server = ThreadingHTTPServer((gateway, 0), InferenceRelay)
+        server.endpoint = remote
         if shutil.which("firewall-cmd") and subprocess.run(
             ["sudo", "-n", "firewall-cmd", "--state"], capture_output=True
         ).returncode == 0:
@@ -122,18 +166,20 @@ def inference_network(manifest_path, remote):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("disk", type=Path, help="pristine ext4 disk from the results replay builder")
+    parser.add_argument("disk", type=Path, help="prepared disk.ext4 or disk.ext4.zst")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cpus", type=int, default=2, help="guest vCPU count")
     parser.add_argument("--memory-mib", type=int, default=2048)
     parser.add_argument("--timeout", type=float, default=3600, help="whole VM timeout in seconds")
-    parser.add_argument("--manifest", type=Path, help="host inference manifest (defaults to disk sibling)")
-    parser.add_argument("--inference-endpoint", help="external results inference URL; default serves locally over TAP")
+    parser.add_argument("--inference-endpoint", default=os.environ.get("RESULTS_INFERENCE_ENDPOINT"),
+                        help="server's /v1/inference URL (or RESULTS_INFERENCE_ENDPOINT)")
     pacing = parser.add_mutually_exclusive_group()
     pacing.add_argument("--profile-first-turn", action="store_true")
     pacing.add_argument("--user-wait", action="store_true", help="sample 3–5 minute gaps before follow-up turns")
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
+    if not args.inference_endpoint:
+        parser.error("set --inference-endpoint or RESULTS_INFERENCE_ENDPOINT to the results server")
     if min(args.cpus, args.memory_mib, args.timeout) <= 0:
         parser.error("CPU count, memory, and timeout must be positive")
     hypervisor = os.environ.get("CLOUD_HYPERVISOR_BIN", str(ROOT / ".tools/cloud-hypervisor"))
@@ -144,32 +190,24 @@ def main():
             parser.error(f"required file missing: {path}")
     if not os.access("/dev/kvm", os.R_OK | os.W_OK):
         parser.error("/dev/kvm must be readable and writable")
-    manifest_path = args.manifest or args.disk.with_name("manifest.json")
     try:
-        descriptor = json.loads(read_disk(args.disk, "manifest.json"))
+        url = urlsplit(args.inference_endpoint)
+        if (url.scheme not in ("http", "https") or not url.hostname or url.path != "/v1/inference"
+                or any(char.isspace() for char in args.inference_endpoint)):
+            parser.error("inference endpoint must be an HTTP(S) URL ending in /v1/inference")
+        output = args.output.resolve()
+        output.mkdir(parents=True)
+        disk = output / "disk.ext4"
+        materialize_disk(args.disk, disk)
+        descriptor = json.loads(read_disk(disk, "manifest.json"))
         if "trace_id" not in descriptor or "events" in descriptor:
             parser.error("rebuild this disk with the network inference builder")
         if (args.profile_first_turn or args.user_wait) and (
-            "results_replay_profile" not in read_disk(args.disk, "guest.py")
+            "results_replay_profile" not in read_disk(disk, "guest.py")
         ):
             parser.error("rebuild this disk to enable profiling and user pacing")
-        if args.inference_endpoint:
-            url = urlsplit(args.inference_endpoint)
-            ipaddress.IPv4Address(url.hostname)
-            if url.scheme not in ("http", "https") or url.path != "/v1/inference" or any(
-                char.isspace() for char in args.inference_endpoint
-            ):
-                parser.error("inference endpoint must be an IPv4 HTTP(S) URL ending in /v1/inference")
-        else:
-            manifest = json.loads(manifest_path.read_text())
-            if (manifest["session"], manifest["trace_id"]) != (descriptor["session"], descriptor["trace_id"]):
-                parser.error("host inference manifest does not match the disk")
     except (KeyError, OSError, ValueError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
-    output = args.output.resolve()
-    output.mkdir(parents=True)
-    disk = output / "disk.ext4"
-    subprocess.run(["cp", "--reflink=auto", "--sparse=always", "--", str(args.disk), str(disk)], check=True)
     command = [
         hypervisor, "--kernel", str(kernel), "--initramfs", str(initramfs),
         "--disk", f"path={disk},image_type=raw",
@@ -181,7 +219,7 @@ def main():
     signal.signal(signal.SIGTERM, stop_guest)
     with (output / "vmm.log").open("w") as log:
         try:
-            with inference_network(manifest_path, args.inference_endpoint) as (tap, params):
+            with inference_network(args.inference_endpoint) as (tap, params):
                 cmdline = f"root=/dev/vda rootfstype=ext4 rw init=/results-replay/init console=ttyS0 panic=1 {params}"
                 cmdline += (f" results_replay_profile={int(args.profile_first_turn)}"
                             f" results_replay_user_wait={int(args.user_wait)} results_replay_seed={args.seed}")

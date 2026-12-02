@@ -1,0 +1,6 @@
+[Unit]
+Description=Set results client NUMA CPU frequency limits
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/results-numa-frequency --apply

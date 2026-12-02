@@ -170,10 +170,12 @@ workloads, supply the corresponding stateful adapters in the runtime images.
 Missing fixture entries are reported as `needs-fixture`.
 
 Use the Cloud Hypervisor binary, kernel, and initramfs configured by
-`setup_microvm_scale_client.sh`:
+`setup_microvm_scale_client.sh`. Set `RESULTS_INFERENCE_ENDPOINT` to the
+standalone results server before starting a client:
 
 ```bash
 source scripts/cloud-hypervisor.env
+export RESULTS_INFERENCE_ENDPOINT=http://INFERENCE_HOST_IPV4:8080/v1/inference
 python3 scripts/run_results_microvm_replay.py /path/to/built/disk.ext4 \
   --output traces/results-replay-run
 ```
@@ -184,8 +186,12 @@ keeps the serial and VMM logs in the output directory. Build disks with
 `busybox-static` from the scale client setup. Disks built before network
 inference need to be rebuilt.
 
+Disk catalogs can contain either `disk.ext4` or `disk.ext4.zst` beside each
+manifest. The client uses `zstd` to expand compressed disks into private
+sparse writable copies before boot.
+
 The disk contains the runtime, starting state, and a session identifier.
-The host manifest beside the disk holds the recordings and tool actions.
+The inference server's catalog holds the recordings and tool actions.
 Each guest inference event sends a POST to `/v1/inference`. The server
 waits the recorded duration and returns the recorded response when
 available, along with the tool actions that followed it. The guest
@@ -193,21 +199,38 @@ executes those actions and records HTTP round-trip elapsed time separately
 from the recorded inference duration. Repeated source step numbers,
 simulated user turns, and evaluation calls retain their original ordering.
 
-By default the runner starts a server on its private TAP interface. For a
-separate inference host, copy the builder output catalog (the inventory and
-manifest JSON files) to that host, then run:
+### Inference server
+
+Create a data-only catalog with
+`python3 scripts/build_results_microvm_replay.py --output traces/results-inference-catalog`.
+Copy that directory and `scripts/serve_results_microvm_inference.py` to the
+inference host, then run on that host:
 
 ```bash
-python3 scripts/serve_results_microvm_inference.py /path/to/catalog \
+python3 scripts/serve_results_microvm_inference.py traces/results-inference-catalog \
   --host INFERENCE_HOST_IPV4 --port 8080
 ```
 
-On the client, pass
-`--inference-endpoint http://INFERENCE_HOST_IPV4:8080/v1/inference` to
-`run_results_microvm_replay.py`. The runner relays the requests from the
-private TAP to that fixed origin over TCP. Both modes require sudo for TAP
-setup and use a temporary per-guest rule when firewalld is active. A results
-catalog can serve all six workloads concurrently.
+The server serves the six workloads concurrently. Repeat `--workload NAME`
+to limit which workloads it serves. The client uses the server URL from
+`RESULTS_INFERENCE_ENDPOINT` or `--inference-endpoint`, boots the guests,
+and relays requests from private TAP interfaces. Client TAP setup requires
+sudo and uses a temporary per-guest rule when firewalld is active.
+
+### Client frequency policy
+
+On the client, install the persistent CPUFreq policy. It pins both limits
+for every policy on both NUMA nodes at 2.4 GHz.
+The systemd timer applies it at boot and checks it every 30 seconds.
+
+```bash
+sudo install -m 0755 scripts/numa_cpu_frequency_policy.py /usr/local/sbin/results-numa-frequency
+sudo install -m 0644 scripts/systemd/results-numa-frequency.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now results-numa-frequency.timer
+sudo systemctl start results-numa-frequency.service
+python3 scripts/numa_cpu_frequency_policy.py --check
+```
 
 ## One-hour experiments
 
@@ -251,3 +274,46 @@ python3 scripts/profile_results_microvm_memory.py \
 ```
 
 The report records peak sampled VMM PSS and replay duration for each workload.
+
+## Offline tool CPU profiling
+
+`profile_results_tool_cpu.py` profiles every source session in DABstep,
+mini-SWE-agent, Harvey Labs, EnterpriseOps-Gym, and Terminal-Bench by
+default. Pass the full results inference catalog for the recorded actions
+and one or more disk catalogs for the corresponding prepared runtimes.
+
+```bash
+python3 scripts/profile_results_tool_cpu.py \
+  --trace-catalog traces/results-inference-catalog \
+  --disk-catalog traces/results-replay-disks \
+  --output traces/results-tool-cpu
+```
+
+The offline guest runs only recorded tool actions in order. It makes no
+inference requests and injects no user waits. It uses a fresh writable copy
+of the prepared disk for each session, with loopback available for fixture
+services. The original disks, traces, timings and plots stay in place.
+Preparation and fixture startup finish before tool CPU accounting begins.
+
+The guest records the change in cgroup v2 `cpu.stat` usage for each tool
+action, including the adapter, commands, descendants, and services in the
+tool cgroup. This is CPU use summed across guest CPUs. Tool adapters must
+send a flushed `{"ready": true}` line after initialization and a flushed
+JSON result after each tool action completes. They must keep their work
+inside `RESULTS_TOOL_CGROUP` or its descendants and wait for the action's
+work before reporting completion. Any terminal synchronization required by
+the tool is separate from synthetic user waits. Native Bash needs no adapter.
+
+Use `--adapter WORKLOAD=/path/to/adapter.py` for a workload adapter, or
+`--adapter SESSION_ID=/path/to/adapter.py` for a session-specific override.
+Overrides are installed only in the disposable disk and run with its Python
+and runtime dependencies. Existing fixture adapters that lack the readiness
+handshake need an updated adapter. The tool-only path verifies both NUMA
+nodes are fixed at 2.4 GHz on the client.
+
+`steps.jsonl` sums CPU seconds across actions for each original step. It
+includes zero for steps with no tool actions. `coverage.json` lists missing
+disks and failed sessions. The batch exits nonzero for incomplete coverage
+and preserves completed steps and per-session logs. Use `--resume` with the
+same settings to reuse verified sessions while retrying unfinished ones.
+Use `--workload` or `--session` to profile a subset.

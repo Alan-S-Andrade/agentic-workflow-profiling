@@ -2,6 +2,7 @@
 """Measure peak resident VM memory for one full replay per workload."""
 import argparse
 import json
+import os
 import random
 import subprocess
 from pathlib import Path
@@ -18,7 +19,7 @@ def main():
     parser.add_argument("--cpus", type=int, default=2)
     parser.add_argument("--memory-mib", type=int, default=2048)
     parser.add_argument("--timeout", type=float, default=3600, help="per-VM timeout in seconds")
-    parser.add_argument("--inference-endpoint")
+    parser.add_argument("--inference-endpoint", default=os.environ.get("RESULTS_INFERENCE_ENDPOINT"))
     args = parser.parse_args()
     if min(args.cpus, args.memory_mib, args.timeout) <= 0:
         parser.error("CPU count, memory and timeout must be positive")
@@ -28,6 +29,8 @@ def main():
         parser.error(f"could not load prepared disk catalog: {exc}")
     if not workloads:
         parser.error("no built disks found in the catalogs")
+    if not args.inference_endpoint:
+        parser.error("set --inference-endpoint or RESULTS_INFERENCE_ENDPOINT to the results server")
     args.output.mkdir(parents=True)
     seed = args.seed if args.seed is not None else random.SystemRandom().getrandbits(64)
     rng = random.Random(seed)

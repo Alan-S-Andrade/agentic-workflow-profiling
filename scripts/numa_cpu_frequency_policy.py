@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep node 0 CPUFreq policies at 2.0 GHz and node 1 at 1.4 GHz.
+"""Keep node 0 CPUFreq policies at 2.4 GHz and node 1 at 2.4 GHz.
 
 Install the root-owned copy under /usr/local/sbin and run it from systemd.
 The script validates every CPUFreq policy's NUMA ownership before changing any
@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 
-TARGET_KHZ = {0: 2_000_000, 1: 1_400_000}
+TARGET_KHZ = {0: 2_400_000, 1: 2_400_000}
 CPUFREQ = Path("/sys/devices/system/cpu/cpufreq")
 
 
@@ -125,8 +125,10 @@ def main() -> None:
     if wrong:
         raise SystemExit("incorrect CPUFreq limits: " + "; ".join(wrong))
     counts = {node: sum(policy["node"] == node for policy in planned) for node in TARGET_KHZ}
-    print(f"CPUFreq limits verified: node 0 at 2000 MHz ({counts[0]} policies), "
-          f"node 1 at 1400 MHz ({counts[1]} policies)")
+    print("CPUFreq limits verified: " + ", ".join(
+        f"node {node} at {target // 1000} MHz ({counts[node]} policies)"
+        for node, target in TARGET_KHZ.items()
+    ))
 
 
 if __name__ == "__main__":
