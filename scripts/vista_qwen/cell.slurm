@@ -5,8 +5,11 @@
 #SBATCH -c 72
 #SBATCH -t 08:00:00
 #SBATCH -A ASC26114
-#SBATCH -o /work/11863/jc9/vista/memtier-emu/logs/%x_%j.out
-# One GB10-emulation cell. Submit with vista/submit_cell.sh, or:
-#   sbatch -J emu-<cell> --export=ALL,ARM=..,KV_GIB=..,.. vista/cell.slurm
-[[ ${PLAN_ENV:-0} == 1 ]] && source $WORK/memtier-emu/vista/plan_env.sh
-bash $WORK/memtier-emu/vista/run_arm.sh ${ARM:?} ${N:-16} ${JOBS:-}
+#SBATCH -o %x_%j.out
+# One GB10-emulation cell. Submit from this directory, for example:
+#   sbatch -J kv24 --export=ALL,ARM=static,KV_GIB=24 cell.slurm
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+if [[ ${PLAN_ENV:-0} == 1 ]]; then
+  source "${PLAN_ENV_FILE:-$SCRIPT_DIR/plan_env.sh}"
+fi
+bash "$SCRIPT_DIR/run_arm.sh" ${ARM:?set ARM=static or ARM=elastic} ${N:-16} ${JOBS:-}

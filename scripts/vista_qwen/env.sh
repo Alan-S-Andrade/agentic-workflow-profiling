@@ -1,7 +1,11 @@
 # Sourced by vista/*.sh. GB10 emulation on a Vista GH200 node: everything (weights via UVA, KV via
 # memtier_kvpool HOST_NUMA, vLLM host memory, microVMs, page cache) lives on NUMA node 0 (Grace
 # LPDDR5X, ~118 GiB, close to GB10's 116 GiB); HBM keeps only context, activations and graphs.
-export MT=$WORK/memtier-emu SHARED=$WORK/sdebench-mt
+VISTA_QWEN_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# Keep this checkout self-contained for code/configs while allowing the large runtime
+# assets (model weights and vLLM image) to remain on shared WORK storage.
+export MT=${MT:-$VISTA_QWEN_DIR}
+export SHARED=${SHARED:-$VISTA_QWEN_DIR}
 [[ -e $HOME/GH04 ]] && source $HOME/sdebench-mt/vista/gh04/env_gh04.sh
 module load tacc-apptainer >/dev/null 2>&1
 export SIF=$SHARED/containers/vllm-openai-v0.30.0.sif

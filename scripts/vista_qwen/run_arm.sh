@@ -7,6 +7,14 @@
 set -o pipefail
 source "$(dirname "$0")/env.sh"
 cd $MT
+if [[ -x $MT/env/venv/bin/python ]]; then
+  PYTHON=$MT/env/venv/bin/python
+elif [[ -x $SHARED/env/venv/bin/python ]]; then
+  PYTHON=$SHARED/env/venv/bin/python
+else
+  echo "Python environment not found: expected $MT/env/venv or $SHARED/env/venv" >&2
+  exit 1
+fi
 ARM=${1:?usage: run_arm.sh <static|elastic> <N> [jobs]} N=${2:?N} JOBS=${3:-$(( 2 * $2 ))}
 export SWEEP_ID=${SWEEP_ID:-$(date +%Y%m%d-%H%M)}
 RUN=$MT/runs/emu-${ARM}${TAG:+-$TAG}_$SWEEP_ID
@@ -62,7 +70,7 @@ echo "== staging images to $IMAGES_DIR"; mkdir -p $IMAGES_DIR
 for i in $(cat configs/instances_ok.txt); do
   [[ -s $IMAGES_DIR/$i.ext4 ]] || numactl --membind=0 cp --sparse=always vm/images/$i.ext4 $IMAGES_DIR/ &
 done; wait
-env/venv/bin/python configs/make_mini_config.py ${VLLM_PORT:-8000}
+$PYTHON configs/make_mini_config.py ${VLLM_PORT:-8000}
 rm -rf /tmp/$USER-vms
 # Page cache on node 1 (HBM) would count as GPU memory; evict our files and flush node 1.
 mem_report "before evict"
@@ -157,7 +165,11 @@ if [[ -n $HOG_FREE_GIB ]]; then  # same budget for sandboxes + KV growth as the 
   (( f > HOG_FREE_GIB )) && start_hog $(( f - HOG_FREE_GIB ))
   echo "node0 free after hog: $(node0_free_gib) GiB"
 fi
-echo "== microbenchmark"; python3 vista/microbench.py --url $VLLM_URL --out $VLLM_OUT/microbench.json 2>&1 | tee -a $VLLM_OUT/preamble.txt
+if [[ -f vista/microbench.py ]]; then
+  echo "== microbenchmark"; python3 vista/microbench.py --url $VLLM_URL --out $VLLM_OUT/microbench.json 2>&1 | tee -a $VLLM_OUT/preamble.txt
+else
+  echo "Skipping optional Vista microbenchmark (vista/microbench.py not staged)"
+fi
 { mem_report "after microbench"; numastat -m | grep -E "^(MemFree|MemUsed|FilePages|Shmem|AnonPages)"; } | tee -a $VLLM_OUT/preamble.txt
 if [[ ${PROTECT_VLLM:-0} == 1 ]]; then
   # C3b on gh04: with memory binding, the kernel OOM killer picked vLLM (largest process) and every task died with it.
@@ -171,7 +183,9 @@ if [[ ${DROP_CACHES_AFTER_START:-0} == 1 ]]; then
   # pre-start evict left no such cache.
   sync; sudo -n sh -c "echo 3 > /proc/sys/vm/drop_caches"; mem_report "after drop_caches"
 fi
-python3 sdebench_mt/memown.py --out $VLLM_OUT/memown.jsonl --vllm-pid $VLLM_PID --url $VLLM_URL --hog-file $VLLM_OUT/hog_gib & MEMOWN_PID=$!
+if [[ -f sdebench_mt/memown.py ]]; then
+  python3 sdebench_mt/memown.py --out $VLLM_OUT/memown.jsonl --vllm-pid $VLLM_PID --url $VLLM_URL --hog-file $VLLM_OUT/hog_gib & MEMOWN_PID=$!
+fi
 if [[ $ARM == elastic ]]; then
   python3 ${BROKER:-gb10/kv_broker.py} --url $VLLM_URL --log $VLLM_OUT/broker.jsonl $BROKER_ARGS > $VLLM_OUT/broker.out 2>&1 & BROKER_PID=$!
 fi
@@ -181,11 +195,18 @@ fi
 ( while kill -0 $VLLM_PID 2>/dev/null; do echo "$(date +%s) $(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits) $(du -sm /tmp/$USER-lmcache 2>/dev/null | cut -f1)"; sleep 30; done ) > $VLLM_OUT/hbm_used.txt &
 echo "== $ARM N=$N jobs=$JOBS"; date
 [[ -n $RUN_MINUTES ]] && DRIVER_ARGS="$DRIVER_ARGS --hard-stop $(( $(date +%s) + RUN_MINUTES * 60 )) --dispatch-deadline $(( $(date +%s) + RUN_MINUTES * 60 ))"
-env/venv/bin/python sdebench_mt/driver.py -n $N --jobs $JOBS --out $VLLM_OUT --vm-cpuset "$VM_CPUSET" --min-mem-frac $MIN_MEM_FRAC --vm-mem-mb ${VM_MEM_MB:-4096} ${DRIVER_ARGS:-}
-[[ ${SKIP_POST:-0} == 1 ]] && { env/venv/bin/python sdebench_mt/metrics_mt.py $VLLM_OUT | tail -1; exit 0; }
-env/venv/bin/python chameleon/prefill_cost.py --url $VLLM_URL --out $VLLM_OUT/prefill_cost.json \
+$PYTHON sdebench_mt/driver.py -n $N --jobs $JOBS --out $VLLM_OUT --vm-cpuset "$VM_CPUSET" --min-mem-frac $MIN_MEM_FRAC --vm-mem-mb ${VM_MEM_MB:-4096} ${DRIVER_ARGS:-}
+[[ ${SKIP_POST:-0} == 1 ]] && {
+  [[ -f sdebench_mt/metrics_mt.py ]] && $PYTHON sdebench_mt/metrics_mt.py $VLLM_OUT | tail -1
+  exit 0
+}
+$PYTHON chameleon/prefill_cost.py --url $VLLM_URL --out $VLLM_OUT/prefill_cost.json \
   || echo "prefill calibration failed (non-fatal)"
-env/venv/bin/python sdebench_mt/analyze.py $RUN | tail -3
-env/venv/bin/python chameleon/recompute.py $RUN | tail -4
-env/venv/bin/python chameleon/timeline.py $RUN | tail -3
-env/venv/bin/python sdebench_mt/metrics_mt.py $VLLM_OUT | tail -1
+$PYTHON sdebench_mt/analyze.py $RUN | tail -3
+$PYTHON chameleon/recompute.py $RUN | tail -4
+$PYTHON chameleon/timeline.py $RUN | tail -3
+if [[ -f sdebench_mt/metrics_mt.py ]]; then
+  $PYTHON sdebench_mt/metrics_mt.py $VLLM_OUT | tail -1
+else
+  echo "Skipping optional metrics_mt.py; analyze.py reports resolved count/rate."
+fi
