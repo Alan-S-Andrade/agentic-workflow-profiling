@@ -29,12 +29,12 @@ def main():
             for customer_id in customer_ids:
                 environment.tools.get_customer_by_id(customer_id).full_name = name
 
-    calls = iter(config["calls"])
-    for line in sys.stdin:
+    for index, line in enumerate(sys.stdin):
         event = json.loads(line)
-        call = ToolCall.model_validate(next(calls))
-        if (event["name"], event["arguments"]) != (call.name, call.arguments):
-            raise ValueError(f"tool plan diverged at {call.name}")
+        call = ToolCall.model_validate({"id": f"replay_{index}",
+                                        "name": event["name"],
+                                        "arguments": event["arguments"],
+                                        "requestor": "assistant"})
         before = time.process_time()
         with contextlib.redirect_stdout(sys.stderr):
             response = environment.get_response(call)

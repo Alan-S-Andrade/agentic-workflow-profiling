@@ -36,10 +36,16 @@ def placement(incoming_request):
         # fast tier check periodic check
         periodic_check_fast_tier_vm():
             # I need to see if instead of migrating sandbox we can run the straggler using the stronger cores instead
-                
+            # This should be based on the BANDWIDTH usage of the agent. So we should look into recording bandwidth usage
+            # If we keep running on stronger cores but sandbox is on slow tier we might be adding unsustainable overhead
+
 
         # slow tier check periodic check
-        periodic_check_slow_tier_vm()
+        periodic_check_slow_tier_vm():
+            if (slow_tier_vms_currently_running.contains_straggler()):
+                stragglers_in_slow_tier[] = slow_tier_vms_currently_running.get_straggler_list().sort_by_worst_SLO()
+                vm_to_promote
+
 
 def new_session_placement(incoming_request):
     # if we're not at capacity, put every tight SLO sessions on fast
@@ -61,7 +67,19 @@ def new_session_placement(incoming_request):
         else:
             place_at_slow_tier(incoming_request)
             
-        
+def give_strong_cores_to_vm(vm_to_strengthen):
+    # keep microVM on slow node but cores from fast tier
+    # check bandwidth usage before to see if we can do this.
+    if (strong_node.cpu_util < 0.90):
+        if ()
+        vm_to_strenghten.compute = "strong"
+
+
+def give_weak_cores_to_vm(vm_to_weaken):
+    # keep microVM on fast node but use cores from slow tier
+    # check bandwidth usage before to see if we can do this.
+    vm_to_strenghten.compute = "weak"
+
 def promote_vm_to_fast_tier():
 
 def demote_vm_to_slow_tier():

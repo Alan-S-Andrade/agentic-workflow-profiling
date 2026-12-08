@@ -47,8 +47,7 @@ fi
 echo "== asset summary"
 du -sh "$MT/models/Qwen3.8-27B-FP8" "$MT/containers" "$MT/vm/bin" "$MT/vm/kernel" "$MT/vm/images" 2>/dev/null || true
 if [[ ! -d $MT/e3_vllm_patch ]]; then
-  echo "BLOCKER: the custom memtier_kvpool plugin is not in either source repository." >&2
-  echo "Set E3_VLLM_PATCH_SOURCE to its checkout/path and rerun, or stage it at $MT/e3_vllm_patch." >&2
-  exit 3
+  echo "Optional: custom memtier_kvpool plugin not found; ordinary vLLM runs do not need it."
+  echo "The simple_mini_swe.slurm job uses standard HBM KV cache and does not load this plugin."
 fi
 echo "Asset bootstrap finished. Review the block above before submitting the vLLM job."

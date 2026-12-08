@@ -41,8 +41,10 @@ def cpu_seconds():
 
 def bash_tool(event, cwd, env):
     before = cpu_seconds()
-    result = subprocess.run(["/bin/bash", "-c", event["arguments"]["command"]], cwd=cwd, env=env)
-    return {"returncode": result.returncode, "cpu_seconds": cpu_seconds() - before}
+    result = subprocess.run(["/bin/bash", "-c", event["arguments"]["command"]], cwd=cwd, env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    return {"returncode": result.returncode, "output": result.stdout,
+            "cpu_seconds": cpu_seconds() - before}
 
 
 def adapter_tool(adapter, event):

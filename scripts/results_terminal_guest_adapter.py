@@ -1,0 +1,64 @@
+"""Keep a PTY-backed shell alive in the task container across tool calls."""
+import json
+import fcntl
+import os
+import pty
+import select
+import struct
+import subprocess
+import sys
+import termios
+import time
+from pathlib import Path
+
+image = "results-replay/terminal-task:guest"
+identity = Path("/results-replay/terminal-container-id")
+created = not identity.exists()
+container = (subprocess.check_output(
+    ["docker", "run", "-d", "--network", "none", "--entrypoint", "/bin/sh",
+     image, "-c", "while :; do sleep 3600; done"], text=True).strip()
+    if created else identity.read_text().strip())
+master, slave = pty.openpty()
+fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 48, 240, 0, 0))
+shell = subprocess.Popen(["docker", "exec", "-it", container, "/bin/bash"],
+                         stdin=slave, stdout=slave, stderr=slave, close_fds=True)
+os.close(slave)
+
+def drain(duration):
+    stop = time.monotonic() + duration
+    chunks = []
+    while time.monotonic() < stop:
+        ready, _, _ = select.select([master], [], [], min(.05, stop - time.monotonic()))
+        if ready:
+            try:
+                chunks.append(os.read(master, 65536))
+            except OSError:
+                break
+    return b"".join(chunks).decode(errors="replace")
+
+try:
+    ready = ""
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline and not ready.rstrip().endswith(("#", "$")):
+        ready += drain(.2)
+    if not ready.rstrip().endswith(("#", "$")):
+        raise RuntimeError("terminal shell did not reach a prompt")
+    os.write(master, b"bind 'set enable-bracketed-paste off'\n")
+    drain(.5)
+    for line in sys.stdin:
+        event = json.loads(line)
+        if event["name"] != "terminal":
+            raise RuntimeError(f"unexpected tool: {event['name']}")
+        began = time.process_time()
+        os.write(master, event["arguments"]["keystrokes"].encode())
+        seconds = max(.1, float(event["arguments"].get("min_wait_seconds", .1)))
+        output = drain(seconds)
+        print(json.dumps({"output": "New Terminal Output:\n" + output.replace("\r\n", "\n"),
+                          "timed_out": False,
+                          "cpu_seconds": time.process_time() - began}), flush=True)
+finally:
+    shell.terminate()
+    shell.wait(timeout=5)
+    os.close(master)
+    if created:
+        subprocess.run(["docker", "rm", "-f", container], stdout=subprocess.DEVNULL)

@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    bash ca-certificates curl git iproute2 unzip docker.io docker-cli && \
+    rm -rf /var/lib/apt/lists/*
+WORKDIR /work

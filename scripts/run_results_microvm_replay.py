@@ -122,10 +122,12 @@ def unused_subnet():
 
 
 @contextmanager
-def inference_network(remote):
+def inference_network(remote, outbound=False):
     tap = f"rvmt{os.getpid()}"[:15]
     server = server_thread = firewall_rule = None
     tap_created = False
+    nat_rules = []
+    forwarding_active = False
     try:
         with open("/tmp/results-microvm-network.lock", "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
@@ -137,6 +139,27 @@ def inference_network(remote):
             sudo("ip", "link", "set", tap, "up")
         server = ThreadingHTTPServer((gateway, 0), InferenceRelay)
         server.endpoint = remote
+        if outbound:
+            with open("/tmp/results-microvm-forwarding.lock", "a+") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                state_file = Path("/tmp/results-microvm-forwarding.json")
+                state = json.loads(state_file.read_text()) if state_file.exists() else {
+                    "count": 0, "original": Path("/proc/sys/net/ipv4/ip_forward").read_text().strip()}
+                if state["count"] == 0:
+                    sudo("sysctl", "-w", "net.ipv4.ip_forward=1", capture_output=True)
+                state["count"] += 1
+                state_file.write_text(json.dumps(state))
+                forwarding_active = True
+            route = json.loads(subprocess.check_output(["ip", "-j", "route", "get", "1.1.1.1"]))[0]
+            uplink = route["dev"]
+            nat_rules = [
+                ("filter", ["FORWARD", "-i", tap, "-o", uplink, "-j", "ACCEPT"]),
+                ("filter", ["FORWARD", "-i", uplink, "-o", tap, "-m", "conntrack",
+                            "--ctstate", "ESTABLISHED,RELATED", "-j", "ACCEPT"]),
+                ("nat", ["POSTROUTING", "-s", f"{guest}/32", "-o", uplink, "-j", "MASQUERADE"]),
+            ]
+            for table, rule_args in nat_rules:
+                sudo("iptables", "-t", table, "-I", *rule_args)
         if shutil.which("firewall-cmd") and subprocess.run(
             ["sudo", "-n", "firewall-cmd", "--state"], capture_output=True
         ).returncode == 0:
@@ -148,8 +171,25 @@ def inference_network(remote):
         server_thread = threading.Thread(target=server.serve_forever, daemon=True)
         server_thread.start()
         endpoint = f"http://{gateway}:{server.server_port}/v1/inference"
-        yield tap, f"results_replay_ip={guest}/{subnet.prefixlen} results_replay_endpoint={endpoint}"
+        yield tap, (f"results_replay_ip={guest}/{subnet.prefixlen} "
+                    f"results_replay_gateway={gateway} results_replay_endpoint={endpoint}")
     finally:
+        for table, rule_args in reversed(nat_rules):
+            subprocess.run(["sudo", "-n", "iptables", "-t", table, "-D", *rule_args],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if forwarding_active:
+            with open("/tmp/results-microvm-forwarding.lock", "a+") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                state_file = Path("/tmp/results-microvm-forwarding.json")
+                state = json.loads(state_file.read_text())
+                state["count"] -= 1
+                if state["count"] == 0:
+                    subprocess.run(["sudo", "-n", "sysctl", "-w",
+                                    f"net.ipv4.ip_forward={state['original']}"],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    state_file.unlink()
+                else:
+                    state_file.write_text(json.dumps(state))
         if server_thread:
             server.shutdown()
             server_thread.join()
@@ -167,6 +207,14 @@ def inference_network(remote):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("disk", type=Path, help="prepared disk.ext4 or disk.ext4.zst")
+    parser.add_argument("--session-manifest", type=Path,
+                        help="catalog replay manifest to inject into a shared boot image")
+    parser.add_argument("--setup-script", type=Path,
+                        help="session setup script to run inside the guest before replay")
+    parser.add_argument("--fetch-manifest", type=Path,
+                        help="session fetch descriptor to copy into the guest")
+    parser.add_argument("--writable-mib", type=int, default=16384,
+                        help="sparse private guest capacity for runtime fetching")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cpus", type=int, default=2, help="guest vCPU count")
     parser.add_argument("--memory-mib", type=int, default=2048)
@@ -199,6 +247,108 @@ def main():
         output.mkdir(parents=True)
         disk = output / "disk.ext4"
         materialize_disk(args.disk, disk)
+        if args.session_manifest:
+            checked = subprocess.run(["e2fsck", "-p", str(disk)],
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            if checked.returncode not in (0, 1):
+                raise RuntimeError(f"shared source filesystem check failed: {checked.stderr.decode(errors='replace')}")
+            if args.writable_mib < 1024:
+                parser.error("--writable-mib must be at least 1024 for shared boot")
+            if disk.stat().st_size < args.writable_mib * 1024 * 1024:
+                with disk.open("r+b") as stream:
+                    stream.truncate(args.writable_mib * 1024 * 1024)
+                subprocess.run(["resize2fs", str(disk)], check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            if not args.setup_script or not args.fetch_manifest:
+                parser.error("shared boot requires --setup-script and --fetch-manifest")
+            source = json.loads(args.session_manifest.read_text())
+            fetch = json.loads(args.fetch_manifest.read_text())
+            if (source.get("session"), source.get("trace_id")) != (
+                    fetch.get("session"), fetch.get("trace_id")):
+                parser.error("session and fetch manifests identify different traces")
+            source.pop("events", None)
+            source["runtime"] = {"workdir": "/work/source", "env": {}}
+            if source["workload"] == "mini-swe-agent":
+                source["runtime"]["adapter"] = [
+                    "/usr/bin/env", "python3", "/results-replay/docker-bash-adapter.py"]
+            elif source["workload"] in ("DABstep", "tau2-bench"):
+                source["runtime"]["adapter"] = [
+                    "/usr/bin/env", "python3", "/results-replay/container-stream-adapter.py"]
+            elif source["workload"] == "harvey-labs":
+                source["runtime"]["adapter"] = [
+                    "/work/harvey-venv/bin/python", "/results-replay/harvey-adapter.py"]
+            elif source["workload"] == "terminal-bench":
+                source["runtime"]["adapter"] = [
+                    "/usr/bin/env", "python3", "/results-replay/terminal-adapter.py"]
+            source["runtime_image_id"] = json.loads(read_disk(disk, "manifest.json"))["runtime_image_id"]
+            embedded = output / "shared-manifest.json"
+            embedded.write_text(json.dumps(source))
+            init = output / "shared-init"
+            init.write_text(
+                "#!/bin/sh\n"
+                "mount -t proc proc /proc\nmount -t sysfs sysfs /sys\n"
+                "mount -t devtmpfs devtmpfs /dev\nmkdir -p /dev/pts /dev/shm /run\n"
+                "mount -t devpts devpts /dev/pts\n"
+                "mount -t tmpfs -o mode=1777,size=64m tmpfs /dev/shm\n"
+                "mkdir -p /sys/fs/cgroup\n"
+                "mount -t cgroup2 none /sys/fs/cgroup 2>/dev/null || true\n"
+                "if [ -f /results-replay/overlay.ko ]; then "
+                "/results-replay/busybox insmod /results-replay/overlay.ko 2>/dev/null || true; fi\n"
+                "/results-replay/busybox ip link set lo up\n"
+                "/usr/bin/env python3 /results-replay/shared-guest.py\n"
+                "sync\necho 1 > /proc/sys/kernel/sysrq\n"
+                "echo o > /proc/sysrq-trigger\nwhile :; do sleep 60; done\n")
+            helper = ROOT / "results_microvm_shared_guest.py"
+            overlay = Path(f"/lib/modules/{os.uname().release}/kernel/fs/overlayfs/overlay.ko")
+            commands = output / "debugfs.commands"
+            commands.write_text(
+                "rm /results-replay/manifest.json\n"
+                "rm /results-replay/setup.sh\n"
+                "rm /results-replay/fetch-manifest.json\n"
+                "rm /results-replay/shared-guest.py\n"
+                "rm /results-replay/docker-bash-adapter.py\n"
+                "rm /results-replay/container-stream-adapter.py\n"
+                "rm /results-replay/harvey-adapter.py\n"
+                "rm /results-replay/terminal-adapter.py\n"
+                f"write {embedded} /results-replay/manifest.json\n"
+                f"write {args.setup_script.resolve()} /results-replay/setup.sh\n"
+                f"write {args.fetch_manifest.resolve()} /results-replay/fetch-manifest.json\n"
+                f"write {helper} /results-replay/shared-guest.py\n"
+                f"write {ROOT / 'results_microvm_docker_bash_adapter.py'} /results-replay/docker-bash-adapter.py\n"
+                f"write {ROOT / 'results_microvm_container_stream_adapter.py'} /results-replay/container-stream-adapter.py\n"
+                f"write {ROOT / 'results_harvey_guest_adapter.py'} /results-replay/harvey-adapter.py\n"
+                f"write {ROOT / 'results_terminal_guest_adapter.py'} /results-replay/terminal-adapter.py\n"
+                "rm /results-replay/init\n"
+                f"write {init} /results-replay/init\n"
+                "set_inode_field /results-replay/init mode 0100755\n"
+                "set_inode_field /results-replay/setup.sh mode 0100755\n")
+            if overlay.is_file():
+                commands.write_text(commands.read_text() +
+                                    "rm /results-replay/overlay.ko\n" +
+                                    f"write {overlay} /results-replay/overlay.ko\n")
+            if source["workload"] == "DABstep":
+                inputs = fetch["inputs"]
+                commands.write_text(commands.read_text() +
+                    "rm /results-replay/dabstep-adapter.py\n" +
+                    f"write {ROOT / 'results_dabstep_guest_adapter.py'} /results-replay/dabstep-adapter.py\n" +
+                    "".join(f"rm /results-replay/{name}\n"
+                            f"write {inputs[name]['path']} /results-replay/{name}\n"
+                            for name in ("fixed_interpreter.py", "smolagents_v1_26_0_executor.py")))
+            if source["workload"] == "tau2-bench":
+                commands.write_text(commands.read_text() +
+                    "rm /results-replay/tau2-adapter.py\n"
+                    "rm /results-replay/Dockerfile.tau2-replay\n" +
+                    f"write {ROOT / 'results_tau2_replay_adapter.py'} /results-replay/tau2-adapter.py\n" +
+                    f"write {ROOT.parent / 'traces/Dockerfile.tau2-replay'} /results-replay/Dockerfile.tau2-replay\n")
+            if source["workload"] == "terminal-bench" and fetch["inputs"].get("task_differences"):
+                recorded = Path(fetch["inputs"]["recorded_task_path"])
+                archive = output / "recorded-task.tar"
+                subprocess.run(["tar", "-cf", str(archive), "-C", str(recorded), "."], check=True)
+                commands.write_text(commands.read_text() +
+                    "rm /results-replay/recorded-task.tar\n" +
+                    f"write {archive} /results-replay/recorded-task.tar\n")
+            subprocess.run(["debugfs", "-w", "-f", str(commands), str(disk)],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         descriptor = json.loads(read_disk(disk, "manifest.json"))
         if "trace_id" not in descriptor or "events" in descriptor:
             parser.error("rebuild this disk with the network inference builder")
@@ -219,7 +369,7 @@ def main():
     signal.signal(signal.SIGTERM, stop_guest)
     with (output / "vmm.log").open("w") as log:
         try:
-            with inference_network(args.inference_endpoint) as (tap, params):
+            with inference_network(args.inference_endpoint, outbound=bool(args.session_manifest)) as (tap, params):
                 cmdline = f"root=/dev/vda rootfstype=ext4 rw init=/results-replay/init console=ttyS0 panic=1 {params}"
                 cmdline += (f" results_replay_profile={int(args.profile_first_turn)}"
                             f" results_replay_user_wait={int(args.user_wait)} results_replay_seed={args.seed}")
@@ -228,7 +378,7 @@ def main():
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
             failure = str(exc)
     try:
-        for name in ("summary.json", "timings.jsonl"):
+        for name in ("summary.json", "timings.jsonl", "setup.log"):
             content = read_disk(disk, name)
             if content:
                 (output / name).write_text(content)

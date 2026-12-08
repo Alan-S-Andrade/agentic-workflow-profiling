@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY . /app
+RUN pip install --no-cache-dir .
+RUN printf '#!/bin/sh\nexec python3 /app/replay-adapter.py\n' > /app/adapter && chmod 755 /app/adapter
+
+ENV PYTHONUNBUFFERED=1
+ENV TAU2_DATA_DIR=/app/data
