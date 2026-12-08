@@ -8,10 +8,17 @@
 #SBATCH -A ASC26114
 #SBATCH -o vista-capacity-%j.out
 set -euo pipefail
+trap 'echo "Job failed at line $LINENO (exit $?)" >&2' ERR
+
+if (( $# < 4 || $# > 6 )); then
+  echo "Usage: bash slurm/submit_capacity.sh OUT N KV_GIB WEIGHT [KV_DTYPE] [TIER]" >&2
+  exit 2
+fi
 
 # Submit from vista_qwen, or set VISTA_QWEN_ROOT.
 cd "${VISTA_QWEN_ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"
 root=$PWD
+echo "Starting capacity job ${SLURM_JOB_ID:-local} in $root"
 run=${1:?Usage: sbatch slurm/capacity.slurm OUT N KV_GIB WEIGHT [KV_DTYPE] [TIER]}
 tenants=${2:?missing tenant count}
 kv_gib=${3:?missing KV budget in GiB}

@@ -14,9 +14,13 @@
 #SBATCH -A ASC26114
 #SBATCH -o mini-swe-simple-%j.out
 set -euo pipefail
+trap 'echo "Job failed at line $LINENO (exit $?)" >&2' ERR
 
-MT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+MT=${VISTA_QWEN_ROOT:-${SLURM_SUBMIT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}}
 cd "$MT"
+MT=$PWD
+[[ -f sdebench_mt/driver.py ]] || { echo "Set VISTA_QWEN_ROOT to the vista_qwen directory" >&2; exit 1; }
+echo "Starting job ${SLURM_JOB_ID:-local} in $MT"
 export MT
 export SHARED=${SHARED:-$MT}
 export MODEL=${MODEL:-Qwen3.8-27B-FP8}
@@ -30,7 +34,7 @@ export RUN=${RUN:-$MT/runs/mini-swe-${SLURM_JOB_ID}}
 N=${N:-4}
 JOBS=${JOBS:-$((2 * N))}
 
-module load tacc-apptainer >/dev/null 2>&1
+module load tacc-apptainer
 PYTHON=${PYTHON:-$MT/env/venv/bin/python}
 [[ -x $PYTHON ]] || { echo "Python environment missing: $PYTHON (run setup_assets.sh first)" >&2; exit 1; }
 [[ -s $SIF ]] || { echo "vLLM container missing: $SIF (run setup_assets.sh first)" >&2; exit 1; }
@@ -54,7 +58,7 @@ while IFS= read -r instance; do
 done < configs/instances_ok.txt
 export IMAGES_DIR
 
-"$PYTHON" configs/make_mini_config.py "$VLLM_PORT"
+"$PYTHON" configs/make_mini_config.py "$VLLM_PORT" "$RUN/agent.yaml"
 
 echo "Starting standard vLLM; weights and KV cache use HBM, no memtier plugin or CPU KV offload."
 taskset -c "$VLLM_CPUS" numactl --preferred=1 apptainer exec --nv --cleanenv \
@@ -92,7 +96,7 @@ done
 echo "vLLM ready; starting $N tenants for $JOBS task runs."
 nvidia-smi
 numactl --membind=0 "$PYTHON" sdebench_mt/driver.py \
-  --tenants "$N" --jobs "$JOBS" --out "$RUN" \
+  --tenants "$N" --jobs "$JOBS" --out "$RUN" --agent-config "$RUN/agent.yaml" \
   --images "$IMAGES_DIR" --vm-cpuset "$VM_CPUSET" --vm-mem-node 0 \
   --vm-mem-mb "${VM_MEM_MB:-4096}" --min-mem-frac "${MIN_MEM_FRAC:-0.10}" &
 DRIVER_PID=$!

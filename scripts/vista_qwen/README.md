@@ -51,6 +51,18 @@ tenants; `JOBS` defaults to twice `N`.
 
 ## GH200 capacity and pass-rate experiment
 
+Submit through the login-node wrapper to catch missing or invalid arguments
+before queuing a job:
+
+```bash
+bash slurm/submit_capacity.sh runs/grace-4-r1 4 24 bf16
+```
+
+Use a fresh output directory for each attempt. This baseline requires the BF16
+checkpoint described below. All launchers accept `VISTA_QWEN_ROOT` when the
+submission directory is not `vista_qwen`; otherwise they use `SLURM_SUBMIT_DIR`.
+Startup failures are printed in the job's `.out` file, including module failures.
+
 `slurm/capacity.slurm` runs one configuration on one Vista GH200. Each cell
 starts a fresh vLLM server. Use the same inputs and workload controls throughout
 the experiment. Run from this directory or set `VISTA_QWEN_ROOT`.
