@@ -1,0 +1,1 @@
+/var/spool/slurmd/job1203732/slurm_script: line 15: 1: Usage: sbatch slurm/capacity.slurm OUT N KV_GIB WEIGHT [KV_DTYPE] [TIER]

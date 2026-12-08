@@ -4,6 +4,7 @@
 # Runtime assets must already be staged by setup_assets.sh.
 # Optional overrides: MODEL_DIR, MODEL, SIF, VLLM_PORT, VLLM_CPUS, VM_CPUSET,
 #                     VM_MEM_MB, MAX_MODEL_LEN, GPU_UTIL, MAX_NUM_SEQS.
+#SBATCH --nice=100
 #SBATCH -J mini-swe-simple
 #SBATCH -p gh
 #SBATCH -N 1
