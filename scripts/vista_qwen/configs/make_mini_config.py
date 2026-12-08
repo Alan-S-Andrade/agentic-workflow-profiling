@@ -25,6 +25,8 @@ base["model"].update(
     },
 )
 base["model"].pop("model_class", None)
-out = Path(__file__).with_name("mini.yaml")
+out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).with_name("mini.yaml")
+if len(sys.argv) > 3:
+    base["agent"]["wall_time_limit_seconds"] = int(sys.argv[3])
 out.write_text(yaml.safe_dump(base, sort_keys=False, width=1000))
 print(out)

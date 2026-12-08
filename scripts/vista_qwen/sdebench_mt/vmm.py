@@ -12,20 +12,30 @@ class GuestError(RuntimeError):
     pass
 
 
+class GuestBootTimeout(GuestError, TimeoutError):
+    pass
+
+
 class MicroVM:
     """One tenant VM: shared read-only rootfs (vda) + private blank upper disk (vdb)."""
 
-    def __init__(self, name, rootfs, workdir, vcpus=2, mem_mb=4096, upper_gb=8, cpuset=None, mem_node=None):
+    def __init__(self, name, rootfs, workdir, vcpus=2, mem_mb=4096, upper_gb=8, cpuset=None, mem_node=None,
+                 track_ram=False):
         self.name, self.rootfs = name, Path(rootfs)
         self.dir = Path(workdir) / name
         self.vcpus, self.mem_mb, self.upper_gb = vcpus, mem_mb, upper_gb
         self.cpuset, self.mem_node = cpuset, mem_node
+        self.track_ram = track_ram
         self.proc = None
         self._conn = None
 
     @property
     def vsock_path(self):
         return self.dir / "vsock.sock"
+
+    @property
+    def ram_path(self):
+        return self.dir / "guest.ram"
 
     @property
     def pid(self):
@@ -46,12 +56,19 @@ class MicroVM:
                "--vsock", f"cid=3,socket={self.vsock_path}",
                "--api-socket", f"path={self.dir / 'api.sock'}",
                "--serial", f"file={self.dir / 'serial.log'}", "--console", "off"]
+        if self.track_ram:
+            # A private sparse backing file gives guest RAM an unambiguous VMA name.
+            with self.ram_path.open("wb") as f:
+                f.truncate(self.mem_mb << 20)
+            cmd[cmd.index("--memory") + 1] = "size=0"
+            cmd += ["--memory-zone", f"id=guest,size={self.mem_mb}M,file={self.ram_path},shared=off"]
         if self.mem_node is not None and shutil.which("numactl"):
             cmd = ["numactl", f"--membind={self.mem_node}"] + cmd
         if self.cpuset:
             cmd = ["taskset", "-c", self.cpuset] + cmd
         self.boot_started = time.time()
-        self.proc = subprocess.Popen(cmd, stdout=open(self.dir / "vmm.log", "wb"), stderr=subprocess.STDOUT)
+        with (self.dir / "vmm.log").open("wb") as log:
+            self.proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
         deadline = time.time() + boot_timeout
         while time.time() < deadline:
             if self.proc.poll() is not None:
@@ -63,7 +80,7 @@ class MicroVM:
             except (OSError, GuestError):
                 self._close()
                 time.sleep(0.5)
-        raise GuestError(f"{self.name}: guest agent not reachable after {boot_timeout}s: {self.tail()}")
+        raise GuestBootTimeout(f"{self.name}: guest agent not reachable after {boot_timeout}s: {self.tail()}")
 
     def tail(self, n=2000):
         out = ""

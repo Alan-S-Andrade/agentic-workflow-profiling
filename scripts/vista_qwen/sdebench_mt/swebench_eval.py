@@ -17,24 +17,35 @@ def load_instances(path):
     return {x["instance_id"]: x for x in map(json.loads, open(path))}
 
 
-def collect_patch(vm):
+def collect_patch(vm, strict_timeouts=False):
     """The agent's submission = working-tree diff against base (incl. new files)."""
     r = vm.exec("git add -A && git diff --cached --no-color HEAD", cwd="/testbed", timeout=120)
+    if strict_timeouts and r["exit_status"] == -9 and "[replay-agent] timeout" in r["stderr"]:
+        raise TimeoutError("guest patch collection timed out")
     return r["stdout"] if r["exit_status"] == 0 else ""
 
 
-def evaluate(vm, instance, patch, timeout=EVAL_TIMEOUT):
+def evaluate(vm, instance, patch, timeout=EVAL_TIMEOUT, strict_timeouts=False):
     spec = make_test_spec(instance)
     out = {"instance_id": instance["instance_id"], "patch_bytes": len(patch.encode())}
     if not patch.strip():
         out.update(resolved=False, reason="empty_patch")
         return out
     base = instance["base_commit"]
-    vm.exec(f"git reset -q --hard {base} && git clean -fdq", cwd="/testbed", timeout=300)
+    def execute(command, timeout):
+        result = vm.exec(command, cwd="/testbed", timeout=timeout)
+        if (strict_timeouts and result["exit_status"] == -9
+                and "[replay-agent] timeout" in result["stderr"]):
+            raise TimeoutError("guest evaluation command timed out")
+        return result
+
+    reset = execute(f"git reset -q --hard {base} && git clean -fdq", 300)
+    if strict_timeouts and reset["exit_status"] != 0:
+        raise RuntimeError("could not reset repository for evaluation")
     vm.write_file(CONTAINER_PATCH_FILE, patch)
     applied = None
     for cmd in GIT_APPLY_CMDS:
-        r = vm.exec(f"{cmd} {CONTAINER_PATCH_FILE}", cwd="/testbed", timeout=120)
+        r = execute(f"{cmd} {CONTAINER_PATCH_FILE}", 120)
         if r["exit_status"] == 0:
             applied = cmd
             break
@@ -43,7 +54,7 @@ def evaluate(vm, instance, patch, timeout=EVAL_TIMEOUT):
         log = APPLY_PATCH_FAIL
     else:
         vm.write_file("/eval.sh", spec.eval_script)
-        r = vm.exec("/bin/bash /eval.sh 2>&1", cwd="/testbed", timeout=timeout)
+        r = execute("/bin/bash /eval.sh 2>&1", timeout)
         log = f"{APPLY_PATCH_PASS}:\n{applied}\n" + r["stdout"] + r["stderr"]
         out["eval_exit"] = r["exit_status"]
         out["eval_ms"] = r.get("duration_ms")

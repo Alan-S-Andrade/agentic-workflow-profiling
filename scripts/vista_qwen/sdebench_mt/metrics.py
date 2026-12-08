@@ -89,20 +89,43 @@ def tree_memory(table, root):
     return tot | {"n_procs": len(seen), "by_comm": per}
 
 
-NODE_KEYS = ("MemFree", "MemUsed", "FilePages", "AnonPages", "Shmem")
+NODE_KEYS = ("MemFree", "MemUsed", "FilePages", "AnonPages", "Shmem", "MemTotal", "Inactive(file)")
+
+
+def scoped_guest_memory(pids, vm_dir):
+    from sdebench_mt.guest_tier import guest_residency
+
+    tracked, resident, unreadable = set(), {}, []
+    for pid in pids:
+        try:
+            cmd = Path(f"/proc/{pid}/cmdline").read_bytes().decode().split("\0")
+            guest = Path(cmd[cmd.index("--api-socket") + 1]).parent
+            if guest.parent != vm_dir:
+                continue
+        except (OSError, ValueError, IndexError):
+            continue
+        tracked.add(pid)
+        try:
+            resident[pid] = guest_residency(pid, guest / "guest.ram")
+        except (OSError, RuntimeError) as e:
+            unreadable.append({"pid": pid, "error": str(e)})
+    return tracked, resident, unreadable
 
 
 class Sampler:
-    def __init__(self, out_dir, vllm_url, period=1.0):
+    def __init__(self, out_dir, vllm_url, period=1.0, vm_dir=None):
         self.out, self.url, self.period = Path(out_dir), vllm_url, period
+        self.vm_dir = Path(vm_dir).resolve() if vm_dir else None
         self._stop = threading.Event()
         self.gpu = None
 
     def start(self):
-        self.gpu = subprocess.Popen(
-            ["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,utilization.memory,memory.used,power.draw,clocks.sm",
-             "--format=csv,noheader,nounits", "-lms", str(int(self.period * 1000))],
-            stdout=open(self.out / "gpu.csv", "w"), stderr=subprocess.DEVNULL)
+        if self.vm_dir is None:
+            with (self.out / "gpu.csv").open("w") as f:
+                self.gpu = subprocess.Popen(
+                    ["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,utilization.memory,memory.used,power.draw,clocks.sm",
+                     "--format=csv,noheader,nounits", "-lms", str(int(self.period * 1000))],
+                    stdout=f, stderr=subprocess.DEVNULL)
         self.t = threading.Thread(target=self._loop, daemon=True)
         self.t.start()
 
@@ -111,6 +134,7 @@ class Sampler:
         self.t.join(10)
         if self.gpu:
             self.gpu.terminate()
+            self.gpu.wait(timeout=5)
 
     def _loop(self):
         node0 = "/sys/devices/system/node/node0/meminfo"
@@ -140,6 +164,17 @@ class Sampler:
                 except (OSError, ValueError, IndexError):
                     pass
                 v = vmm_procs(table)
+                if self.vm_dir is not None:
+                    from sdebench_mt.guest_tier import gpu_memory
+
+                    tracked, resident, unreadable = scoped_guest_memory(v, self.vm_dir)
+                    v = {pid: v[pid] for pid in tracked}
+                    rec["guest_resident_bytes"] = resident
+                    rec["guest_residency_errors"] = unreadable
+                    try:
+                        rec["gpu_memory"] = gpu_memory()
+                    except (OSError, ValueError, subprocess.SubprocessError) as e:
+                        rec["gpu_memory_error"] = str(e)
                 rec["n_vmm"] = len(v)
                 rec["vmm_rss_kb"] = sum(x[0] for x in v.values())
                 rec["vmm_cpu_ticks"] = sum(x[1] for x in v.values())

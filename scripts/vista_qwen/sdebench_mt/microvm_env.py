@@ -22,6 +22,7 @@ class MicroVMEnvironment(LocalEnvironment):
     def execute(self, action: dict, cwd: str = "", *, timeout: int | None = None) -> dict[str, Any]:
         command = action.get("command", "")
         t0 = time.time()
+        timed_out = False
         try:
             r = self.vm.exec(command, cwd=cwd or self.config.cwd, timeout=timeout or self.config.timeout,
                              env=self.config.env)
@@ -29,12 +30,14 @@ class MicroVMEnvironment(LocalEnvironment):
             output = {"output": r["stdout"] + r["stderr"], "returncode": r["exit_status"],
                       "exception_info": f"Command timed out after {timeout or self.config.timeout}s" if timed_out else ""}
         except Exception as e:
+            timed_out = isinstance(e, TimeoutError)
             output = {"output": "", "returncode": -1,
                       "exception_info": f"An error occurred while executing the command: {e}",
                       "extra": {"exception_type": type(e).__name__, "exception": str(e)}}
         if self.on_exec:
             self.on_exec({"kind": "tool", "started_at": t0, "duration_ms": (time.time() - t0) * 1000,
                           "returncode": output["returncode"], "out_bytes": len(output["output"]),
+                          "timed_out": timed_out,
                           "command": command[:500]})
         self._check_finished(output)
         return output
