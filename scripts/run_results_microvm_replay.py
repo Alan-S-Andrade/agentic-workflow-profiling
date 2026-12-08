@@ -215,6 +215,8 @@ def main():
                         help="session fetch descriptor to copy into the guest")
     parser.add_argument("--writable-mib", type=int, default=16384,
                         help="sparse private guest capacity for runtime fetching")
+    parser.add_argument("--process-profile", action="store_true",
+                        help="trace guest process launches and per-process CPU during tool calls")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cpus", type=int, default=2, help="guest vCPU count")
     parser.add_argument("--memory-mib", type=int, default=2048)
@@ -230,6 +232,8 @@ def main():
         parser.error("set --inference-endpoint or RESULTS_INFERENCE_ENDPOINT to the results server")
     if min(args.cpus, args.memory_mib, args.timeout) <= 0:
         parser.error("CPU count, memory, and timeout must be positive")
+    if args.process_profile and not args.session_manifest:
+        parser.error("--process-profile requires a shared-boot session manifest")
     hypervisor = os.environ.get("CLOUD_HYPERVISOR_BIN", str(ROOT / ".tools/cloud-hypervisor"))
     kernel = Path(os.environ.get("MICROVM_KERNEL", ROOT / "microvm-assets/vmlinuz"))
     initramfs = Path(os.environ.get("MICROVM_INITRAMFS", f"/boot/initrd.img-{os.uname().release}"))
@@ -305,6 +309,7 @@ def main():
                 "rm /results-replay/manifest.json\n"
                 "rm /results-replay/setup.sh\n"
                 "rm /results-replay/fetch-manifest.json\n"
+                "rm /results-replay/guest.py\n"
                 "rm /results-replay/shared-guest.py\n"
                 "rm /results-replay/docker-bash-adapter.py\n"
                 "rm /results-replay/container-stream-adapter.py\n"
@@ -313,6 +318,7 @@ def main():
                 f"write {embedded} /results-replay/manifest.json\n"
                 f"write {args.setup_script.resolve()} /results-replay/setup.sh\n"
                 f"write {args.fetch_manifest.resolve()} /results-replay/fetch-manifest.json\n"
+                f"write {ROOT / 'results_microvm_guest.py'} /results-replay/guest.py\n"
                 f"write {helper} /results-replay/shared-guest.py\n"
                 f"write {ROOT / 'results_microvm_docker_bash_adapter.py'} /results-replay/docker-bash-adapter.py\n"
                 f"write {ROOT / 'results_microvm_container_stream_adapter.py'} /results-replay/container-stream-adapter.py\n"
@@ -322,6 +328,10 @@ def main():
                 f"write {init} /results-replay/init\n"
                 "set_inode_field /results-replay/init mode 0100755\n"
                 "set_inode_field /results-replay/setup.sh mode 0100755\n")
+            if args.process_profile:
+                commands.write_text(commands.read_text() +
+                    "rm /results-replay/process-trace.py\n" +
+                    f"write {ROOT / 'results_microvm_process_trace.py'} /results-replay/process-trace.py\n")
             if overlay.is_file():
                 commands.write_text(commands.read_text() +
                                     "rm /results-replay/overlay.ko\n" +
@@ -372,14 +382,23 @@ def main():
             with inference_network(args.inference_endpoint, outbound=bool(args.session_manifest)) as (tap, params):
                 cmdline = f"root=/dev/vda rootfstype=ext4 rw init=/results-replay/init console=ttyS0 panic=1 {params}"
                 cmdline += (f" results_replay_profile={int(args.profile_first_turn)}"
-                            f" results_replay_user_wait={int(args.user_wait)} results_replay_seed={args.seed}")
+                            f" results_replay_user_wait={int(args.user_wait)} results_replay_seed={args.seed}"
+                            f" results_replay_process_profile={int(args.process_profile)}")
                 run_vmm([*command, "--net", f"tap={tap}", "--cmdline", cmdline],
                         log, output, args.timeout)
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
             failure = str(exc)
     try:
-        for name in ("summary.json", "timings.jsonl", "setup.log"):
-            content = read_disk(disk, name)
+        names = ["summary.json", "timings.jsonl", "setup.log"]
+        if args.process_profile:
+            names += ["process-profile.json", "process-events.jsonl", "process-trace-stderr.log"]
+        for name in names:
+            try:
+                content = read_disk(disk, name)
+            except subprocess.CalledProcessError:
+                if name.startswith("process-"):
+                    continue
+                raise
             if content:
                 (output / name).write_text(content)
         if failure and not (output / "summary.json").exists():
@@ -387,10 +406,20 @@ def main():
                 "status": "partial", "session": descriptor["session"], "error": failure,
             }) + "\n")
         summary = json.loads((output / "summary.json").read_text())
+        if args.process_profile and (output / "process-profile.json").is_file():
+            process_profile = json.loads((output / "process-profile.json").read_text())
+            tool_count = sum(json.loads(line).get("kind") == "tool" for line in
+                             (output / "timings.jsonl").read_text().splitlines())
+            if process_profile.get("marker_events") != 2 * tool_count:
+                failure = (failure or "process trace lacks tool boundary markers: "
+                           f"{process_profile.get('marker_events')} for {tool_count} tools")
+            elif tool_count and not process_profile.get("cpu_by_action"):
+                failure = failure or "process trace has no CPU attributed to tool actions"
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         parser.exit(1, f"Missing or invalid guest summary: {exc}\nSee {output / 'serial.log'}\n")
     print(json.dumps(summary))
-    if failure or summary.get("status") != "completed" or not (output / "timings.jsonl").is_file():
+    if (failure or summary.get("status") != "completed" or not (output / "timings.jsonl").is_file()
+            or (args.process_profile and summary.get("process_profile_status") != "completed")):
         parser.exit(1, f"Replay did not complete with timings. See {output}\n")
 
 

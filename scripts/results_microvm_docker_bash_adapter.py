@@ -29,7 +29,10 @@ try:
             raise RuntimeError(f"unsupported container tool: {event['name']}")
         command = event["arguments"]["command"]
         began = time.process_time()
-        result = subprocess.run(["docker", "exec", container, "/bin/bash", "-c", command],
+        exec_args = ["docker", "exec"]
+        if os.environ.get("RESULTS_REPLAY_PROCESS_PROFILE") == "1":
+            exec_args += ["-e", "PYTEST_ADDOPTS=--durations=0 -vv"]
+        result = subprocess.run(exec_args + [container, "/bin/bash", "-c", command],
                                 capture_output=True, text=True, errors="replace")
         print(json.dumps({"returncode": result.returncode,
                           "output": result.stdout + result.stderr,

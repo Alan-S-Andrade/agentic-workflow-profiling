@@ -68,6 +68,8 @@ def replay(manifest, config):
     profile = config.get("results_replay_profile") == "1"
     user_wait = config.get("results_replay_user_wait") == "1"
     rng = random.Random(int(config.get("results_replay_seed", "0")))
+    marker = (ROOT / "tool-boundaries.csv"
+              if config.get("results_replay_process_profile") == "1" else None)
     start = time.monotonic()
     adapter = None
     try:
@@ -77,6 +79,7 @@ def replay(manifest, config):
             )
         with (ROOT / "timings.jsonl").open("w", buffering=1) as timings:
             turn = 1
+            action_number = 0
             seen_agent = False
             while True:
                 began = time.monotonic()
@@ -87,8 +90,17 @@ def replay(manifest, config):
                     "elapsed_seconds": time.monotonic() - began,
                 }) + "\n")
                 for event in reply["actions"]:
+                    action_number += 1
+                    if marker:
+                        with marker.open("a") as boundaries:
+                            boundaries.write(f"{action_number},start,{time.monotonic_ns()}\n")
                     began = time.monotonic()
-                    result = adapter_tool(adapter, event) if adapter else bash_tool(event, cwd, env)
+                    try:
+                        result = adapter_tool(adapter, event) if adapter else bash_tool(event, cwd, env)
+                    finally:
+                        if marker:
+                            with marker.open("a") as boundaries:
+                                boundaries.write(f"{action_number},end,{time.monotonic_ns()}\n")
                     timings.write(json.dumps({
                         **result, "step": event["step"], "kind": "tool", "turn": turn,
                         "elapsed_seconds": time.monotonic() - began,

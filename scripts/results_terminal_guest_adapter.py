@@ -20,7 +20,10 @@ container = (subprocess.check_output(
     if created else identity.read_text().strip())
 master, slave = pty.openpty()
 fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 48, 240, 0, 0))
-shell = subprocess.Popen(["docker", "exec", "-it", container, "/bin/bash"],
+shell_args = ["docker", "exec", "-it"]
+if os.environ.get("RESULTS_REPLAY_PROCESS_PROFILE") == "1":
+    shell_args += ["-e", "PYTEST_ADDOPTS=--durations=0 -vv"]
+shell = subprocess.Popen(shell_args + [container, "/bin/bash"],
                          stdin=slave, stdout=slave, stderr=slave, close_fds=True)
 os.close(slave)
 
@@ -35,6 +38,16 @@ def drain(duration):
             except OSError:
                 break
     return b"".join(chunks).decode(errors="replace")
+
+
+def complete_command(initial):
+    if os.environ.get("RESULTS_REPLAY_PROCESS_PROFILE") != "1":
+        return initial
+    output = initial
+    deadline = time.monotonic() + 120
+    while time.monotonic() < deadline and not output.rstrip().endswith(("#", "$")):
+        output += drain(.2)
+    return output
 
 try:
     ready = ""
@@ -52,7 +65,7 @@ try:
         began = time.process_time()
         os.write(master, event["arguments"]["keystrokes"].encode())
         seconds = max(.1, float(event["arguments"].get("min_wait_seconds", .1)))
-        output = drain(seconds)
+        output = complete_command(drain(seconds))
         print(json.dumps({"output": "New Terminal Output:\n" + output.replace("\r\n", "\n"),
                           "timed_out": False,
                           "cpu_seconds": time.process_time() - began}), flush=True)

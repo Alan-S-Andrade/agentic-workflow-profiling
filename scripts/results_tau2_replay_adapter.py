@@ -31,10 +31,13 @@ def main():
 
     for index, line in enumerate(sys.stdin):
         event = json.loads(line)
+        requestor = ("user" if environment.user_tools is not None
+                     and environment.user_tools.has_tool(event["name"])
+                     else "assistant")
         call = ToolCall.model_validate({"id": f"replay_{index}",
                                         "name": event["name"],
                                         "arguments": event["arguments"],
-                                        "requestor": "assistant"})
+                                        "requestor": requestor})
         before = time.process_time()
         with contextlib.redirect_stdout(sys.stderr):
             response = environment.get_response(call)

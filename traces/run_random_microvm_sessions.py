@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sample 50 configured sessions and replay them with the shared microVM image."""
+"""Replay 50 random sessions, or the sessions missing from that first run."""
 
 import argparse
 import importlib.util
@@ -18,14 +18,21 @@ WORKLOADS = {"DABstep", "harvey-labs", "mini-swe-agent", "tau2-bench", "terminal
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--count", type=int, default=50, help="number of distinct sessions (default: 50)")
+    parser.add_argument("--count", type=int, help="number of distinct random sessions (default: 50)")
     parser.add_argument("--seed", type=int, help="repeat a selection; omitted uses a fresh random seed")
-    parser.add_argument("--selection-output", type=Path,
+    parser.add_argument("--remaining", action="store_true",
+                        help="run sessions absent from the saved 50-session selection")
+    parser.add_argument("--completed-selection", type=Path,
                         default=ROOT / "replay-random-50-selection.json")
-    parser.add_argument("--report", type=Path, default=ROOT / "replay-random-50-report.json")
-    parser.add_argument("--runs-dir", type=Path, default=ROOT / "replay-random-50-runs")
+    parser.add_argument("--completed-report", type=Path,
+                        default=ROOT / "replay-random-50-report.json")
+    parser.add_argument("--selection-output", type=Path)
+    parser.add_argument("--report", type=Path)
+    parser.add_argument("--runs-dir", type=Path)
     parser.add_argument("--inference-endpoint",
                         help="use an existing /v1/inference endpoint instead of starting one locally")
+    parser.add_argument("--exact-output", action="store_true",
+                        help="require bytewise tool output equality; operational checks are the default")
     parser.add_argument("--dry-run", action="store_true", help="save and print the selection without booting VMs")
     args = parser.parse_args()
 
@@ -46,29 +53,67 @@ def main() -> int:
                        / row["trace_id"] / "fetch-manifest.json").is_file()]
     if missing:
         parser.error(f"{len(missing)} sessions lack generated fetch/setup files; first: {missing[0]}")
-    if not 1 <= args.count <= len(candidates):
-        parser.error(f"--count must be between 1 and {len(candidates)}")
+    if args.remaining:
+        if args.count is not None or args.seed is not None:
+            parser.error("--remaining uses every missing session; omit --count and --seed")
+        try:
+            prior = json.loads(args.completed_selection.read_text())
+            prior_report = json.loads(args.completed_report.read_text())
+        except (OSError, ValueError) as exc:
+            parser.error(f"cannot read completed 50-session run: {exc}")
+        completed = {row["session"] for row in prior["sessions"]}
+        report_rows = {row["session"]: row for row in prior_report["sessions"]}
+        if len(completed) != 50 or set(report_rows) != completed:
+            parser.error("saved selection and report must describe the same 50 sessions")
+        for session in completed:
+            row = report_rows[session]
+            try:
+                receipt = json.loads((Path(row["run_dir"]) / "receipt.json").read_text())
+            except (OSError, ValueError, KeyError) as exc:
+                parser.error(f"missing completion receipt for {session}: {exc}")
+            if (receipt.get("status") != "completed"
+                    or receipt.get("inference_calls") != row["expected_inference_calls"]
+                    or receipt.get("tool_calls") != row["expected_tool_calls"]):
+                parser.error(f"previous run did not complete all calls for {session}")
+        pool_sessions = {row["session"] for row in candidates}
+        if not completed <= pool_sessions:
+            parser.error("saved selection contains sessions outside the configured pool")
+        chosen = pool_sessions - completed
+        seed = None
+    else:
+        count = args.count if args.count is not None else 50
+        if not 1 <= count <= len(candidates):
+            parser.error(f"--count must be between 1 and {len(candidates)}")
+        seed = args.seed if args.seed is not None else secrets.randbits(64)
+        chosen = {row["session"] for row in random.Random(seed).sample(candidates, count)}
 
-    seed = args.seed if args.seed is not None else secrets.randbits(64)
-    chosen = set(row["session"] for row in random.Random(seed).sample(candidates, args.count))
     selected = [{"session": row["session"], "workload": row["workload"],
                  "trace_id": row["trace_id"]}
                 for row in candidates if row["session"] in chosen]
-    args.selection_output.parent.mkdir(parents=True, exist_ok=True)
-    args.selection_output.write_text(json.dumps({
+    name = "replay-remaining" if args.remaining else "replay-random-50"
+    selection_output = args.selection_output or ROOT / f"{name}-selection.json"
+    report = args.report or ROOT / f"{name}-report.json"
+    runs_dir = args.runs_dir or ROOT / f"{name}-runs"
+    selection_output.parent.mkdir(parents=True, exist_ok=True)
+    selection_output.write_text(json.dumps({
+        "mode": "remaining" if args.remaining else "random",
         "seed": seed, "pool_size": len(candidates), "sample_size": len(selected),
+        "excluded_sessions": 50 if args.remaining else 0,
         "sessions": selected,
     }, indent=2) + "\n")
-    print(f"Selected {len(selected)} of {len(candidates)} sessions (seed {seed}).", flush=True)
-    print(f"Selection: {args.selection_output.resolve()}", flush=True)
+    if args.remaining:
+        print(f"Selected all {len(selected)} untested sessions from the {len(candidates)}-session pool.", flush=True)
+    else:
+        print(f"Selected {len(selected)} of {len(candidates)} sessions (seed {seed}).", flush=True)
+    print(f"Selection: {selection_output.resolve()}", flush=True)
     for row in selected:
         print(row["session"], flush=True)
     if args.dry_run:
         return 0
 
     environment = os.environ.copy()
-    environment["MICROVM_REPLAY_REPORT"] = str(args.report.resolve())
-    environment["MICROVM_REPLAY_RUNS_DIR"] = str(args.runs_dir.resolve())
+    environment["MICROVM_REPLAY_REPORT"] = str(report.resolve())
+    environment["MICROVM_REPLAY_RUNS_DIR"] = str(runs_dir.resolve())
     server = None
     thread = None
     if args.inference_endpoint:
@@ -88,6 +133,8 @@ def main() -> int:
         print(f"Serving selected inference traces on this host at "
               f"{environment['RESULTS_INFERENCE_ENDPOINT']}", flush=True)
     command = [str(ROOT / "run_all_microvm_sessions.sh")]
+    if not args.exact_output:
+        command.append("--operational-only")
     for row in selected:
         command.extend(["--session", row["session"]])
     try:

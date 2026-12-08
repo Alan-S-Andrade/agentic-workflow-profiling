@@ -196,6 +196,41 @@ def compare_tool(workload: str, recorded: dict, observed: dict) -> str | None:
     return None
 
 
+def compare_tool_operation(workload: str, recorded: dict, observed: dict) -> str | None:
+    """Check that a tool ran with the recorded success/error outcome."""
+    if workload == "DABstep":
+        if ("error" in recorded) != ("error" in observed):
+            return "tool error state differs from recording"
+        if "error" not in recorded and not all(
+            key in observed for key in ("output", "execution_logs", "final")
+        ):
+            return "guest did not capture the interpreter result"
+    elif workload == "mini-swe-agent":
+        guest_code = observed.get("returncode")
+        if not isinstance(guest_code, int):
+            return "guest did not capture the shell return code"
+        if (guest_code == 0) != (int(recorded["returncode"]) == 0):
+            return "shell success state differs from recording"
+        if not isinstance(observed.get("output"), str):
+            return "guest did not capture shell output"
+    elif workload == "harvey-labs":
+        if not isinstance(observed.get("output"), str):
+            return "guest did not capture tool output"
+    elif workload == "tau2-bench":
+        if bool(observed.get("tool_error")) != bool(recorded["response"]["error"]):
+            return "simulator tool error state differs from recording"
+        if not isinstance(observed.get("output"), str):
+            return "guest did not capture simulator response"
+    elif workload == "terminal-bench":
+        if observed.get("timed_out") != recorded["timed_out"]:
+            return "terminal timeout state differs from recording"
+        if not isinstance(observed.get("output"), str):
+            return "guest did not capture terminal output"
+    else:
+        return "no operational comparator for workload"
+    return None
+
+
 def find_disk(session: str, roots: list[Path]) -> Path | None:
     for root in roots:
         for name in ("disk.ext4", "disk.ext4.zst"):
@@ -244,6 +279,8 @@ def run_microvm(manifest: dict, counts: Counter, disk: Path, workdir: Path,
     command = [sys.executable, str(runner), str(disk), "--output", str(vm_dir),
                "--inference-endpoint", endpoint, "--timeout", str(args.timeout),
                "--cpus", str(args.cpus), "--memory-mib", str(args.memory_mib)]
+    if args.process_profile:
+        command.append("--process-profile")
     if args.shared_boot:
         plan = ROOT / "results-environment-preparation/fetch-setup" / manifest["workload"] / manifest["trace_id"]
         command += ["--session-manifest", str(CATALOG / next(
@@ -287,6 +324,7 @@ def run_microvm(manifest: dict, counts: Counter, disk: Path, workdir: Path,
     if actual != expected:
         problems.append("guest call order or step IDs differ from catalog")
     guest_tools = [row for row in calls if row["kind"] == "tool"]
+    comparator = compare_tool_operation if args.operational_only else compare_tool
     matched = 0
     raw_count_valid = True
     if manifest["workload"] == "terminal-bench":
@@ -310,7 +348,7 @@ def run_microvm(manifest: dict, counts: Counter, disk: Path, workdir: Path,
                                       for item in outcomes)
             observed = {"output": output,
                         "timed_out": any(item.get("timed_out", False) for item in outcomes)}
-            mismatch = compare_tool(manifest["workload"], source, observed)
+            mismatch = comparator(manifest["workload"], source, observed)
             if mismatch:
                 problems.append(f"turn {turn}: {mismatch}")
             else:
@@ -321,7 +359,7 @@ def run_microvm(manifest: dict, counts: Counter, disk: Path, workdir: Path,
             raw_count_valid = False
         for index, (source, outcome) in enumerate(zip(recorded, guest_tools)):
             try:
-                mismatch = compare_tool(manifest["workload"], source, outcome)
+                mismatch = comparator(manifest["workload"], source, outcome)
             except (KeyError, ValueError, TypeError) as exc:
                 mismatch = f"comparison unavailable: {exc}"
             if mismatch:
@@ -332,6 +370,7 @@ def run_microvm(manifest: dict, counts: Counter, disk: Path, workdir: Path,
                             and raw_count_valid and actual == expected)
     receipt = {"status": summary.get("status"), "inference_calls": sum(r["kind"] == "inference" for r in calls),
                "tool_calls": len(guest_tools), "matched_tool_calls": matched,
+               "comparison_mode": "operational" if args.operational_only else "exact_output",
                "environment_verified": environment_verified, "disk": str(disk), "vm_dir": str(vm_dir)}
     save_json(workdir / "receipt.json", receipt)
     if receipt["inference_calls"] != counts["inference"] or receipt["tool_calls"] != counts["tool"]:
@@ -357,6 +396,10 @@ def main() -> int:
                         help="private sparse guest capacity when --shared-boot is used")
     parser.add_argument("--discard-vm-disks", action="store_true",
                         help="remove each private shared-boot disk after collecting logs and results")
+    parser.add_argument("--operational-only", action="store_true",
+                        help="check setup, call order, and tool success/error state without bytewise output comparison")
+    parser.add_argument("--process-profile", action="store_true",
+                        help="collect guest process launches and CPU during replay tool calls")
     inference = parser.add_mutually_exclusive_group()
     inference.add_argument("--inference-endpoint",
                            help="remote trace server URL ending in /v1/inference")
@@ -374,6 +417,10 @@ def main() -> int:
         parser.error("--microvm requires --inference-endpoint or --local-recorded-inference")
     if not args.microvm and (args.inference_endpoint or args.local_recorded_inference):
         parser.error("inference server options require --microvm")
+    if args.operational_only and not args.microvm:
+        parser.error("--operational-only requires --microvm")
+    if args.process_profile and not (args.microvm and args.shared_boot):
+        parser.error("--process-profile requires --microvm and --shared-boot")
     try:
         inventory = json.loads((CATALOG / "inventory.json").read_text())
         commands = load_commands(args.commands)
@@ -426,6 +473,9 @@ def main() -> int:
                     manifest, counts, disk, workdir, endpoint, assets, args)
                 row["run_dir"] = str(workdir.resolve())
                 row["disk"] = str(disk)
+                if args.process_profile:
+                    profiles = list(workdir.glob("vm-*/process-profile.json"))
+                    row["process_profile"] = str(max(profiles, key=lambda path: path.stat().st_mtime)) if profiles else ""
                 if args.discard_vm_disks and args.shared_boot:
                     for private_disk in workdir.glob("vm-*/disk.ext4"):
                         private_disk.unlink()
@@ -448,6 +498,7 @@ def main() -> int:
         if args.microvm:
             save_json(args.output, {
                 "mode": "microvm", "in_progress": True,
+                "comparison_mode": "operational" if args.operational_only else "exact_output",
                 "total": len(selected_items), "completed": len(rows),
                 "status_counts": dict(Counter(item["status"] for item in rows)),
                 "sessions": rows,
@@ -465,6 +516,7 @@ def main() -> int:
               "commands": str(args.commands.resolve()) if args.commands else None,
               "mode": "microvm" if args.microvm else "commands" if args.commands else "audit",
               "inference_source": inference_source(args),
+              "comparison_mode": "operational" if args.operational_only else "exact_output",
               "total": len(rows), "status_counts": dict(totals),
               "by_workload": {key: dict(value) for key, value in sorted(by_workload.items())},
               "all_replays_proven": bool(rows) and totals == {"passed": len(rows)},
