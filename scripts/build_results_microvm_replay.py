@@ -195,6 +195,8 @@ def main():
     parser.add_argument("--fixtures", type=Path, help="JSON mapping session IDs to prepared runtime images")
     parser.add_argument("--build", action="store_true", help="export local images and build ext4 disks")
     parser.add_argument("--sudo-docker", action="store_true", help="access the Docker daemon with sudo")
+    parser.add_argument("--workload", action="append", choices=LAYOUTS,
+                        help="include only this workload, repeatable")
     parser.add_argument("--session", action="append", help="select an exact session ID, repeatable")
     parser.add_argument("--spare-mib", type=int, default=1024)
     args = parser.parse_args()
@@ -207,6 +209,8 @@ def main():
     fixtures = json.loads(args.fixtures.read_text()) if args.fixtures else {}
     manifests = []
     for workload, pattern in LAYOUTS.items():
+        if args.workload and workload not in args.workload:
+            continue
         paths = sorted((args.results / workload).rglob(pattern))
         if not paths:
             parser.error(f"no traces found for {workload}")
@@ -244,7 +248,9 @@ def main():
             manifests.append({"session": session, "workload": workload, "source": session,
                               "requirements": REQUIREMENTS[workload], "runtime": runtime,
                               "trace_id": digest, "events": actions})
-    unknown = fixtures.keys() - {manifest["session"] for manifest in manifests}
+    relevant_fixtures = (key for key in fixtures
+                         if not args.workload or key.split("/", 1)[0] in args.workload)
+    unknown = set(relevant_fixtures) - {manifest["session"] for manifest in manifests}
     if unknown:
         parser.error(f"unknown fixture session IDs: {', '.join(sorted(unknown))}")
     if args.session:

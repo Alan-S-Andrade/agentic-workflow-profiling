@@ -65,7 +65,10 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("traces/results-replay-disks-tau2"))
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--jobs", type=int, default=6)
-    parser.add_argument("--validate-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--validate-only", action="store_true")
+    mode.add_argument("--container-fixtures", action="store_true",
+                      help="save verified OCI runtime fixtures and session state")
     parser.add_argument("--run", action="append", help="prepare just this run ID, repeatable")
     args = parser.parse_args()
     if args.jobs < 1:
@@ -86,7 +89,7 @@ def main():
         template = temp / "disk.ext4"
         runtime = {"image": args.image, "python": "/usr/local/bin/python3",
                    "workdir": "/app", "adapter": ["/app/adapter"]}
-        if not args.validate_only:
+        if not (args.validate_only or args.container_fixtures):
             model = read_json(args.source / targets[0]["manifest"])
             model["runtime"] = runtime
             write_json(temp / "base.json", model)
@@ -126,6 +129,17 @@ def main():
                     if mismatches or args.validate_only:
                         summary["status"] = "response-drift" if mismatches else "verified"
                         return summary
+                    if args.container_fixtures:
+                        state = args.output / Path(row["manifest"]).parent / "replay-task.json"
+                        state.parent.mkdir(parents=True, exist_ok=True)
+                        write_json(state, task_config)
+                        summary["status"] = "verified"
+                        summary["fixture"] = {
+                            **runtime, "adapter": ["/usr/local/bin/python3", "/app/replay-adapter.py"],
+                            "files": {"/app/replay-task.json": str(state.relative_to(args.output)),
+                                      "/app/replay-adapter.py": str(ADAPTER)},
+                        }
+                        return summary
                     host = args.output / row["manifest"]
                     host.parent.mkdir(parents=True, exist_ok=True)
                     disk = folder / "disk.ext4"
@@ -163,7 +177,10 @@ def main():
                 summary["reason"] = str(exc)
             return summary
 
-        report = args.output / ("validation.json" if args.validate_only else "inventory.json")
+        if args.container_fixtures:
+            report = args.output / "container-validation.json"
+        else:
+            report = args.output / ("validation.json" if args.validate_only else "inventory.json")
         inventory = {row["session"]: row for row in read_json(report)} if args.run and report.exists() else {}
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             for row in pool.map(prepare, targets):
@@ -173,7 +190,14 @@ def main():
                 pending.replace(report)
                 print(row["status"], row["session"], row.get("mismatches", []),
                       row.get("reason", ""), flush=True)
+        if args.container_fixtures:
+            fixtures = args.output / "fixtures.json"
+            pending = fixtures.with_suffix(".tmp")
+            write_json(pending, {session: row["fixture"] for session, row in sorted(inventory.items())
+                                 if "fixture" in row})
+            pending.replace(fixtures)
+            return int(any(inventory[row["session"]]["status"] != "verified" for row in targets))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
