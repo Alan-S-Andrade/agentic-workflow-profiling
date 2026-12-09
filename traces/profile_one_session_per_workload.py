@@ -10,7 +10,8 @@ from __future__ import annotations
 
 import argparse
 import ast
-from collections import defaultdict
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import random
@@ -19,6 +20,7 @@ import secrets
 import shlex
 import subprocess
 import sys
+import time
 
 
 ROOT = Path(__file__).resolve().parent
@@ -259,7 +261,8 @@ def tool_category(event: dict, commands: list[dict]) -> str:
         return "api_other"
     if name == "python_interpreter":
         return "python"
-    if any(item["category"] == "pytest" for item in commands):
+    if (any(item["category"] == "pytest" for item in commands)
+            or re.search(r"\bpython\d?(?:\.\d+)?\s+-m\s+(?:pytest|unittest)\b", command_text(event))):
         return "pytest"
     if re.search(r"\bpython\d?\s+-m\s+(?:py_compile|compileall)\b", command_text(event)):
         return "compile"
@@ -355,7 +358,142 @@ def inventory_for(row: dict, manifest: dict) -> tuple[list[dict], dict]:
 
 def save(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+    temporary.replace(path)
+
+
+def tool_family(category_name: str) -> str:
+    if category_name == "python":
+        return "python_code"
+    if category_name == "pytest":
+        return "testing"
+    if category_name == "git":
+        return "version_control"
+    if category_name in {"file_search", "text_search"}:
+        return "search"
+    if category_name in {"compile", "build"}:
+        return "build_compile"
+    if category_name in {"file_list", "file_read", "file_write", "text_transform"}:
+        return "file_operations"
+    if category_name in {"network", "package"}:
+        return "network_package"
+    if category_name == "container":
+        return "container_runtime"
+    if category_name == "shell":
+        return "shell_mixed"
+    if category_name.startswith("api_"):
+        return "workload_api"
+    if category_name == "finish":
+        return "completion"
+    return "other"
+
+
+def process_family(process: dict) -> str:
+    category_name = process["category"]
+    if category_name != "other":
+        return tool_family(category_name)
+    name = Path(process["filename"]).name
+    if name == "conda":
+        return "network_package"
+    if name.startswith(("containerd-shim", "runc:")):
+        return "container_runtime"
+    if name in {"ld", "collect2", "objdump"}:
+        return "build_compile"
+    if name in {"dirname", "mkdir", "rm", "mktemp", "cut", "uniq", "xargs"}:
+        return "file_operations"
+    if name.startswith(("kworker", "ksoftirqd", "kswapd", "kcompactd", "khugepaged", "rcu_", "jbd2/")):
+        return "guest_background"
+    return "other"
+
+
+def python_family(category_name: str) -> str:
+    if category_name in {"file_read", "file_write", "path_operation"}:
+        return "file_operations"
+    if category_name in {"file_search", "text_search"}:
+        return "search"
+    if category_name in {"data_access", "data_parse", "data_serialize", "data_transform"}:
+        return "data_work"
+    if category_name == "network":
+        return "network"
+    if category_name == "subprocess":
+        return "subprocess"
+    if category_name in {"compile", "pytest"}:
+        return "build_testing"
+    if category_name in {"output", "finish"}:
+        return "output_completion"
+    return "general_python"
+
+
+def family_analysis(actions: list[dict], summary: dict) -> dict:
+    valid = [action for action in actions if action["profile_valid"]]
+    cpu_total = sum(action["cpu_seconds"] for action in valid)
+    families = defaultdict(lambda: {"actions": 0, "cpu_seconds": 0.0,
+                                    "subcategories": defaultdict(lambda: {"actions": 0, "cpu_seconds": 0.0}),
+                                    "workloads": defaultdict(lambda: {"actions": 0, "cpu_seconds": 0.0}),
+                                    "examples": []})
+    process_families = defaultdict(lambda: {"process_windows": 0, "cpu_seconds": 0.0,
+                                            "executables": defaultdict(float)})
+    python_families = defaultdict(lambda: {"static_call_sites": 0,
+                                           "subcategories": defaultdict(int), "calls": defaultdict(int)})
+    for action in valid:
+        family = tool_family(action["category"])
+        group = families[family]
+        group["actions"] += 1
+        group["cpu_seconds"] += action["cpu_seconds"]
+        detail = group["subcategories"][action["category"]]
+        detail["actions"] += 1
+        detail["cpu_seconds"] += action["cpu_seconds"]
+        workload = group["workloads"][action["workload"]]
+        workload["actions"] += 1
+        workload["cpu_seconds"] += action["cpu_seconds"]
+        group["examples"].append({"session": action["session"], "action": action["action"],
+                                  "tool": action["tool"], "command_preview": action["command"][:180].replace("\n", " "),
+                                  "cpu_seconds": action["cpu_seconds"]})
+        for process in action["processes"]:
+            process_group = process_families[process_family(process)]
+            process_group["process_windows"] += 1
+            process_group["cpu_seconds"] += process["cpu_seconds"]
+            process_group["executables"][process["filename"]] += process["cpu_seconds"]
+        for operation in action["python_operations"]:
+            python_group = python_families[python_family(operation["category"])]
+            python_group["static_call_sites"] += 1
+            python_group["subcategories"][operation["category"]] += 1
+            if "call" in operation:
+                python_group["calls"][operation["call"]] += 1
+    tool_rows = []
+    for name, group in families.items():
+        tool_rows.append({"family": name, "actions": group["actions"],
+                          "cpu_seconds": round(group["cpu_seconds"], 6),
+                          "cpu_percent": round(100 * group["cpu_seconds"] / cpu_total, 2) if cpu_total else 0,
+                          "subcategories": [{"category": key, "actions": value["actions"],
+                                             "cpu_seconds": round(value["cpu_seconds"], 6)}
+                                            for key, value in sorted(group["subcategories"].items())],
+                          "workloads": {key: {"actions": value["actions"],
+                                               "cpu_seconds": round(value["cpu_seconds"], 6)}
+                                        for key, value in sorted(group["workloads"].items())},
+                          "top_actions": sorted(group["examples"], key=lambda value: -value["cpu_seconds"])[:5]})
+    process_rows = [{"family": name, "process_windows": group["process_windows"],
+                     "cpu_seconds": round(group["cpu_seconds"], 6),
+                     "top_executables": [{"executable": key, "cpu_seconds": round(value, 6)}
+                                         for key, value in sorted(group["executables"].items(),
+                                                                  key=lambda pair: -pair[1])[:10]]}
+                    for name, group in process_families.items()]
+    python_rows = [{"family": name, "static_call_sites": group["static_call_sites"],
+                    "subcategories": dict(sorted(group["subcategories"].items())),
+                    "top_calls": [{"call": key, "static_call_sites": value}
+                                  for key, value in sorted(group["calls"].items(),
+                                                           key=lambda pair: -pair[1])[:15]]}
+                   for name, group in python_families.items()]
+    return {"sample_size": summary["sample_size"], "valid_profiles": summary["valid_profiles"],
+            "workloads": summary["by_workload"], "total_guest_cpu_seconds": round(cpu_total, 6),
+            "tool_call_families": sorted(tool_rows, key=lambda row: -row["cpu_seconds"]),
+            "process_families": sorted(process_rows, key=lambda row: -row["cpu_seconds"]),
+            "python_operation_families": sorted(python_rows, key=lambda row: -row["static_call_sites"]),
+            "interpretation": {
+                "tool_call_families": "Each valid tool action has one primary family; CPU includes guest processes active during that action.",
+                "process_families": "The same CPU is grouped by executable; do not add these totals to tool-call totals.",
+                "python_operation_families": "Static call sites in recovered Python source, with no per-function CPU or branch execution proof."}}
 
 
 def summarize(output: Path, rows: list[dict], catalog: dict[str, dict]) -> None:
@@ -409,6 +547,43 @@ def summarize(output: Path, rows: list[dict], catalog: dict[str, dict]) -> None:
                "process_categories": [{"category": key[0], "executable": key[1], **value}
                                       for key, value in sorted(executables.items())]}
     save(output / "summary.json", summary)
+    analysis = family_analysis(actions, summary)
+    save(output / "tool-family-analysis.json", analysis)
+    family_lines = ["# Tool family analysis", "",
+                    f"Based on {analysis['valid_profiles']} valid CPU profiles from {analysis['sample_size']} completed sessions.",
+                    "Tool-call families assign each action to one primary family. Process families regroup the same CPU by executable.",
+                    "Python operation counts are static call sites and have no per-function CPU attribution.", "",
+                    "## Sessions by workload", "",
+                    "| Workload | Sessions | Valid profiles | Tool actions | Guest CPU seconds |",
+                    "|---|---:|---:|---:|---:|"]
+    for workload, item in analysis["workloads"].items():
+        family_lines.append(f"| {workload} | {item['sessions']} | {item['valid_profiles']} | "
+                            f"{item['observed_tools']} | {item['cpu_seconds']:.3f} |")
+    family_lines += ["", "## Tool-call families", "",
+                     "| Family | Actions | Guest CPU seconds | Share |",
+                     "|---|---:|---:|---:|"]
+    for item in analysis["tool_call_families"]:
+        family_lines.append(f"| {item['family']} | {item['actions']} | {item['cpu_seconds']:.3f} | "
+                            f"{item['cpu_percent']:.1f}% |")
+    workload_names = list(analysis["workloads"])
+    family_lines += ["", "## Tool-call CPU by workload", "",
+                     "| Family | " + " | ".join(workload_names) + " |",
+                     "|---|" + "---:|" * len(workload_names)]
+    for item in analysis["tool_call_families"]:
+        family_lines.append("| " + item["family"] + " | " + " | ".join(
+            f"{item['workloads'].get(workload, {}).get('cpu_seconds', 0):.3f}"
+            for workload in workload_names) + " |")
+    family_lines += ["", "## Executable families", "",
+                     "| Family | Process windows | Guest CPU seconds |",
+                     "|---|---:|---:|"]
+    for item in analysis["process_families"]:
+        family_lines.append(f"| {item['family']} | {item['process_windows']} | {item['cpu_seconds']:.3f} |")
+    family_lines += ["", "## Python operations", "",
+                     "| Family | Static call sites |", "|---|---:|"]
+    for item in analysis["python_operation_families"]:
+        family_lines.append(f"| {item['family']} | {item['static_call_sites']} |")
+    family_lines += ["", "The JSON file contains subcategories, per-workload splits, top actions, executable names, and top Python calls."]
+    (output / "TOOL_FAMILY_ANALYSIS.md").write_text("\n".join(family_lines) + "\n")
     lines = ["# Tool side CPU profiling", "",
              "CPU time is measured inside each tool call using guest scheduler events. Setup time is excluded.",
              "The full command, process tree IDs, and process CPU are in `actions.jsonl`.",
@@ -437,6 +612,20 @@ def summarize(output: Path, rows: list[dict], catalog: dict[str, dict]) -> None:
     for item in sorted(summary["process_categories"], key=lambda value: -value["cpu_seconds"]):
         lines.append(f"| {item['category']} | {item['executable']} | {item['processes']} | {item['cpu_seconds']:.3f} |")
     (output / "README.md").write_text("\n".join(lines) + "\n")
+    selection_path = output / "selection.json"
+    selection = json.loads(selection_path.read_text()) if selection_path.is_file() else None
+    completed_ids = {row["session"] for row in rows}
+    remaining = ([item for item in selection["sessions"] if item["session"] not in completed_ids]
+                 if selection else [])
+    replay_path = output / "replay-report.json"
+    result = {"generated_at_utc": datetime.now(timezone.utc).isoformat(),
+              "status": "partial" if remaining else "completed",
+              "selected_sessions": selection["sample_size"] if selection else len(rows),
+              "completed_sessions": len(rows), "remaining_sessions": remaining,
+              "selection": selection,
+              "replay_report": json.loads(replay_path.read_text()) if replay_path.is_file() else None,
+              "profile_summary": summary, "tool_family_analysis": analysis, "actions": actions}
+    save(output / "result.json", result)
 
 
 def choose_sessions(inventory: list[dict], workloads: list[str], count: int,
@@ -483,6 +672,132 @@ def choose_sessions(inventory: list[dict], workloads: list[str], count: int,
     return chosen, manifests
 
 
+def replay_command(args, sessions: list[str], report_path: Path) -> list[str]:
+    command = [sys.executable, str(ROOT / "test_replay.py"), "--microvm", "--shared-boot",
+               str(args.shared_boot), "--process-profile", "--operational-only",
+               "--discard-vm-disks", "--runs-dir", str(args.output_dir / "runs"),
+               "--output", str(report_path), "--timeout", str(args.timeout),
+               "--writable-mib", str(args.writable_mib), "--memory-mib", str(args.memory_mib),
+               "--cpus", str(args.cpus)]
+    if args.inference_endpoint:
+        command += ["--inference-endpoint", args.inference_endpoint]
+    else:
+        command += ["--local-recorded-inference"]
+    if args.kernel:
+        command += ["--kernel", str(args.kernel)]
+    if args.initramfs:
+        command += ["--initramfs", str(args.initramfs)]
+    for session in sessions:
+        command += ["--session", session]
+    return command
+
+
+def summarize_rows(output_dir: Path, rows: list[dict]) -> None:
+    catalog = {row["session"]: json.loads(Path(row["manifest"]).read_text()) for row in rows}
+    summarize(output_dir, rows, catalog)
+
+
+def merge_extension_report(output_dir: Path, selection: dict, extension_path: Path) -> int:
+    report_path = output_dir / "replay-report.json"
+    base = json.loads(report_path.read_text())
+    extension = json.loads(extension_path.read_text())
+    selected = {item["session"] for item in selection["sessions"]}
+    rows = list(base.get("sessions", []))
+    known = {row["session"] for row in rows}
+    added = 0
+    for row in extension.get("sessions", []):
+        session = row["session"]
+        if session not in selected:
+            raise ValueError(f"extension returned session outside saved selection: {session}")
+        if session not in known:
+            rows.append(row)
+            known.add(session)
+            added += 1
+    if not added:
+        return 0
+    statuses = Counter(row["status"] for row in rows)
+    by_workload = defaultdict(Counter)
+    for row in rows:
+        by_workload[row["workload"]][row["status"]] += 1
+    base.update({"sessions": rows, "total": selection["sample_size"], "completed": len(rows),
+                 "in_progress": len(rows) < selection["sample_size"],
+                 "status_counts": dict(statuses),
+                 "by_workload": {name: dict(counts) for name, counts in sorted(by_workload.items())},
+                 "all_replays_proven": len(rows) == selection["sample_size"]
+                                       and statuses == {"passed": len(rows)}})
+    save(report_path, base)
+    summarize_rows(output_dir, rows)
+    return added
+
+
+def extend_existing(args, parser: argparse.ArgumentParser) -> int:
+    output = args.output_dir
+    selection_path = output / "selection.json"
+    report_path = output / "replay-report.json"
+    try:
+        selection = json.loads(selection_path.read_text())
+        report = json.loads(report_path.read_text())
+    except (OSError, ValueError) as exc:
+        parser.error(f"saved selection or replay report unavailable: {exc}")
+    selected = {item["session"] for item in selection["sessions"]}
+    completed = {row["session"] for row in report.get("sessions", [])}
+    if not completed <= selected or len(completed) != len(report.get("sessions", [])):
+        parser.error("saved replay report must contain unique sessions from the selection")
+    if args.extend_unrun <= 0:
+        parser.error("--extend-unrun must be positive")
+    targets = [name for name in WORKLOADS if not args.workload or name in args.workload]
+    chosen = []
+    for workload in targets:
+        candidates = [item for item in selection["sessions"]
+                      if item["workload"] == workload and item["session"] not in completed]
+        chosen.extend(candidates[:args.extend_unrun])
+    if not chosen:
+        parser.error("no unrun sessions remain for the selected workloads")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
+    extension_prefix = output / f"extension-{len(completed):02d}-{stamp}"
+    extension_selection = extension_prefix.with_name(extension_prefix.name + "-selection.json")
+    extension_report = extension_prefix.with_name(extension_prefix.name + "-report.json")
+    save(extension_selection, {"source_selection": str(selection_path.resolve()),
+                               "completed_before": len(completed), "requested_per_workload": args.extend_unrun,
+                               "sessions": chosen})
+    print(f"Extending {len(completed)} completed sessions with {len(chosen)} unrun sessions:", flush=True)
+    for item in chosen:
+        print(item["session"], flush=True)
+    print(f"Extension selection: {extension_selection.resolve()}", flush=True)
+    if args.dry_run:
+        return 0
+    if not args.shared_boot.is_file():
+        parser.error(f"shared boot image missing: {args.shared_boot}")
+    command = replay_command(args, [item["session"] for item in chosen], extension_report)
+    child = subprocess.Popen(command, cwd=ROOT)
+    last_count = -1
+    try:
+        while child.poll() is None:
+            if extension_report.is_file():
+                extension = json.loads(extension_report.read_text())
+                count = len(extension.get("sessions", []))
+                if count != last_count:
+                    added = merge_extension_report(output, selection, extension_report)
+                    if added:
+                        print(f"Merged {added} new session(s) into {report_path}", flush=True)
+                    last_count = count
+            time.sleep(2)
+    except KeyboardInterrupt:
+        child.terminate()
+        try:
+            child.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            child.kill()
+            child.wait()
+        print("Interrupted; preserving completed session results.", flush=True)
+    if extension_report.is_file():
+        added = merge_extension_report(output, selection, extension_report)
+        if added:
+            print(f"Merged {added} new session(s) into {report_path}", flush=True)
+    print(f"Combined report: {report_path.resolve()}", flush=True)
+    return child.returncode or 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "tool-side-profile")
@@ -498,6 +813,8 @@ def main() -> int:
                         help="repeat a random selection; default generates and saves a fresh seed")
     parser.add_argument("--dry-run", action="store_true",
                         help="save and print the selection without starting VMs")
+    parser.add_argument("--extend-unrun", type=int, metavar="N",
+                        help="run N untested sessions per workload from output-dir/selection.json and append results")
     parser.add_argument("--shared-boot", type=Path, default=ROOT / "results-environment-preparation/shared-boot/disk-py312.ext4")
     parser.add_argument("--kernel", type=Path)
     parser.add_argument("--initramfs", type=Path)
@@ -516,6 +833,10 @@ def main() -> int:
         summarize(args.output_dir, rows, catalog)
         print("Wrote", args.output_dir / "README.md", flush=True)
         return 0
+    if args.extend_unrun is not None:
+        if args.seed is not None or args.session:
+            parser.error("--extend-unrun uses the saved selection; omit --seed and --session")
+        return extend_existing(args, parser)
     pinned = {}
     for value in args.session or []:
         workload, separator, session = value.partition("=")
@@ -549,22 +870,7 @@ def main() -> int:
         parser.error(f"shared boot image missing: {args.shared_boot}")
     catalog = {item["session"]: manifests[item["session"]] for item in chosen}
     report_path = args.output_dir / "replay-report.json"
-    command = [sys.executable, str(ROOT / "test_replay.py"), "--microvm", "--shared-boot",
-               str(args.shared_boot), "--process-profile", "--operational-only",
-               "--discard-vm-disks", "--runs-dir", str(args.output_dir / "runs"),
-               "--output", str(report_path), "--timeout", str(args.timeout),
-               "--writable-mib", str(args.writable_mib), "--memory-mib", str(args.memory_mib),
-               "--cpus", str(args.cpus)]
-    if args.inference_endpoint:
-        command += ["--inference-endpoint", args.inference_endpoint]
-    else:
-        command += ["--local-recorded-inference"]
-    if args.kernel:
-        command += ["--kernel", str(args.kernel)]
-    if args.initramfs:
-        command += ["--initramfs", str(args.initramfs)]
-    for item in chosen:
-        command += ["--session", item["session"]]
+    command = replay_command(args, [item["session"] for item in chosen], report_path)
     print(f"Profiling {len(chosen)} complete sessions; report: {report_path}", flush=True)
     result = subprocess.run(command, cwd=ROOT, check=False)
     if report_path.is_file():

@@ -31,6 +31,8 @@ NETWORK = re.compile(r"https?://|\b(?:urlopen|curl|wget|pip install|apt-get|git 
 
 def placement(incoming_request):
     while (session_serving == True):
+        sleep(1) # repeat every second
+
         if (global_vm_list.contains(incoming_request) == False): # new session
             new_session_placement(incoming_request)
         
@@ -46,10 +48,13 @@ def placement(incoming_request):
 def update_global_slo_timings():
     while (!global_vm_list.isEmpty()):
         curr_vm = global_vm_list.get()
-        curr_vm.running_SLO = curr_vms_workload_slo
+        curr_vm.running_SLO = curr_vm.curr_vms_end_to_end_run_time_llm_plus_toolside
 
 def isUnderSLO():
     curr_vms_workload_slo = curr_vm.getWorkload_SLO()
+    if (curr_vm_workload_slo > curr_vm.running_SLO):
+        return True
+    return False
 
 def periodic_check_fast_tier_vms():
     # I need to see if instead of migrating sandbox we can run the straggler using the stronger cores instead
@@ -89,7 +94,7 @@ def periodic_check_slow_tier_vms():
                 elif:
                     # keep microVM on slow node but cores from fast tier
                         if (strong_node.cpu_util < 0.90):
-                        give_strong_cores_to_vm(user_idle_vm_to_promote)
+                            give_strong_cores_to_vm(user_idle_vm_to_promote)
 
 def new_session_placement(incoming_request):
     # if we're not at capacity, put every tight SLO sessions on fast
