@@ -217,6 +217,114 @@ to limit which workloads it serves. The client uses the server URL from
 and relays requests from private TAP interfaces. Client TAP setup requires
 sudo and uses a temporary per-guest rule when firewalld is active.
 
+## Docker container comparison
+
+From the repository root, generate a data-only catalog for one workload and
+check which sessions have an OCI runtime. The catalog keeps the existing
+trace IDs, recorded inference delays and responses, and tool actions.
+
+```bash
+python3 scripts/build_results_microvm_replay.py --workload mini-swe-agent \
+  --output traces/container-mini-catalog
+python3 scripts/run_results_container_replay.py \
+  --catalog traces/container-mini-catalog --workload mini-swe-agent \
+  --output traces/container-mini-run --dry-run
+```
+
+Each selected session needs its prepared OCI image in the local Docker daemon.
+The mini-SWE-agent catalog supplies the recorded image and working directory
+when the tool calls can be replayed by Bash. Supply a stateful adapter and
+the seeded runtime for other sessions using `--fixtures`. Use the same
+session-ID keys and `image`, `workdir`, `python`, `adapter` and `env`
+fields as the disk builder. The Docker runner also accepts a `files` mapping
+from absolute paths inside the container to local read-only inputs. Relative
+source paths resolve from the fixture file's directory. For a tau2 simulator
+image built with `traces/Dockerfile.tau2-replay` and the matching source and
+database, generate verified fixtures with:
+
+```bash
+python3 scripts/prepare_tau2_replay_disks.py --container-fixtures \
+  --image results-replay/tau2:all --source traces/container-tau2-catalog \
+  --output traces/container-tau2-fixtures
+```
+
+Give the Docker runner `--fixtures traces/container-tau2-fixtures/fixtures.json`
+for that catalog. The preparer writes `container-validation.json` with any simulator
+response differences. Workloads using Compose or VM startup scripts need a
+prepared container runtime that starts the corresponding services for the
+session.
+
+Run the sampler on the Docker host with access to the local daemon and all
+container processes' `/proc/<pid>/smaps` files. The following command assumes
+those permissions are available through sudo:
+
+```bash
+sudo python3 scripts/run_results_container_replay.py \
+  --catalog traces/container-mini-catalog --workload mini-swe-agent \
+  --fixtures /path/to/fixtures.json --output traces/container-mini-run
+```
+
+The runner launches every selected session once in seeded order, with the
+same 4–6 second launch gaps and 3–5 minute follow-up user waits as the microVM
+experiment. It runs until the sessions finish. Use `--concurrency` to cap the
+live batch, repeated `--session` flags for a subset, `--timeout` for a
+per-session cutoff, or `--no-user-wait` to skip synthetic user waits.
+Each container uses its existing OCI layers and a fresh writable overlay.
+By default, the runner serves the selected traces on the gateway of a private
+Docker bridge. Pass `--inference-endpoint` to use the existing remote service.
+
+`memory.jsonl` contains one record per sampling pass with individual containers
+and simultaneous totals. The sampler follows each container's cgroup v2
+processes and descends into child cgroups. It records:
+
+- Process RSS, PSS, anonymous resident bytes, and the kernel's shared and
+  private clean and dirty bytes.
+- Counts of virtual memory areas (VMAs), inode-backed and inode-zero VMAs,
+  shared-mode (`MAP_SHARED`) VMAs, and VMAs with resident anonymous or
+  shared pages. A private mapping can contain pages shared by multiple
+  processes. An inode-backed VMA can contain anonymous copy-on-write pages.
+- Cgroup memory charge, anonymous memory, file memory, and shared memory.
+  The cgroup file value includes shared memory and may include unmapped
+  page cache.
+
+Summed RSS can count shared pages multiple times. PSS apportions each page
+across its mappers. The batch `summary.json` reports per-session peaks and
+highest simultaneous sums from readable samples. Each session directory
+retains its replay timings, summary, and container log.
+
+### Full-cohort physical page sharing
+
+Use `--flood` to stage every selected container before a common release.
+Each container starts its trace at release, bypassing the staggered launch
+schedule. Follow-up user waits stay enabled unless `--no-user-wait` is set.
+Run each workload separately and omit `--session` to select the whole workload:
+
+```bash
+sudo /usr/bin/python3 scripts/run_results_container_replay.py \
+  --catalog traces/results-inference-catalog --workload tau2-bench \
+  --fixtures traces/container-tau2-fixtures/fixtures.json \
+  --output traces/tau2-physical-sharing --flood --page-sharing-seconds 15
+```
+
+Physical frame sampling needs NumPy in the host sampler's Python and host
+`CAP_SYS_ADMIN` to read the physical frame numbers in `/proc/PID/pagemap`.
+Each PFN is deduplicated within its container, then counted as shared when
+the same PFN appears in at least two replay containers. `physical_pages` in
+`memory.jsonl` gives the unique mapped frames and the cross-container shared
+subset. Linux pagemap groups file-backed pages and shared anonymous mappings
+such as shmem under the same bit. The output includes this class, frames
+observed with the bit clear, and frames observed with both classes.
+Multiply the counts by `page_size_bytes` in the summary to obtain bytes.
+[Linux pagemap documentation](https://www.kernel.org/doc/html/latest/admin-guide/mm/pagemap.html)
+
+Compare samples with the same number of containers. `peak_page_sample_containers`
+reports the largest cohort covered by a complete scan, and a flood run with
+physical sampling exits unsuccessfully if it never captures a complete scan
+of the full cohort. Each scan walks running processes sequentially. Pages may
+change or migrate during the scan, and its `scan_seconds` records the duration.
+These counts cover present mapped pages in resident VMAs. Unmapped page cache
+and swapped-out pages are outside the count.
+
 ### Client frequency policy
 
 On the client, install the persistent CPUFreq policy. It pins both limits

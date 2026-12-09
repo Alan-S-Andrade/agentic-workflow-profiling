@@ -60,7 +60,7 @@ def adapter_tool(adapter, event):
     return result
 
 
-def replay(manifest, config):
+def replay(manifest, config, *, sync=os.sync):
     runtime = manifest["runtime"]
     cwd = runtime.get("workdir", "/")
     env = {**os.environ, **runtime.get("env", {})}
@@ -107,13 +107,13 @@ def replay(manifest, config):
                     }) + "\n")
                 seen_agent |= reply["phase"] == "agent"
                 if reply.get("done") or (profile and seen_agent):
-                    os.sync()
+                    sync()
                     break
                 if user_wait and seen_agent and reply.get("next_phase") == "agent":
                     seconds = rng.uniform(180, 300)
                     timings.write(json.dumps({"kind": "user_wait", "turn": turn,
                                               "seconds": seconds}) + "\n")
-                    os.sync()
+                    sync()
                     time.sleep(seconds)
                 turn += 1
         if adapter:
