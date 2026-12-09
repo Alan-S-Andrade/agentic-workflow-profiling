@@ -1,0 +1,4 @@
+workload,candidates,admitted,after_pressure,pending,completed,failed,cutoff,met,violated,cutoff_before_slo,ram_promotions,ram_demotions,cpu_promotions,cpu_demotions,spill,restore,move_errors,spill_errors,restore_errors,unconfirmed
+DABstep,49,49,13,0,41,0,8,40,5,4,3,19,0,0,4,4,0,0,7,0
+tau2-bench,50,47,12,3,11,0,36,11,0,36,2,15,0,0,15,14,0,0,33,1
+mini-swe-agent,50,50,14,0,7,14,29,7,0,29,15,22,0,0,4,3,0,18,7,1

@@ -6,6 +6,7 @@ import random
 import resource
 import subprocess
 import time
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.request import ProxyHandler, Request, build_opener
 
@@ -67,11 +68,43 @@ def replay(manifest, config):
     endpoint = config["results_replay_endpoint"]
     profile = config.get("results_replay_profile") == "1"
     user_wait = config.get("results_replay_user_wait") == "1"
+    live_progress = config.get("results_replay_live_progress") == "1"
+    phase_index = -1
     rng = random.Random(int(config.get("results_replay_seed", "0")))
     marker = (ROOT / "tool-boundaries.csv"
               if config.get("results_replay_process_profile") == "1" else None)
     start = time.monotonic()
     adapter = None
+
+    def emit(event, phase, turn, **data):
+        body = json.dumps({"event": event, "phase": phase, "index": phase_index,
+                           "turn": turn, **data}).encode()
+        request = Request(endpoint.removesuffix("/inference") + "/progress", body,
+                          {"Content-Type": "application/json"})
+        with HTTP.open(request, timeout=5) as reply:
+            reply.read()
+
+    @contextmanager
+    def phase(phase_name, turn, **data):
+        nonlocal phase_index
+        if not live_progress:
+            yield
+            return
+        phase_index += 1
+        emit("start", phase_name, turn, **data)
+        began = time.monotonic()
+        try:
+            yield
+        finally:
+            emit("finish", phase_name, turn, elapsed_seconds=time.monotonic() - began)
+
+    def wait_for_user(timings, turn):
+        delay = rng.uniform(180, 300)
+        timings.write(json.dumps({"kind": "user_wait", "turn": turn, "seconds": delay}) + "\n")
+        os.sync()
+        with phase("user_wait", turn, scheduled_seconds=delay):
+            time.sleep(delay)
+
     try:
         if runtime.get("adapter"):
             adapter = subprocess.Popen(
@@ -83,12 +116,15 @@ def replay(manifest, config):
             seen_agent = False
             while True:
                 began = time.monotonic()
-                reply = request_turn(endpoint, manifest, turn)
+                with phase("inference", turn):
+                    reply = request_turn(endpoint, manifest, turn)
                 timings.write(json.dumps({
                     "kind": "inference", "step": reply["step"], "turn": turn, "phase": reply["phase"],
                     "recorded_inference_seconds": reply["inference_seconds"],
                     "elapsed_seconds": time.monotonic() - began,
                 }) + "\n")
+                if live_progress and user_wait and reply["wait_after_inference"]:
+                    wait_for_user(timings, turn)
                 for event in reply["actions"]:
                     action_number += 1
                     if marker:
@@ -96,7 +132,8 @@ def replay(manifest, config):
                             boundaries.write(f"{action_number},start,{time.monotonic_ns()}\n")
                     began = time.monotonic()
                     try:
-                        result = adapter_tool(adapter, event) if adapter else bash_tool(event, cwd, env)
+                        with phase("tool", turn):
+                            result = adapter_tool(adapter, event) if adapter else bash_tool(event, cwd, env)
                     finally:
                         if marker:
                             with marker.open("a") as boundaries:
@@ -105,16 +142,14 @@ def replay(manifest, config):
                         **result, "step": event["step"], "kind": "tool", "turn": turn,
                         "elapsed_seconds": time.monotonic() - began,
                     }) + "\n")
+                    if live_progress and user_wait and event["wait_after_action"]:
+                        wait_for_user(timings, turn)
                 seen_agent |= reply["phase"] == "agent"
                 if reply.get("done") or (profile and seen_agent):
                     os.sync()
                     break
-                if user_wait and seen_agent and reply.get("next_phase") == "agent":
-                    seconds = rng.uniform(180, 300)
-                    timings.write(json.dumps({"kind": "user_wait", "turn": turn,
-                                              "seconds": seconds}) + "\n")
-                    os.sync()
-                    time.sleep(seconds)
+                if user_wait and not live_progress and seen_agent and reply.get("next_phase") == "agent":
+                    wait_for_user(timings, turn)
                 turn += 1
         if adapter:
             adapter.stdin.close()

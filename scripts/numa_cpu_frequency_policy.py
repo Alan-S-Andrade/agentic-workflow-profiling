@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep node 0 CPUFreq policies at 2.4 GHz and node 1 at 2.4 GHz.
+"""Set or verify fixed CPU frequencies on NUMA nodes 0 and 1.
 
 Install the root-owned copy under /usr/local/sbin and run it from systemd.
 The script validates every CPUFreq policy's NUMA ownership before changing any
@@ -35,9 +35,10 @@ def read_int(path: Path) -> int:
     return int(path.read_text().strip())
 
 
-def policy_plan() -> list[dict]:
+def policy_plan(targets: dict[int, int] | None = None) -> list[dict]:
+    targets = TARGET_KHZ if targets is None else targets
     nodes = {}
-    for node in TARGET_KHZ:
+    for node in targets:
         cpulist = Path(f"/sys/devices/system/node/node{node}/cpulist")
         nodes[node] = parse_cpu_list(cpulist.read_text())
     if nodes[0] & nodes[1]:
@@ -55,7 +56,7 @@ def policy_plan() -> list[dict]:
             raise RuntimeError(f"{policy.name} spans NUMA nodes or has no owner")
         node = owners[0]
         covered[node].update(cpus)
-        target = TARGET_KHZ[node]
+        target = targets[node]
         if not read_int(policy / "cpuinfo_min_freq") <= target <= read_int(policy / "cpuinfo_max_freq"):
             raise RuntimeError(f"{policy.name} does not support {target} kHz")
         available = policy / "scaling_available_frequencies"
@@ -116,18 +117,22 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--apply", action="store_true", help="apply the fixed NUMA frequency limits")
     mode.add_argument("--check", action="store_true", help="verify limits without changing them")
+    for node, target in TARGET_KHZ.items():
+        parser.add_argument(f"--node{node}-mhz", type=int, default=target // 1000,
+                            help=f"fixed frequency for NUMA node {node} (default: %(default)s MHz)")
     args = parser.parse_args()
-    planned = policy_plan()
+    targets = {0: args.node0_mhz * 1000, 1: args.node1_mhz * 1000}
+    planned = policy_plan(targets)
     if args.apply:
         apply(planned)
     wrong = [f"{policy['path'].name}: {limits(policy)}"
              for policy in planned if limits(policy) != (policy["target"], policy["target"])]
     if wrong:
         raise SystemExit("incorrect CPUFreq limits: " + "; ".join(wrong))
-    counts = {node: sum(policy["node"] == node for policy in planned) for node in TARGET_KHZ}
+    counts = {node: sum(policy["node"] == node for policy in planned) for node in targets}
     print("CPUFreq limits verified: " + ", ".join(
         f"node {node} at {target // 1000} MHz ({counts[node]} policies)"
-        for node, target in TARGET_KHZ.items()
+        for node, target in targets.items()
     ))
 
 

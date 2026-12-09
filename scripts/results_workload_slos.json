@@ -1,0 +1,40 @@
+{
+  "wait_seconds": [
+    180,
+    300
+  ],
+  "seed": 42,
+  "percentile_method": "nearest rank",
+  "workloads": {
+    "DABstep": {
+      "sessions": 49,
+      "active_p90_seconds": 278.450798,
+      "slo_seconds": 3090.827014
+    },
+    "EnterpriseOps-Gym": {
+      "sessions": 100,
+      "active_p90_seconds": 46.550715,
+      "slo_seconds": 1854.923446
+    },
+    "harvey-labs": {
+      "sessions": 32,
+      "active_p90_seconds": 578.2975,
+      "slo_seconds": 8655.260156
+    },
+    "mini-swe-agent": {
+      "sessions": 50,
+      "active_p90_seconds": 174.301956,
+      "slo_seconds": 5371.22761
+    },
+    "tau2-bench": {
+      "sessions": 50,
+      "active_p90_seconds": 137.482435,
+      "slo_seconds": 15556.377786
+    },
+    "terminal-bench": {
+      "sessions": 17,
+      "active_p90_seconds": 1558.756149,
+      "slo_seconds": 22852.571362
+    }
+  }
+}

@@ -1,10 +1,18 @@
+from collections import deque
+from time import monotonic
+
+from results_workload_slo import forecast_session
+
 memory_guard = 0.10
 high_bw_usage_guarge = '10mbps'
 global_vm_list[]
+admission_queue = deque()
 fast_tier_vms_currently_served[]
 slow_tier_vms_currently_served[]
 session_serving = False
 tight_SLO_workloads[]
+# Load per-workload p90 deadlines in seconds from results_workload_slos.json.
+workload_slo_seconds = load_workload_slos()
 cluster_tools_based_on_some_similarity['pytest', 'search_tools', 'compilation']
 
 swapoff -a
@@ -30,11 +38,16 @@ REQUIREMENTS = {
 NETWORK = re.compile(r"https?://|\b(?:urlopen|curl|wget|pip install|apt-get|git clone)\b")
 
 def placement(incoming_request):
+    if incoming_request not in global_vm_list and incoming_request not in admission_queue:
+        admission_queue.append(incoming_request)
     while (session_serving == True):
         sleep(1) # repeat every second
 
-        if (global_vm_list.contains(incoming_request) == False): # new session
-            new_session_placement(incoming_request)
+        update_global_slo_timings()
+
+        # Retry the oldest queued request. Remove it only after a successful admission.
+        if admission_queue and new_session_placement(admission_queue[0]):
+            admission_queue.popleft()
         
         #run peridioc check on the fast tier
         periodic_check_fast_tier_vms()
@@ -42,19 +55,21 @@ def placement(incoming_request):
         # run periodic check on the slow tier
         periodic_check_slow_tier_vms()
 
-        # update everyone's running SLO timings
-        update_global_slo_timings()
-
 def update_global_slo_timings():
-    while (!global_vm_list.isEmpty()):
-        curr_vm = global_vm_list.get()
-        curr_vm.running_SLO = curr_vm.curr_vms_end_to_end_run_time_llm_plus_toolside
+    for curr_vm in global_vm_list:
+        curr_vm.running_SLO = monotonic() - curr_vm.admitted_at_monotonic
+        deadline = workload_slo_seconds[curr_vm.workload]
+        curr_vm.slo_slack_seconds = deadline - curr_vm.running_SLO
+        # Estimates cover only unfinished work, including the unexpired part of an active wait.
+        curr_vm.slo_forecast = forecast_session(
+            curr_vm.running_SLO, deadline,
+            remaining_inference_seconds=curr_vm.estimate_remaining_inference_seconds(),
+            remaining_tool_seconds=curr_vm.estimate_remaining_tool_seconds(),
+            remaining_user_wait_seconds=curr_vm.estimate_remaining_user_wait_seconds(),
+        )
 
-def isUnderSLO():
-    curr_vms_workload_slo = curr_vm.getWorkload_SLO()
-    if (curr_vm_workload_slo > curr_vm.running_SLO):
-        return True
-    return False
+def isUnderSLO(curr_vm):
+    return curr_vm.slo_slack_seconds >= 0
 
 def periodic_check_fast_tier_vms():
     # I need to see if instead of migrating sandbox we can run the straggler using the stronger cores instead
@@ -81,43 +96,59 @@ def periodic_check_fast_tier_vms():
             
 
 def periodic_check_slow_tier_vms():
-    if (slow_tier_vms_currently_running.contains_straggler()):
-        stragglers_in_slow_tier[] = slow_tier_vms_currently_served.get_straggler_list()
-        # start with idle VMs
-        if (stragglers_in_slow_tier.contain(idle_vms_waiting_for_user_input)):
-            user_idle_vms_to_promote[] = stragglers_in_slow_tier.get(idle_vms_waiting_for_user_input).sort_by_worst_SLO()
-            while (!user_idle_vms_to_promote.isEmpty()):
-                user_idle_vm_to_promote = user_idle_vms_to_promote[].pop()
-                if (user_idle_vm_to_promote.get_historical_bandwidth_usage() > high_bw_usage_guard):
-                    # this means bw is too high and it can affect others' and its own SLO from fetching to much so we must promote sandbox entirely
-                    promote_vm_to_fast_tier(user_idle_vm_to_promote)
-                elif:
-                    # keep microVM on slow node but cores from fast tier
-                        if (strong_node.cpu_util < 0.90):
-                            give_strong_cores_to_vm(user_idle_vm_to_promote)
+    stragglers = slow_tier_vms_currently_running.get_user_idle_vms()
+    candidates = sorted(
+        (resident for resident in stragglers if resident.slo_forecast["predicted_miss"]),
+        key=lambda resident: resident.slo_forecast["projected_slack_seconds"],
+    )
+    for resident in candidates:
+        if resident.get_historical_bandwidth_usage() > high_bw_usage_guard:
+            promote_vm_to_fast_tier(resident)
+        elif strong_node.cpu_util < 0.90:
+            give_strong_cores_to_vm(resident)
 
 def new_session_placement(incoming_request):
-    # if we're not at capacity, put every tight SLO sessions on fast
-    if (fast_tier.capacity > memory_guard):
-        if (tight_SLO_workloads.contains(incoming_request.type)):
-            place_at_fast_tier(incoming_request)
-        elif (slow_tier_vms_currently_running.contains_straggler() == True): # since we're not at capacity and EVERY NEW SESSION IS AT SLO, check if we need to promote a straggler first, 
-            # then if we don't put new request at fast, if we do  promote straggler and put new request at slow tier
-            slow_tier_straggler_vm = slow_tier_vms_currently_running.get(slow_tier_vms_currently_running.contains_straggler().get())
-            promote(straggler)
-            place_at_slow_tier(incoming_request)
-    else:
-        # at capacity, if incoming is tight SLO, check if we can demote any user-idle. If not, put new request on slow tier
-        if (fast_tier_vms_currently_served.contains_user_idle_vm() == True):
-            # From those idle, get LRU one. Place new request at Fast tier
-            vm_to_demote = fast_tier_vms_currently_served.get_user_idle_vms().sort_by_longest_user_idle_time().get_head()
-            demote_vm_to_slow_tier(vm_to_demote)
-            place_at_fast_tier(incoming_request)
-        else:
-            place_at_slow_tier(incoming_request)
+    if fast_tier.has_room(incoming_request, memory_guard):
+        if incoming_request.type not in tight_SLO_workloads and slow_tier.has_room(incoming_request, memory_guard):
+            straggler = slow_tier_vms_currently_running.get_straggler()
+            # A promotion that only lends fast cores does not make a slow-tier RAM slot available.
+            if straggler and promote_vm_to_fast_tier(straggler):
+                place_at_slow_tier(incoming_request)
+                return True
+        place_at_fast_tier(incoming_request)
+        return True
+
+    if incoming_request.type in tight_SLO_workloads:
+        for resident in fast_tier_vms_currently_served.get_user_idle_vms().sort_by_longest_user_idle_time():
+            if (slow_tier.has_room(resident, memory_guard)
+                    and fast_tier.has_room_after_removing(resident, incoming_request, memory_guard)
+                    and demote_vm_to_slow_tier(resident)):
+                place_at_fast_tier(incoming_request)
+                return True
+
+    if slow_tier.has_room(incoming_request, memory_guard) or swap_best_running_vm_from_slow_tier_to_disk(incoming_request):
+        place_at_slow_tier(incoming_request)
+        return True
+
+    # Both tiers are full and no safe spill can make room. Leave the request queued.
+    return False
             
 def give_strong_cores_to_vm(vm_to_strengthen):
     vm_to_strenghten.compute = "strong"
+
+def swap_best_running_vm_from_slow_tier_to_disk(incoming_request):
+    for resident in slow_tier_vms_currently_running.sort_by_most_slo_slack():
+        # Skip candidates whose SLO slack cannot cover remaining work and disk spill/restore.
+        if (can_spill_without_slo_risk(resident)
+                and slow_tier.has_room_after_removing(resident, incoming_request, memory_guard)
+                and swap_off_to_disk(resident)):
+            return True
+    return False
+
+def can_spill_without_slo_risk(resident):
+    slack = resident.slo_forecast["projected_slack_seconds"]
+    spill_seconds = resident.estimate_spill_and_restore_seconds()
+    return slack is not None and spill_seconds is not None and spill_seconds <= slack
 
 def give_weak_cores_to_vm(vm_to_weaken):
     # keep microVM on fast node but use cores from slow tier
@@ -125,12 +156,14 @@ def give_weak_cores_to_vm(vm_to_weaken):
     vm_to_strenghten.compute = "weak"
 
 def promote_vm_to_fast_tier(vm_to_promote):
+    # Return True only after moving the resident's RAM to the fast tier.
     # check capacity of fast tier AND this VMs priority
     # even if we're at capacity, depending on priority we must demote someone to run this VM on the fast tier.
     if (vm_to_promote.priority == 0):
         # we must to everything to upgrade this vm
         if (fast_node_capacity < memory_guard):
             place_at_fast_tier(vm_to_promote)
+            return True
         else:
             # since its hight priority we have to demote based on our tiering heuristics:
             if (!fast_tier_vms_currently_served.get_user_idle_vms().isEmpty()):
@@ -138,15 +171,18 @@ def promote_vm_to_fast_tier(vm_to_promote):
                 fast_tier_vms_currently_served_and_user_idle = fast_tier_vms_currently_served.get(user_idle_vms).sort_by_longest_user_idle_time().pop()
                 demote_vm_to_slow_tier(fast_tier_vms_currently_served_and_user_idle)
                 place_at_fast_tier(vm_to_promote)
+                return True
             elif (!fast_tier_vms_currently_served.get_waiting_on_llm().isEmpty()):
                 # since we have no vms waiting on user input, look at second tier: those waiting on LLM inference
                 fast_tier_vms_currently_served_and_waiting_on_llm = fast_tier_vms_currenlty_served.get(waiting_on_llm).sort_by_longest_waiting_on_llm_inference().pop()
                 demote_vm_to_slow_tier(fst_tier_vms_currently_served_and_waiting_on_llm)
-                place_at_fast_tier(vm_to_promote)    
+                place_at_fast_tier(vm_to_promote)
+                return True
             else:
                 # we have only running CPU vms on fast tier -> just give strong cores and compute remotely for now. Mark for high migration priority
                 give_strong_cores_to_vm(vm_to_promote)
                 vm_to_promote.sandbox_promotion_priority = 0
+                return False
     elif (vm_to_promote.priority == 1)
 
 def demote_vm_to_slow_tier():
@@ -172,3 +208,4 @@ def place_at_slow_tier(incoming_request):
 
 if __name__ == __main__:
     main()
+    

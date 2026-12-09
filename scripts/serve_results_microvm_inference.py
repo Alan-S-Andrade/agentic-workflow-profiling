@@ -2,6 +2,7 @@
 """Serve recorded results inference and the associated tool actions over HTTP."""
 import argparse
 import json
+import math
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -10,15 +11,18 @@ from pathlib import Path
 def load_workflow(path):
     manifest = json.loads(path.read_text())
     turns = []
-    for event in manifest["events"]:
+    events = manifest["events"]
+    for index, event in enumerate(events):
+        wait_after = index + 1 < len(events) and event["step"] != events[index + 1]["step"]
         if event["kind"] == "inference":
             turns.append({"turn": len(turns) + 1, "step": event["step"],
                           "phase": event["phase"], "inference_seconds": event["seconds"],
+                          "wait_after_inference": wait_after,
                           "recording": event.get("recording"), "actions": []})
         else:
             if not turns:
                 raise ValueError(f"{path}: tool action precedes first inference")
-            turns[-1]["actions"].append(event)
+            turns[-1]["actions"].append({**event, "wait_after_action": wait_after})
     if not turns:
         raise ValueError(f"{path}: no inference turns")
     for current, following in zip(turns, turns[1:]):
@@ -38,7 +42,8 @@ class InferenceHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/healthz":
-            self.send_json(200, {"ok": True, "sessions": len(self.server.workflows)})
+            self.send_json(200, {"ok": True, "sessions": len(self.server.workflows), "recorded_step_pacing": True,
+                                 "network_delay_seconds": self.server.network_delay_seconds})
         else:
             self.send_json(404, {"error": "not found"})
 
@@ -64,7 +69,7 @@ class InferenceHandler(BaseHTTPRequestHandler):
             self.send_json(404, {"error": "unknown session, trace revision, or turn"})
             return
         result = workflow[1][turn - 1]
-        time.sleep(result["inference_seconds"])
+        time.sleep(result["inference_seconds"] + self.server.network_delay_seconds)
         self.send_json(200, result)
 
     def log_message(self, format, *args):
@@ -74,7 +79,8 @@ class InferenceHandler(BaseHTTPRequestHandler):
 class InferenceServer(ThreadingHTTPServer):
     request_queue_size = 512
 
-    def __init__(self, address, manifests):
+    def __init__(self, address, manifests, network_delay_seconds=0.0):
+        self.network_delay_seconds = network_delay_seconds
         self.workflows = {}
         for path in manifests:
             session, trace_id, turns = load_workflow(path)
@@ -90,15 +96,20 @@ def main():
     parser.add_argument("--host", required=True)
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--workload", action="append", help="serve only this workload, repeatable")
+    parser.add_argument("--network-delay-ms", type=float, default=0,
+                        help="additional delay per inference request, in milliseconds")
     args = parser.parse_args()
+    if not math.isfinite(args.network_delay_ms) or args.network_delay_ms < 0:
+        parser.error("network delay must be finite and nonnegative")
     inventory = json.loads((args.catalog / "inventory.json").read_text())
     if args.workload:
         unknown = set(args.workload) - {row["workload"] for row in inventory}
         if unknown:
             parser.error(f"workloads missing from catalog: {', '.join(sorted(unknown))}")
         inventory = [row for row in inventory if row["workload"] in args.workload]
-    with InferenceServer((args.host, args.port), [args.catalog / row["manifest"] for row in inventory]) as server:
-        print(f"Serving {len(server.workflows)} replay sessions on {args.host}:{args.port}", flush=True)
+    with InferenceServer((args.host, args.port), [args.catalog / row["manifest"] for row in inventory],
+                         args.network_delay_ms / 1000) as server:
+        print(f"Serving {len(server.workflows)} replay sessions on {args.host}:{server.server_port}", flush=True)
         server.serve_forever()
 
 
