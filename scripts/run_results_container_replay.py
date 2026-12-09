@@ -189,6 +189,47 @@ def inference_endpoint(stack, network, sources, supplied):
     return f"http://{gateway}:{server.server_port}/v1/inference"
 
 
+def record_full_cohort(report, record):
+    if not record["complete"] or len(record["containers"]) != len(report["selected_sessions"]):
+        return
+    totals = record["totals_of_readable_containers"]
+    memory_totals = {**totals, "private_resident_bytes": totals["private_clean_bytes"] + totals["private_dirty_bytes"],
+                     "shared_resident_bytes": totals["shared_clean_bytes"] + totals["shared_dirty_bytes"]}
+    snapshot = {"elapsed_seconds": record["elapsed_seconds"], "scan_seconds": record["scan_seconds"],
+                "containers": len(record["containers"]), "process_memory": memory_totals}
+    full = report.setdefault("full_cohort", {"complete_memory_samples": 0, "complete_page_samples": 0})
+    full["complete_memory_samples"] += 1
+    if totals["rss_bytes"] > full.get("peak_rss", {}).get("process_memory", {}).get("rss_bytes", -1):
+        full["peak_rss"] = snapshot
+
+    physical = record.get("physical_pages", {})
+    if not physical.get("complete"):
+        return
+    pages = {key: value for key, value in physical.items() if key != "complete"}
+    size = report["page_size_bytes"]
+    memory = {key.removesuffix("_pages") + "_bytes": value * size for key, value in pages.items()
+              if key.endswith("_pages")}
+    memory["extra_container_page_reference_bytes"] = pages["extra_container_page_references"] * size
+    physical_snapshot = {**snapshot, "physical_pages": pages, "physical_bytes": memory}
+    if "page_attribution" in record:
+        physical_snapshot["mapping_origins"] = [
+            {**origin, **{field.removesuffix("_pages") + "_bytes": origin[field] * size
+                          for field in ("unique_pages", "single_container_pages", "cross_container_shared_pages")},
+             "cross_container_shared_with_same_mapping_bytes": origin["cross_container_shared_with_same_mapping"] * size}
+            for origin in record["page_attribution"]
+        ]
+        for key in ("shared_page_kernel_flags", "shared_page_kernel_flags_error"):
+            if key in record:
+                physical_snapshot[key] = record[key]
+    full["complete_page_samples"] += 1
+    if totals["rss_bytes"] > full.get("peak_rss_with_pages", {}).get("process_memory", {}).get("rss_bytes", -1):
+        full["peak_rss_with_pages"] = physical_snapshot
+    previous = full.get("peak_shared_physical_pages", {}).get("physical_pages", {})
+    if pages["cross_container_shared_pages"] > previous.get("cross_container_shared_pages", -1):
+        full["peak_shared_physical_pages"] = physical_snapshot
+    full["last_complete_page_sample"] = physical_snapshot
+
+
 def sample_batch(active, states, stream, elapsed, report, page_sampler):
     started = time.monotonic()
     totals = Counter()
@@ -224,17 +265,27 @@ def sample_batch(active, states, stream, elapsed, report, page_sampler):
             peaks = report["simultaneous_peaks"]
             for metric in ("pss_bytes", "rss_bytes"):
                 peaks[metric] = max(peaks.get(metric, 0), totals[metric])
-        record = {"elapsed_seconds": elapsed, "scan_seconds": time.monotonic() - started,
-                  "complete": complete,
+        record = {"elapsed_seconds": elapsed, "complete": complete,
                   "totals_of_readable_containers": totals, "containers": rows}
         if cohort is not None:
             counts = cohort.counts()
+            counts["extra_container_page_references"] = (
+                sum(row.get("unique_mapped_pages", 0) for row in rows) - counts["unique_mapped_pages"]
+            )
             record["physical_pages"] = {"complete": pages_complete, **counts}
+            if cohort.mappings is not None and pages_complete:
+                record["page_attribution"] = cohort.attribution()
+                try:
+                    record["shared_page_kernel_flags"] = cohort.shared_page_flags()
+                except OSError as exc:
+                    record["shared_page_kernel_flags_error"] = str(exc)
             if pages_complete:
                 peaks = report["physical_page_peaks"]
                 for key, value in counts.items():
                     peaks[key] = max(peaks.get(key, 0), value)
                 report["peak_page_sample_containers"] = max(report["peak_page_sample_containers"], len(rows))
+        record["scan_seconds"] = time.monotonic() - started
+        record_full_cohort(report, record)
         stream.write(json.dumps(record) + "\n")
 
 
@@ -249,7 +300,8 @@ def run(args, sessions):
         except ImportError as exc:
             raise ValueError("physical page sampling requires NumPy in the host sampler's Python") from exc
         require_pagemap()
-        page_sampler = PhysicalPages
+        def page_sampler():
+            return PhysicalPages(attribute=args.page_attribution)
     images = {}
     rng = random.Random(args.seed)
     order = sorted(sessions)
@@ -278,10 +330,12 @@ def run(args, sessions):
     report = {"workload": args.workload, "seed": args.seed, "selected_sessions": order,
               "storage_driver": storage, "sample_interval_seconds": args.sample_seconds,
               "user_wait": args.user_wait, "inference": "external" if args.inference_endpoint else "local",
-              "sessions": {}, "simultaneous_peaks": {}, "peak_observed_containers": 0, "flood": args.flood}
+              "sessions": {}, "simultaneous_peaks": {}, "peak_observed_containers": 0, "flood": args.flood,
+              "full_cohort": {"complete_memory_samples": 0, "complete_page_samples": 0}}
     if page_sampler:
         report.update(page_size_bytes=PAGE_SIZE, physical_page_peaks={},
-                      page_sharing_interval_seconds=args.page_sharing_seconds, peak_page_sample_containers=0)
+                      page_sharing_interval_seconds=args.page_sharing_seconds, peak_page_sample_containers=0,
+                      page_attribution=args.page_attribution)
     active = []
     report_path = args.output / "summary.json"
     with (args.output / "memory.jsonl").open("w", buffering=1) as stream, ExitStack() as stack:
@@ -380,6 +434,8 @@ def main():
     parser.add_argument("--flood", action="store_true", help="stage the whole workload, then start replay together")
     parser.add_argument("--page-sharing-seconds", type=float,
                         help="sample shared physical frames at this interval (host CAP_SYS_ADMIN and NumPy)")
+    parser.add_argument("--page-attribution", action="store_true",
+                        help="break down physical page samples by mapping path, mode, and pagemap class")
     parser.add_argument("--sample-seconds", type=float, default=1)
     parser.add_argument("--timeout", type=float, help="optional per-container timeout in seconds")
     parser.add_argument("--seed", type=int, default=0)
@@ -394,6 +450,8 @@ def main():
     if (args.page_sharing_seconds is not None and
             (not math.isfinite(args.page_sharing_seconds) or args.page_sharing_seconds <= 0)):
         parser.error("--page-sharing-seconds must be positive")
+    if args.page_attribution and args.page_sharing_seconds is None:
+        parser.error("--page-attribution requires --page-sharing-seconds")
     numbers = (args.sample_seconds, args.launch_gap_min, args.launch_gap_max)
     if (not all(map(math.isfinite, numbers)) or args.sample_seconds <= 0 or
             (args.timeout is not None and (not math.isfinite(args.timeout) or args.timeout <= 0)) or

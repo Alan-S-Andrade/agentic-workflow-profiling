@@ -325,6 +325,56 @@ change or migrate during the scan, and its `scan_seconds` records the duration.
 These counts cover present mapped pages in resident VMAs. Unmapped page cache
 and swapped-out pages are outside the count.
 
+Add `--page-attribution` to retain a mapping breakdown with each complete
+physical sample in `memory.jsonl`. Each row gives the file path or anonymous
+mapping label, the virtual mapping mode, the pagemap class, and distinct
+physical frame counts for that mapping. The row distinguishes frames
+shared anywhere in the cohort from those shared by at least two containers
+under the same path, mode, and class. A frame may appear in multiple rows if
+it has different mapping names or modes. Use the cohort totals for unique
+physical pages. `single_container_pages` means the frame was seen in
+exactly one sampled container. Linux's per-process `Private_Clean` and
+`Private_Dirty` count a different property, and `MAP_PRIVATE` describes the
+virtual mapping mode. For example, several private mappings of a library can
+point to the same physical frames. Raw PFNs are kept only during the scan.
+The breakdown also reports how many cohort-shared frames have the kernel's
+anonymous, swap-backed, KSM or zero-page flags. Flags can overlap and are
+read at the end of the scan.
+
+This lists the top shared mappings from the last complete 50-container
+attribution sample:
+
+```bash
+jq -c 'select((.containers | length) == 50 and .page_attribution != null)
+  | .page_attribution[:10]' traces/tau2-physical-sharing/memory.jsonl | tail -n 1 | jq .
+```
+
+The workload's `summary.json` includes full-cohort sample counts and the
+peak RSS sample under `full_cohort`. If physical sampling is enabled, it
+also includes the peak RSS sample with a complete PFN scan, the peak
+cross-container sharing sample, and the last complete PFN sample. Each
+of those snapshots keeps its own process statistics, physical frame counts
+and bytes, and mapping origins when attribution is enabled. The peak RSS
+sample with a PFN scan may occur at a different time from the overall peak
+RSS sample.
+
+To run all six workloads sequentially with page attribution enabled,
+start the batch from the repository root with a fresh output directory:
+
+```bash
+sudo /usr/bin/python3 -B scripts/run_results_container_flood.py --output traces/container-flood-all
+```
+
+The batch reads the catalog from `traces/results-inference-catalog` and
+looks for fixtures in
+`traces/container-fixtures/<workload>.json` or
+`traces/container-fixtures/<workload>/fixtures.json`. It also recognizes
+the prepared tau2 fixtures at `traces/container-tau2-fixtures/fixtures.json`.
+See `batch-summary.json` for workload status and each workload directory
+for its detailed report. A failed workload is recorded and the next one
+starts after the runner exits. The command returns a failure status if any
+workload failed.
+
 ### Client frequency policy
 
 On the client, install the persistent CPUFreq policy. It pins both limits
