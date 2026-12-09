@@ -143,7 +143,7 @@ def run_tenant(tenant_id, queue, args, results_q):
         seen_timeout = False
         try:
             admission_start = time.monotonic()
-            while mem_available_frac() < args["min_mem_frac"]:
+            while mem_available_frac(args.get("vm_mem_node", 0)) < args["min_mem_frac"]:
                 if capacity and time.monotonic() - admission_start >= args["admission_timeout_s"]:
                     raise TimeoutError("Grace memory admission deadline")
                 time.sleep(2)

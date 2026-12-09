@@ -1,5 +1,7 @@
 # Vista Qwen static KV experiment
 
+For a standalone x86_64 A100 host, use the local scripts in [a100/README.md](a100/README.md).
+
 This directory contains the Vista job scripts, SWE-bench runner, configs,
 microVM support, and result analysis copied from `../../ncar_run/sdebench-mt`.
 
