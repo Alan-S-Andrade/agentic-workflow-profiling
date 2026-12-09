@@ -38,7 +38,7 @@ def kv_block_tokens(run):
     return vllm_log_value(run, r"Setting attention block size to (\d+) tokens") or 16
 
 
-def tenant_kv(ev, sample_t, block):
+def tenant_kv(ev, sample_t, block, kv_bytes_per_token=KV_BYTES_PER_TOKEN):
     """Per-conversation KV view built from each tenant's own call log.
 
     footprint      = prompt+completion tokens of the conversation's latest call (its history,
@@ -81,14 +81,14 @@ def tenant_kv(ev, sample_t, block):
         "evicted_frac": n_evict / n_pairs if n_pairs else float("nan"),
         "recomputed_Mtok": lost_tok / 1e6 if n_pairs else float("nan"),
         "align_recompute_Mtok": align_tok / 1e6 if n_pairs else float("nan"),
-        "conv_kv_p50_gib": np.percentile(per_conv, 50) * KV_BYTES_PER_TOKEN / 2**30 if per_conv else float("nan"),
-        "conv_kv_max_gib": max(per_conv) * KV_BYTES_PER_TOKEN / 2**30 if per_conv else float("nan"),
+        "conv_kv_p50_gib": np.percentile(per_conv, 50) * kv_bytes_per_token / 2**30 if per_conv else float("nan"),
+        "conv_kv_max_gib": max(per_conv) * kv_bytes_per_token / 2**30 if per_conv else float("nan"),
         "ws_max_ktok": ws.max() / 1e3 if len(ws) else float("nan"),
         "_ws": ws,
     }
 
 
-def summarize(d, block=16):
+def summarize(d, block=16, kv_bytes_per_token=KV_BYTES_PER_TOKEN):
     res, samples = rows(d / "results.jsonl"), rows(d / "samples.jsonl")
     ev = [e for f in (d / "tenants").glob("*/*.events.jsonl") for e in rows(f)]
     llm = [e for e in ev if e["kind"] == "llm" and e.get("ok")]
@@ -123,14 +123,19 @@ def summarize(d, block=16):
         "vmm_rss_mean_mb": np.mean(active_vmm) if active_vmm else float("nan"),
         "host_avail_min_gb": min(s["mem_avail_kb"] for s in samples) / 2**20 if samples else float("nan"),
         "_samples": samples,
-    } | tenant_kv(ev, np.array([x["t"] for x in samples]) if samples else np.array([]), block)
+    } | tenant_kv(ev, np.array([x["t"] for x in samples]) if samples else np.array([]), block, kv_bytes_per_token)
 
 
 def main(run):
     run = Path(run)
     dirs = sorted([p for p in run.glob("N*") if (p / "config.json").exists()], key=lambda p: int(p.name[1:]))
     block = kv_block_tokens(run)
-    S = [summarize(d, block) for d in dirs]
+    dtype_file = run / "kv_dtype.txt"
+    if not dtype_file.exists() and dirs:
+        dtype_file = dirs[0] / "kv_dtype.txt"
+    kv_dtype = dtype_file.read_text().strip() if dtype_file.exists() else "fp8"
+    kv_bytes_per_token = KV_BYTES_PER_TOKEN * (2 if kv_dtype == "auto" else 1)
+    S = [summarize(d, block, kv_bytes_per_token) for d in dirs]
     cols = [k for k in S[0] if not k.startswith("_")] if S else []
     lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     for s in S:

@@ -1,4 +1,5 @@
 """Write configs/mini.yaml = mini-swe-agent's SWE-bench benchmark config + local overrides."""
+import os
 import sys
 from pathlib import Path
 import yaml
@@ -18,7 +19,7 @@ base["model"].update(
         "api_key": "EMPTY",
         "temperature": 0.6,
         "top_p": 0.95,
-        "max_tokens": 16384,
+        "max_tokens": int(os.environ.get("MAX_OUTPUT_TOKENS", "16384")),
         "drop_params": True,
         "timeout": 1800,
         "num_retries": 2,

@@ -49,8 +49,9 @@ class MicroVM:
         with open(upper, "wb") as f:
             f.truncate(self.upper_gb << 30)  # sparse
         subprocess.run(["mkfs.ext4", "-q", "-F", "-b", "4096", "-E", "lazy_itable_init=1,lazy_journal_init=1", str(upper)], check=True)
+        console = "ttyS0" if os.uname().machine == "x86_64" else "ttyAMA0"
         cmd = [str(CH_BIN), "--kernel", str(KERNEL),
-               "--cmdline", "console=ttyAMA0 root=/dev/vda ro rootfstype=ext4 init=/sbin/replay-init quiet",
+               "--cmdline", f"console={console} root=/dev/vda ro rootfstype=ext4 init=/sbin/replay-init quiet",
                "--disk", f"path={self.rootfs},readonly=on,image_type=raw", f"path={upper},image_type=raw",
                "--cpus", f"boot={self.vcpus}", "--memory", f"size={self.mem_mb}M",
                "--vsock", f"cid=3,socket={self.vsock_path}",
