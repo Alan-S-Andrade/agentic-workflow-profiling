@@ -3,4 +3,4 @@ Description=Set results client NUMA CPU frequency limits
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 /usr/local/sbin/results-numa-frequency --apply
+ExecStart=/usr/bin/python3 /usr/local/sbin/results-numa-frequency --apply --node0-mhz 2400 --node1-mhz 1600

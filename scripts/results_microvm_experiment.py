@@ -30,14 +30,24 @@ def host_memory():
     return info["MemTotal"], info["MemTotal"] - info["MemAvailable"]
 
 
+def replay_disk(manifest):
+    raw = manifest.with_name("disk.ext4")
+    return raw if raw.is_file() else raw.with_suffix(".ext4.zst")
+
+
 def prepared_sessions(catalogs):
     workloads = {}
     for catalog in catalogs:
-        for row in read_json(catalog / "inventory.json"):
-            disk = (catalog / row["manifest"]).with_name("disk.ext4")
-            if not disk.is_file():
-                disk = disk.with_suffix(".ext4.zst")
-            if row["status"] == "built" and disk.is_file():
+        inventory = catalog / "inventory.json"
+        if inventory.is_file():
+            entries = ((row, catalog / row["manifest"]) for row in read_json(inventory)
+                       if row["status"] == "built")
+        else:
+            entries = ((read_json(manifest), manifest) for manifest in sorted(catalog.rglob("manifest.json"))
+                       if replay_disk(manifest).is_file())
+        for row, manifest in entries:
+            disk = replay_disk(manifest)
+            if disk.is_file():
                 workloads.setdefault(row["workload"], {}).setdefault(row["session"], disk)
     return workloads
 
@@ -68,15 +78,16 @@ def profile(args, workloads, rng):
         (args.output / "profiles.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
-def outstanding(active):
-    reserved = 0
+def active_memory(active):
+    resident_total = reserved = 0
     for _proc, output, reservation in active.values():
         try:
             resident = read_json(output / "memory.json")["resident_bytes"]
         except FileNotFoundError:
             resident = 0
+        resident_total += resident
         reserved += max(0, reservation - resident)
-    return reserved
+    return resident_total, reserved
 
 
 def run(args, sessions, rng):
@@ -109,7 +120,8 @@ def run(args, sessions, rng):
                             failed.append(session)
                         del active[session]
                 _, used = host_memory()
-                projected = used + outstanding(active) + reservation
+                _, reserved = active_memory(active)
+                projected = used + reserved + reservation
                 if used >= GUARD_BYTES and active:
                     session = next(reversed(active))
                     proc = active[session][0]

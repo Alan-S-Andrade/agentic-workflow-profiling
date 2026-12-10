@@ -17,14 +17,29 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
+from numa_cpu_frequency_policy import parse_cpu_list
+from results_managed_vmm import ManagedVMM
+
 ROOT = Path(__file__).resolve().parent
+
+
+def replay_assets():
+    hypervisor = os.environ.get("CLOUD_HYPERVISOR_BIN", str(ROOT / ".tools/cloud-hypervisor"))
+    kernel = Path(os.environ.get("MICROVM_KERNEL", ROOT / "microvm-assets/vmlinuz"))
+    initramfs = Path(os.environ.get("MICROVM_INITRAMFS", f"/boot/initrd.img-{os.uname().release}"))
+    if not shutil.which(hypervisor):
+        raise ValueError(f"Cloud Hypervisor is missing or is not executable: {hypervisor}")
+    for path in (kernel, initramfs):
+        if not path.is_file():
+            raise ValueError(f"required file missing: {path}")
+    return hypervisor, kernel, initramfs
 
 
 class InferenceRelay(BaseHTTPRequestHandler):
     """Forward HTTP from the guest TAP to the distinct inference server."""
 
     def do_POST(self):
-        if self.path != "/v1/inference":
+        if self.path not in ("/v1/inference", "/v1/progress"):
             self.send_error(404)
             return
         try:
@@ -34,8 +49,36 @@ class InferenceRelay(BaseHTTPRequestHandler):
         except (TypeError, ValueError):
             self.send_error(400, "Invalid inference body size")
             return
-        request = Request(self.server.endpoint, self.rfile.read(size),
-                          {"Content-Type": "application/json"})
+        body = self.rfile.read(size)
+        if self.path == "/v1/progress":
+            if self.server.progress_log is None:
+                self.send_error(404)
+                return
+            try:
+                entry = json.loads(body)
+                if (entry["event"] not in ("start", "finish")
+                        or entry["phase"] not in ("inference", "tool", "user_wait")
+                        or type(entry["index"]) is not int or entry["index"] < 0):
+                    raise ValueError
+            except (TypeError, ValueError, KeyError):
+                self.send_error(400, "Invalid live progress event")
+                return
+            entry["monotonic_seconds"] = time.monotonic()
+            with self.server.progress_log.open("a") as log:
+                log.write(json.dumps(entry) + "\n")
+            self.send_response(204)
+            self.end_headers()
+            return
+        if self.server.turn_log is not None:
+            try:
+                turn = json.loads(body).get("turn")
+            except (ValueError, AttributeError):
+                turn = None
+            if type(turn) is int:
+                entry = {"turn": turn, "monotonic_seconds": time.monotonic()}
+                with self.server.turn_log.open("a") as log:
+                    log.write(json.dumps(entry) + "\n")
+        request = Request(self.server.endpoint, body, {"Content-Type": "application/json"})
         try:
             with build_opener(ProxyHandler({})).open(request, timeout=900) as response:
                 status, payload = response.status, response.read()
@@ -122,7 +165,7 @@ def unused_subnet():
 
 
 @contextmanager
-def inference_network(remote, outbound=False):
+def inference_network(remote, outbound=False, turn_log=None, progress_log=None):
     tap = f"rvmt{os.getpid()}"[:15]
     server = server_thread = firewall_rule = None
     tap_created = False
@@ -139,6 +182,8 @@ def inference_network(remote, outbound=False):
             sudo("ip", "link", "set", tap, "up")
         server = ThreadingHTTPServer((gateway, 0), InferenceRelay)
         server.endpoint = remote
+        server.turn_log = turn_log
+        server.progress_log = progress_log
         if outbound:
             with open("/tmp/results-microvm-forwarding.lock", "a+") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
@@ -220,6 +265,11 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--cpus", type=int, default=2, help="guest vCPU count")
     parser.add_argument("--memory-mib", type=int, default=2048)
+    parser.add_argument("--cpu-node", type=int, help="run VMM threads on this host NUMA node's allowed CPUs")
+    parser.add_argument("--memory-node", type=int, help="bind VMM allocations to this host NUMA node")
+    parser.add_argument("--prefault", action="store_true", help="populate guest RAM at VM startup")
+    parser.add_argument("--log-turn-arrivals", action="store_true", help="record host timestamps for inference requests")
+    parser.add_argument("--managed-placement", action="store_true", help="enable phase telemetry and placement control")
     parser.add_argument("--timeout", type=float, default=3600, help="whole VM timeout in seconds")
     parser.add_argument("--inference-endpoint", default=os.environ.get("RESULTS_INFERENCE_ENDPOINT"),
                         help="server's /v1/inference URL (or RESULTS_INFERENCE_ENDPOINT)")
@@ -234,14 +284,32 @@ def main():
         parser.error("CPU count, memory, and timeout must be positive")
     if args.process_profile and not args.session_manifest:
         parser.error("--process-profile requires a shared-boot session manifest")
-    hypervisor = os.environ.get("CLOUD_HYPERVISOR_BIN", str(ROOT / ".tools/cloud-hypervisor"))
-    kernel = Path(os.environ.get("MICROVM_KERNEL", ROOT / "microvm-assets/vmlinuz"))
-    initramfs = Path(os.environ.get("MICROVM_INITRAMFS", f"/boot/initrd.img-{os.uname().release}"))
-    for path in (args.disk, kernel, initramfs):
-        if not path.is_file():
-            parser.error(f"required file missing: {path}")
+    if args.managed_placement and (args.cpu_node not in (0, 1) or args.memory_node not in (0, 1) or not args.user_wait):
+        parser.error("managed placement requires --cpu-node and --memory-node on nodes 0/1 and --user-wait")
+    try:
+        hypervisor, kernel, initramfs = replay_assets()
+    except ValueError as exc:
+        parser.error(str(exc))
+    if not args.disk.is_file():
+        parser.error(f"required file missing: {args.disk}")
     if not os.access("/dev/kvm", os.R_OK | os.W_OK):
         parser.error("/dev/kvm must be readable and writable")
+    prefix = []
+    nodes = Path("/sys/devices/system/node")
+    if not args.managed_placement and args.cpu_node is not None:
+        try:
+            cpus = parse_cpu_list((nodes / f"node{args.cpu_node}/cpulist").read_text())
+        except OSError as exc:
+            parser.error(str(exc))
+        allowed = sorted(cpus & os.sched_getaffinity(0))
+        if not allowed:
+            parser.error(f"no allowed CPUs on NUMA node {args.cpu_node}")
+        prefix += ["taskset", "--cpu-list", ",".join(map(str, allowed))]
+    if not args.managed_placement and args.memory_node is not None:
+        if args.memory_node not in parse_cpu_list((nodes / "online").read_text()):
+            parser.error(f"memory node {args.memory_node} is offline")
+        prefix += ["numactl", f"--membind={args.memory_node}"]
+    signal.signal(signal.SIGTERM, stop_guest)
     try:
         url = urlsplit(args.inference_endpoint)
         if (url.scheme not in ("http", "https") or not url.hostname or url.path != "/v1/inference"
@@ -362,30 +430,45 @@ def main():
         descriptor = json.loads(read_disk(disk, "manifest.json"))
         if "trace_id" not in descriptor or "events" in descriptor:
             parser.error("rebuild this disk with the network inference builder")
+        if args.managed_placement and not args.session_manifest:
+            source = ROOT / "results_microvm_guest.py"
+            for operation in ("rm /results-replay/guest.py", f'write "{source}" /results-replay/guest.py'):
+                subprocess.run(["debugfs", "-w", "-R", operation, str(disk)], check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            if read_disk(disk, "guest.py") != source.read_text():
+                raise RuntimeError("could not install live progress driver on the private replay disk")
         if (args.profile_first_turn or args.user_wait) and (
             "results_replay_profile" not in read_disk(disk, "guest.py")
         ):
             parser.error("rebuild this disk to enable profiling and user pacing")
-    except (KeyError, OSError, ValueError, subprocess.SubprocessError) as exc:
+    except (KeyError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
+    memory = f"size={args.memory_mib}M" + (",prefault=on" if args.prefault else "")
     command = [
-        hypervisor, "--kernel", str(kernel), "--initramfs", str(initramfs),
+        *prefix, hypervisor, "--kernel", str(kernel), "--initramfs", str(initramfs),
         "--disk", f"path={disk},image_type=raw",
         "--cpus", f"boot={args.cpus},max={args.cpus}",
-        "--memory", f"size={args.memory_mib}M",
+        "--memory", memory,
         "--console", "off", "--serial", f"file={output / 'serial.log'}",
     ]
     failure = None
-    signal.signal(signal.SIGTERM, stop_guest)
     with (output / "vmm.log").open("w") as log:
         try:
-            with inference_network(args.inference_endpoint, outbound=bool(args.session_manifest)) as (tap, params):
+            turn_log = output / "turn-arrivals.jsonl" if args.log_turn_arrivals else None
+            with inference_network(args.inference_endpoint, outbound=bool(args.session_manifest),
+                                   turn_log=turn_log,
+                                   progress_log=output / "progress.jsonl" if args.managed_placement else None) as (tap, params):
                 cmdline = f"root=/dev/vda rootfstype=ext4 rw init=/results-replay/init console=ttyS0 panic=1 {params}"
                 cmdline += (f" results_replay_profile={int(args.profile_first_turn)}"
                             f" results_replay_user_wait={int(args.user_wait)} results_replay_seed={args.seed}"
-                            f" results_replay_process_profile={int(args.process_profile)}")
-                run_vmm([*command, "--net", f"tap={tap}", "--cmdline", cmdline],
-                        log, output, args.timeout)
+                            f" results_replay_process_profile={int(args.process_profile)}"
+                            f" results_replay_live_progress={int(args.managed_placement)}")
+                command += ["--net", f"tap={tap}", "--cmdline", cmdline]
+                if args.managed_placement:
+                    vm = ManagedVMM(output, hypervisor, args.memory_mib, args.cpu_node, args.memory_node, log)
+                    vm.run(command, args.timeout)
+                else:
+                    run_vmm(command, log, output, args.timeout)
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
             failure = str(exc)
     try:

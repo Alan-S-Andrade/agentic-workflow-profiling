@@ -85,11 +85,27 @@ python3 profile_random_microvm_sessions.py
 
 The command starts a local recorded-inference server, boots each session from
 the shared image, and saves `tool-side-profile/selection.json`, `README.md`,
-`summary.json`, `actions.jsonl`, and raw
-`runs/<workload>/<trace_id>/vm-*/process-events.jsonl`. The selection file
+`summary.json`, `actions.jsonl`, `tool-family-analysis.json`,
+`TOOL_FAMILY_ANALYSIS.md`, and a combined `result.json` containing the
+selection, completed sessions, remaining sessions, profile summary, family
+analysis, and actions.
+Raw process events are under `runs/<workload>/<trace_id>/vm-*/process-events.jsonl`.
+The selection file
 records the random seed and all 50 session IDs. Use `--seed 42` to repeat a
 selection or `--dry-run` to inspect one without starting VMs. Use `--count 5`
 for one randomly selected session per workload.
+
+After stopping a run, profile five unrun sessions from each of Harvey Labs,
+Tau2 Bench, and Terminal Bench within the saved selection:
+
+```bash
+python3 profile_random_microvm_sessions.py --extend-unrun 5 \
+  --workload harvey-labs --workload tau2-bench --workload terminal-bench
+```
+
+The extension saves its own selection and replay report, appends each completed
+session to `tool-side-profile/replay-report.json`, and rebuilds the aggregate
+analysis as results arrive. Add `--dry-run` to preview the next sessions.
 
 Each action records the original tool request, shell command text, process
 arguments and parent IDs, guest CPU seconds for each process, and a coarse tool
