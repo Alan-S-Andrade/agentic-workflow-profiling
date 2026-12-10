@@ -1,10 +1,13 @@
 """Replay a baked manifest inside a Cloud Hypervisor guest."""
 import json
+import fcntl
 import math
 import os
+import pwd
 import random
 import resource
 import subprocess
+import sys
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -61,10 +64,13 @@ def adapter_tool(adapter, event):
     return result
 
 
-def replay(manifest, config):
+def replay(manifest, config, *, sync=os.sync, hold=None, before_hold=None):
     runtime = manifest["runtime"]
     cwd = runtime.get("workdir", "/")
-    env = {**os.environ, **runtime.get("env", {})}
+    # Docker supplies HOME from the selected user even when Config.Env omits
+    # it. A bare VM init does not; FreeCAD's Python initialization crashes
+    # without it. Explicit recorded environment settings take precedence.
+    env = {**os.environ, 'HOME': pwd.getpwuid(os.getuid()).pw_dir, **runtime.get("env", {})}
     endpoint = config["results_replay_endpoint"]
     profile = config.get("results_replay_profile") == "1"
     user_wait = config.get("results_replay_user_wait") == "1"
@@ -75,6 +81,11 @@ def replay(manifest, config):
               if config.get("results_replay_process_profile") == "1" else None)
     start = time.monotonic()
     adapter = None
+    page_snapshots = config.get('results_replay_page_snapshots') == '1'
+
+    def capture(label):
+        if page_snapshots:
+            subprocess.run([sys.executable, str(ROOT / 'page-snapshot.py'), endpoint, label], check=True)
 
     def emit(event, phase, turn, **data):
         body = json.dumps({"event": event, "phase": phase, "index": phase_index,
@@ -101,7 +112,7 @@ def replay(manifest, config):
     def wait_for_user(timings, turn):
         delay = rng.uniform(180, 300)
         timings.write(json.dumps({"kind": "user_wait", "turn": turn, "seconds": delay}) + "\n")
-        os.sync()
+        sync()
         with phase("user_wait", turn, scheduled_seconds=delay):
             time.sleep(delay)
 
@@ -110,6 +121,7 @@ def replay(manifest, config):
             adapter = subprocess.Popen(
                 runtime["adapter"], cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
             )
+        capture('ready')
         with (ROOT / "timings.jsonl").open("w", buffering=1) as timings:
             turn = 1
             action_number = 0
@@ -145,17 +157,28 @@ def replay(manifest, config):
                     if live_progress and user_wait and event["wait_after_action"]:
                         wait_for_user(timings, turn)
                 seen_agent |= reply["phase"] == "agent"
+                if turn == 1 or turn % 10 == 0:
+                    capture(f'turn-{turn}')
                 if reply.get("done") or (profile and seen_agent):
-                    os.sync()
+                    capture('finished')
+                    sync()
                     break
                 if user_wait and not live_progress and seen_agent and reply.get("next_phase") == "agent":
                     wait_for_user(timings, turn)
                 turn += 1
+        replay_finished = time.monotonic()
+        if before_hold is not None:
+            before_hold()
+            sync()
+        if hold is not None:
+            hold()
         if adapter:
             adapter.stdin.close()
             if adapter.wait(timeout=30):
                 raise RuntimeError("tool adapter exited unsuccessfully")
         return {"status": "completed", "end_to_end_seconds": time.monotonic() - start,
+                "active_replay_seconds": replay_finished - start,
+                "resident_hold_seconds": time.monotonic() - replay_finished,
                 "first_turn_profile": profile}
     finally:
         if adapter and adapter.poll() is None:
@@ -165,10 +188,55 @@ def replay(manifest, config):
 
 def main():
     manifest = json.loads((ROOT / "manifest.json").read_text())
+    observers = []
+    def stop_observers():
+        failures=[]
+        for process in reversed(observers):
+            if process.poll() is None:
+                process.terminate()
+            try:
+                if process.wait(timeout=120):failures.append(process.pid)
+            except subprocess.TimeoutExpired:
+                process.kill();process.wait();failures.append(process.pid)
+        observers.clear()
+        if failures:raise RuntimeError(f'guest runtime observer failed: {failures}; see observation stderr')
     try:
-        summary = replay(manifest, connect_inference())
+        config = connect_inference()
+        if config.get('results_replay_tool_observation') == '1':
+            log = (ROOT/'observation-stderr.log').open('w')
+            tracer = subprocess.Popen([sys.executable,str(ROOT/'process-trace.py')],
+                                      env={**os.environ,'RESULTS_EXEC_ONLY':'1'},stdout=log,stderr=log)
+            observers.append(tracer)
+            deadline=time.monotonic()+30
+            while not (ROOT/'process-profile-ready.json').exists():
+                if tracer.poll() is not None or time.monotonic()>deadline:
+                    raise RuntimeError('exec observer failed to become ready')
+                time.sleep(.1)
+            ready=json.loads((ROOT/'process-profile-ready.json').read_text())
+            if ready['status']!='ready':raise RuntimeError(str(ready))
+            observers.append(subprocess.Popen([sys.executable,str(ROOT/'runtime-observer.py'),
+                                                config['results_replay_endpoint']],stdout=log,stderr=log))
+        def hold():
+            frozen = config.get('results_replay_freeze_root') == '1'
+            descriptor=os.open('/',os.O_RDONLY|os.O_DIRECTORY) if frozen else None
+            if frozen:fcntl.ioctl(descriptor,0xC0045877,0)  # FIFREEZE
+            request = Request(config['results_replay_endpoint'].removesuffix('/inference') + '/resident',
+                              json.dumps({'filesystem_frozen':frozen}).encode(), {'Content-Type': 'application/json'})
+            try:
+                with HTTP.open(request, timeout=86400) as reply:
+                    reply.read()
+            finally:
+                if frozen:
+                    fcntl.ioctl(descriptor,0xC0045878,0)  # FITHAW
+                    os.close(descriptor)
+        summary = replay(manifest, config, hold=hold if config.get('results_replay_retain') == '1' else None,
+                         before_hold=stop_observers if observers else None)
     except Exception as exc:
         summary = {"status": "failed", "error": str(exc)}
+    finally:
+        if observers:
+            try:stop_observers()
+            except Exception:pass
     summary["session"] = manifest["session"]
     (ROOT / "summary.json").write_text(json.dumps(summary) + "\n")
     os.sync()

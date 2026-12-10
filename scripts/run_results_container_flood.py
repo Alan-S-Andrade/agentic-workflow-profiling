@@ -45,14 +45,15 @@ def fixture_path(fixtures_dir, workload):
     return next((path for path in candidates if path.is_file()), None)
 
 
-def readiness(catalog, fixtures_dir, workloads):
+def readiness(catalog, fixtures_dir, workloads, selection=None):
     results = {}
     images = {}
     for name in workloads:
         fixture = fixture_path(fixtures_dir, name)
         ready, blocked = 0, {}
         try:
-            sessions = load_sessions(SimpleNamespace(catalog=catalog, workload=name, fixtures=fixture, session=None))
+            sessions = load_sessions(SimpleNamespace(catalog=catalog, workload=name, fixtures=fixture,
+                                                    session=selection[name] if selection else None))
         except EXIT_ERRORS as exc:
             results[name] = {"ready": 0, "blocked": {"catalog": str(exc)}}
             continue
@@ -76,6 +77,7 @@ def main():
     parser.add_argument("--catalog", type=Path, default=TRACES / "results-inference-catalog")
     parser.add_argument("--fixtures-dir", type=Path, default=TRACES / "container-fixtures")
     parser.add_argument("--page-sharing-seconds", type=float, default=15)
+    parser.add_argument('--freeze-page-samples', action='store_true')
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--no-user-wait", action="store_true")
     parser.add_argument("--workload", action="append", choices=LAYOUTS,
@@ -85,6 +87,7 @@ def main():
                         help="drop host caches before each workload and remove its own /tmp directory on exit")
     parser.add_argument("--check-only", action="store_true", help="report missing fixtures and images, then exit")
     parser.add_argument("--require-ready", action="store_true", help="check all fixtures before starting the batch")
+    parser.add_argument("--selection", type=Path, help="JSON workload-to-session-list map for explicit cohorts")
     args = parser.parse_args()
     if not (args.catalog / "inventory.json").is_file():
         parser.error(f"catalog inventory missing: {args.catalog / 'inventory.json'}")
@@ -92,8 +95,16 @@ def main():
                if name not in args.exclude_workload}
     if not results:
         parser.error("at least one workload must remain")
+    selection = json.loads(args.selection.read_text()) if args.selection else None
+    if selection is not None:
+        for name in results:
+            sessions = selection.get(name)
+            if (not isinstance(sessions, list) or not sessions or
+                    not all(isinstance(session, str) for session in sessions) or
+                    len(set(sessions)) != len(sessions)):
+                parser.error(f"selection requires distinct session IDs for {name}")
     if args.require_ready or args.check_only:
-        checked = readiness(args.catalog, args.fixtures_dir, results)
+        checked = readiness(args.catalog, args.fixtures_dir, results, selection)
         blocked = any(row["blocked"] for row in checked.values())
         if blocked or args.check_only:
             print(json.dumps({"workloads": checked}, indent=2))
@@ -105,7 +116,8 @@ def main():
 
     def save():
         temporary = batch.with_suffix(".tmp")
-        temporary.write_text(json.dumps({"cold_start": args.cold_start, "workloads": results}, indent=2) + "\n")
+        temporary.write_text(json.dumps({"cold_start": args.cold_start, "selection": selection,
+                                         "workloads": results}, indent=2) + "\n")
         temporary.replace(batch)
 
     signal.signal(signal.SIGTERM, interrupted)
@@ -120,6 +132,10 @@ def main():
                    "--page-attribution", "--seed", str(args.seed)]
         if args.no_user_wait:
             command.append("--no-user-wait")
+        if args.freeze_page_samples:
+            command.append('--freeze-page-samples')
+        for session in selection[name] if selection else ():
+            command.extend(("--session", session))
         if fixture:
             command.extend(("--fixtures", str(fixture)))
         row.update(status="running", log=log.name, fixtures=str(fixture) if fixture else None)

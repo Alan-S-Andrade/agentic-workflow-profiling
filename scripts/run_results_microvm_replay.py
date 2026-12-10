@@ -23,6 +23,18 @@ from results_managed_vmm import ManagedVMM
 ROOT = Path(__file__).resolve().parent
 
 
+def open_existing_or_create_lock(path):
+    # O_CREAT on another user's existing /tmp file is rejected by Linux's
+    # protected_regular policy, even for root. Open existing locks without it.
+    try:
+        return open(path, "r+")
+    except FileNotFoundError:
+        try:
+            return open(path, "x+")
+        except FileExistsError:
+            return open(path, "r+")
+
+
 def replay_assets():
     hypervisor = os.environ.get("CLOUD_HYPERVISOR_BIN", str(ROOT / ".tools/cloud-hypervisor"))
     kernel = Path(os.environ.get("MICROVM_KERNEL", ROOT / "microvm-assets/vmlinuz"))
@@ -39,17 +51,37 @@ class InferenceRelay(BaseHTTPRequestHandler):
     """Forward HTTP from the guest TAP to the distinct inference server."""
 
     def do_POST(self):
-        if self.path not in ("/v1/inference", "/v1/progress"):
+        if self.path not in ("/v1/inference", "/v1/progress", "/v1/pages", "/v1/resident"):
             self.send_error(404)
             return
         try:
             size = int(self.headers["Content-Length"])
-            if not 0 < size <= 65536:
+            if not 0 < size <= (128 * 1024**2 if self.path == '/v1/pages' else 65536):
                 raise ValueError
         except (TypeError, ValueError):
             self.send_error(400, "Invalid inference body size")
             return
         body = self.rfile.read(size)
+        if self.path in ('/v1/pages', '/v1/resident'):
+            if self.server.cohort_output is None:
+                self.send_error(404)
+                return
+            if self.path == '/v1/pages':
+                directory = self.server.cohort_output / 'page-snapshots'
+                directory.mkdir(exist_ok=True)
+                target = directory / f'{time.monotonic_ns()}.json.gz'
+                temporary = target.with_suffix('.partial')
+                temporary.write_bytes(body)
+                temporary.replace(target)
+            else:
+                marker=json.loads(body)
+                marker['monotonic_seconds']=time.monotonic()
+                (self.server.cohort_output / 'resident.json').write_text(json.dumps(marker))
+                while self.server.retain_until and not self.server.retain_until.exists():
+                    time.sleep(.1)
+            self.send_response(204)
+            self.end_headers()
+            return
         if self.path == "/v1/progress":
             if self.server.progress_log is None:
                 self.send_error(404)
@@ -78,6 +110,12 @@ class InferenceRelay(BaseHTTPRequestHandler):
                 entry = {"turn": turn, "monotonic_seconds": time.monotonic()}
                 with self.server.turn_log.open("a") as log:
                     log.write(json.dumps(entry) + "\n")
+        if self.server.cohort_release:
+            turn = json.loads(body).get('turn')
+            if turn == 1:
+                (self.server.cohort_output / 'ready.json').write_text(json.dumps({'monotonic_seconds': time.monotonic()}))
+                while not self.server.cohort_release.exists():
+                    time.sleep(.1)
         request = Request(self.server.endpoint, body, {"Content-Type": "application/json"})
         try:
             with build_opener(ProxyHandler({})).open(request, timeout=900) as response:
@@ -109,12 +147,23 @@ def read_disk(disk, name):
     )
 
 
+def guest_memory_options(memory_mib, prefault=False, policy="default"):
+    memory = f"size={memory_mib}M"
+    if policy != "default":
+        # Keep allocation, page size, and backing identical between paired runs.
+        memory += (f",mergeable={'on' if policy == 'ksm' else 'off'}"
+                   ",shared=off,prefault=on,hugepages=off,thp=off")
+    elif prefault:
+        memory += ",prefault=on"
+    return memory
+
+
 def materialize_disk(source, target):
     """Create a private writable raw disk from a raw or zstd-packed catalog disk."""
     if source.name.endswith(".ext4.zst"):
         subprocess.run(["zstd", "-q", "-d", "--sparse", str(source), "-o", str(target)], check=True)
     else:
-        subprocess.run(["cp", "--reflink=auto", "--sparse=always", "--", str(source), str(target)],
+        subprocess.run(["cp", "--reflink=never", "--sparse=always", "--", str(source), str(target)],
                        check=True)
 
 
@@ -127,6 +176,7 @@ def run_vmm(command, log, output, timeout):
     started = time.monotonic()
     peak = 0
     with subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT) as proc:
+        (output / 'vmm-pid').write_text(str(proc.pid))
         try:
             while proc.poll() is None:
                 try:
@@ -165,14 +215,15 @@ def unused_subnet():
 
 
 @contextmanager
-def inference_network(remote, outbound=False, turn_log=None, progress_log=None):
+def inference_network(remote, outbound=False, turn_log=None, progress_log=None,
+                      cohort_output=None, cohort_release=None, retain_until=None):
     tap = f"rvmt{os.getpid()}"[:15]
     server = server_thread = firewall_rule = None
     tap_created = False
     nat_rules = []
     forwarding_active = False
     try:
-        with open("/tmp/results-microvm-network.lock", "a") as lock:
+        with open_existing_or_create_lock("/tmp/results-microvm-network.lock") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             subnet = unused_subnet()
             gateway, guest = map(str, subnet.hosts())
@@ -184,8 +235,11 @@ def inference_network(remote, outbound=False, turn_log=None, progress_log=None):
         server.endpoint = remote
         server.turn_log = turn_log
         server.progress_log = progress_log
+        server.cohort_output = cohort_output
+        server.cohort_release = cohort_release
+        server.retain_until = retain_until
         if outbound:
-            with open("/tmp/results-microvm-forwarding.lock", "a+") as lock:
+            with open_existing_or_create_lock("/tmp/results-microvm-forwarding.lock") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
                 state_file = Path("/tmp/results-microvm-forwarding.json")
                 state = json.loads(state_file.read_text()) if state_file.exists() else {
@@ -223,7 +277,7 @@ def inference_network(remote, outbound=False, turn_log=None, progress_log=None):
             subprocess.run(["sudo", "-n", "iptables", "-t", table, "-D", *rule_args],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if forwarding_active:
-            with open("/tmp/results-microvm-forwarding.lock", "a+") as lock:
+            with open_existing_or_create_lock("/tmp/results-microvm-forwarding.lock") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
                 state_file = Path("/tmp/results-microvm-forwarding.json")
                 state = json.loads(state_file.read_text())
@@ -268,6 +322,15 @@ def main():
     parser.add_argument("--cpu-node", type=int, help="run VMM threads on this host NUMA node's allowed CPUs")
     parser.add_argument("--memory-node", type=int, help="bind VMM allocations to this host NUMA node")
     parser.add_argument("--prefault", action="store_true", help="populate guest RAM at VM startup")
+    parser.add_argument("--guest-memory-policy", choices=("default", "private", "ksm"), default="default",
+                        help="paired-study guest RAM: private baseline or KSM-eligible; both prefault 4 KiB pages")
+    parser.add_argument("--ram-only", action="store_true",
+                        help="require the writable VM output/disk on tmpfs and host swap disabled")
+    parser.add_argument('--cohort-release', type=Path, help='wait before first inference until this host file exists')
+    parser.add_argument('--retain-until', type=Path, help='retain completed guest/tool contexts until this host file exists')
+    parser.add_argument('--page-snapshots', action='store_true', help='hash resident guest pages and attribute file origins at fixed turn checkpoints')
+    parser.add_argument('--tool-observation',action='store_true',help='record guest exec events, live mappings and dispatch bindings during tools')
+    parser.add_argument('--freeze-root-for-attribution',action='store_true',help='FIFREEZE guest root while waiting at the resident gate')
     parser.add_argument("--log-turn-arrivals", action="store_true", help="record host timestamps for inference requests")
     parser.add_argument("--managed-placement", action="store_true", help="enable phase telemetry and placement control")
     parser.add_argument("--timeout", type=float, default=3600, help="whole VM timeout in seconds")
@@ -284,6 +347,11 @@ def main():
         parser.error("CPU count, memory, and timeout must be positive")
     if args.process_profile and not args.session_manifest:
         parser.error("--process-profile requires a shared-boot session manifest")
+    if args.freeze_root_for_attribution and not args.retain_until:
+        parser.error('--freeze-root-for-attribution requires --retain-until')
+    if args.tool_observation:args.page_snapshots=True
+    if args.guest_memory_policy != "default" and args.managed_placement:
+        parser.error("explicit guest memory policies require unmanaged placement")
     if args.managed_placement and (args.cpu_node not in (0, 1) or args.memory_node not in (0, 1) or not args.user_wait):
         parser.error("managed placement requires --cpu-node and --memory-node on nodes 0/1 and --user-wait")
     try:
@@ -317,6 +385,13 @@ def main():
             parser.error("inference endpoint must be an HTTP(S) URL ending in /v1/inference")
         output = args.output.resolve()
         output.mkdir(parents=True)
+        if args.ram_only:
+            from results_container_storage import require_tmpfs
+            require_tmpfs(output)
+            swap = next(line for line in Path('/proc/meminfo').read_text().splitlines()
+                        if line.startswith('SwapTotal:'))
+            if int(swap.split()[1]):
+                raise ValueError("--ram-only requires host swap disabled")
         disk = output / "disk.ext4"
         materialize_disk(args.disk, disk)
         if args.session_manifest:
@@ -430,6 +505,33 @@ def main():
         descriptor = json.loads(read_disk(disk, "manifest.json"))
         if "trace_id" not in descriptor or "events" in descriptor:
             parser.error("rebuild this disk with the network inference builder")
+        if args.cohort_release or args.retain_until or args.page_snapshots or args.tool_observation:
+            sources = {'guest.py': ROOT / 'results_microvm_guest.py'}
+            if args.page_snapshots:
+                sources['page-snapshot.py'] = ROOT / 'results_microvm_page_snapshot.py'
+            if args.tool_observation:
+                sources.update({'runtime-observer.py':ROOT/'results_microvm_runtime_observer.py',
+                                'elf_attribution.py':ROOT/'results_elf_attribution.py',
+                                'process-trace.py':ROOT/'results_microvm_process_trace.py'})
+            for target, source in sources.items():
+                commands = output / f'install-{target}.debugfs'
+                commands.write_text(f'rm /results-replay/{target}\nwrite {source} /results-replay/{target}\n')
+                subprocess.run(['debugfs', '-w', '-f', str(commands), str(disk)], check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+                if read_disk(disk, target) != source.read_text():
+                    raise RuntimeError(f'could not install cohort driver: {target}')
+            if args.tool_observation:
+                vendor=Path(os.environ.get('RESULTS_ELF_VENDOR',ROOT/'.tools/elf-analysis/vendor'))
+                if not (vendor/'elftools/__init__.py').is_file():raise ValueError('verified ELF vendor package is missing')
+                commands=output/'install-elf-vendor.debugfs'
+                lines=['mkdir /results-replay/vendor']
+                for path in sorted(vendor.rglob('*')):
+                    target='/results-replay/vendor/'+str(path.relative_to(vendor))
+                    if path.is_dir():lines.append('mkdir '+target)
+                    elif path.suffix=='.py':lines.append(f'write {path} {target}')
+                commands.write_text('\n'.join(lines)+'\n')
+                subprocess.run(['debugfs','-w','-f',str(commands),str(disk)],check=True,
+                               stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
         if args.managed_placement and not args.session_manifest:
             source = ROOT / "results_microvm_guest.py"
             for operation in ("rm /results-replay/guest.py", f'write "{source}" /results-replay/guest.py'):
@@ -443,7 +545,12 @@ def main():
             parser.error("rebuild this disk to enable profiling and user pacing")
     except (KeyError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
-    memory = f"size={args.memory_mib}M" + (",prefault=on" if args.prefault else "")
+    memory = guest_memory_options(args.memory_mib, args.prefault, args.guest_memory_policy)
+    (output / "memory-policy.json").write_text(json.dumps({
+        "policy": args.guest_memory_policy, "hypervisor_memory": memory,
+        "ram_only": args.ram_only, "cpus": args.cpus, "seed": args.seed,
+        "requires_runtime_verification": args.guest_memory_policy != "default",
+    }, indent=2) + "\n")
     command = [
         *prefix, hypervisor, "--kernel", str(kernel), "--initramfs", str(initramfs),
         "--disk", f"path={disk},image_type=raw",
@@ -457,12 +564,18 @@ def main():
             turn_log = output / "turn-arrivals.jsonl" if args.log_turn_arrivals else None
             with inference_network(args.inference_endpoint, outbound=bool(args.session_manifest),
                                    turn_log=turn_log,
-                                   progress_log=output / "progress.jsonl" if args.managed_placement else None) as (tap, params):
+                                   progress_log=output / "progress.jsonl" if args.managed_placement else None,
+                                   cohort_output=output, cohort_release=args.cohort_release,
+                                   retain_until=args.retain_until) as (tap, params):
                 cmdline = f"root=/dev/vda rootfstype=ext4 rw init=/results-replay/init console=ttyS0 panic=1 {params}"
                 cmdline += (f" results_replay_profile={int(args.profile_first_turn)}"
                             f" results_replay_user_wait={int(args.user_wait)} results_replay_seed={args.seed}"
-                            f" results_replay_process_profile={int(args.process_profile)}"
+                            f" results_replay_process_profile={int(args.process_profile or args.tool_observation)}"
                             f" results_replay_live_progress={int(args.managed_placement)}")
+                cmdline += (f' results_replay_retain={int(args.retain_until is not None)}'
+                            f' results_replay_page_snapshots={int(args.page_snapshots)}'
+                            f' results_replay_tool_observation={int(args.tool_observation)}'
+                            f' results_replay_freeze_root={int(args.freeze_root_for_attribution)}')
                 command += ["--net", f"tap={tap}", "--cmdline", cmdline]
                 if args.managed_placement:
                     vm = ManagedVMM(output, hypervisor, args.memory_mib, args.cpu_node, args.memory_node, log)
@@ -475,6 +588,9 @@ def main():
         names = ["summary.json", "timings.jsonl", "setup.log"]
         if args.process_profile:
             names += ["process-profile.json", "process-events.jsonl", "process-trace-stderr.log"]
+        if args.tool_observation:
+            names += ['process-profile.json','process-events.jsonl','tool-boundaries.csv',
+                      'runtime-observations.jsonl','runtime-observer-summary.json','observation-stderr.log']
         for name in names:
             try:
                 content = read_disk(disk, name)

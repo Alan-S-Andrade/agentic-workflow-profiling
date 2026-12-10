@@ -697,3 +697,299 @@ because its traces lack a session wall clock.
 python3 scripts/plot_results_runtime_cdfs.py \
   --profile traces/results-tool-cpu --output traces/results-runtime-cdfs
 ```
+
+## Explicit container cohorts and mixed-workload page sharing
+
+The container results below are historical. They are not the private-memory
+microVM baseline for the paired deduplication study described at the end.
+
+The sequential container runner accepts `--selection selection.json`, a JSON
+object mapping workload names to lists of distinct, exact catalog session IDs.
+Readiness checks and execution use the same selection; the batch summary saves
+it. This supports explicit 15-session cohorts without replacing the original
+catalog. `--no-user-wait` omits synthetic follow-up waits while retaining saved
+inference delays and executing recorded tool actions.
+
+`run_results_container_mixed.py` validates all selected workloads, resolves
+fixture input paths, and runs them together through the normal container replay
+entry point with a common release gate. For example, from the scripts directory:
+
+```bash
+sudo python3 -B run_results_container_mixed.py \
+  --catalog ../traces/results-inference-catalog \
+  --fixtures-dir container-study-20261210/cohort-fixtures \
+  --selection container-study-20261210/mixed-selection.json \
+  --preparation container-study-20261210/mixed-preparation \
+  --output container-study-20261210/mixed-run --no-user-wait
+```
+
+Use `--check-only` to save readiness without launching. The selected mixed
+cohort contains 30 distinct sessions, five per workload across six workloads;
+YIG is excluded. The plan records the 90% DRAM occupancy target. This is a
+measurement target, not an allocation request: sessions are never duplicated
+and artificial memory padding is not added. Actual host occupancy is saved in
+each memory sample as `1 - MemAvailable / MemTotal`, alongside mapped PFN counts.
+
+Mixed samples retain per-session workload labels and include `workload_sharing`:
+unique PFNs, PFNs shared across workloads, pairwise workload intersections,
+within-workload sharing counts, and mapping origins for each workload. A frame
+shared across three workloads counts once globally and appears in three pair
+intersections, so pair counts must not be summed. Sharing among sessions of a
+single workload does not become cross-workload sharing. Sidecar memory and PFNs
+are combined with their session before any inter-session comparison.
+
+Both runners preserve detailed `memory.jsonl`, per-session logs and timings,
+and full-cohort snapshots in `summary.json`. A mixed run drops caches once before
+the cohort and removes only its own temporary directory afterward. Keep study
+runs separate from build and validation runs.
+
+## Paired private-memory microVM baseline and deduplication runs
+
+The frozen preparation record is
+`container-study-20261210/paired-microvm/protocol.json`. It records exact
+session IDs and catalog manifest SHA-256 hashes for the within-workload and
+mixed-workload cohorts, candidate disk paths, missing disks, and required
+validation. Its status is preparation, not a completed experiment.
+
+Each fixed-cohort experiment must run a baseline and every deduplication policy
+against the same original traces, recorded inference responses/delays, tool
+actions, initial files, service seeds/request contexts, VM resources, launch
+schedule and seed. Start each run from pristine private disks. Include session
+sidecars inside the session's VM accounting. Alternate baseline/policy order
+across repeated pairs and record host starting conditions.
+
+The normal VM runner accepts `--guest-memory-policy private --ram-only` for
+the baseline and `--guest-memory-policy ksm --ram-only` for a KSM comparison.
+Both explicitly prefault private guest memory and disable THP/hugepages;
+only guest RAM mergeability changes. The output/disk must reside on tmpfs
+and host swap must be disabled. Raw disk copies never use reflinks. These
+options reject managed placement, which has its own memory configuration.
+They save `memory-policy.json`; this records requested settings and does not
+replace runtime verification of mappings, PFNs, residency or KSM effects.
+Do not change global KSM settings for unrelated host workloads.
+
+Report measured memory savings at the same cohort size:
+`(baseline_bytes - policy_bytes) / baseline_bytes`. Report runtime, dedup CPU,
+convergence, replay coverage and phase-aligned page observations alongside it.
+Separate guest RAM from VMM overhead and private tmpfs disk memory. Attribute
+identical 4 KiB page contents to guest files/libraries and offsets when possible;
+report zero/free, guest kernel and anonymous pages separately. Hash matches
+estimate potential sharing; only actual physical merging establishes savings.
+
+The capacity experiment is separate: increase the deterministic cohort prefix
+under each policy to approach 90% host DRAM while retaining safety headroom.
+Its session count may differ by policy. Never use those unequal session counts
+as the fixed-cohort memory comparison. Existing container measurements do not
+substitute for a microVM baseline.
+
+### Building missing disks for the paired study
+
+`prepare_results_paired_microvm_disks.py` consumes the frozen protocol, builds
+the missing disks from local runtime images, and embeds every fixture input.
+The selected EnterpriseOps CSM service root, original service user/environment,
+SQL seed and original routing adapter live inside the VM. Service readiness is
+checked before the adapter seeds the database. No sidecar is left on the host.
+The raw rootfs and disk are built on tmpfs; verified zstd disks and evidence are
+persisted under `traces/results-replay-disks-paired-20261210`. Each disk records
+its trace identity, source manifest hash, input hashes and embedded service
+image layers. The builder verifies ext4 integrity and compressed-stream
+integrity, saves failures per session, and can resume verified completed disks.
+
+From the scripts directory:
+
+```bash
+sudo -n python3 -B prepare_results_paired_microvm_disks.py
+sudo -n python3 -B validate_results_paired_microvm_disks.py --jobs 4
+```
+
+Validation uses the normal VM replay runner, private prefaulted guest RAM,
+tmpfs disks, and the original recorded inference delays. Its default is full
+EnterpriseOps traces and the first agent turn for Harvey/Terminal tasks; its
+report explicitly records this coverage. Pass `--full` to validate complete
+traces for every disk. These preparation runs are not paired experiment data.
+Enterprise validation also requires exact matches for successful recorded
+reads before database mutations, complete tool coverage, and no unexpected
+tool errors. This verifies the seed and request context inside the actual VM.
+Exported service roots recreate Docker's `/etc/hosts`, which is not included in
+an image export and is required for the service's internal localhost API calls.
+Successful disposable validation disks are removed after their logs/timings
+are copied to `container-study-20261210/paired-microvm/validation`.
+
+After all disk checks pass, join the provenance and readiness evidence:
+
+```bash
+sudo -n python3 -B finalize_results_paired_microvm_preparation.py
+```
+
+The revised Terminal cohort has ten sessions and retains all five mixed-cohort
+sessions. It fills the remaining five in original selection order from tasks
+without Compose sidecars. The exact list is in
+`container-study-20261210/paired-microvm/within-selection.json`. The original
+fifteen-session selection and all completed results remain unchanged.
+
+### Starting the private-memory baseline
+
+`run_results_paired_microvm_study.py` runs the frozen within-workload cohorts
+sequentially (EnterpriseOps 15, Terminal-Bench 10, mini-SWE-agent 15), then the
+30-session mixed cohort. It stages every VM before a common inference release
+and retains completed tool/service contexts until the cohort's final sample.
+The run saves its own copy of the protocol and Python sources. Original
+recorded inference delays and actions remain in use; synthetic user waits are
+disabled. This fixed-cohort baseline does not attempt to fill 90% of DRAM.
+
+```bash
+sudo -n python3 -u -B run_results_paired_microvm_study.py \
+  --policy private \
+  --output "$PWD/container-study-20261210/paired-microvm/baseline-private-01" \
+  --ram-root /mnt/results-ram-20261210/baseline-private-01
+```
+
+Use a fresh output and RAM directory for each run. `status.json` records the
+current cohort, ready VMs, active replays and completed resident VMs. The
+sampler verifies every guest RAM mapping is fully resident, uses 4 KiB pages,
+and has mergeability disabled. Ready/final snapshots save host PFN vectors
+and require zero shared guest frames for the private baseline.
+The PFN sampler stops all owned VMMs before reading any RAM mapping, rereads
+the vectors to verify stability, and resumes them in a `finally` block. It
+records the cohort pause duration. Live sequential scans can falsely report
+sharing when earlier physical frames migrate and are reused by a later VM.
+An already stopped VMM remains stopped after sampling.
+
+VMM/kernel
+host mappings are outside that guest RAM comparison. Per-process VMM RSS,
+PSS, anonymous/private memory, mapping counts and host occupancy are sampled
+throughout. Each writable disk and VM output live on tmpfs with swap disabled;
+only reports/logs are copied to persistent storage, and only owned temporary
+VM directories are removed. Host reclaimable caches are dropped between
+cohorts.
+
+The guest page sampler captures all resident userspace process pages, including
+services, at ready, turn 1, every tenth turn and final checkpoints. It temporarily
+stops tool/service processes and records the sampling duration. Each guest PFN
+has a SHA-256 fingerprint plus PID, mapping path, permissions and file offset;
+aliases within a VM count once. Kernel/free RAM is not content-hashed. Zero
+userspace pages are reported separately. `page-content-summary.json` summarizes
+potential sharing across sessions/workloads and origins; it does not claim
+deduplication savings from hash matches. Raw compressed snapshots preserve all
+origin records. Checkpoints align by semantic turn rather than wall time.
+Guest summaries separate active replay duration from time spent retained at
+the cohort barrier. EnterpriseOps also passes recorded-response checks before
+the cohort can be marked complete.
+
+### Continuing into duplicate-content searches
+
+`continue_results_microvm_dedup_studies.py` waits for the selected baseline run
+to complete. It then runs separate private-memory baselines for DABstep,
+Harvey and tau2 using the five distinct session IDs per workload already in
+the frozen mixed cohort. These supplement the 15 EnterpriseOps, 15 mini-SWE
+and 10 Terminal-Bench within-workload cohorts. All six separate-workload
+baselines must complete before the intra-workload searches start. The
+inter-workload search of the complete 30-session mixed baseline follows all
+six intra-workload searches. Any incomplete baseline or changed runtime source
+stops the continuation and records the cause; no smaller cohort is substituted.
+
+Continuations are recorded under
+`container-study-20261210/paired-microvm/dedup-sequence-*`, with `plan.json`
+and `status.json`. The current continuation is `dedup-sequence-02`. Its supervisor is detached from the interactive command
+session. Analysis uses saved copies of its source and supplemental protocol.
+It preserves the completed separate-workload reports from `baseline-private-03`
+and waits for the full mixed-only retry in `baseline-mixed-retry-01`. This retry
+fixes a sampler race when a process exits between enumeration and reading its
+`/proc` files; source-version differences are recorded. The continuation checks
+that all trace IDs, resource settings and other runtime sources match before
+using the retry. A failed mixed attempt never counts as a complete baseline.
+
+`search_results_microvm_duplicate_pages.py` builds a SQLite content index from
+the raw compressed snapshots. Guest PFNs are namespaced by session. It keeps
+zero pages separate, requires full ready/final coverage, records per-checkpoint
+session coverage, and distinguishes between-session/workload multiset duplicate
+copies from the larger ideal global-merge bound. The inter-workload report
+also states the additional unique-content reuse after ideal within-workload
+deduplication. Primary file paths and offsets are indexed; all mapping aliases
+remain available in the original snapshots. The database and report include
+input fingerprints and preserve exact trace identities.
+
+These searches leave memory private. SHA-256 matches estimate potential reuse;
+they do not demonstrate realized memory savings. KSM-enabled replays, if
+selected as an additional phase, require matching private baselines and their
+own convergence, memory and runtime measurements. Kernel/free guest RAM and
+private RAM-backed disk contents are outside these userspace content searches.
+
+### Complete private RAM-backed root filesystems and code attribution
+
+The expanded study is under
+`container-study-20261210/paired-microvm/ramdisk-expanded-01`. Its fresh baseline
+uses the same 55 distinct trace identities across the six separate workload
+cohorts and the same 30-session mixed selection. Each VM has 3072 MiB of private,
+prefaulted guest RAM to accommodate the additional collectors. Earlier runs used
+2048 MiB; their allocation totals are not a matched comparison for this study.
+
+`--ramdisk-attribution --tool-observation` enables complete writable-root
+inspection and observations during live tool execution. The guest stops its
+observers, syncs, and issues FIFREEZE before announcing the resident barrier.
+While the guest root remains frozen, the host mounts only that owned backing
+file with `loop,ro,noload`, inventories every regular inode, records hardlink and
+symlink paths and FIEMAP extents, and inspects ELF contents. FITHAW happens before
+adapter/service teardown. Filesystem contents are captured before disposable
+disks are removed; original images and existing results remain untouched.
+
+The catalog `baseline/ramdisk-content.sqlite` retains:
+
+- Actual allocated 4096-byte backing pages, including metadata, journal, slack
+  and free-space residue. Sparse holes and allocated zero pages are separate.
+- Every regular file's full hash, logical page contents, valid EOF length,
+  inode aliases, and physical/logical extents. Extents connect backing offsets
+  to guest paths and file offsets.
+- Compressed content witnesses for nonzero pages. Every repeated digest is
+  checked byte-for-byte. These witnesses permit later reconstruction and
+  investigation; report-storage compression does not share running VM pages.
+- ELF build IDs, SONAME/dependencies, sections, available function symbols and
+  exact function-body hashes, compiler `.comment` metadata, and relocations.
+  Relocatable `.o` function offsets are resolved relative to their sections.
+- Python source function text and AST hashes where the host parser supports
+  the source syntax. Sources with unsupported syntax remain fully byte-indexed.
+
+Backing allocation is measured and indexed before loop/filesystem inspection.
+The inspector records any extra backing pages its own reads create, rather
+than counting observer-created zero backing as workload residency. File-page
+tails are explicitly zero-padded for logical file comparison; raw backing pages
+retain their actual slack bytes. Instrumentation files are tagged separately.
+Raw-page, whole-file, and function overlap metrics must not be added together.
+
+Guest sched tracepoints record exec/fork/exit events and compiler launches.
+The live observer records maps and sampled GOT/JUMP_SLOT/GLOB_DAT/IFUNC,
+relative code-pointer, and C++ vtable targets. Targets normalize to ELF content
+identity plus file offset so ASLR differences are visible separately from page
+byte equality. A binding target is not a function-call count; it can still be
+a lazy resolver. Compiler presence and build metadata also differ from proof
+that a compiler executed. Stripped symbols, static archive member attribution,
+and interpreter/JIT dispatch semantics have explicit coverage limits.
+
+Periodic resident-page snapshots capture tool processes while alive, preserve
+argv and pagemap flags, and retain guest kpageflags. A file lock serializes
+samplers. This improves anonymous/file/COW interpretation and separates replay
+infrastructure from application processes. Soft-dirty is not a per-page
+Private_Dirty measurement. ELF identity hashing can warm guest file cache;
+observer wall/CPU time and sampler CPU are recorded rather than treating that
+cache residency as evidence of application use.
+
+`finish_results_ramdisk_study.py` waits for all seven complete cohorts, then
+runs the saved `analyze_results_ramdisks.py`. Analysis compares within-workload
+and cross-workload backing pages, whole files, function bodies, compiler
+executions and observed normalized dispatch sites. Function examples are
+byte-verified against the retained file contents. The expanded analysis status
+is in `analysis-status.json`; replay/collection status is in
+`baseline/status.json`. Independent in-guest tmpfs mounts and guest kernel/free
+RAM are separate from the ext4 root-backing content inventory.
+
+The active expanded replay is `baseline-retry-02/status.json`. It preserves the
+complete 15-session EnterpriseOps cohort and its content catalog from `baseline`
+and reruns all remaining full cohorts after a job-control regression was fixed.
+The guest sampler now pauses ancestors first and resumes descendants first;
+resuming an interactive shell ahead of a stopped foreground job can trigger
+`set -e`. A real PTY regression test exercises this behavior. `--resume-from`
+requires matching cohort identities, memory/CPU/policy controls and unchanged
+guest/ELF/disk-attribution sources; reused cohort sources and the sampling
+recovery patch are recorded. The analyzer continuation uses the same saved
+analysis source and the resumed catalog. Old failure evidence and all complete
+reports remain preserved.

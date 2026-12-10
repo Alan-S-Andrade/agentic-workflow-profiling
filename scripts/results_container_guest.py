@@ -6,6 +6,7 @@ import traceback
 from pathlib import Path
 
 import guest
+from urllib.request import Request
 
 
 def main():
@@ -17,12 +18,21 @@ def main():
             time.sleep(0.05)
     guest.ROOT = Path("/results-container-output")
     guest.ROOT.mkdir()
+    def hold():
+        payload = json.dumps(dict(session=manifest['session'], trace_id=manifest['trace_id'])).encode()
+        request = Request(endpoint.removesuffix('/inference') + '/resident', payload,
+                          {'Content-Type': 'application/json'})
+        with guest.HTTP.open(request, timeout=120) as response:
+            response.read()
+        release = Path(manifest['retain_until'])
+        while not release.exists() and not (release.parent / 'release-all').exists():
+            time.sleep(.5)
     try:
         summary = guest.replay(manifest, {
             "results_replay_endpoint": endpoint,
             "results_replay_seed": seed,
             "results_replay_user_wait": user_wait,
-        }, sync=lambda: None)
+        }, sync=lambda: None, hold=hold if manifest.get('retain_until') else None)
     except Exception as exc:
         summary = {"status": "failed", "error": str(exc), "traceback": traceback.format_exc()}
     summary["session"] = manifest["session"]

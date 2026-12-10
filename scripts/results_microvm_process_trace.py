@@ -32,6 +32,9 @@ def fields(body):
 def process_info(pid):
     base = Path("/proc") / str(pid)
     result = {}
+    for name in ('exe','cwd'):
+        try:result[name]=os.readlink(base/name)
+        except OSError:pass
     try:
         result["argv"] = [part.decode(errors="replace") for part in
                           (base / "cmdline").read_bytes().split(b"\0") if part]
@@ -66,6 +69,8 @@ def configure():
     (TRACE / "trace").write_text("")
     for event in ("sched_process_fork", "sched_process_exec",
                   "sched_process_exit", "sched_switch"):
+        if event=='sched_switch' and os.environ.get('RESULTS_EXEC_ONLY')=='1':
+            continue
         (TRACE / f"events/sched/{event}/enable").write_text("1")
     (TRACE / "tracing_on").write_text("1")
 
@@ -204,6 +209,7 @@ def collect():
                     index += 1
     intervals_path.unlink(missing_ok=True)
     return {"status": "completed", "tracer_pid": os.getpid(),
+            "exec_only": os.environ.get('RESULTS_EXEC_ONLY')=='1',
             "trace_clock": "mono", "parsed_events": parsed,
             "marker_events": len(boundaries), "cpu_intervals": intervals,
             "action_windows": [{"action": number, "start_ns": start, "end_ns": end}

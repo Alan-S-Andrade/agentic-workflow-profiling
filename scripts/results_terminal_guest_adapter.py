@@ -40,15 +40,40 @@ else:
     shell = subprocess.Popen(shell_args + [container, "/bin/bash"],
                              stdin=slave, stdout=slave, stderr=slave, close_fds=True)
 os.close(slave)
+os.set_blocking(master, False)
+
+
+def send_keystrokes(text):
+    # Drain echo while writing: a large paste can fill both PTY queues.
+    payload = {'C-c': b'\x03', 'C-d': b'\x04'}.get(text, text.encode())
+    sent = 0
+    chunks = []
+    while sent < len(payload):
+        readable, writable, _ = select.select([master], [master], [], .1)
+        if readable:
+            try:
+                chunks.append(os.read(master, 65536))
+            except BlockingIOError:
+                pass
+        if writable:
+            try:
+                sent += os.write(master, payload[sent:sent + 4096])
+            except BlockingIOError:
+                pass
+        if shell.poll() is not None:
+            raise RuntimeError('terminal shell exited while receiving input')
+    return b''.join(chunks).decode(errors='replace')
 
 def drain(duration):
     stop = time.monotonic() + duration
     chunks = []
     while time.monotonic() < stop:
-        ready, _, _ = select.select([master], [], [], min(.05, stop - time.monotonic()))
+        ready, _, _ = select.select([master], [], [], max(0, min(.05, stop - time.monotonic())))
         if ready:
             try:
                 chunks.append(os.read(master, 65536))
+            except BlockingIOError:
+                continue
             except OSError:
                 break
     return b"".join(chunks).decode(errors="replace")
@@ -63,13 +88,20 @@ def complete_command(initial):
         output += drain(.2)
     return output
 
-try:
+def wait_for_prompt():
     ready = ""
-    deadline = time.monotonic() + 15
-    while time.monotonic() < deadline and not ready.rstrip().endswith(("#", "$")):
+    # Bound readiness attempts rather than wall time: page scans can suspend us.
+    for _ in range(75):
+        if ready.rstrip().endswith(("#", "$")):
+            return ready
         ready += drain(.2)
-    if not ready.rstrip().endswith(("#", "$")):
-        raise RuntimeError("terminal shell did not reach a prompt")
+    if ready.rstrip().endswith(("#", "$")):
+        return ready
+    raise RuntimeError("terminal shell did not reach a prompt")
+
+
+try:
+    ready = wait_for_prompt()
     os.write(master, b"bind 'set enable-bracketed-paste off'\n")
     drain(.5)
     for line in sys.stdin:
@@ -77,9 +109,9 @@ try:
         if event["name"] != "terminal":
             raise RuntimeError(f"unexpected tool: {event['name']}")
         began = time.process_time()
-        os.write(master, event["arguments"]["keystrokes"].encode())
+        echoed = send_keystrokes(event["arguments"]["keystrokes"])
         seconds = max(.1, float(event["arguments"].get("min_wait_seconds", .1)))
-        output = complete_command(drain(seconds))
+        output = complete_command(echoed + drain(seconds))
         print(json.dumps({"output": "New Terminal Output:\n" + output.replace("\r\n", "\n"),
                           "timed_out": False,
                           "cpu_seconds": time.process_time() - began}), flush=True)

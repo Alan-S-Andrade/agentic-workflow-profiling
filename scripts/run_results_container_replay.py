@@ -22,7 +22,8 @@ from results_container_memory import sample
 from serve_results_microvm_inference import InferenceServer
 
 ROOT = Path(__file__).resolve().parent
-DOCKER = ["docker", "--host", "unix:///var/run/docker.sock"]
+DOCKER = ["docker", "--host", os.environ.get('RESULTS_DOCKER_HOST', "unix:///var/run/docker.sock")]
+DOCKER_TIMEOUT = 60
 INPUT = "/results-container"
 OUTPUT = "/results-container-output"
 GATE = INPUT + "/start-gate"
@@ -38,7 +39,7 @@ def write_json(path, value):
 
 
 def docker(*args, check=True):
-    result = subprocess.run([*DOCKER, *map(str, args)], text=True, capture_output=True, timeout=60)
+    result = subprocess.run([*DOCKER, *map(str, args)], text=True, capture_output=True, timeout=DOCKER_TIMEOUT)
     if check and result.returncode:
         raise RuntimeError(result.stderr.strip() or f"docker {args[0]} exited {result.returncode}")
     return result.stdout.strip() if check else result
@@ -56,11 +57,11 @@ def load_sessions(args):
     selected = set(args.session or ())
     for row in read_json(args.catalog / "inventory.json"):
         session = row["session"]
-        if row["workload"] != args.workload or (selected and session not in selected):
+        if (args.workload != "mixed" and row["workload"] != args.workload) or (selected and session not in selected):
             continue
         source = args.catalog / row["manifest"]
         manifest = read_json(source)
-        if manifest["session"] != session or manifest["workload"] != args.workload:
+        if manifest["session"] != session or manifest["workload"] != row["workload"]:
             raise ValueError(f"catalog and manifest disagree: {source}")
         if session in sessions:
             raise ValueError(f"duplicate session: {session}")
@@ -180,6 +181,9 @@ class Session:
         write_json(descriptor, self.manifest)
         self.container_id = docker(
             "create", "--name", self.name, "--network", network, "--init", "--user", "0",
+            *(['--no-healthcheck'] if self.manifest.get('disable_periodic_healthchecks') else []),
+            *(['--log-driver', self.manifest['log_driver'], '--log-opt', 'max-size=10m',
+               '--log-opt', 'max-file=2'] if self.manifest.get('log_driver') else []),
             "--label", "results.replay=container",
             *mount(ROOT / "results_container_guest.py", INPUT + "/entry.py"),
             *mount(ROOT / "results_microvm_guest.py", INPUT + "/guest.py"),
@@ -196,10 +200,13 @@ class Session:
 
     def collect(self, status, reason=None):
         result = {"session": self.manifest["session"], "trace_id": self.manifest["trace_id"],
+                  "workload": self.manifest["workload"],
                   "output": self.target.name, "image_id": self.image, "seed": self.seed,
                   "samples": self.samples, "peak_pss_bytes": self.peak_pss_bytes if self.samples else None,
                   "peak_rss_bytes": self.peak_rss_bytes if self.samples else None,
                   "returncode": status}
+        if 'recorded_session' in self.manifest:
+            result['recorded_session'] = self.manifest['recorded_session']
         if reason:
             result["error"] = reason
         if self.service_ids:
@@ -272,6 +279,9 @@ def record_full_cohort(report, record):
               if key.endswith("_pages")}
     memory["extra_container_page_reference_bytes"] = pages["extra_container_page_references"] * size
     physical_snapshot = {**snapshot, "physical_pages": pages, "physical_bytes": memory}
+    if "workload_sharing" in record:
+        physical_snapshot["workload_sharing"] = record["workload_sharing"]
+    physical_snapshot["host_dram_occupied_fraction"] = record["host_dram_occupied_fraction"]
     if "page_attribution" in record:
         physical_snapshot["mapping_origins"] = [
             {**origin, **{field.removesuffix("_pages") + "_bytes": origin[field] * size
@@ -291,6 +301,24 @@ def record_full_cohort(report, record):
     full["last_complete_page_sample"] = physical_snapshot
 
 
+def sample_frozen(active, ids, stream, elapsed, report, page_sampler):
+    began = time.monotonic()
+    try:
+        docker('pause', *ids, check=False)
+        states = {row['Id']: row['State'] for row in json.loads(docker('inspect', *ids))}
+        if any(state['Running'] and not state.get('Paused') for state in states.values()):
+            raise RuntimeError('could not freeze every running cohort container')
+        sample_batch(active, states, stream, elapsed, report, page_sampler)
+        return states
+    finally:
+        inspected = json.loads(docker('inspect', *ids))
+        paused = [row['Id'] for row in inspected if row['State'].get('Paused')]
+        if paused:
+            docker('unpause', *paused)
+        report.setdefault('page_scan_pauses', []).append(dict(
+            elapsed_seconds=elapsed, duration_seconds=time.monotonic() - began))
+
+
 def sample_batch(active, states, stream, elapsed, report, page_sampler):
     started = time.monotonic()
     totals = Counter()
@@ -298,6 +326,8 @@ def sample_batch(active, states, stream, elapsed, report, page_sampler):
     complete = True
     pages_complete = True
     cohort = page_sampler() if page_sampler else None
+    workloads = {}
+    mixed = len({session.manifest["workload"] for session in active}) > 1
     for session in active:
         state = states[session.container_id]
         if not state["Running"]:
@@ -324,12 +354,18 @@ def sample_batch(active, states, stream, elapsed, report, page_sampler):
             pages_complete &= usable and not metrics.get("vanished_processes")
             if usable:
                 container_pages["unique_mapped_pages"] = cohort.add_container(pages)
+                if mixed:
+                    workload = session.manifest["workload"]
+                    if workload not in workloads:
+                        workloads[workload] = page_sampler()
+                    workloads[workload].add_container(pages)
         if usable:
             session.samples += 1
             session.peak_pss_bytes = max(session.peak_pss_bytes, metrics["pss_bytes"])
             session.peak_rss_bytes = max(session.peak_rss_bytes, metrics["rss_bytes"])
             totals.update({key: value for key, value in metrics.items() if isinstance(value, int)})
-        rows.append({"session": session.manifest["session"], **metrics, **container_pages,
+        rows.append({"session": session.manifest["session"], "workload": session.manifest["workload"],
+                     **metrics, **container_pages,
                      **({"service_containers": len(session.service_ids)} if session.service_ids else {})})
     if rows:
         report["peak_observed_containers"] = max(report["peak_observed_containers"], len(rows))
@@ -339,12 +375,25 @@ def sample_batch(active, states, stream, elapsed, report, page_sampler):
                 peaks[metric] = max(peaks.get(metric, 0), totals[metric])
         record = {"elapsed_seconds": elapsed, "complete": complete,
                   "totals_of_readable_containers": totals, "containers": rows}
+        host = {}
+        for line in Path('/proc/meminfo').read_text().splitlines():
+            key, _, value = line.partition(':')
+            if key in ('MemTotal', 'MemAvailable', 'SwapFree'):
+                host[key] = int(value.split()[0]) * 1024
+        record['host_memory_bytes'] = host
+        record['host_dram_occupied_fraction'] = 1 - host['MemAvailable'] / host['MemTotal']
+        report['peak_host_dram_occupied_fraction'] = max(
+            report.get('peak_host_dram_occupied_fraction', 0), record['host_dram_occupied_fraction'])
         if cohort is not None:
             counts = cohort.counts()
             counts["extra_container_page_references"] = (
                 sum(row.get("unique_mapped_pages", 0) for row in rows) - counts["unique_mapped_pages"]
             )
             record["physical_pages"] = {"complete": pages_complete, **counts}
+            record['page_scan_mode'] = 'frozen' if any(state.get('Paused') for state in states.values()) else 'live'
+            if len(workloads) > 1 and pages_complete:
+                from results_container_pages import workload_sharing
+                record["workload_sharing"] = workload_sharing(workloads)
             if cohort.mappings is not None and pages_complete:
                 record["page_attribution"] = cohort.attribution()
                 try:
@@ -388,8 +437,8 @@ def run(args, sessions):
             services = prepare_services(runtime, args.fixtures, images)
         except EXIT_ERRORS as exc:
             raise ValueError(f"{session}: {exc}") from exc
-        if not config.get("adapter") and args.workload != "mini-swe-agent":
-            raise ValueError(f"{session}: {args.workload} requires a stateful tool adapter")
+        if not config.get("adapter") and manifest["workload"] != "mini-swe-agent":
+            raise ValueError(f"{session}: {manifest['workload']} requires a stateful tool adapter")
         descriptor = {key: manifest[key] for key in ("session", "workload", "trace_id")}
         descriptor.update(runtime=config, runtime_image_id=image)
         pending.append(Session(f"{network}-{index}", descriptor, args.output / f"session-{index:04d}",
@@ -401,6 +450,7 @@ def run(args, sessions):
     if gate:
         gate.mkdir()
     report = {"workload": args.workload, "seed": args.seed, "selected_sessions": order,
+              "sessions_by_workload": dict(Counter(sessions[key][1]["workload"] for key in order)),
               "storage_driver": storage, "sample_interval_seconds": args.sample_seconds,
               "user_wait": args.user_wait, "inference": "external" if args.inference_endpoint else "local",
               "sessions": {}, "simultaneous_peaks": {}, "peak_observed_containers": 0, "flood": args.flood,
@@ -456,7 +506,10 @@ def run(args, sessions):
                     inspected = json.loads(docker("inspect", *ids))
                     states = {row["Id"]: row["State"] for row in inspected}
                     scan = page_sampler if page_sampler and now >= next_page_sample else None
-                    sample_batch(active, states, stream, now - began, report, scan)
+                    if scan and args.freeze_page_samples:
+                        states = sample_frozen(active, ids, stream, now - began, report, scan)
+                    else:
+                        sample_batch(active, states, stream, now - began, report, scan)
                     if scan:
                         next_page_sample = time.monotonic() + args.page_sharing_seconds
                     for session in active[:]:
@@ -517,6 +570,8 @@ def main():
                         help="sample shared physical frames at this interval (host CAP_SYS_ADMIN and NumPy)")
     parser.add_argument("--page-attribution", action="store_true",
                         help="break down physical page samples by mapping path, mode, and pagemap class")
+    parser.add_argument('--freeze-page-samples', action='store_true',
+                        help='pause session and sidecar containers during physical-page scans; record pause durations')
     parser.add_argument("--sample-seconds", type=float, default=1)
     parser.add_argument("--timeout", type=float, help="optional per-container timeout in seconds")
     parser.add_argument("--seed", type=int, default=0)

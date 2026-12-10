@@ -18,6 +18,42 @@ KPAGEFLAGS = "/proc/kpageflags"
 PAGE_FLAGS = {12: "anon", 14: "swapbacked", 21: "ksm", 24: "zero_page"}
 
 
+def workload_sharing(workloads):
+    """Count PFNs by workload ownership, independent of session multiplicity."""
+    union = PhysicalPages()
+    within = {}
+    for name, pages in workloads.items():
+        within[name] = pages.counts()
+        union.add_container(pages)
+    counts = union.counts()
+    pairs = []
+    names = sorted(workloads)
+    for index, left in enumerate(names):
+        for right in names[index + 1:]:
+            a, b = workloads[left], workloads[right]
+            shared = sum(int(np.count_nonzero((a.blocks[number] != 0) & (b.blocks[number] != 0)))
+                         for number in a.blocks.keys() & b.blocks.keys())
+            pairs.append(dict(left=left, right=right, shared_pages=shared,
+                              shared_bytes=shared * PAGE_SIZE))
+    origins = []
+    for name, pages in workloads.items():
+        if pages.mappings is None:
+            continue
+        # Use global workload-sharing flags while retaining each workload's paths.
+        attributed = PhysicalPages(attribute=True)
+        attributed.blocks = union.blocks
+        attributed.mappings = pages.mappings
+        for row in attributed.attribution():
+            origins.append(dict(workload=name, mapping=row['mapping'], mode=row['mode'],
+                                pagemap_class=row['pagemap_class'], unique_pages=row['unique_pages'],
+                                cross_workload_shared_pages=row['cross_container_shared_pages']))
+    return dict(unique_pages=counts['unique_mapped_pages'],
+                cross_workload_shared_pages=counts['cross_container_shared_pages'],
+                cross_workload_shared_bytes=counts['cross_container_shared_pages'] * PAGE_SIZE,
+                within_workload=within, pairs=pairs, origins=origins,
+                note='Pair overlaps are non-additive; a frame may belong to more than two workloads.')
+
+
 def require_pagemap():
     touched = ctypes.c_ubyte(1)
     with open("/proc/self/pagemap", "rb", buffering=0) as stream:
@@ -80,7 +116,7 @@ class PhysicalPages:
             count += len(offsets)
             cohort = self.block(number)
             existing = cohort[offsets]
-            cohort[offsets] = existing | block[offsets] | np.where(existing, SHARED, 0).astype(np.uint8)
+            cohort[offsets] = existing | (block[offsets] & (ANON | FILE)) | np.where(existing, SHARED, 0).astype(np.uint8)
         if self.mappings is not None:
             for key, ranges in pages.mappings.items():
                 self.mappings[key].append(np.unique(np.concatenate(ranges)))

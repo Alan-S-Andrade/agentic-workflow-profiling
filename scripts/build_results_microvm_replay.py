@@ -106,7 +106,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
-def make_disk(image, manifest_path, disk, spare_mib, docker):
+def make_disk(image, manifest_path, disk, spare_mib, docker, prepare_root=None):
     """Export a local OCI image as a bootable ext4 root disk."""
     if disk.exists():
         raise FileExistsError(disk)
@@ -133,6 +133,8 @@ def make_disk(image, manifest_path, disk, spare_mib, docker):
                 export.stdout.close()
                 if export.wait() or extracted.returncode:
                     raise RuntimeError(f"could not export {image}")
+            if prepare_root is not None:
+                prepare_root(root)
             replay_dir = root / "results-replay"
             if replay_dir.exists() or replay_dir.is_symlink():
                 raise ValueError(f"{image} already contains the reserved /results-replay path")
