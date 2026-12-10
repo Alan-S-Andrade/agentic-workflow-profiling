@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replay distinct sessions from one results workload in local Docker containers."""
 import argparse
+import ipaddress
 import json
 import math
 import os
@@ -13,7 +14,7 @@ import time
 import uuid
 from collections import Counter, deque
 from contextlib import ExitStack
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -102,6 +103,41 @@ def prepare_runtime(runtime, fixtures_path, images):
                                    if key in ("adapter", "env", "workdir")}, mounts
 
 
+def prepare_services(runtime, fixtures_path, images):
+    source = runtime.get("service_plan")
+    if not source:
+        return {}
+    base = fixtures_path.parent if fixtures_path else Path.cwd()
+    services = read_json((base / source).resolve(strict=True))["services"]
+    if not isinstance(services, dict) or not services or "main" in services:
+        raise ValueError("service plan must define sidecars only")
+    for name, service in services.items():
+        if set(service.get("networks", {})) - {"default"} or any(
+            service.get(key) for key in ("network_mode", "ports", "privileged", "build", "container_name",
+                                         "pid", "ipc", "links", "external_links", "devices", "volumes",
+                                         "volumes_from", "cap_add", "develop", "provider", "include",
+                                         "secrets", "configs", "extends")
+        ):
+            raise ValueError(f"{name}: sidecars need a private default network and self-contained images")
+        image = service["image"]
+        if image not in images:
+            images[image] = docker("image", "inspect", "--format", "{{.Id}}", image)
+        service["image"] = images[image]
+        service["pull_policy"] = "never"
+    return services
+
+
+def service_subnets(count):
+    routes = json.loads(subprocess.check_output(["ip", "-j", "-4", "route", "show", "table", "all"]))
+    used = [ipaddress.IPv4Network(row["dst"], strict=False)
+            for row in routes if row.get("dst") not in (None, "default")]
+    choices = [network for network in ipaddress.IPv4Network("10.253.0.0/16").subnets(new_prefix=28)
+               if all(not network.overlaps(route) for route in used)]
+    if len(choices) < count:
+        raise ValueError("insufficient unused private subnets for replay service networks")
+    return iter(choices[:count])
+
+
 @dataclass
 class Session:
     name: str
@@ -112,6 +148,10 @@ class Session:
     mounts: list
     seed: int
     launch_gap: float
+    services: dict = field(default_factory=dict)
+    service_ids: list = field(default_factory=list)
+    service_plan: Path = None
+    service_subnet: str = None
     container_id: str = ""
     started: float = 0
     samples: int = 0
@@ -119,8 +159,23 @@ class Session:
     peak_rss_bytes: int = 0
     removed: bool = False
 
+    def compose(self, *args):
+        return docker("compose", "--project-name", self.name, "--file", self.service_plan, *args)
+
+    def start_services(self):
+        plan = self.target / "services.json"
+        network = {"internal": True, "ipam": {"config": [{"subnet": self.service_subnet}]}}
+        write_json(plan, {"services": self.services, "networks": {"default": network}})
+        self.service_plan = plan
+        self.compose("up", "--detach", "--no-build", "--wait", "--wait-timeout", "45")
+        self.service_ids = self.compose("ps", "--quiet").split()
+        if len(self.service_ids) != len(self.services):
+            raise RuntimeError("unexpected number of running service containers")
+
     def launch(self, network, endpoint, user_wait, gate):
         self.target.mkdir()
+        if self.services:
+            self.start_services()
         descriptor = self.target / "manifest.json"
         write_json(descriptor, self.manifest)
         self.container_id = docker(
@@ -134,6 +189,8 @@ class Session:
             INPUT + "/manifest.json", endpoint, self.seed, int(user_wait),
             *([GATE + "/release"] if gate else []),
         )
+        if self.services:
+            docker("network", "connect", self.name + "_default", self.container_id)
         docker("start", self.container_id)
         self.started = time.monotonic()
 
@@ -145,6 +202,8 @@ class Session:
                   "returncode": status}
         if reason:
             result["error"] = reason
+        if self.service_ids:
+            result["service_containers"] = len(self.service_ids)
         if self.container_id:
             logs = docker("logs", self.container_id, check=False)
             (self.target / "container.log").write_text(logs.stdout + logs.stderr)
@@ -169,6 +228,8 @@ def remove_container(session):
     result = docker("rm", "-fv", session.name, check=False)
     if result.returncode and "No such container" not in result.stderr:
         raise RuntimeError(result.stderr.strip() or f"could not remove {session.name}")
+    if session.service_plan:
+        session.compose("down", "--volumes", "--remove-orphans", "--timeout", "2")
     session.removed = True
 
 
@@ -244,6 +305,16 @@ def sample_batch(active, states, stream, elapsed, report, page_sampler):
         pages = page_sampler() if page_sampler else None
         try:
             metrics = sample(state["Pid"], session.container_id, pages)
+            for service_id in session.service_ids:
+                service = states[service_id]
+                if not service["Running"]:
+                    raise ValueError(f"service container {service_id[:12]} exited")
+                service_metrics = sample(service["Pid"], service_id, pages)
+                for key, value in service_metrics.items():
+                    if key == "errors":
+                        metrics[key].extend(value)
+                    else:
+                        metrics[key] = metrics.get(key, 0) + value
         except (OSError, ValueError) as exc:
             metrics = {"errors": [str(exc)], "processes": 0}
         usable = metrics["processes"] > 0 and not metrics["errors"]
@@ -258,7 +329,8 @@ def sample_batch(active, states, stream, elapsed, report, page_sampler):
             session.peak_pss_bytes = max(session.peak_pss_bytes, metrics["pss_bytes"])
             session.peak_rss_bytes = max(session.peak_rss_bytes, metrics["rss_bytes"])
             totals.update({key: value for key, value in metrics.items() if isinstance(value, int)})
-        rows.append({"session": session.manifest["session"], **metrics, **container_pages})
+        rows.append({"session": session.manifest["session"], **metrics, **container_pages,
+                     **({"service_containers": len(session.service_ids)} if session.service_ids else {})})
     if rows:
         report["peak_observed_containers"] = max(report["peak_observed_containers"], len(rows))
         if complete:
@@ -313,6 +385,7 @@ def run(args, sessions):
         _source, manifest, runtime = sessions[session]
         try:
             image, python, config, mounts = prepare_runtime(runtime, args.fixtures, images)
+            services = prepare_services(runtime, args.fixtures, images)
         except EXIT_ERRORS as exc:
             raise ValueError(f"{session}: {exc}") from exc
         if not config.get("adapter") and args.workload != "mini-swe-agent":
@@ -321,7 +394,7 @@ def run(args, sessions):
         descriptor.update(runtime=config, runtime_image_id=image)
         pending.append(Session(f"{network}-{index}", descriptor, args.output / f"session-{index:04d}",
                                image, python, mounts, rng.getrandbits(63),
-                               rng.uniform(args.launch_gap_min, args.launch_gap_max)))
+                               rng.uniform(args.launch_gap_min, args.launch_gap_max), services=services))
 
     args.output.mkdir(parents=True)
     gate = args.output / "start-gate" if args.flood else None
@@ -343,6 +416,10 @@ def run(args, sessions):
             docker("network", "create", "--driver", "bridge",
                    *([] if args.inference_endpoint else ["--internal"]), network)
             stack.callback(remove_network, network)
+            grouped = [session for session in pending if session.services]
+            if grouped:
+                for session, subnet in zip(grouped, service_subnets(len(grouped))):
+                    session.service_subnet = str(subnet)
             endpoint = inference_endpoint(stack, network, [sessions[key][0] for key in order],
                                           args.inference_endpoint)
             began = next_launch = next_sample = next_page_sample = time.monotonic()
@@ -374,7 +451,9 @@ def run(args, sessions):
                         (gate / "release").touch()
                 now = time.monotonic()
                 if active and now >= next_sample:
-                    inspected = json.loads(docker("inspect", *(session.container_id for session in active)))
+                    ids = [container_id for session in active
+                           for container_id in (session.container_id, *session.service_ids)]
+                    inspected = json.loads(docker("inspect", *ids))
                     states = {row["Id"]: row["State"] for row in inspected}
                     scan = page_sampler if page_sampler and now >= next_page_sample else None
                     sample_batch(active, states, stream, now - began, report, scan)
@@ -384,10 +463,12 @@ def run(args, sessions):
                         state = states[session.container_id]
                         timed_out = (state["Running"] and args.timeout is not None
                                      and now - session.started >= args.timeout)
-                        if timed_out:
+                        failed_service = any(not states[service]["Running"] for service in session.service_ids)
+                        if state["Running"] and (timed_out or failed_service):
                             docker("stop", "--time", "2", session.container_id)
-                        if timed_out or not state["Running"]:
-                            reason = "session timeout" if timed_out else None
+                        if timed_out or failed_service or not state["Running"]:
+                            reason = ("session timeout" if timed_out else
+                                      "service container exited" if failed_service else None)
                             report["sessions"][session.manifest["session"]] = session.collect(
                                 None if timed_out else state["ExitCode"], reason)
                             remove_container(session)

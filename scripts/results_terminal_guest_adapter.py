@@ -13,18 +13,32 @@ from pathlib import Path
 
 image = "results-replay/terminal-task:guest"
 identity = Path("/results-replay/terminal-container-id")
-created = not identity.exists()
-container = (subprocess.check_output(
-    ["docker", "run", "-d", "--network", "none", "--entrypoint", "/bin/sh",
-     image, "-c", "while :; do sleep 3600; done"], text=True).strip()
-    if created else identity.read_text().strip())
+local = sys.argv[1:] == ["--local"]
+created = not local and not identity.exists()
+container = None
+if created:
+    container = subprocess.check_output(
+        ["docker", "run", "-d", "--network", "none", "--entrypoint", "/bin/sh",
+         image, "-c", "while :; do sleep 3600; done"], text=True).strip()
+elif not local:
+    container = identity.read_text().strip()
 master, slave = pty.openpty()
 fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 48, 240, 0, 0))
-shell_args = ["docker", "exec", "-it"]
-if os.environ.get("RESULTS_REPLAY_PROCESS_PROFILE") == "1":
-    shell_args += ["-e", "PYTEST_ADDOPTS=--durations=0 -vv"]
-shell = subprocess.Popen(shell_args + [container, "/bin/bash"],
-                         stdin=slave, stdout=slave, stderr=slave, close_fds=True)
+
+def attach_terminal():
+    os.setsid()
+    fcntl.ioctl(0, termios.TIOCSCTTY, 0)
+
+
+if local:
+    shell = subprocess.Popen(["/bin/bash", "-i"], stdin=slave, stdout=slave, stderr=slave,
+                             close_fds=True, preexec_fn=attach_terminal)
+else:
+    shell_args = ["docker", "exec", "-it"]
+    if os.environ.get("RESULTS_REPLAY_PROCESS_PROFILE") == "1":
+        shell_args += ["-e", "PYTEST_ADDOPTS=--durations=0 -vv"]
+    shell = subprocess.Popen(shell_args + [container, "/bin/bash"],
+                             stdin=slave, stdout=slave, stderr=slave, close_fds=True)
 os.close(slave)
 
 def drain(duration):
@@ -70,8 +84,12 @@ try:
                           "timed_out": False,
                           "cpu_seconds": time.process_time() - began}), flush=True)
 finally:
-    shell.terminate()
-    shell.wait(timeout=5)
     os.close(master)
+    shell.terminate()
+    try:
+        shell.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        shell.kill()
+        shell.wait()
     if created:
         subprocess.run(["docker", "rm", "-f", container], stdout=subprocess.DEVNULL)

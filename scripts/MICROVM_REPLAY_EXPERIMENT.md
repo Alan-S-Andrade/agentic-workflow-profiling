@@ -375,6 +375,62 @@ for its detailed report. A failed workload is recorded and the next one
 starts after the runner exits. The command returns a failure status if any
 workload failed.
 
+Pass `--exclude-workload EnterpriseOps-Gym` to leave out the EnterpriseOps
+cohort. Prepared fixture directories can be updated independently:
+
+- DABstep uses `Dockerfile.dabstep-replay` and
+  `prepare_dabstep_container_replay.py`. The preparer checks the task context
+  hashes and replays every interpreter action. The validation report records
+  tool output drift separately from changes to tool success or error states.
+- Harvey Labs uses the upstream sandbox image and source checkout with
+  `prepare_harvey_container_replay.py --smoke-test`. The probe checks the
+  first tool action in each session. The native adapter runs the harness and
+  shell commands inside the session container.
+- `prepare_terminal_container_replay.py --task TASK` builds a selected
+  recorded Terminal-Bench environment and checks that its PTY retains
+  shell state. For a Compose task, its fixture starts the services on a
+  private network for that session. The sampler counts the replay shell and
+  service cgroups together, and deduplicates physical frames within the
+  whole session before measuring sharing between sessions.
+
+To run the three prepared cohorts with a cold cache before each workload:
+
+```bash
+sudo /usr/bin/python3 -B scripts/run_results_container_flood.py \
+  --workload DABstep --workload harvey-labs --workload tau2-bench \
+  --cold-start --output traces/container-flood-ready-cold
+```
+
+Each workload gets a fresh host scratch directory under `/tmp`. The batch
+removes it after the runner exits and the runner removes the session
+containers and their writable layers. Before each workload, the batch runs
+`sync` and asks Linux to drop clean page cache, including cached pages for
+`/tmp` files, and reclaimable inode and directory-entry caches. It records
+host memory before and after each reset in `batch-summary.json`. A failed
+run or reset stops the cold-start batch. This affects caches for the entire
+host. Existing host files, live process memory, and tmpfs contents remain
+in place.
+[Linux drop_caches documentation](https://docs.kernel.org/admin-guide/sysctl/vm.html#drop-caches)
+
+To run mini-SWE-agent, Terminal-Bench, and EnterpriseOps-Gym sequentially
+with the same cold-start settings and detailed page reports:
+
+```bash
+sudo ./scripts/run_remaining_container_flood.sh --output traces/container-flood-remaining-cold
+```
+
+The launcher checks every selected session and local image before clearing
+caches. Use `--check-only` to print missing inputs without starting a run.
+`prepare_remaining_container_inputs.py` writes the exact SWE-bench image
+list, the traces that need offline HTTP fixtures, and EnterpriseOps service
+routes. EnterpriseOps seed candidates are evidence for matching work.
+To generate EnterpriseOps fixtures, pass `--verified-enterprise-mapping`
+with a JSON mapping from catalog session ID to the session's services.
+Each service entry needs the original `seed_database_file` in the archive
+and its recorded `context` mapping, which can be empty when the original
+session had no context headers. The fixture uses one private seeded service
+container per recorded service.
+
 ### Client frequency policy
 
 On the client, install the persistent CPUFreq policy. It pins both limits
